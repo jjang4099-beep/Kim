@@ -53,6 +53,15 @@
   /* 앱 속 보기(11-29) — 앱의 배우기(learn)·발자취(foot)가 iframe으로 띄울 때. 모양은 chronicle.html의 #embedStyle이 맡는다 */
   const EMBED = ['learn', 'foot'].includes(new URLSearchParams(location.search).get('embed')) ? new URLSearchParams(location.search).get('embed') : '';
   if (EMBED) document.documentElement.dataset.embed = EMBED;
+  /* 발자취 속 연대기 — 거르기(배달 포함·분류)는 버튼 하나로 접어 둔다 */
+  if (EMBED === 'foot') document.addEventListener('DOMContentLoaded', () => {
+    const f = document.querySelector('.filters'); if (!f) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'embed-filter-btn'; b.textContent = '거르기';
+    b.setAttribute('aria-expanded', 'false');
+    b.onclick = () => { const on = document.documentElement.classList.toggle('show-filters'); b.setAttribute('aria-expanded', String(on)); };
+    f.parentNode.insertBefore(b, f);
+  });
 
   /* ── 분류(추억 vs 공부) ─────────────────────
      추억 = 사진·일상 기록, 공부 = 배달·저장한 지식(영어·고전·역사…), 메모 = 영상·링크 등 그 밖의 것.

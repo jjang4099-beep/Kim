@@ -6706,3 +6706,13 @@ html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !importa
 #viewManage .mvw-theme-desc, #viewManage .mvw-dp-label { color: var(--text-2); }
 #viewManage button:not(.mvw-theme-seg-btn) { box-shadow: none; }
 #viewManage [class*="cat-chip"] { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text-1) !important; }
+
+/* ── 발자취 정리·이정표(11-29) ── */
+.hm-milestone { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 48px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: left; color: var(--text-1); font-family: var(--font-book); font-size: 17px; font-weight: 500; line-height: 1.5; }
+.hm-milestone-date { flex: none; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+/* 모아 보기 — 배운 것/다녀온 곳 전환을 안 보기 줄과 같은 모양으로, 카드 색·그림자 걷기 */
+#viewSummary .mvw-lib-main-type-bar { display: flex; gap: 20px; padding: 0 20px; margin: 4px 0 8px; background: transparent; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+#viewSummary .mvw-lib-main-type-tab { flex: none; min-height: 44px; padding: 0; margin-bottom: -1px; background: transparent !important; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none !important; color: var(--text-3); font-size: 15px; font-weight: 600; }
+#viewSummary .mvw-lib-main-type-tab.active { color: var(--text-1) !important; font-weight: 800; border-bottom-color: var(--text-1); }
+#viewSummary [class*="km-"][class*="card"], #viewSummary .km-list-row, #viewSummary .mob-card-v { background: var(--surface) !important; border-color: var(--border) !important; box-shadow: none !important; }
+#viewSummary #summaryBlock { background: transparent !important; border: 0 !important; box-shadow: none !important; }

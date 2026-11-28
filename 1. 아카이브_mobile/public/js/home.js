@@ -663,7 +663,13 @@ Object.assign(Mob, {
     const days = r.week.map(d => `<li class="${d.done ? 'is-done' : ''}${d.today ? ' is-today' : ''}${d.future ? ' is-future' : ''}"><span>${d.label}</span><i aria-label="${d.done ? '함' : '안 함'}"></i></li>`).join('');
     const filledDays = r.week.filter(d => d.done).length;
     const s = r.sentence;
+    const m = r.milestone;
     return `
+      <div class="hm-block">
+        <p class="hm-label">이정표</p>
+        ${m ? `<button type="button" class="hm-milestone" onclick="Mob.switchView('summary', el('bnSummary'))"><span class="hm-milestone-date">${Number(m.date.slice(5, 7))}월 ${Number(m.date.slice(8, 10))}일</span><span>${e(m.text)}</span></button>`
+            : '<p class="hm-line hm-quiet">여행이나 특별한 하루를 남기면 여기에 이정표로 남아요.</p><button type="button" class="hm-link" onclick="Mob.openAdd()">하루 남기기</button>'}
+      </div>
       <div class="hm-block">
         <p class="hm-label">이번 주</p>
         <ul class="hm-week">${days}</ul>

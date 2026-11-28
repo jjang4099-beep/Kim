@@ -42,6 +42,16 @@ test('summarize: 이번 달 담은 것·메모 수, 이번 주 가장 최근 내
   assert.strictEqual(s.sentence.title, 'C');
 });
 
+test('summarize: 이정표는 가장 최근 라이프 기록, 없으면 null', () => {
+  const items = [
+    { category: 'life', text: '제주 첫 올레길', date: '2026-10-02', createdAt: '2026-10-02T01:00:00Z' },
+    { category: 'life', text: '오사카   여행 첫날', date: '2026-11-20', createdAt: '2026-11-20T01:00:00Z' },
+    { category: 'history', text: '지식', date: '2026-11-27', createdAt: '2026-11-27T01:00:00Z' },
+  ];
+  assert.deepStrictEqual(R.summarize(items, '2026-11-28').milestone, { text: '오사카 여행 첫날', date: '2026-11-20' });
+  assert.strictEqual(R.summarize([{ category: 'history', text: 'x', date: '2026-11-27' }], '2026-11-28').milestone, null);
+});
+
 test('summarize: 최근 7일에 남긴 문장이 없으면 sentence는 null', () => {
   const s = R.summarize([{ title: 'D', date: '2026-11-01', myInsight: '오래전' }], '2026-11-28');
   assert.strictEqual(s.sentence, null);

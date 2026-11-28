@@ -40,7 +40,12 @@ function summarize(items, today) {
     .filter(it => String(it.myInsight || '').trim() && dateOfItem(it) >= weekAgo && dateOfItem(it) <= today)
     .sort((a, b) => String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)))[0];
   const text = recent ? String(recent.myInsight).trim().replace(/\s+/g, ' ') : '';
+  /* 이정표 — 가장 최근의 라이프·여행 기록 하나(11-29: "경험한 기록이 이정표처럼 나를 이끌어 주기를") */
+  const life = mine.filter(it => (it.category === 'life' || it.contentType === 'life') && dateOfItem(it) <= today)
+    .sort((a, b) => String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)))[0];
+  const lifeText = life ? String(life.title || life.life?.place || life.summary || life.text || '').replace(/\s+/g, ' ').trim() : '';
   return {
+    milestone: lifeText ? { text: lifeText.length > 60 ? lifeText.slice(0, 58) + '…' : lifeText, date: dateOfItem(life) } : null,
     month: { saved: month.length, memos: memos.length },
     sentence: recent ? { text: text.length > 140 ? text.slice(0, 138) + '…' : text, date: dateOfItem(recent), title: String(recent.title || recent.analysis?.title || recent.summary || recent.text || '').replace(/\s+/g, ' ').trim().slice(0, 30) } : null,
   };

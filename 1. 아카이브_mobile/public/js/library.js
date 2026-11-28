@@ -49,7 +49,7 @@ Object.assign(Mob, {
       state.librarySelectedDate = null;
 
       /* 뷰 모드 복원 (localStorage 선호값) + 토글 버튼 동기화 */
-      state.libraryViewMode = localStorage.getItem('lib-view-mode') || 'card';
+      state.libraryViewMode = localStorage.getItem('lib-view-mode') || 'list';   /* 11-29 발자취 정리: 기본은 줄 목록 */
       document.querySelectorAll('#libViewToggle .km-view-btn').forEach(b =>
         b.classList.toggle('active', b.dataset.vm === state.libraryViewMode));
 

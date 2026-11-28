@@ -1286,6 +1286,20 @@ html[data-embed]{--d-language:#2F5D8A;--d-humanities:#9A5B34;--d-life:#5E7D5A}
 html[data-embed][data-theme="dark"]{--d-language:#8FB4DA;--d-humanities:#C99573;--d-life:#9DBB97}
 /* 발자취: 지식 지도는 배우기 쪽에 있으니 뺀다 */
 html[data-embed="foot"] #kmap{display:none!important}
+/* 11-29 발자취 정리 — 머리는 한 줄, 거르기는 버튼 하나로 접고, 분야 색 범례는 뺀다 */
+html[data-embed="foot"] .masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:10px}
+html[data-embed="foot"] .masthead__sub,
+html[data-embed="foot"] #ganji,
+html[data-embed="foot"] .legend{display:none!important}
+html[data-embed="foot"] .numeral{font-size:34px!important;line-height:1!important}
+html[data-embed="foot"] .stats{gap:14px!important}
+html[data-embed="foot"] .stats dd{font-size:18px!important}
+html[data-embed="foot"] .stats dt{font-size:11px!important}
+html[data-embed="foot"]:not(.show-filters) .filters,
+html[data-embed="foot"]:not(.show-filters) .cats{display:none!important}
+.embed-filter-btn{display:none}
+html[data-embed="foot"] .embed-filter-btn{display:inline-flex;align-items:center;min-height:36px;margin:2px 0 10px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 13px var(--sans);cursor:pointer}
+html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);border-color:var(--text-1)}
 </style>
 </head>
 <body>
@@ -1452,6 +1466,6 @@ html[data-embed="foot"] #kmap{display:none!important}
   </article>
 </div>
 
-<script src="js/chronicle.js?v=51"></script>
+<script src="js/chronicle.js?v=52"></script>
 </body>
 </html>

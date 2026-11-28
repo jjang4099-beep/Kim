@@ -6688,3 +6688,21 @@ html[data-theme="dark"] .mob-card, html[data-theme="dark"] .mob-card-v { backgro
 .mvw-lib-ai-toggle,
 html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !important; color: var(--text-1) !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
 .mvw-lib-ai-toggle .mvw-lib-ai-toggle-text, .mvw-lib-ai-toggle .mvw-lib-ai-chevron { color: var(--text-1) !important; }
+
+/* ── 첫 화면 — 금색 그라데이션 대신 잉크 남색 한 장, 글씨는 종이색 함렛(11-29 재구성 5단계). 신전 로고는 앱의 얼굴이라 둔다 ── */
+.app-entrance { background: #1E2B3A !important; }
+.aep-wordmark { font-family: var(--font-book) !important; font-weight: 800 !important; letter-spacing: -.01em !important; text-transform: none !important;
+  background: none !important; -webkit-text-fill-color: #F3F5F2 !important; color: #F3F5F2 !important; text-shadow: none !important; }
+.aep-tagline { color: #A9B4BF !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ── 설정 — 카드 대신 괘선으로 나눈 수첩 칸(5단계) ── */
+#viewManage .mvw-content, #viewManage { background: var(--bg); }
+#viewManage .mvw-section-block { background: transparent !important; border: 0 !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 20px 20px 22px !important; }
+#viewManage .mvw-section-block:first-of-type { border-top: 0 !important; }
+#viewManage .mvw-block-title { font-family: var(--font-book); font-size: 18px; font-weight: 700; color: var(--text-1); margin-bottom: 12px; }
+#viewManage .mvw-block-title .ti { display: none; }
+#viewManage .mvw-theme-seg-btn { min-height: 48px; border: 1px solid var(--border) !important; background: var(--surface) !important; color: var(--text-2) !important; border-radius: 12px !important; box-shadow: none !important; }
+#viewManage .mvw-theme-seg-btn.active { border: 2px solid var(--text-1) !important; color: var(--text-1) !important; font-weight: 800; }
+#viewManage .mvw-theme-desc, #viewManage .mvw-dp-label { color: var(--text-2); }
+#viewManage button:not(.mvw-theme-seg-btn) { box-shadow: none; }
+#viewManage [class*="cat-chip"] { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text-1) !important; }

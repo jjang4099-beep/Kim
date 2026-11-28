@@ -142,6 +142,7 @@ const FEED_ARCHIVE_MAP = {
    전역 상태 — 모든 앱 상태는 이 객체에만 저장
 ────────────────────────────────────────────── */
 const state = {
+  record           : null,   /* 홈 [나의 기록] 요약·오늘 끝낸 것(GET /api/record/summary, 11-29) */
   engMeta          : null,   /* 목표형 영어 — 목표·수준표(GET /api/english/goal) */
   engDaily         : null,   /* 목표형 영어 — 오늘 묶음(듣기용) */
   currentUser      : null,   /* 로그인한 유저 { id, email, name, currentMode } — checkAuth()가 채움 */
@@ -197,7 +198,7 @@ const state = {
    VIEW CONFIG — 신규 뷰는 여기 등록
 ────────────────────────────────────────────── */
 const VIEW_CONFIG = {
-  home:    { el:'viewHome',    tabsVisible:false, title:'오늘',       showHeaderActions:true  },   /* 11-29 재구성: 분야 탭은 발자취로 */
+  home:    { el:'viewHome',    tabsVisible:false, title:'아카이브',   showHeaderActions:true  },   /* 11-29 재구성: 분야 탭은 발자취로, '오늘'은 홈 안 전환이 맡음 */
   feed:    { el:'viewFeed',    tabsVisible:false, title:'지식 배달',  showHeaderActions:false },
   summary: { el:'viewSummary', tabsVisible:false, title:'발자취',     showHeaderActions:false },
   manage:  { el:'viewManage',  tabsVisible:false, title:'설정',       showHeaderActions:false },

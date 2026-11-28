@@ -519,10 +519,152 @@ Object.assign(Mob, {
   /* ══════════════════════════════════════════
      홈 피드 렌더링 — 날짜 섹션 분리
   ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     홈 — 수첩과 형광펜(11-29 앱 재구성 2단계)
+     [오늘]: 오늘 할 것(영어 표현·지식 한줌) — 열면 끝낸 것으로 형광펜.  [나의 기록]: 이번 주·이번 달·내 문장.
+     설계: docs/superpowers/specs/2026-11-29-app-restructure-design.md §6.1
+  ══════════════════════════════════════════ */
+  /* 저장 항목 한 줄 이름 — 제목이 없으면 요약·본문 앞부분 */
+  _hmItemLabel(i) {
+    const t = String(i.title || i.analysis?.title || i.summary || i.text || '').replace(/\s+/g, ' ').trim();
+    return t ? (t.length > 40 ? t.slice(0, 38) + '…' : t) : '이름 없는 기록';
+  },
+  _hmEsc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); },
+
+  _renderHomeNotebook(items) {
+    const feed = el('mobFeed'), load = el('mobLoading');
+    if (!feed) return;
+    const now = new Date();
+    const tab = (() => { try { return localStorage.getItem('homeTab') === 'record' ? 'record' : 'today'; } catch { return 'today'; } })();
+    feed.innerHTML = `<div class="hm">
+      <p class="hm-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${dayLabel(now)}요일</p>
+      <div class="hm-switch" role="tablist" aria-label="홈 보기">
+        <button type="button" role="tab" id="hmTabToday" aria-selected="${tab === 'today'}" onclick="Mob.hmSwitch('today')">오늘</button>
+        <button type="button" role="tab" id="hmTabRecord" aria-selected="${tab === 'record'}" onclick="Mob.hmSwitch('record')">나의 기록</button>
+      </div>
+      <section id="hmToday" role="tabpanel" ${tab === 'today' ? '' : 'hidden'}>${this._hmTodayHTML(items)}</section>
+      <section id="hmRecord" role="tabpanel" ${tab === 'record' ? '' : 'hidden'}><p class="hm-quiet">기록을 펼치는 중이에요</p></section>
+    </div>`;
+    if (load) { feed.prepend(load); load.style.display = 'none'; }
+    this._hmLoadRecord();
+  },
+
+  hmSwitch(tab) {
+    try { localStorage.setItem('homeTab', tab); } catch {}
+    el('hmToday').hidden = tab !== 'today';
+    el('hmRecord').hidden = tab !== 'record';
+    el('hmTabToday')?.setAttribute('aria-selected', tab === 'today');
+    el('hmTabRecord')?.setAttribute('aria-selected', tab === 'record');
+  },
+
+  /* 오늘 할 것 — 배달 묶음당 한 줄. part = 끝냄 기록 이름(db/dailyDone PARTS) */
+  _hmTasks() {
+    const feeds = this._orderFeeds(state.feedItems || []);
+    const wisdom = feeds.find(f => f.subId === 'daily_wisdom');
+    const tasks = [];
+    for (const f of feeds) {
+      if (f.subId === 'en_expr') {
+        const n = f.vocabEntries?.length || 0;
+        tasks.push({ part: 'english', group: 'en_expr', kicker: n ? `영어 표현 ${n}개` : '영어 표현',
+          title: String(f.title || '오늘의 영어 표현').replace(/^\[[^\]]+\]\s*/, ''), sub: f.summary || '' });
+      } else if (f.subId === 'daily_knowledge') {
+        const sr = f.series;
+        tasks.push({ part: 'knowledge', group: 'daily_knowledge',
+          kicker: sr ? `${sr.title} 연재 ${sr.no}편째` : '지식 한줌',
+          title: f.title || '오늘의 지식', sub: wisdom ? `오늘의 지혜 한 장이 같이 와요. ${wisdom.title || ''}` : (f.summary || '') });
+      }
+    }
+    return tasks;
+  },
+
+  _hmTodayHTML(items) {
+    const e = s => this._hmEsc(s);
+    const done = state.record?.done || {};
+    const tasks = this._hmTasks();
+    const todayKey = toLocalDateStr(new Date());
+    const savedToday = (items || []).filter(i => i.type !== 'daily_delivery' && toLocalDateStr(new Date(i.createdAt)) === todayKey);
+    const rows = tasks.map(t => `<li>
+        <button type="button" class="hm-task${done[t.part] ? ' is-done' : ''}" onclick="Mob.hmOpen('${t.part}','${t.group}')">
+          <span class="hm-kicker">${e(t.kicker)}</span>
+          <span class="hm-title"><span class="${done[t.part] ? 'hl-mark' : ''}">${e(t.title)}</span></span>
+          ${t.sub ? `<span class="hm-sub">${e(t.sub.length > 70 ? t.sub.slice(0, 68) + '…' : t.sub)}</span>` : ''}
+        </button></li>`).join('');
+    const empty = !tasks.length ? `<p class="hm-quiet">오늘 받을 것을 준비하고 있어요. 잠시 뒤에 다시 열어 주세요.</p>` : '';
+    const saved = savedToday.length ? `<div class="hm-block"><p class="hm-label">오늘 남긴 것</p><ul class="hm-mini">${savedToday.slice(0, 4).map(i =>
+        `<li>${e(this._hmItemLabel(i))}</li>`).join('')}</ul></div>` : '';
+    return `<ul class="hm-list">${rows}</ul>${empty}<p class="hm-note" id="hmNote"></p>${saved}${this._onThisDayHTML()}`;
+  },
+
+  /* 오늘 할 것을 열면 끝낸 것으로 적고(형광펜) 그 배달 화면으로 */
+  async hmOpen(part, group) {
+    const was = state.record?.done?.[part];
+    if (!was) {
+      state.record = { ...(state.record || {}), done: { ...(state.record?.done || {}), [part]: true } };
+      fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000).catch(() => {});
+    }
+    this._goToFeedFiltered(group);
+  },
+
+  async _hmLoadRecord() {
+    try {
+      const r = await fetchJSON('/api/record/summary', {}, 15000);
+      if (!r?.success) throw new Error();
+      state.record = r;
+      const box = el('hmRecord');
+      if (box) box.innerHTML = this._hmRecordHTML(r);
+      /* [오늘]의 형광펜·한 줄 메모를 실제 기록으로 맞춘다 */
+      const today = el('hmToday');
+      if (today) {
+        const tasks = this._hmTasks();
+        today.querySelectorAll('.hm-task').forEach((b, i) => {
+          const t = tasks[i]; if (!t || !r.done?.[t.part]) return;
+          b.classList.add('is-done'); b.querySelector('.hm-title > span')?.classList.add('hl-mark');
+        });
+        const left = tasks.filter(t => !r.done?.[t.part]).length;
+        const note = el('hmNote');
+        if (note) note.textContent = !tasks.length ? '' : left === 0
+          ? `오늘 몫을 다 했어요. ${r.streak}일째 이어 가고 있어요.`
+          : `${left === tasks.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${r.streak}일째예요.` : `마치면 ${r.streak + 1}일째 이어 가요.`}`;
+      }
+    } catch {
+      const box = el('hmRecord');
+      if (box) box.innerHTML = '<p class="hm-quiet">기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+    }
+  },
+
+  _hmRecordHTML(r) {
+    const e = s => this._hmEsc(s);
+    const q = Math.floor(new Date().getMonth() / 3) + 1;
+    const days = r.week.map(d => `<li class="${d.done ? 'is-done' : ''}${d.today ? ' is-today' : ''}${d.future ? ' is-future' : ''}"><span>${d.label}</span><i aria-label="${d.done ? '함' : '안 함'}"></i></li>`).join('');
+    const filledDays = r.week.filter(d => d.done).length;
+    const s = r.sentence;
+    return `
+      <div class="hm-block">
+        <p class="hm-label">이번 주</p>
+        <ul class="hm-week">${days}</ul>
+        <p class="hm-line">${filledDays ? `이번 주 ${filledDays}일을 채웠어요.` : '이번 주 첫 칸을 채워 보세요.'} ${r.streak ? `${r.streak}일째 이어 가는 중이에요.` : ''}</p>
+      </div>
+      <div class="hm-block">
+        <p class="hm-label">이번 달</p>
+        <p class="hm-line">${r.month.saved ? `지식 ${r.month.saved}개를 담았어요.` : '이번 달은 아직 담은 지식이 없어요.'}${r.month.memos ? ` 그중 ${r.month.memos}개에 내 생각을 남겼어요.` : ''}</p>
+      </div>
+      <div class="hm-block">
+        <p class="hm-label">이번 주 내가 남긴 문장</p>
+        ${s ? `<blockquote class="hm-quote"><span class="hl-mark">${e(s.text)}</span><cite>${e(s.title)}${s.title ? '에서, ' : ''}${Number(s.date.slice(5, 7))}월 ${Number(s.date.slice(8, 10))}일</cite></blockquote>`
+            : '<p class="hm-line hm-quiet">이번 주엔 아직 남긴 문장이 없어요. 읽다가 떠오른 생각을 한 줄 남겨 보세요.</p>'}
+      </div>
+      <div class="hm-links">
+        <button type="button" class="hm-link" onclick="Mob.openLetter('${new Date().getFullYear()}-Q${q}')">이번 분기 편지 열기</button>
+        <button type="button" class="hm-link" onclick="Mob.switchView('summary', el('bnSummary'))">발자취에서 전부 보기</button>
+      </div>`;
+  },
+
   renderFeed(items) {
     const feed = el('mobFeed');
     const load = el('mobLoading');
     if (!feed) return;
+    /* 직장인 모드 홈은 수첩 화면(11-29). 수험생 모드는 가려져 있지만 옛 흐름을 그대로 둔다 */
+    if (this._modeEnum() !== 'EXAM_PREP') { this._renderHomeNotebook(items); return; }
 
     /* ── 피드/수험 상태 먼저 확인 (빈 상태 판단에 필요) ── */
     const hasFeedPreview = state.feedItems && state.feedItems.length > 0;

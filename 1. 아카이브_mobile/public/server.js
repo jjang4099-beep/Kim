@@ -47,7 +47,9 @@ const { generateToken, setAuthCookie, clearAuthCookie, requireAuth, getUserId } 
 const HistoryTimeline = require('./lib/historyTimeline');
 const MonthlyLetter = require('./lib/monthlyLetter');
 const EnglishDaily = require('./lib/englishDaily');
-const { activeFeeds } = require('./lib/feedIds');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
+const { activeFeeds } = require('./lib/feedIds');
+const DailyDoneDB = require('./db/dailyDone');        // 11-29 재구성: 오늘 끝낸 것(형광펜·연속일)
+const RecordSummary = require('./lib/recordSummary'); // 홈 [나의 기록] 요약   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
 const PORT                   = process.env.PORT || 3000;
 /* DATA_DIR: Fly.io 볼륨 경로(/data)를 env로 주입, 로컬은 기존 경로 유지 */
@@ -6182,6 +6184,21 @@ app.get('/api/summary/:type/:period', async (req, res) => {
   } catch (e) {
     res.status(500).json({ error: '결산 생성 실패: ' + e.message });
   }
+});
+
+/* 홈 [오늘]/[나의 기록](11-29 앱 재구성, 설계 docs/superpowers/specs/2026-11-29-app-restructure-design.md §6.1) */
+app.post('/api/today/done', (req, res) => {
+  const part = String(req.body?.part || '');
+  if (!DailyDoneDB.PARTS.includes(part)) return res.status(400).json({ success: false, error: '무엇을 끝냈는지 알 수 없어요' });
+  const done = DailyDoneDB.markDone(req.userId, toDateStr(), part);
+  res.json({ success: true, date: toDateStr(), done });
+});
+app.get('/api/record/summary', (req, res) => {
+  const today = toDateStr();
+  const map = DailyDoneDB.doneMap(req.userId);
+  const items = ItemsDB.getItemsByUser(req.userId, MODE_PRO);
+  const s = RecordSummary.summarize(items, today);
+  res.json({ success: true, today, done: map[today] || {}, streak: RecordSummary.streak(map, today), week: RecordSummary.week(map, today), ...s });
 });
 
 /* 목표형 영어(11-28, 설계 docs/superpowers/specs/2026-11-28-english-goal-design.md)

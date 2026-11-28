@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=105"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=107"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -203,7 +203,12 @@
   <div class="mob-view" id="viewSummary">
     <div class="mvw-library-wrap">
       <!-- ══ 발자취(11-29) — 남기기 + 올해 한눈에(옛 관리 탭의 통계·편지, 4단계에서 새로) ══ -->
-      <div class="foot-head"><button type="button" class="foot-leave" onclick="Mob.openAdd()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>남기기</button></div>
+      <div class="sub-tabs" role="tablist" aria-label="발자취 보기">
+        <button type="button" role="tab" id="footTabChron" aria-selected="true" onclick="Mob.footTab('chron')">연대기</button>
+        <button type="button" role="tab" id="footTabAll" aria-selected="false" onclick="Mob.footTab('all')">모아 보기</button>
+        <button type="button" class="foot-leave" onclick="Mob.openAdd()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>남기기</button>
+      </div>
+      <div class="embed-pane" id="footChron"><iframe class="embed-frame" title="연대기" data-src="chronicle.html?embed=foot"></iframe></div>
       <section id="footYear">
       <!-- 통계 카드 -->
       <div class="mvw-stats-row">
@@ -364,8 +369,7 @@
 
       <!-- ★ AI 기간별 요약 아코디언 토글 버튼 -->
       <button class="mvw-lib-ai-toggle" id="libAiToggle" onclick="Mob._toggleLibraryAI()">
-        <span class="mvw-lib-ai-toggle-icon"><i class="ti ti-sparkles"></i></span>
-        <span class="mvw-lib-ai-toggle-text">내 저장 지식 기간별 AI 요약하기</span>
+        <span class="mvw-lib-ai-toggle-text">기간별로 정리해 보기</span>
         <i class="ti ti-chevron-down mvw-lib-ai-chevron" id="libAiChevron"></i>
       </button>
 
@@ -590,6 +594,11 @@
 
   <!-- ── 뷰 6: 지식 과정 (분야·과정 고르기 + 과정별 받은 편) ── -->
   <div class="mob-view" id="viewCourses">
+      <div class="sub-tabs" role="tablist" aria-label="배우기 보기">
+        <button type="button" role="tab" id="learnTabMap" aria-selected="true" onclick="Mob.learnTab('map')">지식 지도</button>
+        <button type="button" role="tab" id="learnTabList" aria-selected="false" onclick="Mob.learnTab('list')">과정과 영어</button>
+      </div>
+      <div class="embed-pane" id="learnMap"><iframe class="embed-frame" title="지식 지도" data-src="chronicle.html?embed=learn"></iframe></div>
       <!-- ══ 목표형 영어(11-28) ══ -->
       <div class="mvw-section-block" id="engGoalBlock">
         <div class="mvw-block-title">
@@ -917,10 +926,10 @@
 
 <script src="js/core.js?v=21"></script>
 <script src="js/auth.js?v=2"></script>
-<script src="js/home.js?v=42"></script>
+<script src="js/home.js?v=43"></script>
 <script src="js/feed.js?v=24"></script>
 <script src="js/library.js?v=10"></script>
-<script src="js/manage.js?v=10"></script>
+<script src="js/manage.js?v=11"></script>
 <script src="js/add.js?v=6"></script>
 <script src="js/app_exam.js?v=11"></script>
 <script src="js/pwa.js?v=3"></script>

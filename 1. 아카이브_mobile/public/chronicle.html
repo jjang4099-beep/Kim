@@ -6,7 +6,7 @@
 <title>개인 연대기 — SJ 아카이브</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script>
 /* 테마를 첫 페인트 전에 적용한다 — 이 스크립트가 body 뒤로 가면 화면이 한 번 번쩍인다.
@@ -1249,6 +1249,44 @@ button.kq-row:focus-visible .kq-node{outline:2px solid var(--text-1); outline-of
 
 .loading{padding:60px 0; text-align:center; color:var(--text-3); font-size:13.5px}
 </style>
+<style id="embedStyle">
+/* ══ 앱 속 보기(11-29 앱 재구성) — index_mobile의 배우기(?embed=learn)·발자취(?embed=foot)가 iframe으로 띄운다.
+   색은 앱의 '수첩과 형광펜' 토큰으로 맞추고, 앱이 맡는 것(테마 전환·모드·앱 링크)은 숨긴다. PC에서 직접 열면 그대로. ══ */
+html[data-embed]{
+  --bg:#F3F5F2; --surface:#FAFBF9; --border:#DCE1E3; --border-soft:#E6EAEA; --hover:#EAEEEB;
+  --text-1:#1E2B3A; --text-2:#5E6B78; --text-3:#8A96A1;
+  --jusa:#2F5D8A; --jusa-on:#fff; --daycell-on:#E6ECE6; --glow:transparent;
+  --serif:Hahmlet,'Noto Serif KR',serif; --sans:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --shadow:none; --grad:#2F5D8A; --primary-bg:#2F5D8A;
+  --seg-on-bg:#1E2B3A; --seg-on-fg:#fff; --cell-on-bg:#1E2B3A; --cell-on-fg:#fff; --cell-on-sub:#A9B4BF;
+  --seal-bg:#2F5D8A; --numeral-bg:none; --numeral-fg:#1E2B3A;
+}
+html[data-embed][data-theme="dark"]{
+  --bg:#141C26; --surface:#1B2532; --border:#2B3644; --border-soft:#222D3B; --hover:#202B38;
+  --text-1:#E3E8ED; --text-2:#97A4B1; --text-3:#6E7B88;
+  --jusa:#8FB4DA; --jusa-on:#141C26; --daycell-on:#222D3B;
+  --serif:Hahmlet,'Noto Serif KR',serif; --r-card:14px; --r-ctl:999px; --r-cell:12px;
+  --primary-bg:#8FB4DA; --seg-on-bg:#E3E8ED; --seg-on-fg:#141C26; --cell-on-bg:#E3E8ED; --cell-on-fg:#141C26;
+  --seal-bg:#8FB4DA; --numeral-bg:none; --numeral-fg:#E3E8ED;
+}
+html[data-embed] body{background:var(--bg)}
+html[data-embed] .wrap{padding-top:8px}
+html[data-embed] #themeToggle,
+html[data-embed] .filters .seg,
+html[data-embed] .demo-banner,
+html[data-embed] .note-btn,
+html[data-embed] .compose-btn{display:none!important}   /* 남기기는 앱 발자취 위 버튼 하나로 */
+/* 배우기: 지식 지도만 */
+html[data-embed="learn"] .wrap > *:not(#kmap){display:none!important}
+html[data-embed="learn"] #kmap{margin-top:0}
+html[data-embed="learn"] #kmap > h2{display:none}
+html[data-embed="learn"] #kmap > .lede{margin-top:4px;font-size:13.5px}
+/* 분야 색 — 앱의 분야 구분색(영어 잉크 파랑·역사 벽돌·지혜 이끼)으로 */
+html[data-embed]{--d-language:#2F5D8A;--d-humanities:#9A5B34;--d-life:#5E7D5A}
+html[data-embed][data-theme="dark"]{--d-language:#8FB4DA;--d-humanities:#C99573;--d-life:#9DBB97}
+/* 발자취: 지식 지도는 배우기 쪽에 있으니 뺀다 */
+html[data-embed="foot"] #kmap{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1414,6 +1452,6 @@ button.kq-row:focus-visible .kq-node{outline:2px solid var(--text-1); outline-of
   </article>
 </div>
 
-<script src="js/chronicle.js?v=50"></script>
+<script src="js/chronicle.js?v=51"></script>
 </body>
 </html>

@@ -395,6 +395,7 @@ Object.assign(Mob, {
   _setTheme(theme, btn) {
     localStorage.setItem('app-theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('iframe.embed-frame').forEach(f => { try { f.contentDocument?.documentElement.setAttribute('data-theme', theme); } catch {} });
     this._syncThemeButtons(theme);
     const lbl = el('themeActiveLabel');
     if (lbl) {
@@ -408,6 +409,30 @@ Object.assign(Mob, {
     document.querySelectorAll('#themeSegButtons .mvw-theme-seg-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.theme === theme);
     });
+  },
+
+  /* ── 배우기·발자취 안 보기 전환(11-29 재구성 3·4단계) ──
+     지식 지도·연대기는 chronicle.html을 '앱 속 보기'(?embed=)로 iframe에 띄운다 — 처음 열 때만 불러온다 */
+  _savedTab(key, def) { try { return localStorage.getItem(key) || def; } catch { return def; } },
+  _embedLoad(paneId) {
+    const f = el(paneId)?.querySelector('iframe');
+    if (f && !f.src) f.src = f.dataset.src;
+  },
+  learnTab(tab) {
+    const map = tab !== 'list';
+    try { localStorage.setItem('learnTab', map ? 'map' : 'list'); } catch {}
+    el('viewCourses')?.classList.toggle('is-map', map);
+    el('learnTabMap')?.setAttribute('aria-selected', map);
+    el('learnTabList')?.setAttribute('aria-selected', !map);
+    if (map) this._embedLoad('learnMap');
+  },
+  footTab(tab) {
+    const chron = tab !== 'all';
+    try { localStorage.setItem('footTab', chron ? 'chron' : 'all'); } catch {}
+    el('viewSummary')?.classList.toggle('is-chron', chron);
+    el('footTabChron')?.setAttribute('aria-selected', chron);
+    el('footTabAll')?.setAttribute('aria-selected', !chron);
+    if (chron) this._embedLoad('footChron');
   },
 
   /* ══════════════════════════════════════════
@@ -431,8 +456,8 @@ Object.assign(Mob, {
 
     if (viewName === 'home')    this.renderFeed(state.items);
     if (viewName === 'feed')    this._loadFeedView();
-    if (viewName === 'courses') { this._loadCoursesView(); this._loadEngGoal(); }   /* 배우기 — 과정 + 영어 목표(11-29 이사) */
-    if (viewName === 'summary') this._loadFootStats();                              /* 발자취 — 올해 한눈에·편지(11-29 이사) */
+    if (viewName === 'courses') { this.learnTab(this._savedTab('learnTab', 'map')); this._loadCoursesView(); this._loadEngGoal(); }   /* 배우기 — 지식 지도 / 과정과 영어 */
+    if (viewName === 'summary') { this.footTab(this._savedTab('footTab', 'chron')); this._loadFootStats(); }                         /* 발자취 — 연대기 / 모아 보기 */
     if (viewName === 'manage')  {
       this._loadManageView();
       const mode = document.body.dataset.mode;

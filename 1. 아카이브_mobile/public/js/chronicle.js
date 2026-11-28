@@ -50,6 +50,9 @@
   /* 샘플 미리보기 — chronicle.html?demo=1. 로그인·DB 없이 js/chronicle_demo.js의 가짜 기록으로 화면을 그린다.
      실제 계정에 기록을 넣지 않고 화면을 확인하기 위한 모드라 서버에 아무것도 쓰지 않는다. */
   const DEMO = new URLSearchParams(location.search).has('demo');
+  /* 앱 속 보기(11-29) — 앱의 배우기(learn)·발자취(foot)가 iframe으로 띄울 때. 모양은 chronicle.html의 #embedStyle이 맡는다 */
+  const EMBED = ['learn', 'foot'].includes(new URLSearchParams(location.search).get('embed')) ? new URLSearchParams(location.search).get('embed') : '';
+  if (EMBED) document.documentElement.dataset.embed = EMBED;
 
   /* ── 분류(추억 vs 공부) ─────────────────────
      추억 = 사진·일상 기록, 공부 = 배달·저장한 지식(영어·고전·역사…), 메모 = 영상·링크 등 그 밖의 것.

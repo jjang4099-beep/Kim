@@ -28,14 +28,8 @@ Object.assign(Mob, {
 
   /* 발자취 — 올해 한눈에(통계·히트맵·복습 큐)와 나의 역사 편지. 11-29 재구성으로 관리 탭에서 옮겨 옴(4단계에서 새로 짠다) */
   async _loadFootStats() {
+    /* 4단계: 한 해 통계는 연대기(앱 속 보기)가 맡는다 — 여기선 편지만. 옛 통계 블록은 CSS로 접어 둠 */
     this._renderLetterMonths();
-    try {
-      const itemsResp = await fetchJSON(`/api/items?limit=500&mode=${this._modeEnum()}`, {}, 20000);
-      this._renderManageView(parseFeedsArray(itemsResp.items ?? itemsResp));
-    } catch {
-      if (el('statTotal'))  el('statTotal').textContent  = '—';
-      if (el('statStreak')) el('statStreak').textContent = '—';
-    }
   },
 
   /* ══════════════════════════════════════════

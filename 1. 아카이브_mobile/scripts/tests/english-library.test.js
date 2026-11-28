@@ -1,0 +1,119 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const L = require('../../public/lib/englishLibrary');
+
+function walk(node, fn) {
+  if (!node || typeof node !== 'object') return;
+  fn(node);
+  Object.values(node.properties || {}).forEach(n => walk(n, fn));
+  if (node.items) walk(node.items, fn);
+}
+
+/* 검증용 가짜 한 편 — B1 기준(5문단, 문단당 55단어 ≈ 275단어) */
+function fakeItem({ paras = 5, wordsPer = 55, matches = 10, lines = 14 } = {}) {
+  const phrases = Array.from({ length: 10 }, (_, i) => `phrase number ${i}`);
+  const paragraphs = Array.from({ length: paras }, (_, p) => {
+    const filler = Array.from({ length: wordsPer - 6 }, () => 'word').join(' ');
+    const inject = phrases.filter((_, i) => i % paras === p && i < matches).join(' and ');
+    return { en: `${filler} ${inject}.`, ko: '번역' };
+  });
+  const speakers = [{ name: 'Mina', role: 'guest', gender: 'female' }, { name: 'Tom', role: 'clerk', gender: 'male' }];
+  const ls = Array.from({ length: lines }, (_, i) => ({ speaker: i % 2 ? 'Tom' : 'Mina', en: `line ${i} with key bit ${i}`, ko: '대사' }));
+  return {
+    title: 'T', titleKo: '제목', intro: '오늘은 여행 편이야.',
+    paragraphs,
+    expressions: phrases.map(p => ({ phrase: p, match: p, meaning: '뜻', quote: 'q', quoteKo: 'q', work: 'w', workKo: 'w', life: 'l', lifeKo: 'l', tip: '팁', speak: [{ en: 'a', ko: '가' }, { en: 'b', ko: '나' }, { en: 'c', ko: '다' }] })),
+    questions: [1, 2, 3].map(i => ({ q: `q${i}`, a: `a${i}` })),
+    challenge: [1, 2, 3, 4, 5].map(i => ({ ko: `한${i}`, en: `en${i}` })),
+    writingPrompt: { en: 'Write', ko: '써 봐' }, takeaway: { en: 'one', ko: '하나' },
+    listening: { scenario: 's', scenarioKo: '장면', intro: '듣기', speakers, lines: ls,
+      gaps: [0, 1, 2, 3, 4].map(i => ({ line: i, answer: `key bit ${i}` })),
+      questions: [1, 2, 3].map(i => ({ q: `q${i}`, a: `a${i}` })),
+      expressions: [1, 2, 3].map(i => ({ phrase: `p${i}`, meaning: '뜻', example: 'ex' })) },
+  };
+}
+const META = { id: 'en-travel-b1-001', topic: 'travel', level: 'B1', entry: { subtopic: '호텔 체크인' } };
+
+test('itemSchema·curriculumSchema는 모든 object에 additionalProperties:false', () => {
+  for (const s of [L.itemSchema(), L.curriculumSchema()]) {
+    walk(s, n => { if (n.type === 'object') assert.strictEqual(n.additionalProperties, false); });
+  }
+});
+
+test('levelOf: beginner→B1, intermediate→B2, advanced→C1, 모르는 값→B2', () => {
+  assert.strictEqual(L.levelOf('beginner'), 'B1');
+  assert.strictEqual(L.levelOf('intermediate'), 'B2');
+  assert.strictEqual(L.levelOf('advanced'), 'C1');
+  assert.strictEqual(L.levelOf('x'), 'B2');
+});
+
+test('findMatch: 대소문자·곱은따옴표 무시', () => {
+  assert.ok(L.findMatch([{ en: 'Let’s Get On The Same Page.' }], "let's get on the same page"));
+  assert.ok(!L.findMatch([{ en: 'nothing here' }], 'same page'));
+});
+
+test('validateItem: 표현 10개 모두 찾으면 ok, 모양을 갖춘 한 편이 된다', () => {
+  const r = L.validateItem(JSON.stringify(fakeItem()), META);
+  assert.ok(r.ok, r.errors.join(', '));
+  assert.strictEqual(r.item.id, 'en-travel-b1-001');
+  assert.strictEqual(r.item.reading.expressions.length, 10);
+  assert.strictEqual(r.item.reading.genreKo, '여행');
+  assert.strictEqual(r.item.listening.gaps.length, 5);
+  assert.strictEqual(r.item.reading.audio, null);
+});
+
+test('validateItem: match 9개 찾으면 ok, 못 찾은 1개는 match:""', () => {
+  const r = L.validateItem(fakeItem({ matches: 9 }), META);
+  assert.ok(r.ok, r.errors.join(', '));
+  assert.strictEqual(r.item.reading.expressions.filter(x => !x.match).length, 1);
+});
+
+test('validateItem: match 7개만 찾으면 ok:false, errors에 형광', () => {
+  const r = L.validateItem(fakeItem({ matches: 7 }), META);
+  assert.ok(!r.ok);
+  assert.ok(r.errors.some(e => e.includes('형광')));
+});
+
+test('validateItem: 빈칸 번호가 한 칸 어긋나도 answer가 든 줄로 맞춘다', () => {
+  const raw = fakeItem();
+  raw.listening.gaps = raw.listening.gaps.map(g => ({ ...g, line: g.line + 1 }));
+  const r = L.validateItem(raw, META);
+  assert.ok(r.ok, r.errors.join(', '));
+  assert.deepStrictEqual(r.item.listening.gaps.map(g => g.line), [0, 1, 2, 3, 4]);
+});
+
+test('validateItem: match가 틀려도 phrase가 본문에 있으면 형광으로 쓴다', () => {
+  const raw = fakeItem();
+  raw.expressions[0].match = 'not in text';
+  const r = L.validateItem(raw, META);
+  assert.ok(r.ok, r.errors.join(', '));
+  assert.strictEqual(r.item.reading.expressions[0].match, 'phrase number 0');
+});
+
+test('validateItem: B1인데 문단 10개면 ok:false', () => {
+  const r = L.validateItem(fakeItem({ paras: 10, wordsPer: 28 }), META);
+  assert.ok(!r.ok);
+  assert.ok(r.errors.some(e => e.includes('문단')));
+});
+
+test('validateItem: 듣기 대사 12줄 미만이면 ok:false', () => {
+  const r = L.validateItem(fakeItem({ lines: 8 }), META);
+  assert.ok(!r.ok);
+  assert.ok(r.errors.some(e => e.includes('대사')));
+});
+
+test('slugify: "Be on the same page!" → "be on the same page"', () => {
+  assert.strictEqual(L.slugify('Be on the same page!'), 'be on the same page');
+  assert.strictEqual(L.slugify('Let’s  go'), "let's go");
+});
+
+test('itemPrompt: 주제·수준 단어 범위·피할 표현이 들어간다', () => {
+  const { system, user } = L.itemPrompt({ topic: 'travel', level: 'B1', entry: { subtopic: '호텔 체크인', title: 'A Late Arrival', titleKo: '늦은 도착', angle: '밤늦게 도착한 민아' }, avoidPhrases: ['check in'] });
+  assert.ok(system.includes('250~320'));
+  assert.ok(user.includes('여행') && user.includes('check in') && user.includes('호텔 체크인'));
+});
+
+test('열린 주제는 news를 뺀 4개', () => {
+  assert.deepStrictEqual(Object.keys(L.TOPICS).filter(k => L.TOPICS[k].open), ['daily', 'travel', 'business', 'culture']);
+});

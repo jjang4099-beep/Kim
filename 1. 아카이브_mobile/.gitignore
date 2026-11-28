@@ -6,3 +6,4 @@ public/uploads/
 public/data/uploads/
 public/data/archive.db*
 *.log
+scripts/english/out/

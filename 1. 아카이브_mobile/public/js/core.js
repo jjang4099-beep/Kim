@@ -197,12 +197,12 @@ const state = {
    VIEW CONFIG — 신규 뷰는 여기 등록
 ────────────────────────────────────────────── */
 const VIEW_CONFIG = {
-  home:    { el:'viewHome',    tabsVisible:true,  title:'아카이브',   showHeaderActions:true  },
+  home:    { el:'viewHome',    tabsVisible:false, title:'오늘',       showHeaderActions:true  },   /* 11-29 재구성: 분야 탭은 발자취로 */
   feed:    { el:'viewFeed',    tabsVisible:false, title:'지식 배달',  showHeaderActions:false },
-  summary: { el:'viewSummary', tabsVisible:false, title:'내 서재',   showHeaderActions:false },
-  manage:  { el:'viewManage',  tabsVisible:false, title:'학습 관리', showHeaderActions:false },
+  summary: { el:'viewSummary', tabsVisible:false, title:'발자취',     showHeaderActions:false },
+  manage:  { el:'viewManage',  tabsVisible:false, title:'설정',       showHeaderActions:false },
   quiz:    { el:'viewQuiz',    tabsVisible:false, title:'AI 퀴즈',   showHeaderActions:false },
-  courses: { el:'viewCourses', tabsVisible:false, title:'지식 과정', showHeaderActions:false },
+  courses: { el:'viewCourses', tabsVisible:false, title:'배우기',     showHeaderActions:false },
 };
 
 /* ══════════════════════════════════════════════

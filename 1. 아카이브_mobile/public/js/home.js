@@ -399,8 +399,8 @@ Object.assign(Mob, {
     const lbl = el('themeActiveLabel');
     if (lbl) {
       lbl.textContent = theme === 'light'
-        ? '☀️ 파피루스(Papyrus) 라이트 모드가 적용되었습니다.'
-        : '🌙 미드나잇(Midnight) 다크 모드가 적용되었습니다.';
+        ? '라이트로 바꿨어요.'
+        : '다크로 바꿨어요.';
     }
   },
 
@@ -431,7 +431,8 @@ Object.assign(Mob, {
 
     if (viewName === 'home')    this.renderFeed(state.items);
     if (viewName === 'feed')    this._loadFeedView();
-    if (viewName === 'courses') this._loadCoursesView();
+    if (viewName === 'courses') { this._loadCoursesView(); this._loadEngGoal(); }   /* 배우기 — 과정 + 영어 목표(11-29 이사) */
+    if (viewName === 'summary') this._loadFootStats();                              /* 발자취 — 올해 한눈에·편지(11-29 이사) */
     if (viewName === 'manage')  {
       this._loadManageView();
       const mode = document.body.dataset.mode;
@@ -613,7 +614,7 @@ Object.assign(Mob, {
           ? `${crs.title} <em>${crs.no}/${crs.total}</em> · 다른 분야 고르기`
           : '역사·경제… 받을 분야를 골라 보세요'}</span><i class="ti ti-chevron-right"></i></button>`;
       html += `<a class="mob-kmap-link" href="chronicle.html#kmap">
-        <i class="ti ti-map-2"></i><span><b>지식 지도</b> 분야별 단계 길과 보스전 — 어디까지 왔나</span><i class="ti ti-chevron-right"></i></a>`;
+        <i class="ti ti-map-2"></i><span><b>지식 지도</b> 분야별로 어디까지 왔는지</span><i class="ti ti-chevron-right"></i></a>`;
     }
 
     if (todayItems.length === 0 && !hasFeedPreview && !hasExamDaily) {

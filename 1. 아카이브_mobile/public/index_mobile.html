@@ -29,13 +29,13 @@
   <title>아카이브</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=103"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=104"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
-<body>
+<body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
 
 <!-- ══════════════════════════════════════════════════════
      로그인 / 회원가입 — appEntrance보다 먼저 렌더, 인증 확인 전까지 항상 최상단
@@ -117,7 +117,7 @@
 <header class="mob-topbar">
   <div class="mob-topbar-left">
     <img src="/icons/archive-logo.svg" class="mob-parthenon" alt="Archive" aria-hidden="true"/>
-    <span class="mob-title" id="mobHeaderTitle">아카이브</span>
+    <span class="mob-title" id="mobHeaderTitle">오늘</span>
   </div>
   <div class="mob-topbar-right" id="mobHeaderActions">
     <button class="mob-icon-btn" id="mobSearchBtn" title="검색" onclick="Mob.openSearch()">
@@ -202,6 +202,68 @@
   <!-- ── 뷰 3: 서재 ── -->
   <div class="mob-view" id="viewSummary">
     <div class="mvw-library-wrap">
+      <!-- ══ 발자취(11-29) — 남기기 + 올해 한눈에(옛 관리 탭의 통계·편지, 4단계에서 새로) ══ -->
+      <div class="foot-head"><button type="button" class="foot-leave" onclick="Mob.openAdd()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>남기기</button></div>
+      <section id="footYear">
+      <!-- 통계 카드 -->
+      <div class="mvw-stats-row">
+        <div class="mvw-stat-card">
+          <div class="mvw-stat-num" id="statTotal">—</div>
+          <div class="mvw-stat-label"><i class="ti ti-books"></i> 총 지식</div>
+        </div>
+        <div class="mvw-stat-card mvw-stat-streak">
+          <div class="mvw-stat-num"><span id="statStreak">—</span></div>
+          <div class="mvw-stat-label"><i class="ti ti-flame"></i> 연속 학습</div>
+        </div>
+        <div class="mvw-stat-card mvw-stat-today">
+          <div class="mvw-stat-num" id="statTodayCount">—</div>
+          <div class="mvw-stat-label"><i class="ti ti-calendar-plus"></i> 오늘 추가</div>
+        </div>
+      </div>
+
+      <!-- 복습 큐 블록 (Feature 3) -->
+      <div class="mvw-section-block mvw-review-block" id="reviewQueueBlock" hidden>
+        <div class="mvw-block-title"><i class="ti ti-refresh"></i> 오늘 복습할 지식</div>
+        <div id="reviewQueueList"></div>
+      </div>
+
+      <!-- 학습 히트맵 (Feature 6) -->
+      <div class="mvw-section-block">
+        <div class="mvw-block-title"><i class="ti ti-calendar-stats"></i> 학습 히트맵</div>
+        <div id="statHeatmap" style="overflow-x:auto"></div>
+      </div>
+
+      <div class="mvw-section-block">
+        <div class="mvw-block-title"><i class="ti ti-chart-bar"></i> 최근 7일 활동</div>
+        <div class="mvw-weekly-bars" id="statWeekly">
+          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
+        </div>
+      </div>
+
+      <div class="mvw-section-block">
+        <div class="mvw-block-title"><i class="ti ti-chart-donut"></i> 분야별 분포</div>
+        <div class="mvw-cat-list" id="statCatBars">
+          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
+        </div>
+      </div>
+
+      <div class="mvw-section-block">
+        <div class="mvw-block-title"><i class="ti ti-clock"></i> 최근 추가한 지식</div>
+        <div class="mvw-recent-list" id="statRecentList">
+          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
+        </div>
+      </div>
+
+      <!-- ══ 나의 역사 · 월간 편지(11-28) — 옛 '지식 결산' 자리. 달을 고르면 잡지 한 편이 화면 가득 ══ -->
+      <div class="mvw-section-block" id="summaryBlock">
+        <div class="mvw-block-title">
+          <i class="ti ti-feather"></i> 나의 역사
+        </div>
+        <p class="mvw-letter-lede">한 분기의 기록을 편지 한 편으로 돌려드려요.</p>
+        <div class="mvw-letter-chips" id="letterMonths"></div>
+      </div>
+
+      </section>
 
       <!-- 지식 / 라이프 서재 타입 탭 -->
       <div class="mvw-lib-main-type-bar" id="libMainTypeBar">
@@ -433,7 +495,7 @@
         <!-- 옵션 설정 슬라이드 토글 -->
         <button class="mvw-dp-options-toggle" onclick="Mob._toggleDeliveryOptions()">
           <i class="ti ti-settings"></i>
-          <span class="mvw-dp-options-toggle-text">⚙️ 배달 옵션 및 난이도 설정 변경</span>
+          <span class="mvw-dp-options-toggle-text">받을 것과 난이도 바꾸기</span>
           <i class="ti ti-chevron-down" id="dpOptionsChevron"></i>
         </button>
 
@@ -471,55 +533,6 @@
         </div>
       </div>
 
-      <!-- 통계 카드 -->
-      <div class="mvw-stats-row">
-        <div class="mvw-stat-card">
-          <div class="mvw-stat-num" id="statTotal">—</div>
-          <div class="mvw-stat-label"><i class="ti ti-books"></i> 총 지식</div>
-        </div>
-        <div class="mvw-stat-card mvw-stat-streak">
-          <div class="mvw-stat-num">🔥 <span id="statStreak">—</span></div>
-          <div class="mvw-stat-label"><i class="ti ti-flame"></i> 연속 학습</div>
-        </div>
-        <div class="mvw-stat-card mvw-stat-today">
-          <div class="mvw-stat-num" id="statTodayCount">—</div>
-          <div class="mvw-stat-label"><i class="ti ti-calendar-plus"></i> 오늘 추가</div>
-        </div>
-      </div>
-
-      <!-- 복습 큐 블록 (Feature 3) -->
-      <div class="mvw-section-block mvw-review-block" id="reviewQueueBlock" hidden>
-        <div class="mvw-block-title"><i class="ti ti-refresh"></i> 오늘 복습할 지식</div>
-        <div id="reviewQueueList"></div>
-      </div>
-
-      <!-- 학습 히트맵 (Feature 6) -->
-      <div class="mvw-section-block">
-        <div class="mvw-block-title"><i class="ti ti-calendar-stats"></i> 학습 히트맵</div>
-        <div id="statHeatmap" style="overflow-x:auto"></div>
-      </div>
-
-      <div class="mvw-section-block">
-        <div class="mvw-block-title"><i class="ti ti-chart-bar"></i> 최근 7일 활동</div>
-        <div class="mvw-weekly-bars" id="statWeekly">
-          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
-        </div>
-      </div>
-
-      <div class="mvw-section-block">
-        <div class="mvw-block-title"><i class="ti ti-chart-donut"></i> 분야별 분포</div>
-        <div class="mvw-cat-list" id="statCatBars">
-          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
-        </div>
-      </div>
-
-      <div class="mvw-section-block">
-        <div class="mvw-block-title"><i class="ti ti-clock"></i> 최근 추가한 지식</div>
-        <div class="mvw-recent-list" id="statRecentList">
-          <div class="mob-loading" style="padding:16px 0"><span class="mob-spin"></span></div>
-        </div>
-      </div>
-
       <!-- ══ 카테고리 관리 ══ -->
       <div class="mvw-section-block" id="categoryManageBlock">
         <div class="mvw-block-title">
@@ -533,27 +546,10 @@
         </div>
       </div>
 
-      <!-- ══ 나의 역사 · 월간 편지(11-28) — 옛 '지식 결산' 자리. 달을 고르면 잡지 한 편이 화면 가득 ══ -->
-      <div class="mvw-section-block" id="summaryBlock">
-        <div class="mvw-block-title">
-          <i class="ti ti-feather"></i> 나의 역사
-        </div>
-        <p class="mvw-letter-lede">한 분기의 기록을 편지 한 편으로 돌려드려요.</p>
-        <div class="mvw-letter-chips" id="letterMonths"></div>
-      </div>
-
-      <!-- ══ 목표형 영어(11-28) ══ -->
-      <div class="mvw-section-block" id="engGoalBlock">
-        <div class="mvw-block-title">
-          <i class="ti ti-language"></i> 목표형 영어
-        </div>
-        <div id="engGoalBody"><div class="mob-loading" style="padding:12px 0"><span class="mob-spin"></span></div></div>
-      </div>
-
       <!-- ══ 라이프 기록 설정 ══ -->
       <div class="mvw-section-block mvw-life-setting-section">
         <div class="mvw-block-title">
-          📔 라이프 기록 설정
+          라이프 기록
         </div>
         <div class="mvw-life-home-row">
           <div class="mvw-life-home-info">
@@ -569,20 +565,15 @@
       <!-- ══ 시스템 테마 환경설정 ══ -->
       <div class="mvw-section-block mvw-theme-section">
         <div class="mvw-block-title">
-          🏛️ 시스템 테마 환경설정
-          <span class="mvw-theme-tag">System Theme</span>
+          화면 테마
         </div>
-        <p class="mvw-theme-desc">앱에 전역으로 적용될 기본 테마를 설정합니다. 라이트 모드는 사색적인 '파피루스' 테마로, 다크 모드는 몰입감 있는 '미드나잇' 테마로 화면이 렌더링됩니다.</p>
+        <p class="mvw-theme-desc">라이트는 낮의 수첩, 다크는 밤의 수첩이에요.</p>
         <div class="mvw-theme-seg" id="themeSegButtons">
           <button class="mvw-theme-seg-btn" data-theme="light" onclick="Mob._setTheme('light',this)">
-            <span class="mvw-theme-seg-icon">☀️</span>
-            <span class="mvw-theme-seg-label">라이트 모드</span>
-            <span class="mvw-theme-seg-sub">Papyrus</span>
+            <span class="mvw-theme-seg-label">라이트</span>
           </button>
           <button class="mvw-theme-seg-btn" data-theme="dark" onclick="Mob._setTheme('dark',this)">
-            <span class="mvw-theme-seg-icon">🌙</span>
-            <span class="mvw-theme-seg-label">다크 모드</span>
-            <span class="mvw-theme-seg-sub">Midnight</span>
+            <span class="mvw-theme-seg-label">다크</span>
           </button>
         </div>
         <div class="mvw-theme-active-label" id="themeActiveLabel"></div>
@@ -590,7 +581,7 @@
 
       <!-- ══ 계정 ══ -->
       <div class="mvw-section-block mvw-account-section">
-        <div class="mvw-block-title">👤 계정</div>
+        <div class="mvw-block-title">계정</div>
         <button class="mvw-logout-btn" onclick="Mob.logout()">로그아웃</button>
       </div>
 
@@ -599,6 +590,14 @@
 
   <!-- ── 뷰 6: 지식 과정 (분야·과정 고르기 + 과정별 받은 편) ── -->
   <div class="mob-view" id="viewCourses">
+      <!-- ══ 목표형 영어(11-28) ══ -->
+      <div class="mvw-section-block" id="engGoalBlock">
+        <div class="mvw-block-title">
+          <i class="ti ti-language"></i> 목표형 영어
+        </div>
+        <div id="engGoalBody"><div class="mob-loading" style="padding:12px 0"><span class="mob-spin"></span></div></div>
+      </div>
+
     <div class="mvw-crs-wrap" id="coursesWrap"></div>
   </div>
 
@@ -649,42 +648,24 @@
 <!-- ══════════════════════════════════════════════════════
      하단 5버튼 네비게이션 바
 ══════════════════════════════════════════════════════ -->
-<nav class="mob-bottom-nav">
-
-  <!-- 홈 -->
+<nav class="mob-bottom-nav" aria-label="맨 아래 탭">
+  <!-- 앱 재구성(11-29): 홈 · 배우기 · 발자취 · 설정. 배달·추가 버튼은 빠짐(추가는 발자취 위 '남기기') -->
   <button class="mob-nav-btn active" id="bnHome" onclick="Mob.switchView('home',this)">
-    <i class="ti ti-home"></i>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8H4z"/></svg>
     <span>홈</span>
   </button>
-
-  <!-- 배달 (뱃지 포함) -->
-  <button class="mob-nav-btn" id="bnFeed" onclick="Mob.switchView('feed',this)">
-    <div class="mob-nav-icon-wrap">
-      <i class="ti ti-gift"></i>
-      <span class="mob-nav-badge" id="mobFeedBadge" hidden></span>
-    </div>
-    <span>배달</span>
+  <button class="mob-nav-btn" id="bnLearn" onclick="Mob.switchView('courses',this)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v14H5zM13 5h6v14h-6z"/></svg>
+    <span>배우기</span>
   </button>
-
-  <!-- 추가 (중앙 플로팅) -->
-  <button class="mob-nav-btn mob-nav-add" id="bnAdd" onclick="Mob.openAdd()">
-    <i class="ti ti-plus"></i>
-    <span>추가</span>
-  </button>
-
-  <!-- 서재 -->
   <button class="mob-nav-btn" id="bnSummary" onclick="Mob.switchView('summary',this)">
-    <i class="ti ti-books"></i>
-    <span>서재</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-1-3 0-6 2-7M13 4c2 1 3 4 2 7M9 13c1.5-.5 3-.5 4.5.2M15 11c1 .3 2 1.2 2.3 2.6"/></svg>
+    <span>발자취</span>
   </button>
-
-  <!-- 관리 -->
   <button class="mob-nav-btn" id="bnManage" onclick="Mob.switchView('manage',this)">
-    <i class="ti ti-chart-bar"></i>
-    <span>관리</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+    <span>설정</span>
   </button>
-
-
 </nav>
 
 <!-- ══════════════════════════════════════════════════════
@@ -934,12 +915,12 @@
 <!-- 토스트 -->
 <div class="mob-toast" id="mobToast" hidden></div>
 
-<script src="js/core.js?v=19"></script>
+<script src="js/core.js?v=20"></script>
 <script src="js/auth.js?v=2"></script>
-<script src="js/home.js?v=38"></script>
-<script src="js/feed.js?v=23"></script>
+<script src="js/home.js?v=40"></script>
+<script src="js/feed.js?v=24"></script>
 <script src="js/library.js?v=10"></script>
-<script src="js/manage.js?v=9"></script>
+<script src="js/manage.js?v=10"></script>
 <script src="js/add.js?v=6"></script>
 <script src="js/app_exam.js?v=11"></script>
 <script src="js/pwa.js?v=3"></script>

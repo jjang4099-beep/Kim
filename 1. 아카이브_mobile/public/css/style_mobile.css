@@ -6566,3 +6566,70 @@ html[data-theme="light"] .mob-otd-card { background: var(--surface); border-colo
 .mob-eng-ex { margin: 6px 0 0; font-size: 14px; font-style: italic; line-height: 1.6; color: var(--text-2); }
 .mob-eng-tip { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--text-3); word-break: keep-all; }
 .mob-eng-write { margin: 0 0 10px; font-size: 14.5px; line-height: 1.7; color: var(--text-1); word-break: keep-all; }
+
+/* ══════════════════════════════════════════════════════════
+   수첩과 형광펜 (11-29) — 앱 재구성 1단계 토큰
+   설계: docs/superpowers/specs/2026-11-29-app-restructure-design.md §4
+   기존 변수 이름에 새 값을 넣어 한 번에 덮는다. 파일 끝에 두어 앞선 테마 블록보다 이긴다.
+══════════════════════════════════════════════════════════ */
+:root,
+html[data-theme="light"] {
+  --bg: #F3F5F2; --bg-2: #FAFBF9; --surface: #FAFBF9;
+  --text-1: #1E2B3A; --text-2: #5E6B78; --text-3: #8A96A1; --title-ink: #1E2B3A;
+  --border: #DCE1E3;
+  --accent: #2F5D8A; --accent2: #2F5D8A; --accent-g: #2F5D8A;
+  --hl: #EDE36A;
+  --shadow: none;
+  --mob-gold: #2F5D8A; --mob-card: #FAFBF9; --mob-section: #EEF1EE; --mob-border: #DCE1E3;
+  --kmc-bg: #FAFBF9; --kmc-border: #DCE1E3;
+  --bg-card-main: #FAFBF9; --bg-card-expanded: #F3F5F2; --bg-highlight-box: #EEF1EE;
+  --accent-color: #2F5D8A; --color-premium-gold: #2F5D8A;
+  --text-primary: #1E2B3A; --text-muted: #5E6B78;
+  --font-ui: Pretendard, 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --font-book: Hahmlet, 'Noto Serif KR', serif;
+}
+html[data-theme="dark"] {
+  --bg: #141C26; --bg-2: #1B2532; --surface: #1B2532;
+  --text-1: #E3E8ED; --text-2: #97A4B1; --text-3: #6E7B88; --title-ink: #E3E8ED;
+  --border: #2B3644;
+  --accent: #8FB4DA; --accent2: #8FB4DA; --accent-g: #8FB4DA;
+  --hl: rgba(237, 227, 106, .30);
+  --shadow: none;
+  --mob-gold: #8FB4DA; --mob-card: #1B2532; --mob-section: #18212D; --mob-border: #2B3644;
+  --kmc-bg: #1B2532; --kmc-border: #2B3644;
+  --bg-card-main: #1B2532; --bg-card-expanded: #18212D; --bg-highlight-box: #222D3B;
+  --accent-color: #8FB4DA; --color-premium-gold: #8FB4DA;
+  --text-primary: #E3E8ED; --text-muted: #97A4B1;
+}
+body { font-family: var(--font-ui); background: var(--bg); color: var(--text-1); }
+
+/* 상단바 — 종이 위 잉크 제목(함렛) */
+.mob-topbar { background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: none; }
+.mob-title { font-family: var(--font-book); font-weight: 700; letter-spacing: -.01em; color: var(--text-1); }
+.mvw-block-title { font-family: var(--font-book); color: var(--text-1); }
+
+/* 아래 탭 — 네 개, 괘선 한 줄, 그림자 없음 */
+.mob-bottom-nav,
+html[data-theme="dark"] .mob-bottom-nav { background: var(--bg); border-top: 1px solid var(--border); box-shadow: none; }
+.mob-bottom-nav .mob-nav-btn,
+html[data-theme="dark"] .mob-bottom-nav .mob-nav-btn { flex: 1 1 25%; min-height: 48px; color: var(--text-3); font-size: 11px; font-weight: 600; }
+.mob-bottom-nav .mob-nav-btn.active,
+html[data-theme="dark"] .mob-bottom-nav .mob-nav-btn.active { color: var(--text-1); font-weight: 800; }
+.mob-nav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 뷰 바탕·기본 면 — 하드코딩 흰색·그라데이션을 토큰으로 */
+.mob-view, .mvw-content { background: var(--bg); }
+.mob-card, .mob-card-v, .mvw-section-block,
+html[data-theme="dark"] .mob-card, html[data-theme="dark"] .mob-card-v { background: var(--surface); border-color: var(--border); box-shadow: none; }
+
+/* 형광펜 — 끝낸 일·형광 표현·내가 남긴 문장에만 */
+.hl-mark { background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); }
+@media (prefers-reduced-motion: no-preference) {
+  .hl-mark.is-new { background-size: 0 100%; background-repeat: no-repeat; animation: hl-draw .4s ease-out forwards; }
+  @keyframes hl-draw { to { background-size: 100% 100%; } }
+}
+
+/* 발자취 위 '남기기' */
+.foot-head { display: flex; justify-content: flex-end; padding: 12px 16px 0; }
+.foot-leave { min-height: 44px; padding: 0 16px; border: 1px solid var(--text-1); border-radius: 999px; color: var(--text-1); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.foot-leave svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }

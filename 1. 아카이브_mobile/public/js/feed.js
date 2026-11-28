@@ -1213,9 +1213,9 @@ Object.assign(Mob, {
     /* 배달 알림 버튼 상태 동기화 */
     this._refreshPushStatus();
 
-    /* 허용 피드: 5종 (언어 2 + 시황 2 + 지식 한줌 1)
-       — 역사/명언/고사성어/고전/인사이트는 daily_knowledge 하나로 합쳐졌다 */
-    const ALLOWED_IDS = ['en_expr', 'zh_expr', 'us_market', 'kr_market', 'daily_knowledge'];
+    /* 허용 피드: 언어 2 + 지식 한줌 1 — 역사/명언/고사성어/고전/인사이트는 daily_knowledge 하나로 합쳐졌다.
+       시황(미국·한국)은 11-29 앱 재구성 때 없앴다 */
+    const ALLOWED_IDS = ['en_expr', 'zh_expr', 'daily_knowledge'];
     const filtered         = feeds.filter(f => ALLOWED_IDS.includes(f.id));
     const langFeeds        = filtered.filter(f => f.type === 'language'   || f.id.includes('expr'));
     const marketFeeds      = filtered.filter(f => f.type === 'market'     || f.id.includes('market'));
@@ -1408,12 +1408,10 @@ Object.assign(Mob, {
       const know = humanitiesFeeds.find(f => f.id === 'daily_knowledge');
 
       subsList.innerHTML = `
-        <div class="mvw-dp-group-label">🎓 언어 학습</div>
+        <div class="mvw-dp-group-label">언어 학습</div>
         ${en ? wrapPanel(en, langBadge('en_expr', 7),  langPanelBody('en_expr', EN_THEMES, 7)) : ''}
         ${zh ? wrapPanel(zh, langBadge('zh_expr', 5),  langPanelBody('zh_expr', ZH_THEMES, 5)) : ''}
-        <div class="mvw-dp-group-label">📊 시황 분석</div>
-        ${marketFeeds.map(mf => wrapPanel(mf, marketBadge(mf.id), marketPanelBody(mf.id))).join('')}
-        <div class="mvw-dp-group-label">🧠 지식 한줌</div>
+        <div class="mvw-dp-group-label">지식 한줌</div>
         ${know ? wrapPanel(know, histBadge('daily_knowledge'), histPanelBody('daily_knowledge')) : ''}`;
     } else {
       subsList.innerHTML = `<div style="padding:12px 0;font-size:13px;color:var(--text-3)">설정 로드 실패</div>`;

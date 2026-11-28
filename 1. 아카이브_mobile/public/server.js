@@ -46,7 +46,8 @@ const { DOMAINS, CATEGORY_TO_DOMAIN, getDomain, contentDomain, MODE_EXAM, MODE_P
 const { generateToken, setAuthCookie, clearAuthCookie, requireAuth, getUserId } = require('./lib/auth');
 const HistoryTimeline = require('./lib/historyTimeline');
 const MonthlyLetter = require('./lib/monthlyLetter');
-const EnglishDaily = require('./lib/englishDaily');       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
+const EnglishDaily = require('./lib/englishDaily');
+const { activeFeeds } = require('./lib/feedIds');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
 const PORT                   = process.env.PORT || 3000;
 /* DATA_DIR: Fly.io 볼륨 경로(/data)를 env로 주입, 로컬은 기존 경로 유지 */
@@ -1440,7 +1441,7 @@ function buildPushPayload(feeds) {
 const DEFAULT_USER = {
   id: 'sj', name: 'SJ', delivery_time: '07:30',
   timezone: 'Asia/Seoul',
-  enabled_feeds: ['en_expr', 'us_market', 'daily_knowledge'],
+  enabled_feeds: ['en_expr', 'daily_knowledge'],   /* 11-29: 미국 시황 제거 */
   feed_settings: {
     en_expr:   { count: 10, themes: ['business_meeting'], level: 'advanced' },
     zh_expr:   { count: 7,  themes: ['biz_hsk', 'biz_trip'],             level: 'advanced' },
@@ -1483,10 +1484,11 @@ function getDefaultUser() {
 // ──────────────────────────────────────────────────
 
 function getEnabledSubscriptions(user) {
-  const subs      = readJSON(SUBSCRIPTIONS_PATH, []);
-  const enabled   = new Set(user.enabled_feeds || []);
+  /* 11-29: 없앤 구독(시황)은 구독 목록에서부터 뺀다 — 이미 구독 중인 유저도 만들지 않는다 */
+  const subs      = readJSON(SUBSCRIPTIONS_PATH, []).filter(s => activeFeeds([s.id]).length);
+  const enabled   = new Set(activeFeeds(user.enabled_feeds));
   // user.enabled_feeds 가 없으면 subscriptions.json의 enabled 플래그를 따름
-  if (!user.enabled_feeds || user.enabled_feeds.length === 0) {
+  if (enabled.size === 0) {
     return subs.filter(s => s.enabled);
   }
   /* 오늘의 지혜는 지식 한줌의 두 번째 카드 — 지식 한줌이 켜져 있으면 함께 배달한다 */
@@ -4114,8 +4116,8 @@ app.get('/api/user/settings', (req, res) => {
   const user = getDefaultUser();
   if (!user) return res.status(404).json({ success: false, error: '유저 없음' });
 
-  const subs      = readJSON(SUBSCRIPTIONS_PATH, []);
-  const enabled   = new Set(user.enabled_feeds || subs.filter(s=>s.enabled).map(s=>s.id));
+  const subs      = readJSON(SUBSCRIPTIONS_PATH, []).filter(s => activeFeeds([s.id]).length);   /* 11-29: 시황 제거 */
+  const enabled   = new Set(activeFeeds(user.enabled_feeds || subs.filter(s=>s.enabled).map(s=>s.id)));
 
   res.json({
     success: true,
@@ -4148,7 +4150,7 @@ app.patch('/api/user/settings', (req, res) => {
   allowed.forEach(k => { if (req.body[k] !== undefined) user[k] = req.body[k]; });
   /* 빈 문자열·중복 정리 (클라이언트 버그 방어) */
   if (Array.isArray(user.enabled_feeds)) {
-    user.enabled_feeds = [...new Set(user.enabled_feeds.filter(f => f && f.trim()))];
+    user.enabled_feeds = activeFeeds([...new Set(user.enabled_feeds.filter(f => f && f.trim()))]);
   }
   user.updated_at = new Date().toISOString();
   writeUsers(users);
@@ -4174,7 +4176,7 @@ app.patch('/api/delivery-settings/all', (req, res) => {
   if (!user.feed_settings) user.feed_settings = {};
 
   const { feedId, settings } = req.body;
-  const VALID_FEED_IDS = ['en_expr', 'zh_expr', 'us_market', 'kr_market', 'hist_daily', 'quote_daily', 'idiom_daily', 'liber_classic', 'insight_daily', 'daily_knowledge'];
+  const VALID_FEED_IDS = activeFeeds(['en_expr', 'zh_expr', 'us_market', 'kr_market', 'hist_daily', 'quote_daily', 'idiom_daily', 'liber_classic', 'insight_daily', 'daily_knowledge']);
   if (!VALID_FEED_IDS.includes(feedId)) {
     return res.status(400).json({ success: false, error: '유효하지 않은 feedId' });
   }
@@ -4264,7 +4266,7 @@ app.get('/api/daily-feed', async (req, res) => {
 
       if (!missingSubs.length) {
         // 모든 활성화된 피드 캐시됨 → 즉시 반환
-        const feeds = Object.values(cached).map(f => withSaveState(f, req.userId));
+        const feeds = Object.values(cached).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
         console.log(`[피드API] ✅ 캐시 완전 히트 — ${today} (${feeds.length}개 즉시 반환)`);
         return res.json({
           success: true, date: today, cached: true,
@@ -4285,7 +4287,7 @@ app.get('/api/daily-feed', async (req, res) => {
         }
       }));
       // 전체 캐시(기존 + 새로 생성) 반환
-      const allCached = Object.values(getTodayFeeds(today) || {}).map(f => withSaveState(f, req.userId));
+      const allCached = Object.values(getTodayFeeds(today) || {}).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
       return res.json({
         success: true, date: today, cached: false,
         feeds:   Object.fromEntries(allCached.map((f, i) => [i, f]))
@@ -4297,7 +4299,7 @@ app.get('/api/daily-feed', async (req, res) => {
   console.log(`[피드API] 🔄 캐시 미스 — ${today} 실시간 생성 시작`);
   try {
     const feeds = await buildDailyFeeds(user, force);
-    const arr   = Object.values(feeds).map(f => withSaveState(f, req.userId));
+    const arr   = Object.values(feeds).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
     res.json({
       success:   true,
       date:      today,
@@ -4341,7 +4343,7 @@ app.post('/api/daily-feed/generate', async (req, res) => {
     await buildDailyFeeds(user, force);
     // 생성 후 오늘 전체 피드(기존 캐시 포함) 반환
     const allFeeds = getTodayFeeds(toDateStr()) || {};
-    const feedsArr = Object.values(allFeeds).map(f => withSaveState(f, req.userId));
+    const feedsArr = Object.values(allFeeds).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
     res.json({
       success: true,
       date:    toDateStr(),

@@ -16,23 +16,25 @@ Object.assign(Mob, {
   ══════════════════════════════════════════ */
   async _loadManageView() {
     try {
-      /* 설정 + 아이템 병렬 로드 (모드 격리) */
-      const [settingsResp, itemsResp] = await Promise.all([
-        fetchJSON('/api/user/settings', {}, 10000),
-        fetchJSON(`/api/items?limit=500&mode=${this._modeEnum()}`, {}, 20000)
-      ]);
+      const settingsResp = await fetchJSON('/api/user/settings', {}, 10000);
       this._renderDeliverySettings(settingsResp);
-      const items = parseFeedsArray(itemsResp.items ?? itemsResp);
-      this._renderManageView(items);
       this._initLifeOnHomeToggle();
-      /* 카테고리 칩 + 결산 초기 로드 (병렬, 실패해도 무시) */
+      /* 카테고리 칩 (실패해도 무시) */
       this._renderCategoryChips().catch(() => {});
-      this._renderLetterMonths();   // 나의 역사 · 월간 편지(옛 지식 결산 자리)
-      this._loadEngGoal();          // 목표형 영어
     } catch {
-      el('statTotal').textContent  = '—';
-      el('statStreak').textContent = '—';
-      toast('관리 데이터 로드 실패', 'err');
+      toast('설정을 불러오지 못했어요', 'err');
+    }
+  },
+
+  /* 발자취 — 올해 한눈에(통계·히트맵·복습 큐)와 나의 역사 편지. 11-29 재구성으로 관리 탭에서 옮겨 옴(4단계에서 새로 짠다) */
+  async _loadFootStats() {
+    this._renderLetterMonths();
+    try {
+      const itemsResp = await fetchJSON(`/api/items?limit=500&mode=${this._modeEnum()}`, {}, 20000);
+      this._renderManageView(parseFeedsArray(itemsResp.items ?? itemsResp));
+    } catch {
+      if (el('statTotal'))  el('statTotal').textContent  = '—';
+      if (el('statStreak')) el('statStreak').textContent = '—';
     }
   },
 

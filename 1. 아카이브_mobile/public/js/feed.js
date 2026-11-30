@@ -1737,4 +1737,74 @@ Object.assign(Mob, {
     }
   },
 
+  /* ══════════════════════════════════════════
+     오늘의 한 편 — 지식 한줌 읽기 화면(11-30, 수첩과 형광펜)
+     홈 [오늘]에서 누르면 옛 배달 카드 대신 이 화면이 열린다. 역사 한 편 + 오늘의 지혜.
+  ══════════════════════════════════════════ */
+  openReader() {
+    const feeds = state.feedItems || [];
+    const k = feeds.find(f => f.subId === 'daily_knowledge');
+    const w = feeds.find(f => f.subId === 'daily_wisdom');
+    if (!k && !w) { this._goToFeedFiltered('daily_knowledge'); return; }
+    const view = el('readerView'), body = el('readerBody'); if (!view || !body) return;
+    body.innerHTML = `<button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button>
+      <article class="rd">${k ? this._rdKnowledgeHTML(k) : ''}${w ? this._rdWisdomHTML(w) : ''}
+        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeReader()">다 읽었어</button></div>
+      </article>`;
+    view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
+  },
+  closeReader() {
+    const view = el('readerView'); if (view) view.hidden = true;
+    document.body.style.overflow = '';
+  },
+  _rdSaveBtn(f) {
+    return f.saved
+      ? `<button type="button" class="rd-save saved" disabled>담았어요</button>`
+      : `<button type="button" class="rd-save" data-sub="${f.subId}" data-date="${f.date}" onclick="Mob.rdSave(this)">담기</button>`;
+  },
+  async rdSave(btn) {
+    const subId = btn.dataset.sub, date = btn.dataset.date;
+    btn.disabled = true; btn.textContent = '담는 중';
+    try {
+      const d = await fetchJSON(`/api/daily-feed/${date}/${subId}/save`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: this._modeEnum() }) });
+      if (!d?.success) throw new Error(d?.error || '');
+      btn.textContent = '담았어요'; btn.classList.add('saved');
+      const f = (state.feedItems || []).find(x => x.subId === subId); if (f) f.saved = true;
+      toast('발자취에 담았어요', 'ok');
+    } catch (e) { btn.disabled = false; btn.textContent = '담기'; toast(e.message || '담지 못했어요', 'err'); }
+  },
+  _rdKnowledgeHTML(k) {
+    const e = s => this._hmEsc(s), dp = k.deep || {}, sr = k.series;
+    const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${e(x)}</p>`).join('');
+    const sec = (label, html) => html ? `<section class="rd-sec"><h3>${label}</h3>${html}</section>` : '';
+    const meta = [k.period, k.region].filter(Boolean).join(', ');
+    return `<header class="rd-head">
+        <p class="rd-kicker">${e(sr ? `${sr.title} 연재 ${sr.no}편째` : (k.label || '지식 한줌'))}</p>
+        <h2 class="rd-title">${e(k.title)}</h2>
+        ${meta ? `<p class="rd-meta">${e(meta)}</p>` : ''}
+      </header>
+      <div class="rd-body">${para(k.summary)}</div>
+      ${sec('그 뒤 이야기', para(k.behindStory))}
+      ${sec('배경', para(dp.background))}
+      ${sec('알아 두면 좋은 말', (dp.terms || []).length ? `<dl class="rd-terms">${dp.terms.map(t => `<div><dt>${e(t.t)}</dt><dd>${e(t.d)}</dd></div>`).join('')}</dl>` : '')}
+      ${sec('그 후', para(dp.after))}
+      ${sec('써먹는 한마디', dp.talk ? `<blockquote class="rd-talk">${e(dp.talk)}</blockquote>` : '')}
+      ${(dp.lesson || k.lesson) ? `<p class="rd-lesson"><span class="hl-mark">${e(dp.lesson || k.lesson)}</span></p>` : ''}
+      <div class="rd-actions">${this._rdSaveBtn(k)}</div>
+      ${sr?.next ? `<p class="rd-next">다음 편, ${e(sr.next)}</p>` : ''}`;
+  },
+  _rdWisdomHTML(w) {
+    const e = s => this._hmEsc(s);
+    const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${e(x)}</p>`).join('');
+    const who = [w.book, w.author && w.author !== w.book ? w.author : '', w.era].filter(Boolean).join(', ');
+    return `<section class="rd-wisdom">
+        <p class="rd-kicker">오늘의 지혜</p>
+        ${w.quote ? `<blockquote class="rd-quote">${e(w.quote)}</blockquote>` : `<h2 class="rd-title">${e(w.title)}</h2>`}
+        ${who ? `<p class="rd-meta">${e(who)}</p>` : ''}
+        ${w.backstory ? `<section class="rd-sec"><h3>이야기</h3>${para(w.backstory)}</section>` : ''}
+        ${w.context ? `<section class="rd-sec"><h3>오늘에 비추면</h3>${para(w.context)}</section>` : ''}
+        <div class="rd-actions">${this._rdSaveBtn(w)}</div>
+      </section>`;
+  },
+
 });

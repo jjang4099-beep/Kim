@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const REMOVED_FEEDS = ['us_market', 'kr_market'];
+const REMOVED_FEEDS = ['us_market', 'kr_market', 'en_expr'];   // 11-30: 영어 표현 7개 → 오늘의 영어 한 편
 
 /** 없앤 구독을 뺀 id 목록(순서 유지) */
 function activeFeeds(ids) {

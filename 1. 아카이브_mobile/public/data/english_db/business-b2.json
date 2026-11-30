@@ -1,0 +1,520 @@
+{
+ "topic": "business",
+ "level": "B2",
+ "items": [
+  {
+   "id": "en-business-b2-001",
+   "topic": "business",
+   "level": "B2",
+   "subtopic": "회의 시작·진행",
+   "title": "Let's Get Started: Opening a Meeting Smoothly",
+   "titleKo": "자, 시작합시다: 회의를 매끄럽게 여는 법",
+   "reading": {
+    "genreKo": "비즈니스",
+    "intro": "오늘은 회의를 여는 법 편이야. 신입 팀장 민준이 월요일 아침 주간 회의를 처음 주재하는 이야기인데, 회의 시작할 때 쓰는 자연스러운 표현 2~3개를 챙기면 실전에서 바로 써먹을 수 있어.",
+    "paragraphs": [
+     {
+      "en": "Minjun had been a team lead for exactly three days when he walked into the Monday morning meeting room on the fourth floor. Eight people were already there, some still holding their coffee cups. He took a deep breath, plugged in his laptop, and smiled at the group.",
+      "ko": "민준은 팀장이 된 지 정확히 사흘째였다. 월요일 아침, 4층 회의실에 들어섰을 때 이미 여덟 명이 앉아 있었고, 몇 명은 아직 커피잔을 들고 있었다. 그는 심호흡을 하고 노트북을 연결한 뒤 사람들을 보며 미소 지었다."
+     },
+     {
+      "en": "\"Good morning, everyone. Thanks for coming in on a Monday. Let's get started, shall we? I know some of you are still waking up, so I'll try to keep this short.\" A few people laughed, and the room felt a little lighter already.",
+      "ko": "\"다들 좋은 아침이에요. 월요일인데 와 줘서 고마워요. 자, 시작할까요? 아직 잠이 덜 깬 분들도 있을 테니 최대한 짧게 할게요.\" 몇 사람이 웃었고, 방 분위기가 벌써 조금 가벼워졌다."
+     },
+     {
+      "en": "Before diving in, he wanted to make sure everyone knew who was in the room. Two people from the design team had joined for the first time, and he didn't want anyone to feel left out. \"Before we go through the agenda, let's do a quick round of introductions. Maybe just your name and what you're working on this week.\"",
+      "ko": "본격적으로 들어가기 전에, 그는 방에 누가 있는지 모두가 알았으면 했다. 디자인팀에서 두 명이 처음 합류했고, 누구도 소외되지 않기를 바랐다. \"안건 보기 전에 간단히 한 바퀴 돌면서 소개할게요. 이름이랑 이번 주에 뭘 하고 있는지만 말해 주면 돼요.\""
+     },
+     {
+      "en": "Hana, the senior designer, went first and mentioned the new onboarding flow. Then Daniel from sales said he was still chasing two contracts that had been sitting in limbo for weeks. Minjun listened carefully, jotting down notes so he could follow up later.",
+      "ko": "시니어 디자이너 하나가 먼저 말하며 새 온보딩 흐름 작업을 언급했다. 이어서 영업팀의 다니엘은 몇 주째 답이 없는 계약 두 건을 아직 붙잡고 있다고 했다. 민준은 귀담아들으며 나중에 따로 챙길 수 있도록 메모를 했다."
+     },
+     {
+      "en": "When the introductions wrapped up, Minjun pulled up the agenda on the screen. \"Okay, so we have three main items today. First, the Q3 launch timeline. Second, the vendor issue that came up on Friday. And third, a quick update on hiring. I'd like to make sure we actually get through all three, so let's keep each one to about ten minutes.\"",
+      "ko": "소개가 끝나자 민준은 화면에 안건을 띄웠다. \"좋아요, 오늘 주요 안건은 세 가지예요. 첫째, 3분기 출시 일정. 둘째, 금요일에 불거진 협력사 문제. 셋째, 채용 현황 간단 업데이트. 세 가지를 다 짚고 가고 싶으니까 항목당 10분 정도로 잡아 볼게요.\""
+     },
+     {
+      "en": "Someone asked whether the vendor issue could be pushed to next week, since the legal team wasn't in today. Minjun nodded and said he'd check with them, but he didn't want to skip it entirely. \"Let's at least get the facts on the table today, and we can decide on next steps after that. Does that work for everyone?\" Everyone agreed.",
+      "ko": "누군가 오늘 법무팀이 없으니 협력사 문제는 다음 주로 미루면 안 되냐고 물었다. 민준은 고개를 끄덕이며 법무팀에 확인해 보겠다고 했지만, 아예 건너뛰고 싶지는 않았다. \"그래도 오늘은 사실관계만큼은 정리하고 가요. 그다음 단계는 그 뒤에 정하고요. 다들 괜찮죠?\" 모두가 동의했다."
+     },
+     {
+      "en": "Before moving on, he glanced at the clock. It was 9:04, and he had promised to finish by 9:45. \"We're a little behind, so I'll keep us moving. Feel free to jump in whenever, but let's try to stay on track.\" He clicked to the first slide, took a breath, and began the Q3 launch discussion.",
+      "ko": "넘어가기 전에 그는 시계를 힐끗 봤다. 9시 4분이었고, 9시 45분에 끝내겠다고 약속했었다. \"조금 늦었으니 계속 진행할게요. 말하고 싶은 분은 언제든 끼어들어도 되는데, 흐름은 유지해 봐요.\" 그는 첫 슬라이드로 넘기고 숨을 고른 뒤 3분기 출시 논의를 시작했다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "get started",
+      "match": "Let's get started",
+      "meaning": "시작하다, 회의나 일을 개시하다",
+      "quote": "Let's get started, shall we?",
+      "quoteKo": "자, 시작할까요?",
+      "work": "Okay, everyone's here. Let's get started with the sprint review.",
+      "workKo": "자, 다들 오셨네요. 스프린트 리뷰 시작하죠.",
+      "life": "Our yoga class is about to begin. Let's get started!",
+      "lifeKo": "요가 수업 곧 시작해요. 자, 시작합시다!",
+      "tip": "회의 첫마디로 가장 무난하게 쓰는 표현이야. 'Let's start'도 되지만 'get started'가 조금 더 자연스럽고 격식 있는 느낌이야. 한국인은 'start'만 쓰고 끝내는 경우가 많아.",
+      "speak": [
+       {
+        "en": "Okay, I think everyone's here. Let's get started.",
+        "ko": "자, 다들 온 것 같네요. 시작하죠."
+       },
+       {
+        "en": "Let's get started on the budget before lunch.",
+        "ko": "점심 전에 예산 얘기부터 시작합시다."
+       },
+       {
+        "en": "Shall we get started? We have a lot to cover.",
+        "ko": "시작할까요? 다룰 게 많아요."
+       }
+      ]
+     },
+     {
+      "phrase": "keep something short",
+      "match": "I'll try to keep this short",
+      "meaning": "짧게 끝내다, 길게 끌지 않다",
+      "quote": "I'll try to keep this short.",
+      "quoteKo": "최대한 짧게 할게요.",
+      "work": "I'll keep the update short since everyone's busy this week.",
+      "workKo": "이번 주 다들 바쁘니까 업데이트는 짧게 할게요.",
+      "life": "I'll keep the phone call short, I promise.",
+      "lifeKo": "통화는 짧게 끝낼게, 약속해.",
+      "tip": "'short'를 'brief'로 바꿔 쓸 수 있지만 'keep it short'가 구어에서 훨씬 많이 쓰여. 'make it short'는 어색하게 들리니 피해.",
+      "speak": [
+       {
+        "en": "I'll keep it short, I promise.",
+        "ko": "짧게 할게요, 약속해요."
+       },
+       {
+        "en": "Can you keep your comments short? We're running late.",
+        "ko": "의견은 짧게 해 줄래요? 시간이 밀렸어요."
+       },
+       {
+        "en": "I'll keep this short and sweet.",
+        "ko": "간단명료하게 할게요."
+       }
+      ]
+     },
+     {
+      "phrase": "get through",
+      "match": "we actually get through all three",
+      "meaning": "(일을) 끝까지 해내다, 다 처리하다",
+      "quote": "I'd like to make sure we actually get through all three",
+      "quoteKo": "세 가지를 다 짚고 가고 싶어요",
+      "work": "We need to get through the contract review by Friday.",
+      "workKo": "금요일까지 계약 검토를 끝내야 해요.",
+      "life": "I can barely get through the week without coffee.",
+      "lifeKo": "커피 없이는 이번 주를 겨우 버틸 것 같아.",
+      "tip": "'finish'와 헷갈리지만, 'get through'는 많은 분량이나 힘든 과정을 '끝까지 통과해 내다'는 뉘앙스야. 'get through'는 힘들다는 느낌을 살린다고 기억해.",
+      "speak": [
+       {
+        "en": "Let's try to get through the agenda in an hour.",
+        "ko": "한 시간 안에 안건을 다 처리해 봅시다."
+       },
+       {
+        "en": "I don't think we can get through all of this today.",
+        "ko": "오늘 이걸 다 끝내기는 어려울 것 같아요."
+       },
+       {
+        "en": "It took me all weekend to get through the report.",
+        "ko": "보고서 하나 끝내느라 주말을 다 썼어."
+       }
+      ]
+     },
+     {
+      "phrase": "get the facts on the table",
+      "match": "get the facts on the table",
+      "meaning": "사실관계를 먼저 드러내고 정리하다",
+      "quote": "Let's at least get the facts on the table today",
+      "quoteKo": "그래도 오늘은 사실관계만큼은 정리하고 가요",
+      "work": "Before we decide anything, let's get the facts on the table.",
+      "workKo": "결정하기 전에 일단 사실관계부터 정리합시다.",
+      "life": "We should get the facts on the table before we blame anyone.",
+      "lifeKo": "누군가를 탓하기 전에 일단 사실부터 확인하자.",
+      "tip": "'put the facts on the table'과 거의 같아. 'facts'가 핵심이라 '감정이나 추측 말고 사실부터'라는 뉘앙스가 살아 있어. 'put'보다 'get'을 쓰는 게 구어에서 더 흔해.",
+      "speak": [
+       {
+        "en": "Let's get the facts on the table before we argue about it.",
+        "ko": "논쟁하기 전에 사실부터 정리하죠."
+       },
+       {
+        "en": "Can you get the facts on the table for the client?",
+        "ko": "고객에게 사실관계를 먼저 정리해서 알려 줄래요?"
+       },
+       {
+        "en": "We still need to get the facts on the table about the delay.",
+        "ko": "지연 건에 대해서는 아직 사실관계 정리가 필요해요."
+       }
+      ]
+     },
+     {
+      "phrase": "take a round",
+      "match": "do a quick round of introductions",
+      "meaning": "돌아가며 한 명씩 말할 기회를 주다",
+      "quote": "let's do a quick round of introductions",
+      "quoteKo": "간단히 한 바퀴 돌면서 소개할게요",
+      "work": "Let's do a quick round of updates before we dive in.",
+      "workKo": "본격적으로 들어가기 전에 간단히 한 바퀴 돌며 업데이트부터 들을게요.",
+      "life": "Let's do a round of drinks before the movie starts.",
+      "lifeKo": "영화 시작 전에 다들 한 잔씩 돌리자.",
+      "tip": "'round'는 '차례로 한 바퀴 돌기'를 뜻해. 회의에서 누군가 발언을 돌아가며 하게 할 때 'a quick round of ~'를 붙이면 자연스러워. 'turn'보다 한 바퀴 돈다는 느낌이 살아.",
+      "speak": [
+       {
+        "en": "Let's do a quick round of questions.",
+        "ko": "질문을 간단히 한 바퀴 받아 볼게요."
+       },
+       {
+        "en": "Can we do a round of feedback before we wrap up?",
+        "ko": "마무리 전에 피드백을 한 바퀴 받을 수 있을까요?"
+       },
+       {
+        "en": "Let's do a round of quick updates from each team.",
+        "ko": "각 팀에서 짧게 업데이트를 한 바퀴 들어 봅시다."
+       }
+      ]
+     },
+     {
+      "phrase": "dive in",
+      "match": "Before diving in",
+      "meaning": "본격적으로 뛰어들다, 본론을 시작하다",
+      "quote": "Before diving in, he wanted to make sure everyone knew who was in the room.",
+      "quoteKo": "본격적으로 들어가기 전에, 그는 방에 누가 있는지 모두가 알았으면 했다.",
+      "work": "Let's dive in to the numbers now.",
+      "workKo": "이제 숫자 얘기로 본격적으로 들어가 볼까요.",
+      "life": "I'm going to dive into that new book this weekend.",
+      "lifeKo": "이번 주말에 그 새 책에 본격적으로 빠져들 거야.",
+      "tip": "'dive into'는 '무언가에 깊이 뛰어들다'야. 'get into'보다 열정이나 몰입의 느낌이 강해. 'dive'만 쓰면 어색하니 'dive in'이나 'dive into'로 써.",
+      "speak": [
+       {
+        "en": "Okay, let's dive in and see what the data says.",
+        "ko": "자, 본격적으로 데이터를 보죠."
+       },
+       {
+        "en": "I'm ready to dive into the proposal now.",
+        "ko": "이제 제안서에 본격적으로 들어갈 준비가 됐어요."
+       },
+       {
+        "en": "Should we dive in or wait for the rest of the team?",
+        "ko": "바로 시작할까요, 아니면 팀원들 기다릴까요?"
+       }
+      ]
+     },
+     {
+      "phrase": "follow up",
+      "match": "so he could follow up later",
+      "meaning": "나중에 확인하다, 후속 조치를 하다",
+      "quote": "so he could follow up later.",
+      "quoteKo": "나중에 따로 챙길 수 있도록",
+      "work": "I'll follow up with the vendor after the meeting.",
+      "workKo": "회의 끝나고 협력사에 다시 확인해 볼게요.",
+      "life": "The doctor said she'd follow up with me next month.",
+      "lifeKo": "의사 선생님이 다음 달에 다시 확인하자고 하셨어.",
+      "tip": "'follow up on something'과 'follow up with someone'을 구분해야 해. 일 자체는 'on', 사람에게 다시 연락은 'with'를 써. 명사로 'follow-up'이라고 쓰기도 해.",
+      "speak": [
+       {
+        "en": "I'll follow up with you by email this afternoon.",
+        "ko": "오늘 오후에 이메일로 다시 연락드릴게요."
+       },
+       {
+        "en": "Can you follow up on the invoice issue?",
+        "ko": "청구서 문제 좀 확인해 줄래요?"
+       },
+       {
+        "en": "Let's make sure we follow up on the action items.",
+        "ko": "실행 항목들 후속 확인 꼭 합시다."
+       }
+      ]
+     },
+     {
+      "phrase": "run late",
+      "match": "",
+      "meaning": "시간이 늦어지다, 예정보다 지연되다",
+      "quote": "We're a little behind, so I'll keep us moving.",
+      "quoteKo": "조금 늦었으니 계속 진행할게요.",
+      "work": "We're running late on the Q3 roadmap, so let's move faster.",
+      "workKo": "3분기 로드맵이 늦어지고 있으니 속도를 좀 내죠.",
+      "life": "Sorry, the bus is running late, I'll be there in twenty.",
+      "lifeKo": "미안, 버스가 늦어져서 20분 뒤에 도착할 것 같아.",
+      "tip": "'be late'는 개인이 늦은 것이고, 'run late'는 일정이나 흐름이 밀린다는 뜻이야. 'running behind'도 비슷하게 쓰이니 같이 익혀 둬.",
+      "speak": [
+       {
+        "en": "Sorry, we're running late. Can you start without me?",
+        "ko": "미안, 늦어지고 있어요. 저 빼고 시작하실래요?"
+       },
+       {
+        "en": "The meeting is running late, so let's keep it quick.",
+        "ko": "회의가 밀렸으니 빠르게 가요."
+       },
+       {
+        "en": "I think we're running late on the design review.",
+        "ko": "디자인 리뷰가 늦어지고 있는 것 같아요."
+       }
+      ]
+     },
+     {
+      "phrase": "stay on track",
+      "match": "let's try to stay on track",
+      "meaning": "본래 흐름이나 목표에서 벗어나지 않다",
+      "quote": "but let's try to stay on track.",
+      "quoteKo": "흐름은 유지해 봐요.",
+      "work": "Let's stay on track with the timeline we agreed on.",
+      "workKo": "우리가 합의한 일정대로 흐름을 유지해 봅시다.",
+      "life": "I'm trying to stay on track with my workout plan.",
+      "lifeKo": "운동 계획을 계속 지키려고 노력 중이야.",
+      "tip": "'on track'은 '궤도에 올라 있다'는 뜻이라 진행이 정상적이라는 느낌이야. 반대로 'off track'은 탈선했다는 뜻이고, 'stay on track'은 '벗어나지 말자'는 권유에 많이 써.",
+      "speak": [
+       {
+        "en": "Let's stay on track and come back to that later.",
+        "ko": "흐름 유지하고, 그건 나중에 다시 얘기해요."
+       },
+       {
+        "en": "The project is on track for the June launch.",
+        "ko": "프로젝트는 6월 출시 일정대로 잘 가고 있어요."
+       },
+       {
+        "en": "Try to stay on track during the call.",
+        "ko": "통화하는 동안 주제에서 벗어나지 않도록 해 줘요."
+       }
+      ]
+     },
+     {
+      "phrase": "jump in",
+      "match": "Feel free to jump in whenever",
+      "meaning": "끼어들다, 편하게 발언하다",
+      "quote": "Feel free to jump in whenever,",
+      "quoteKo": "말하고 싶은 분은 언제든 끼어들어도 되는데,",
+      "work": "Feel free to jump in if you have a question.",
+      "workKo": "질문 있으면 편하게 끼어들어 주세요.",
+      "life": "Don't be shy, jump in and join the conversation.",
+      "lifeKo": "부끄러워하지 말고 대화에 끼어들어.",
+      "tip": "'jump in'은 대화나 논의에 자연스럽게 끼어든다는 뜻이야. 무례하게 끊는다는 느낌이 아니라 환영받는 참여라는 점이 'interrupt'와 달라. 'feel free to'와 같이 쓰면 가장 자연스러워.",
+      "speak": [
+       {
+        "en": "Feel free to jump in with any questions.",
+        "ko": "질문 있으면 편하게 끼어들어 주세요."
+       },
+       {
+        "en": "Mind if I jump in here?",
+        "ko": "제가 여기서 끼어들어도 될까요?"
+       },
+       {
+        "en": "I'd like to jump in on the pricing point.",
+        "ko": "가격 얘기에 한마디 보태고 싶어요."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why was Minjun worried about the vendor issue?",
+      "a": "Because the legal team wasn't in the meeting today, so some people wanted to postpone it."
+     },
+     {
+      "q": "How long did Minjun want each agenda item to take?",
+      "a": "About ten minutes each."
+     },
+     {
+      "q": "What did Minjun promise to do at the start of the meeting?",
+      "a": "He promised to finish the meeting by 9:45."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "자, 시작합시다. 오늘 다룰 게 많아요.",
+      "en": "Okay, let's get started. We have a lot to cover today."
+     },
+     {
+      "ko": "짧게 끝낼게요. 시간이 좀 밀렸거든요.",
+      "en": "I'll keep it short. We're running a bit late."
+     },
+     {
+      "ko": "일단 사실관계부터 정리하고 다음 얘기로 넘어가죠.",
+      "en": "Let's get the facts on the table first, then move on to the next topic."
+     },
+     {
+      "ko": "한 바퀴 돌면서 이번 주 업데이트 좀 들어 볼게요.",
+      "en": "Let's do a quick round of updates for this week."
+     },
+     {
+      "ko": "질문 있으면 편하게 끼어들어 주세요. 흐름은 유지하면서요.",
+      "en": "Feel free to jump in with questions, but let's stay on track."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Imagine you are starting a team meeting tomorrow. Write a short opening speech (5 to 7 sentences) that includes at least three of today's expressions. Mention the agenda, how long it will take, and invite people to participate.",
+     "ko": "내일 팀 회의를 시작한다고 상상하고 짧은 오프닝 멘트를 써 봐. 오늘 표현을 최소 3개 이상 넣고, 5~7문장 정도로 안건, 소요 시간, 참여 유도를 담아 봐."
+    },
+    "takeaway": {
+     "en": "A good meeting starts with clear purpose, a quick round of updates, and a clear time frame.",
+     "ko": "좋은 회의는 분명한 목적, 짧은 한 바퀴 업데이트, 명확한 시간 약속으로 시작된다."
+    },
+    "words": 373,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "A Monday morning team meeting where the new team lead opens the meeting and goes over the agenda.",
+    "scenarioKo": "신입 팀장이 월요일 아침 팀 회의를 열고 안건을 소개하는 장면.",
+    "intro": "같은 회의 시작 장면을 다른 팀에서 듣는 대화야. 빈칸에 들어갈 표현을 떠올려 봐.",
+    "speakers": [
+     {
+      "name": "Sarah",
+      "role": "Team lead",
+      "gender": "female"
+     },
+     {
+      "name": "Tom",
+      "role": "Developer",
+      "gender": "male"
+     },
+     {
+      "name": "Priya",
+      "role": "Marketing manager",
+      "gender": "female"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Sarah",
+      "en": "Morning, everyone. Let's get started, shall we?",
+      "ko": "다들 좋은 아침이에요. 자, 시작할까요?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Sure. Do we have a lot on the list today?",
+      "ko": "네. 오늘 안건 많아요?"
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Quite a bit. Let's do a quick round of updates first.",
+      "ko": "꽤 많아요. 먼저 간단히 한 바퀴 돌면서 업데이트부터 들을게요."
+     },
+     {
+      "speaker": "Priya",
+      "en": "I can go first. The campaign assets are almost done.",
+      "ko": "제가 먼저 할게요. 캠페인 자료는 거의 끝났어요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Great, thanks Priya. Tom, what about the login bug?",
+      "ko": "좋아요, 프리야 고마워요. 톰, 로그인 버그는 어때요?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Still working on it. I'll keep it short, but we're not fully there yet.",
+      "ko": "아직 작업 중이에요. 짧게 말씀드리면 아직 완전하지는 않아요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Okay, let's get the facts on the table. How many users are affected?",
+      "ko": "좋아요, 사실관계부터 정리하죠. 영향받은 사용자가 몇 명이에요?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "About two hundred so far. I think we're running late on the fix.",
+      "ko": "지금까지 약 200명이요. 수정이 조금 늦어지고 있는 것 같아요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "I see. Feel free to jump in if you have any ideas.",
+      "ko": "알겠어요. 아이디어 있으면 편하게 끼어들어 줘요."
+     },
+     {
+      "speaker": "Priya",
+      "en": "Can we push the launch a day? I want to stay on track for the rest.",
+      "ko": "출시를 하루 미룰 수 있을까요? 나머지는 계획대로 가고 싶어서요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Good idea. Let's dive in and check the dates.",
+      "ko": "좋은 생각이에요. 본격적으로 날짜를 확인해 봅시다."
+     },
+     {
+      "speaker": "Tom",
+      "en": "I'll follow up with the QA team after the meeting.",
+      "ko": "회의 끝나고 QA팀에 다시 확인해 볼게요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Perfect. Before we move on, anything else urgent?",
+      "ko": "좋아요. 넘어가기 전에, 급한 거 또 있어요?"
+     },
+     {
+      "speaker": "Priya",
+      "en": "Nothing from me.",
+      "ko": "저는 없어요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Okay, let's move on to the hiring update.",
+      "ko": "좋아요, 이제 채용 업데이트로 넘어가죠."
+     },
+     {
+      "speaker": "Tom",
+      "en": "Sounds good.",
+      "ko": "좋아요."
+     },
+     {
+      "speaker": "Sarah",
+      "en": "Thanks, everyone. Let's keep the next one short too.",
+      "ko": "다들 고마워요. 다음 회의도 짧게 합시다."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 0,
+      "answer": "Let's get started"
+     },
+     {
+      "line": 2,
+      "answer": "do a quick round"
+     },
+     {
+      "line": 5,
+      "answer": "keep it short"
+     },
+     {
+      "line": 6,
+      "answer": "get the facts on the table"
+     },
+     {
+      "line": 7,
+      "answer": "running late"
+     }
+    ],
+    "questions": [
+     {
+      "q": "What is Sarah doing at the start of the meeting?",
+      "a": "She is opening the meeting and asking everyone to give quick updates."
+     },
+     {
+      "q": "Why does Sarah ask how many users are affected?",
+      "a": "She wants to get the facts on the table before deciding what to do."
+     },
+     {
+      "q": "What will Tom do after the meeting?",
+      "a": "He will follow up with the QA team."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "get started",
+      "meaning": "시작하다",
+      "example": "Let's get started, shall we?"
+     },
+     {
+      "phrase": "do a quick round",
+      "meaning": "돌아가며 짧게 한 바퀴 돌다",
+      "example": "Let's do a quick round of updates first."
+     },
+     {
+      "phrase": "run late",
+      "meaning": "시간이 늦어지다",
+      "example": "I think we're running late on the fix."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:56:43.483Z"
+  }
+ ]
+}

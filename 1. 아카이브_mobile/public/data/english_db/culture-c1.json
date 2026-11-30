@@ -1,0 +1,524 @@
+{
+ "topic": "culture",
+ "level": "C1",
+ "items": [
+  {
+   "id": "en-culture-c1-001",
+   "topic": "culture",
+   "level": "C1",
+   "subtopic": "소설",
+   "title": "The Last Ferry to Ilha Verde",
+   "titleKo": "일하베르지로 가는 마지막 배",
+   "reading": {
+    "genreKo": "소설",
+    "intro": "오늘은 소설 편이야. 은퇴한 등대지기 노인과 섬을 떠나려는 딸이 부둣가에서 마지막 배를 기다리는 저녁 이야기야. 완곡하게 말하고 속마음을 돌려 전하는 표현 몇 개를 챙기면 좋아.",
+    "paragraphs": [
+     {
+      "en": "The ferry was late again, as it always was in the autumn. Tomás sat on the weathered bench at the end of the pier, his coat buttoned to the collar, watching the grey water fold itself against the stones. He had kept the lighthouse for thirty-one years, and he still woke at dawn as if someone expected him to climb the stairs.",
+      "ko": "가을이면 늘 그렇듯 배는 또 늦었다. 토마스는 부두 끝의 낡은 벤치에 앉아 코트 단추를 목까지 채운 채, 잿빛 물이 돌 틈으로 접혔다 펴지는 것을 보고 있었다. 그는 서른한 해 동안 등대를 지켰고, 지금도 누군가 계단을 오르기를 기다리기라도 하듯 새벽이면 눈을 떴다."
+     },
+     {
+      "en": "His daughter, Inês, came down the path carrying a single suitcase and a paper bag of pastries from the bakery on the hill. She had taken the morning off from the mainland job she had been offered, and she had told him so twice already on the phone, as if repetition might make the decision feel less final.",
+      "ko": "딸 이네스가 언덕 빵집에서 산 페이스트리 봉투를 들고, 여행 가방 하나를 끌며 오솔길을 내려왔다. 그녀는 본토에서 제안받은 일을 맡기로 하고 아침에 휴가를 냈다. 전화로 이미 두 번이나 그 얘기를 했는데, 되풀이하면 결정이 덜 돌이킬 수 없게 느껴지기라도 할 것처럼 말이다."
+     },
+     {
+      "en": "\"You didn't have to bring me anything,\" Tomás said, though he took a pastry and held it without eating it. \"I'm not going to pretend I'm happy about the timing, but I suppose I can't argue with an offer like that.\"",
+      "ko": "\"아무것도 안 가져와도 됐는데,\" 토마스가 말했다. 그러면서도 페이스트리를 하나 받아 들고는 먹지 않은 채 쥐고 있었다. \"시기가 좋다고 척할 생각은 없다만, 그런 제안에 반대할 명분이 있는 것도 아니지.\""
+     },
+     {
+      "en": "Inês sat beside him, close enough that their shoulders nearly touched. She had rehearsed this conversation on the train, and every version had ended with her saying something she could not quite take back. Now she simply watched the lamp of the old lighthouse begin to glow across the bay.",
+      "ko": "이네스는 그의 곁에 앉았고, 어깨가 거의 닿을 만큼 가까웠다. 기차에서 이 대화를 수없이 연습했지만, 매번 결말은 되돌릴 수 없는 말을 내뱉는 것이었다. 지금은 그저 만 건너편에서 낡은 등대의 불빛이 켜지는 것을 바라볼 뿐이었다."
+     },
+     {
+      "en": "\"They say the island is going to be quiet this winter,\" she said at last. \"Half the houses are shut up already. I just don't want you to be the last one who turns the lights off on everything.\"",
+      "ko": "\"올겨울엔 섬이 조용할 거래요,\" 마침내 그녀가 말했다. \"벌써 반은 문을 닫았잖아요. 난 아빠가 모든 불을 끄고 마지막으로 나가는 사람이 되는 건 보고 싶지 않아요.\""
+     },
+     {
+      "en": "Tomás laughed, a short sound that turned into a cough. \"The lamp runs itself now. They put in the automatic system years ago. I'm more of a relic than a keeper, if I'm honest with you.\" He turned the pastry over in his fingers. \"But I'd be lying if I said the view didn't matter to me.\"",
+      "ko": "토마스가 짧게 웃다가 기침으로 바뀌었다. \"등불은 이제 저절로 돌아가. 몇 해 전에 자동 장치를 달았지. 솔직히 말하면 난 지키는 사람이라기보다 유물에 가까워.\" 그는 손가락으로 페이스트리를 이리저리 돌렸다. \"그래도 이 풍경이 나한테 아무 의미 없다고 하면 거짓말이겠지.\""
+     },
+     {
+      "en": "Inês reached over and took his hand, and for a moment neither of them spoke. The ferry's horn sounded somewhere out past the breakwater, faint and patient. She understood then that he was not refusing her; he was simply asking for time, the kind of time one cannot ask for in words.",
+      "ko": "이네스가 손을 뻗어 아버지 손을 잡았고, 잠시 둘 다 말이 없었다. 방파제 너머에서 배의 고동이 희미하고 느긋하게 울렸다. 그때 그녀는 깨달았다. 아버지는 그녀를 거절하는 게 아니었다. 그저 말로는 청할 수 없는 종류의 시간을 원하고 있었다."
+     },
+     {
+      "en": "When the ferry finally docked, its lights smeared across the wet planks, Tomás stood up slowly and picked up her suitcase before she could stop him. \"Go on,\" he said. \"Take the job. I'll keep the lamp burning until you come back and tell me what I've missed.\"",
+      "ko": "마침내 배가 닿아 불빛이 젖은 널빤지 위로 번질 때, 토마스는 천천히 일어나 그녀가 말리기도 전에 여행 가방을 집어 들었다. \"가라,\" 그가 말했다. \"일을 맡아. 네가 돌아와서 내가 뭘 놓쳤는지 말해 줄 때까지 등불은 내가 계속 켜 둘게.\""
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "be on the same page",
+      "match": "",
+      "meaning": "생각이나 이해가 서로 맞다",
+      "quote": "Inês reached over and took his hand, and for a moment neither of them spoke.",
+      "quoteKo": "이네스가 손을 뻗어 아버지 손을 잡았고, 잠시 둘 다 말이 없었다.",
+      "work": "Before we send the proposal, let's make sure we're all on the same page about the budget.",
+      "workKo": "제안서를 보내기 전에 예산에 대해 우리가 모두 같은 생각인지 확인하자.",
+      "life": "We were on the same page about splitting the rent, so the move went smoothly.",
+      "lifeKo": "월세를 나누는 문제는 우리 둘 생각이 같아서 이사가 순조로웠어.",
+      "tip": "이해가 맞았다는 뜻이야. 'agree'보다 생각의 방향이 맞는다는 느낌이 강해.",
+      "speak": [
+       {
+        "en": "Let me check that we're on the same page before we move on.",
+        "ko": "넘어가기 전에 우리 생각이 맞는지 한번 확인할게."
+       },
+       {
+        "en": "I think we're not quite on the same page about the deadline.",
+        "ko": "마감 기한에 대해서는 우리 생각이 완전히 같지는 않은 것 같아."
+       },
+       {
+        "en": "Once we're on the same page, the rest should be easy.",
+        "ko": "생각이 맞기만 하면 나머지는 쉬울 거야."
+       }
+      ]
+     },
+     {
+      "phrase": "take something back",
+      "match": "take back",
+      "meaning": "한 말을 취소하거나 철회하다",
+      "quote": "every version had ended with her saying something she could not quite take back.",
+      "quoteKo": "매번 결말은 되돌릴 수 없는 말을 내뱉는 것이었다.",
+      "work": "I shouldn't have said that in the meeting, and I'd like to take it back.",
+      "workKo": "회의에서 그런 말을 하지 말았어야 했어요. 그 말은 취소하고 싶어요.",
+      "life": "He said something harsh during the argument, and he tried to take it back the next morning.",
+      "lifeKo": "말다툼 중에 그가 날카로운 말을 했는데, 다음 날 아침 그걸 거두려고 했어.",
+      "tip": "'취소하다'보다 '말을 거두다'에 가깝다. 한국인은 'cancel'로 옮기기 쉬운데, 말에는 take back을 써.",
+      "speak": [
+       {
+        "en": "I'm sorry, I didn't mean that. Can I take it back?",
+        "ko": "미안해, 그런 뜻은 아니었어. 그 말 취소할게."
+       },
+       {
+        "en": "Once you say it out loud, you can't really take it back.",
+        "ko": "일단 입 밖에 내면 되돌리기 어려워."
+       },
+       {
+        "en": "She wanted to take back what she'd said, but it was too late.",
+        "ko": "그녀는 한 말을 거두고 싶었지만 너무 늦었다."
+       }
+      ]
+     },
+     {
+      "phrase": "keep something burning",
+      "match": "keep the lamp burning",
+      "meaning": "무언가를 계속 켜 두거나 살아 있게 유지하다",
+      "quote": "I'll keep the lamp burning until you come back and tell me what I've missed.",
+      "quoteKo": "네가 돌아와서 내가 뭘 놓쳤는지 말해 줄 때까지 등불은 내가 계속 켜 둘게.",
+      "work": "We need to keep the project burning even though the budget was cut.",
+      "workKo": "예산이 줄었지만 프로젝트의 불씨는 계속 살려 두어야 해요.",
+      "life": "My grandmother always kept a candle burning by the window for the family.",
+      "lifeKo": "할머니는 식구들을 위해 늘 창가에 촛불을 켜 두셨어.",
+      "tip": "말 그대로 불을 켜 두는 뜻과, 관심이나 열정을 유지한다는 비유적 뜻이 함께 쓰여. 'keep on'과 헷갈리지 않게 불·열정 같은 명사에 붙여 써.",
+      "speak": [
+       {
+        "en": "Keep the fire burning, we'll be back in ten minutes.",
+        "ko": "불 꺼뜨리지 말고 있어, 10분 안에 돌아올게."
+       },
+       {
+        "en": "She kept the conversation burning long after everyone else left.",
+        "ko": "다들 떠난 뒤에도 그녀는 대화의 열기를 계속 살려 두었다."
+       },
+       {
+        "en": "I want to keep my interest burning in this subject.",
+        "ko": "이 분야에 대한 관심을 계속 살려 두고 싶어."
+       }
+      ]
+     },
+     {
+      "phrase": "run itself",
+      "match": "runs itself",
+      "meaning": "사람의 손 없이 저절로 작동하다",
+      "quote": "The lamp runs itself now.",
+      "quoteKo": "등불은 이제 저절로 돌아가.",
+      "work": "Our new reporting tool mostly runs itself, so the team can focus on analysis.",
+      "workKo": "새 보고 도구는 대부분 자동으로 돌아가서 팀이 분석에 집중할 수 있어요.",
+      "life": "The dishwasher runs itself once you load it, so I can relax.",
+      "lifeKo": "식기세척기는 넣어 두면 알아서 돌아가서 나는 편하게 쉴 수 있어.",
+      "tip": "'자동으로 돌아간다'는 뜻으로 사물이 주어일 때 자연스러워. 사람을 주어로 쓰면 '혼자 알아서 한다'로 바뀌니 주의해.",
+      "speak": [
+       {
+        "en": "Don't worry about the schedule, the system runs itself.",
+        "ko": "일정 걱정은 말아, 시스템이 알아서 돌아가."
+       },
+       {
+        "en": "Once the setup is done, the whole process runs itself.",
+        "ko": "설정만 끝나면 전 과정이 저절로 돌아가."
+       },
+       {
+        "en": "The garden runs itself after the first summer.",
+        "ko": "첫 여름이 지나면 정원은 저절로 자라."
+       }
+      ]
+     },
+     {
+      "phrase": "more of a relic than",
+      "match": "more of a relic than a keeper",
+      "meaning": "지키는 사람이라기보다 유물에 가깝다는 자기 평가",
+      "quote": "I'm more of a relic than a keeper, if I'm honest with you.",
+      "quoteKo": "솔직히 말하면 난 지키는 사람이라기보다 유물에 가까워.",
+      "work": "I'm more of a planner than a doer these days, honestly.",
+      "workKo": "솔직히 요즘의 저는 실행하는 사람보다 계획하는 쪽에 더 가까워요.",
+      "life": "He's more of a listener than a talker, so he's great at friendships.",
+      "lifeKo": "그는 말하는 사람보다 듣는 쪽이라서 친구 관계를 잘 유지해.",
+      "tip": "'A보다 B에 가깝다'는 완곡한 자기 평가에 좋아. 'more A than B'는 한국어 직역(더 A하다)보다 '비중이 A 쪽'으로 옮기는 게 자연스러워.",
+      "speak": [
+       {
+        "en": "I'm more of a coffee person than a tea person.",
+        "ko": "나는 차보다 커피 쪽 사람이야."
+       },
+       {
+        "en": "To be honest, I'm more of an observer than a leader.",
+        "ko": "솔직히 나는 리더보다 관찰하는 쪽에 더 가까워."
+       },
+       {
+        "en": "She's more of a hands-on teacher than a lecturer.",
+        "ko": "그녀는 강의하는 사람보다 직접 해 보게 하는 선생님에 가까워."
+       }
+      ]
+     },
+     {
+      "phrase": "not refusing",
+      "match": "he was not refusing her",
+      "meaning": "거절하는 것이 아니라 다른 의도가 있다는 뜻으로 상대의 속마음을 읽어 내는 표현",
+      "quote": "He was not refusing her; he was simply asking for time.",
+      "quoteKo": "아버지는 그녀를 거절하는 게 아니었다. 그저 시간을 원하고 있었다.",
+      "work": "I'm not refusing the offer, I just need a few more days to think it through.",
+      "workKo": "제안을 거절하는 건 아니고, 좀 더 생각할 며칠이 필요해요.",
+      "life": "I'm not refusing your invitation, I just can't make it this weekend.",
+      "lifeKo": "초대를 거절하는 건 아니야, 이번 주말엔 못 가는 것뿐이야.",
+      "tip": "강한 거절을 피하고 완곡하게 말할 때 쓰는 패턴이야. 'I'm not saying no'는 '안 된다는 건 아니다'로, 상대 기분을 살필 때 좋아.",
+      "speak": [
+       {
+        "en": "I'm not refusing you, I just want to look at the numbers first.",
+        "ko": "거절하는 건 아니고, 숫자부터 먼저 보고 싶어."
+       },
+       {
+        "en": "I'm not saying no, but let's talk about the timing.",
+        "ko": "안 된다는 건 아닌데, 시기부터 얘기해 보자."
+       },
+       {
+        "en": "He wasn't refusing to help, he was just unsure how.",
+        "ko": "도움을 거절하는 게 아니라, 어떻게 도울지 몰랐던 거야."
+       }
+      ]
+     },
+     {
+      "phrase": "shut up",
+      "match": "shut up",
+      "meaning": "문을 닫고 영업을 중단하다, 혹은 집을 비우고 잠가 두다",
+      "quote": "Half the houses are shut up already.",
+      "quoteKo": "벌써 반은 문을 닫았잖아요.",
+      "work": "We're shutting up the office early on Friday for the inventory check.",
+      "workKo": "금요일엔 재고 점검 때문에 사무실을 일찍 닫아요.",
+      "life": "They shut up the summer house for the winter and moved to the city.",
+      "lifeKo": "그들은 겨울 동안 여름 별장을 잠가 두고 도시로 옮겨 갔어.",
+      "tip": "'입 닥쳐'의 shut up과 헷갈리기 쉬운데, '집이나 가게를 닫고 잠가 두다'는 뜻으로는 완곡하고 점잖게 쓰여. 주로 house, shop, office와 함께 써.",
+      "speak": [
+       {
+        "en": "We'll shut up the shop at six tonight.",
+        "ko": "오늘 저녁 6시에 가게 문 닫을 거야."
+       },
+       {
+        "en": "The family shut up their house when they left for the coast.",
+        "ko": "그 가족은 해안으로 떠나면서 집을 잠가 두었다."
+       },
+       {
+        "en": "Several cafés on this street have shut up for the season.",
+        "ko": "이 거리의 카페 몇 곳은 이번 시즌 영업을 접었다."
+       }
+      ]
+     },
+     {
+      "phrase": "take the morning off",
+      "match": "taken the morning off",
+      "meaning": "오전 시간을 휴가로 내다",
+      "quote": "She had taken the morning off from the mainland job she had been offered.",
+      "quoteKo": "그녀는 본토에서 제안받은 일을 맡기로 하고 아침에 휴가를 냈다.",
+      "work": "I'm taking the morning off for the dentist, so I'll join the call after lunch.",
+      "workKo": "치과 때문에 오전 휴가를 낼 거라서 점심 후 회의에 들어갈게요.",
+      "life": "Let's take the morning off and sleep in tomorrow.",
+      "lifeKo": "내일은 오전 쉬고 늦잠 자자.",
+      "tip": "'휴가를 내다'는 take 자리에 기간 표현을 넣으면 돼. 'get a day off'보다 짧게 시간 단위를 줄 때 자연스러워.",
+      "speak": [
+       {
+        "en": "I'll take the afternoon off if the meeting ends early.",
+        "ko": "회의가 일찍 끝나면 오후에 휴가 낼게."
+       },
+       {
+        "en": "She took the week off to look after her father.",
+        "ko": "그녀는 아버지를 돌보려고 일주일 휴가를 냈다."
+       },
+       {
+        "en": "Can I take tomorrow morning off?",
+        "ko": "내일 오전에 휴가 써도 될까요?"
+       }
+      ]
+     },
+     {
+      "phrase": "look after",
+      "match": "",
+      "meaning": "돌보다, 보살피다",
+      "quote": "She had taken the morning off to look after her father.",
+      "quoteKo": "그녀는 아버지를 돌보려고 오전 휴가를 냈다.",
+      "work": "Could you look after the client while I'm at the conference?",
+      "workKo": "제가 컨퍼런스에 가 있는 동안 고객 응대를 맡아 주실 수 있을까요?",
+      "life": "My neighbor kindly looked after our cat while we were away.",
+      "lifeKo": "이웃이 우리가 집을 비운 동안 고양이를 친절하게 돌봐 줬어.",
+      "tip": "'돌보다'를 'take care of'와 구분해 봐. look after는 일이나 아이·동물을 직접 챙길 때 특히 자연스러워.",
+      "speak": [
+       {
+        "en": "Who will look after the kids on Saturday?",
+        "ko": "토요일에 누가 애들을 돌봐 줄 거야?"
+       },
+       {
+        "en": "I'll look after the paperwork while you're gone.",
+        "ko": "네가 없는 동안 서류는 내가 챙길게."
+       },
+       {
+        "en": "She looks after her elderly neighbors every week.",
+        "ko": "그녀는 매주 나이 든 이웃들을 돌봐 줘."
+       }
+      ]
+     },
+     {
+      "phrase": "turn the lights off",
+      "match": "turns the lights off",
+      "meaning": "불을 끄다, 어떤 일을 마무리하고 떠나다",
+      "quote": "I just don't want you to be the last one who turns the lights off on everything.",
+      "quoteKo": "난 아빠가 모든 불을 끄고 마지막으로 나가는 사람이 되는 건 보고 싶지 않아요.",
+      "work": "Before we leave, make sure someone turns the lights off in the conference room.",
+      "workKo": "퇴근 전에 누군가 회의실 불을 꼭 끄도록 해 주세요.",
+      "life": "The café is closing, so the staff are turning the lights off one by one.",
+      "lifeKo": "카페가 문을 닫아서 직원들이 하나씩 불을 끄고 있어.",
+      "tip": "말 그대로 불을 끄는 동작과 함께 '사업이나 장소를 접는다'는 뉘앙스도 있어. 'turn off'는 기기, 'turn the lights off'는 공간의 마무리에 쓴다고 기억해.",
+      "speak": [
+       {
+        "en": "Don't forget to turn the lights off when you leave.",
+        "ko": "나갈 때 불 끄는 거 잊지 마."
+       },
+       {
+        "en": "It's late, so I'll turn the lights off in the kitchen.",
+        "ko": "늦었으니까 부엌 불은 내가 끌게."
+       },
+       {
+        "en": "When the shop finally closed, he turned the lights off himself.",
+        "ko": "가게가 마침내 문을 닫았을 때 그는 직접 불을 껐다."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why does Tomás say the lamp runs itself?",
+      "a": "Because the lighthouse has an automatic system installed years ago, so he is no longer needed to keep it working."
+     },
+     {
+      "q": "What does Inês ask her father to do at the end?",
+      "a": "She does not ask him to do anything; he tells her to take the job and says he will keep the lamp burning."
+     },
+     {
+      "q": "Why does Inês feel that her father is not refusing her?",
+      "a": "Because he is simply asking for time, the kind of time one cannot ask for in words."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "회의 전에 우리 생각이 맞는지 한번 확인하자.",
+      "en": "Before the meeting, let's make sure we're on the same page."
+     },
+     {
+      "ko": "아까 한 말은 취소하고 싶어.",
+      "en": "I'd like to take back what I said earlier."
+     },
+     {
+      "ko": "거절하는 건 아니고, 조금만 더 생각해 볼게.",
+      "en": "I'm not refusing, I just need a bit more time to think."
+     },
+     {
+      "ko": "나는 실행하는 사람보다 기획하는 쪽에 더 가까워.",
+      "en": "I'm more of a planner than a doer."
+     },
+     {
+      "ko": "이번 주 금요일에 오후 휴가를 내려고 해.",
+      "en": "I'm planning to take the afternoon off this Friday."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write a short scene (6 to 8 sentences) in which someone gently persuades a family member to stay or to change a decision. Use at least three of today's expressions, and try to express the feeling indirectly rather than directly.",
+     "ko": "가족 중 누군가를 조용히 설득해서 머물게 하거나 결정을 바꾸게 하는 짧은 장면을 6~8문장으로 써 봐. 오늘 표현 중 세 개 이상을 쓰고, 감정은 직접 말하기보다 돌려서 드러내 보는 게 포인트야."
+    },
+    "takeaway": {
+     "en": "Sometimes the most important things we say are the ones we never put into words.",
+     "ko": "때로는 가장 중요한 말을 우리는 끝내 입 밖에 내지 않는다."
+    },
+    "words": 407,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "A ferry ticket office on the island, the evening before a son leaves",
+    "scenarioKo": "섬 선착장 매표소, 아들이 떠나기 전날 저녁",
+    "intro": "오늘 들을 장면은 같은 섬의 매표소야. 떠나는 아들과 그를 붙잡는 어머니, 그리고 매표원이 나오는 대화야.",
+    "speakers": [
+     {
+      "name": "Marta",
+      "role": "mother",
+      "gender": "female"
+     },
+     {
+      "name": "Rui",
+      "role": "son who is leaving",
+      "gender": "male"
+     },
+     {
+      "name": "Ana",
+      "role": "ticket clerk",
+      "gender": "female"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Marta",
+      "en": "You've already bought the ticket, haven't you?",
+      "ko": "표는 벌써 샀지, 그렇지?"
+     },
+     {
+      "speaker": "Rui",
+      "en": "I did it this morning. I'm not trying to sneak away, Mom.",
+      "ko": "오늘 아침에 샀어요. 몰래 떠나려는 거 아니에요, 엄마."
+     },
+     {
+      "speaker": "Marta",
+      "en": "I didn't say you were sneaking. I just wish you'd told me sooner.",
+      "ko": "몰래 간다고 한 적 없어. 좀 더 일찍 말해 줬으면 했을 뿐이야."
+     },
+     {
+      "speaker": "Ana",
+      "en": "Sorry to interrupt, but the last boat leaves in twenty minutes.",
+      "ko": "끼어들어 죄송한데, 마지막 배가 이십 분 뒤에 떠나요."
+     },
+     {
+      "speaker": "Rui",
+      "en": "Thanks, Ana. We're almost done here.",
+      "ko": "고마워요, 아나. 거의 다 끝났어요."
+     },
+     {
+      "speaker": "Marta",
+      "en": "Are you on the same page with your father about this?",
+      "ko": "이 일에 대해서는 네 아버지랑 생각이 같은 거니?"
+     },
+     {
+      "speaker": "Rui",
+      "en": "Dad's not refusing me. He just wants me to be sure.",
+      "ko": "아빠는 날 막는 게 아니에요. 그냥 확신하길 바라시는 거예요."
+     },
+     {
+      "speaker": "Ana",
+      "en": "Will you be needing a return ticket as well?",
+      "ko": "돌아오는 표도 필요하세요?"
+     },
+     {
+      "speaker": "Rui",
+      "en": "Not yet. I'll decide that later.",
+      "ko": "아직이요. 그건 나중에 정할게요."
+     },
+     {
+      "speaker": "Marta",
+      "en": "Take the morning off if you have to, but come back and see us.",
+      "ko": "꼭 필요하면 오전에 휴가를 내도 좋아, 대신 돌아와서 우리를 보러 와."
+     },
+     {
+      "speaker": "Rui",
+      "en": "I will. I promise I'll look after the paperwork and the rest.",
+      "ko": "그럴게요. 서류랑 나머지 일은 제가 잘 챙길게요."
+     },
+     {
+      "speaker": "Ana",
+      "en": "Don't forget to turn the lights off in the office when you go.",
+      "ko": "가실 때 사무실 불 끄는 거 잊지 마세요."
+     },
+     {
+      "speaker": "Marta",
+      "en": "I'll do it. I'm the last one to leave tonight anyway.",
+      "ko": "내가 끌게. 어차피 오늘 밤 마지막으로 나가는 사람이 나니까."
+     },
+     {
+      "speaker": "Rui",
+      "en": "Mom, you don't have to stay here all night.",
+      "ko": "엄마, 밤새 여기 있을 필요 없어요."
+     },
+     {
+      "speaker": "Marta",
+      "en": "I know. But the shop is shut up for the winter, and I'd rather be here than at home.",
+      "ko": "알아. 그래도 가게는 겨울 동안 문을 닫았고, 집보다는 여기 있는 게 나아."
+     },
+     {
+      "speaker": "Ana",
+      "en": "Here's your ticket. Safe travels.",
+      "ko": "여기 표 있어요. 조심히 가세요."
+     },
+     {
+      "speaker": "Rui",
+      "en": "Thanks. I'll call when I land.",
+      "ko": "고마워요. 도착하면 전화할게요."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 0,
+      "answer": "haven't you"
+     },
+     {
+      "line": 4,
+      "answer": "almost done"
+     },
+     {
+      "line": 5,
+      "answer": "same page"
+     },
+     {
+      "line": 8,
+      "answer": "not yet"
+     },
+     {
+      "line": 11,
+      "answer": "turn the lights off"
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why is Ana interrupting the conversation?",
+      "a": "Because the last boat leaves in twenty minutes."
+     },
+     {
+      "q": "What does Marta say she will do at the end?",
+      "a": "She says she will turn the lights off, since she is the last one to leave."
+     },
+     {
+      "q": "What is Rui's answer about the return ticket?",
+      "a": "He says he will decide later."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "on the same page",
+      "meaning": "생각이나 이해가 서로 맞다",
+      "example": "Are we on the same page about the schedule?"
+     },
+     {
+      "phrase": "not refusing",
+      "meaning": "거절하는 게 아니라 다른 의도가 있다는 뜻",
+      "example": "I'm not refusing, I just want to be sure first."
+     },
+     {
+      "phrase": "turn the lights off",
+      "meaning": "불을 끄다, 공간을 마무리하고 떠나다",
+      "example": "Please turn the lights off before you leave the office."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:57:31.213Z"
+  }
+ ]
+}

@@ -93,13 +93,13 @@ Object.assign(Mob, {
     modal.className = 'mob-onboarding-overlay';
     modal.innerHTML = `
       <div class="mob-onboarding-card">
-        <div class="mob-onboarding-icon">🏛️</div>
-        <h2 class="mob-onboarding-title">환영해요!</h2>
+        <h2 class="mob-onboarding-title">반가워요</h2>
         <p class="mob-onboarding-desc">
-          서재가 아직 비어있어요.<br>
-          먼저 오늘의 엄선된 지식을 보여드릴게요.
+          매일 오늘의 영어와 지식 한 편이 홈에 와요.<br>
+          먼저 영어 수준과 받고 싶은 주제를 골라 볼까요?
         </p>
-        <button class="mob-onboarding-btn" onclick="Mob._startWelcomeFeed()">시작하기</button>
+        <button class="mob-onboarding-btn" onclick="Mob._startWelcomeFeed('english')">영어 고르기</button>
+        <button class="mob-onboarding-skip" onclick="Mob._startWelcomeFeed()">홈 둘러보기</button>
       </div>`;
     document.body.appendChild(modal);
   },
@@ -229,21 +229,10 @@ Object.assign(Mob, {
   },
 
   /* 웰컴 피드 — AI 호출 없는 DB-first 구독 4종만 즉시 렌더(cardHTML 재사용) */
-  async _startWelcomeFeed() {
+  /* 처음 온 사람 — 11-30: 옛 배달 화면 대신 홈에 머물거나 영어 설정으로 */
+  _startWelcomeFeed(to) {
     document.querySelector('.mob-onboarding-overlay')?.remove();
-    this._welcomeFeedActive = true;
-    try {
-      const data  = await fetchJSON(`/api/daily-feed/welcome?mode=${this._modeEnum()}`, {}, 20000);
-      const feeds = data?.feeds || [];
-      if (!feeds.length) { toast('엄선 콘텐츠를 불러오지 못했어요', 'err'); return; }
-      state.feedItems = feeds;
-      this.switchView('feed', el('bnFeed'));
-      const content = el('mobFeedViewContent');
-      if (content) content.innerHTML = feeds.map(f => this.cardHTML(f)).join('');
-      toast('엄선된 지식으로 시작해보세요', 'ok');
-    } catch {
-      toast('불러오기 실패', 'err');
-    }
+    if (to === 'english') { this.switchView('courses', el('bnLearn')); this.learnTab('list'); }
   },
 
   setMode(mode) {
@@ -572,6 +561,11 @@ Object.assign(Mob, {
     </div>`;
     if (load) { feed.prepend(load); load.style.display = 'none'; }
     this._hmLoadRecord();
+    if (!state.english) this._enLoadToday().then(() => {   /* 오늘의 영어가 오면 [오늘] 목록을 다시 그린다 */
+      const box = el('hmToday'); if (!box) return;
+      box.innerHTML = this._hmTodayHTML(items);
+      if (state.record) this._hmMarkToday(state.record);
+    });
   },
 
   hmSwitch(tab) {
@@ -587,6 +581,7 @@ Object.assign(Mob, {
     const feeds = this._orderFeeds(state.feedItems || []);
     const wisdom = feeds.find(f => f.subId === 'daily_wisdom');
     const tasks = [];
+    const en = this._enTask?.(); if (en) tasks.push(en);   /* 11-30: 영어는 오늘의 영어 한 편(표현 7개 배달은 없앰) */
     for (const f of feeds) {
       if (f.subId === 'en_expr') {
         const n = f.vocabEntries?.length || 0;
@@ -622,11 +617,14 @@ Object.assign(Mob, {
 
   /* 오늘 할 것을 열면 끝낸 것으로 적고(형광펜) 그 배달 화면으로 */
   async hmOpen(part, group) {
+    if (group === 'english-setup') { this.switchView('courses', el('bnLearn')); this.learnTab('list'); return; }
     const was = state.record?.done?.[part];
     if (!was) {
       state.record = { ...(state.record || {}), done: { ...(state.record?.done || {}), [part]: true } };
       fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000).catch(() => {});
     }
+    if (group === 'daily_knowledge') return this.openReader();   /* 11-30: 옛 배달 카드 대신 한 편 읽기 화면 */
+    if (group === 'english') return this.openEnglish();
     this._goToFeedFiltered(group);
   },
 
@@ -637,7 +635,16 @@ Object.assign(Mob, {
       state.record = r;
       const box = el('hmRecord');
       if (box) box.innerHTML = this._hmRecordHTML(r);
-      /* [오늘]의 형광펜·한 줄 메모를 실제 기록으로 맞춘다 */
+      this._hmMarkToday(r);
+    } catch {
+      const box = el('hmRecord');
+      if (box) box.innerHTML = '<p class="hm-quiet">기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+    }
+  },
+
+  /* [오늘]의 형광펜·한 줄 메모를 실제 기록으로 맞춘다 */
+  _hmMarkToday(r) {
+    {
       const today = el('hmToday');
       if (today) {
         const tasks = this._hmTasks();
@@ -651,9 +658,6 @@ Object.assign(Mob, {
           ? `오늘 몫을 다 했어요. ${r.streak}일째 이어 가고 있어요.`
           : `${left === tasks.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${r.streak}일째예요.` : `마치면 ${r.streak + 1}일째 이어 가요.`}`;
       }
-    } catch {
-      const box = el('hmRecord');
-      if (box) box.innerHTML = '<p class="hm-quiet">기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
     }
   },
 

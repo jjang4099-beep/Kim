@@ -1,0 +1,534 @@
+{
+ "topic": "business",
+ "level": "C1",
+ "items": [
+  {
+   "id": "en-business-c1-001",
+   "topic": "business",
+   "level": "C1",
+   "subtopic": "회의 시작·진행",
+   "title": "Let's Get Straight to the Point",
+   "titleKo": "본론부터 짚어 봅시다",
+   "reading": {
+    "genreKo": "비즈니스",
+    "intro": "오늘은 회의를 시작하고 이끄는 편이야. 분기 실적 리뷰 회의에서 진행자가 잡담을 줄이고 안건을 정리하는 장면이지. 회의를 열 때 쓰는 표현 2~3개를 챙기면 실전에서 훨씬 자연스럽게 말할 수 있어.",
+    "paragraphs": [
+     {
+      "en": "It was 9:02 on Tuesday morning, and the conference room on the fourth floor was already half full. Minji Park, the head of operations at a mid-sized logistics firm, had printed the quarterly figures the night before. She glanced at the clock, pulled out her chair, and decided that the usual small talk about weekend plans could wait.",
+      "ko": "화요일 아침 9시 2분, 4층 회의실은 벌써 절반쯤 차 있었다. 중견 물류 회사의 운영 총괄인 박민지는 전날 밤에 분기 실적을 출력해 두었다. 그녀는 시계를 한번 보고 의자를 당겨 앉았고, 주말 계획 같은 늘 하던 잡담은 나중으로 미루기로 했다."
+     },
+     {
+      "en": "Her colleagues were still settling in, sipping coffee and chatting about a new café near the station. Minji waited a moment, then cleared her throat. \"Thanks, everyone for making it on time. I know we all have a packed week, so let's get straight to the point and go through the agenda.\"",
+      "ko": "동료들은 아직 자리를 잡느라 커피를 홀짝이며 역 근처에 새로 생긴 카페 얘기를 하고 있었다. 민지는 잠시 기다렸다가 헛기침을 했다. \"다들 제시간에 와 줘서 고마워요. 이번 주 일정이 빡빡한 거 알고 있으니까, 본론부터 짚고 안건을 같이 볼게요.\""
+     },
+     {
+      "en": "She put up the first slide, which showed revenue down by four percent against the forecast. There was a brief pause, the kind that tells you everyone has noticed the same number. Minji did not dwell on it. Instead, she framed the meeting around three questions: what happened, why it happened, and what we are going to do about it.",
+      "ko": "그녀는 첫 슬라이드를 띄웠다. 예상치보다 매출이 4퍼센트 줄었다는 내용이었다. 짧은 침묵이 흘렀는데, 모두가 같은 숫자를 봤다는 뜻이었다. 민지는 거기에 오래 머물지 않았다. 대신 회의의 틀을 세 가지 질문으로 잡았다. 무슨 일이 있었는지, 왜 그랬는지, 그리고 그걸 어떻게 할 건지였다."
+     },
+     {
+      "en": "Daniel Choi, who handles the regional accounts, raised his hand. \"Before we dive in, would it make sense to lock in the timeline? I have a client call at eleven, and I'd rather not be caught halfway through a discussion.\" Minji nodded. \"Fair point. Let's aim to wrap up by ten-thirty, and I'll make sure we stay on track.\"",
+      "ko": "지역 거래처를 맡은 최다니엘이 손을 들었다. \"본격적으로 들어가기 전에 시간표부터 정하는 게 좋겠어요? 11시에 고객 통화가 있어서, 토론 중간에 끊기는 건 피하고 싶거든요.\" 민지가 고개를 끄덕였다. \"맞는 말이에요. 10시 30분까지 마치는 걸 목표로 하고, 흐름에서 벗어나지 않게 제가 챙길게요.\""
+     },
+     {
+      "en": "Next, she walked the group through the order of business. The sales update would come first, followed by a review of the warehouse backlog and then a short discussion on the new carrier contract. She also asked the team to hold any side issues until the end, so that nothing important got buried under smaller concerns.",
+      "ko": "다음으로 그녀는 진행 순서를 차례로 설명했다. 영업 현황 보고가 먼저 나오고, 그다음 창고 적체 상황을 점검하고, 마지막으로 새 운송사 계약을 짧게 논의한다는 내용이었다. 또 곁가지 이슈는 끝까지 아껴 두자고 했다. 사소한 걱정들에 밀려 중요한 얘기가 묻히지 않게 하려는 배려였다."
+     },
+     {
+      "en": "Sung-ho Yoon from procurement looked a little uneasy. He had a supplier issue he wanted to mention. Minji caught his expression and smiled. \"I can see you're itching to bring it up, Sung-ho. Why don't we park it for now and revisit it in the last ten minutes? That way we won't lose the thread.\" He relaxed and gave a thumbs-up.",
+      "ko": "구매팀의 윤성호가 조금 불편한 얼굴을 했다. 그는 꼭 얘기하고 싶은 공급업체 문제가 있었다. 민지가 그 표정을 알아채고 웃었다. \"성호 씨, 지금 말하고 싶어 근질근질한 거 보여요. 일단 옆에 두고 마지막 10분에 다시 얘기하면 어때요? 그래야 흐름을 안 놓치죠.\" 성호는 그제야 긴장을 풀고 엄지를 들어 보였다."
+     },
+     {
+      "en": "Minji looked around the table, making eye contact with each person. \"Okay, so here's where I'd like us to land by the end of this session. We agree on the root causes, we assign owners for each action item, and we set a realistic deadline. If we can do those three things, I'd call this meeting a success.\"",
+      "ko": "민지는 테이블을 둘러보며 한 사람 한 사람과 눈을 맞췄다. \"자, 이번 회의가 끝날 때 어디까지 가면 좋을지 말해 볼게요. 근본 원인에 합의하고, 실행 항목마다 담당자를 정하고, 현실적인 기한을 잡는 거예요. 이 세 가지만 되면 오늘 회의는 성공이라고 봐요.\""
+     },
+     {
+      "en": "Her manager, Robert Lee, leaned back in his chair and gave a small nod, which in his case meant full approval. Minji took it as her cue to move on. She opened the second slide, and the room's attention snapped back to the data. The meeting had found its rhythm, and nobody wasted time wondering what they were doing there.",
+      "ko": "그녀의 상사 이로버트가 의자에 등을 기대고 작게 고개를 끄덕였는데, 그 사람에게 그건 전적인 찬성이었다. 민지는 그걸 넘어갈 신호로 받아들였다. 두 번째 슬라이드를 열자 모두의 시선이 다시 데이터로 모였다. 회의는 리듬을 찾았고, 다들 여기 왜 와 있는지 헤매며 시간을 낭비하지 않았다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "get straight to the point",
+      "match": "get straight to the point",
+      "meaning": "군더더기 없이 바로 핵심을 말하다",
+      "quote": "Thanks, everyone for making it on time. I know we all have a packed week, so let's get straight to the point and go through the agenda.",
+      "quoteKo": "다들 제시간에 와 줘서 고마워요. 이번 주 일정이 빡빡한 거 알고 있으니까, 본론부터 짚고 안건을 같이 볼게요.",
+      "work": "The client called to ask about the delay, so I'll get straight to the point: we need two more days for testing.",
+      "workKo": "고객이 지연 건을 물어 왔어요. 바로 핵심부터 말하면, 테스트에 이틀 더 필요해요.",
+      "life": "I don't want to waste your time, so I'll get straight to the point: can you lend me your car this weekend?",
+      "lifeKo": "시간 뺏고 싶지 않으니까 바로 말할게. 이번 주말에 차 좀 빌려줄 수 있어?",
+      "tip": "말을 돌리기 싫을 때 쓰는 표현이야. 'Let me just say it'보다 격식이 있어서 회의에 잘 맞아. 'Get to the point'만 쓰면 다소 무례하게 들릴 수 있으니 'straight'를 붙이는 게 부드러워.",
+      "speak": [
+       {
+        "en": "Let's get straight to the point, because we're short on time.",
+        "ko": "시간이 없으니까 바로 본론으로 가죠."
+       },
+       {
+        "en": "I'll get straight to the point: the budget is over by fifteen percent.",
+        "ko": "바로 핵심부터 말할게요. 예산이 15퍼센트 초과됐어요."
+       },
+       {
+        "en": "Could you get straight to the point? I'm not following the story.",
+        "ko": "바로 요점부터 말해 주실래요? 이야기가 잘 안 잡혀요."
+       }
+      ]
+     },
+     {
+      "phrase": "go through the agenda",
+      "match": "go through the agenda",
+      "meaning": "안건을 하나씩 검토하다",
+      "quote": "Thanks, everyone for making it on time. I know we all have a packed week, so let's get straight to the point and go through the agenda.",
+      "quoteKo": "다들 제시간에 와 줘서 고마워요. 이번 주 일정이 빡빡한 거 알고 있으니까, 본론부터 짚고 안건을 같이 볼게요.",
+      "work": "Before we sign off, let's go through the agenda once more so nothing gets missed.",
+      "workKo": "마무리하기 전에 빠진 게 없도록 안건을 한 번 더 짚어 봅시다.",
+      "life": "Before the trip, let's go through the itinerary together so we're on the same page.",
+      "lifeKo": "여행 가기 전에 일정표를 같이 한번 훑어보자. 생각이 같은지 확인하게.",
+      "tip": "'Go over'와 거의 같지만 'go through'는 항목을 하나씩 빠짐없이 훑는 느낌이 강해. 회의에서 순서대로 짚을 때 자연스러워.",
+      "speak": [
+       {
+        "en": "Let's go through the agenda item by item.",
+        "ko": "안건을 하나씩 차례로 봅시다."
+       },
+       {
+        "en": "Can we go through the agenda before the others arrive?",
+        "ko": "다른 사람들 오기 전에 안건을 먼저 훑어볼까요?"
+       },
+       {
+        "en": "We went through the agenda, and everything looks fine.",
+        "ko": "안건을 쭉 검토했는데 다 괜찮아 보여요."
+       }
+      ]
+     },
+     {
+      "phrase": "dive in",
+      "match": "dive in",
+      "meaning": "본격적으로 뛰어들어 다루기 시작하다",
+      "quote": "Before we dive in, would it make sense to lock in the timeline?",
+      "quoteKo": "본격적으로 들어가기 전에 시간표부터 정하는 게 좋겠어요?",
+      "work": "Let's dive in to the numbers now, since everyone has the report open.",
+      "workKo": "다들 보고서를 열어 두셨으니 이제 숫자부터 본격적으로 들어가 볼게요.",
+      "life": "I finally dove into the novel last night and couldn't put it down.",
+      "lifeKo": "어젯밤에 드디어 그 소설을 본격적으로 읽기 시작했는데 손을 못 떼겠더라.",
+      "tip": "'Start'보다 힘 있고 생생한 느낌이 나. 다만 'dive in'은 대상에 뛰어드는 적극성을 담으니, 가볍게 시작할 땐 'get started'가 더 맞아. 과거형은 'dove'가 아니라 'dived'도 쓰니 둘 다 알아 두면 좋아.",
+      "speak": [
+       {
+        "en": "Okay, let's dive in and look at the sales numbers.",
+        "ko": "좋아요, 그럼 영업 수치를 본격적으로 봅시다."
+       },
+       {
+        "en": "I'm ready to dive in whenever you are.",
+        "ko": "준비되면 언제든 시작할게요."
+       },
+       {
+        "en": "Should we dive in now, or wait for the last attendee?",
+        "ko": "지금 바로 들어갈까요, 아니면 마지막 참석자를 기다릴까요?"
+       }
+      ]
+     },
+     {
+      "phrase": "lock in",
+      "match": "lock in",
+      "meaning": "확정하다, 단단히 정해 두다",
+      "quote": "Before we dive in, would it make sense to lock in the timeline?",
+      "quoteKo": "본격적으로 들어가기 전에 시간표부터 정하는 게 좋겠어요?",
+      "work": "Can we lock in the delivery date today so the warehouse can plan the shifts?",
+      "workKo": "창고에서 근무 배치를 짤 수 있게 오늘 납품일을 확정할 수 있을까요?",
+      "life": "Let's lock in dinner plans now, before everyone gets busy.",
+      "lifeKo": "다들 바빠지기 전에 저녁 약속부터 확실히 정하자.",
+      "tip": "'Confirm'보다 '이제 바꾸지 말고 굳히자'는 뉘앙스가 있어. 날짜·가격·계약 같은 것을 못 박을 때 특히 자연스러워. 'Lock in a price'처럼 가격에도 많이 써.",
+      "speak": [
+       {
+        "en": "Let's lock in the venue before we talk about catering.",
+        "ko": "케이터링 얘기하기 전에 장소부터 확정합시다."
+       },
+       {
+        "en": "I'd like to lock in the rate for next year.",
+        "ko": "내년 요율은 지금 확정하고 싶어요."
+       },
+       {
+        "en": "Once we lock in the dates, I'll send the invitations.",
+        "ko": "날짜가 확정되면 초대장을 보낼게요."
+       }
+      ]
+     },
+     {
+      "phrase": "park it",
+      "match": "park it",
+      "meaning": "지금은 보류해 두고 나중에 다루다",
+      "quote": "Why don't we park it for now and revisit it in the last ten minutes?",
+      "quoteKo": "일단 옆에 두고 마지막 10분에 다시 얘기하면 어때요?",
+      "work": "That's a useful idea, but let's park it and come back to it after the budget review.",
+      "workKo": "좋은 아이디어지만 일단 보류하고 예산 검토가 끝나면 다시 봅시다.",
+      "life": "I know you want to talk about the move, but let's park it until after the holidays.",
+      "lifeKo": "이사 얘기를 하고 싶은 건 아는데, 연휴 끝날 때까지 보류하자.",
+      "tip": "'Postpone'보다 구어적이고 부드러워. 주제를 버리는 게 아니라 '잠깐 치워 두자'는 뜻이라 회의에서 흐름을 지킬 때 아주 유용해. 'Park'만 단독으로 쓸 때와 'park it'처럼 대명사를 넣을 때 둘 다 쓰여.",
+      "speak": [
+       {
+        "en": "Let's park that question and move on to the next item.",
+        "ko": "그 질문은 보류하고 다음 안건으로 넘어갑시다."
+       },
+       {
+        "en": "I'll park this idea until we have more data.",
+        "ko": "데이터가 더 생길 때까지 이 아이디어는 보류해 둘게요."
+       },
+       {
+        "en": "Can we park the pricing debate for another meeting?",
+        "ko": "가격 논쟁은 다른 회의로 미뤄도 될까요?"
+       }
+      ]
+     },
+     {
+      "phrase": "stay on track",
+      "match": "stay on track",
+      "meaning": "계획이나 주제의 흐름에서 벗어나지 않다",
+      "quote": "Let's aim to wrap up by ten-thirty, and I'll make sure we stay on track.",
+      "quoteKo": "10시 30분까지 마치는 걸 목표로 하고, 흐름에서 벗어나지 않게 제가 챙길게요.",
+      "work": "The project is behind schedule, so we need to stay on track with the milestones.",
+      "workKo": "프로젝트가 일정보다 늦어서, 중간 목표를 기준대로 맞춰 가야 해요.",
+      "life": "I'm trying to stay on track with my savings this year, so no more impulse buys.",
+      "lifeKo": "올해는 저축 계획에서 벗어나지 않으려고 해. 이제 충동구매는 그만이야.",
+      "tip": "'Keep on track'과 같은 뜻이고, 계획이 탈선하지 않게 꾸준히 신경 쓴다는 느낌이야. 'Be on track'은 상태를 말하고, 'stay on track'은 노력의 의지를 담아.",
+      "speak": [
+       {
+        "en": "Let's stay on track and finish the first section.",
+        "ko": "흐름 놓치지 말고 첫 번째 섹션부터 끝냅시다."
+       },
+       {
+        "en": "I want to stay on track with the timeline.",
+        "ko": "일정에서 벗어나지 않고 싶어요."
+       },
+       {
+        "en": "Thanks for keeping us on track today.",
+        "ko": "오늘 회의 흐름을 잡아 줘서 고마워요."
+       }
+      ]
+     },
+     {
+      "phrase": "make it",
+      "match": "making it",
+      "meaning": "시간에 맞춰 도착하거나 참석하다",
+      "quote": "Thanks, everyone for making it on time.",
+      "quoteKo": "다들 제시간에 와 줘서 고마워요.",
+      "work": "Thanks for making it to the review on such short notice.",
+      "workKo": "갑작스러운 공지였는데도 리뷰에 와 줘서 고마워요.",
+      "life": "Sorry I'm late. Did I make it before the movie started?",
+      "lifeKo": "늦어서 미안. 영화 시작 전에 도착했어?",
+      "tip": "'Show up'과 달리 '어려움을 뚫고 참석했다'는 뉘앙스가 살짝 있어. 회의나 행사에서 감사 인사로 아주 자주 쓰이니 입에 붙여 두면 좋아. 'Make it'의 뜻이 다양하니 문맥을 보고 해석해야 해.",
+      "speak": [
+       {
+        "en": "Thanks for making it, Sarah. We were just getting started.",
+        "ko": "와 줘서 고마워요, 사라. 막 시작하려던 참이었어요."
+       },
+       {
+        "en": "I'm glad you could make it to the workshop.",
+        "ko": "워크숍에 와 주셔서 기뻐요."
+       },
+       {
+        "en": "Did everyone make it to the call?",
+        "ko": "다들 콜에 들어오셨어요?"
+       }
+      ]
+     },
+     {
+      "phrase": "raise one's hand",
+      "match": "raised his hand",
+      "meaning": "발언하거나 의견을 내기 위해 손을 들다",
+      "quote": "Daniel Choi, who handles the regional accounts, raised his hand.",
+      "quoteKo": "지역 거래처를 맡은 최다니엘이 손을 들었다.",
+      "work": "If anyone has questions about the contract, please raise your hand now.",
+      "workKo": "계약 관련해서 질문 있으시면 지금 손 들어 주세요.",
+      "life": "Our teacher always makes us raise our hands before answering, which I actually like.",
+      "lifeKo": "우리 선생님은 대답하기 전에 꼭 손을 들라고 하셔서, 사실 난 그게 좋아.",
+      "tip": "'Raise one's hand'는 실제로 손을 드는 행동뿐 아니라 '발언 의사를 밝히다'는 뜻으로도 쓰여. 한국어의 '손 들다'를 그대로 옮기면 되니 헷갈리지 않아. 소유격은 주어에 맞춰 바꿔 줘야 해.",
+      "speak": [
+       {
+        "en": "I'd like to raise my hand before we move on.",
+        "ko": "넘어가기 전에 발언 좀 할게요."
+       },
+       {
+        "en": "Would anyone else like to raise a hand on this point?",
+        "ko": "이 부분에 대해 더 발언하실 분 계세요?"
+       },
+       {
+        "en": "She raised her hand, and the room went quiet.",
+        "ko": "그녀가 손을 들자 회의실이 조용해졌다."
+       }
+      ]
+     },
+     {
+      "phrase": "bring up",
+      "match": "bring it up",
+      "meaning": "화제로 꺼내다, 말을 꺼내다",
+      "quote": "I can see you're itching to bring it up, Sung-ho.",
+      "quoteKo": "성호 씨, 지금 말하고 싶어 근질근질한 거 보여요.",
+      "work": "Thanks for bringing up the supplier delay. It's a risk we should track.",
+      "workKo": "공급업체 지연 문제를 꺼내 줘서 고마워요. 우리가 추적해야 할 리스크예요.",
+      "life": "I've been wanting to bring up the chores schedule, but I keep forgetting.",
+      "lifeKo": "집안일 분담 얘기를 꺼내고 싶었는데 자꾸 까먹네.",
+      "tip": "'Mention'보다 대화에서 '화제를 처음 꺼내다'는 느낌이 자연스러워. 어려운 얘기를 꺼낼 때도 쓰여서 조금 조심스러운 뉘앙스가 있어. 목적어는 중간에 들어갈 수도 있어서 'bring it up'과 'bring up it'은 틀려.",
+      "speak": [
+       {
+        "en": "Can I bring up one concern about the timeline?",
+        "ko": "일정에 대해 걱정되는 점 하나 말씀드려도 될까요?"
+       },
+       {
+        "en": "I'm glad you brought that up, because I had the same question.",
+        "ko": "그 얘기 꺼내 주셔서 다행이에요. 저도 같은 질문이 있었거든요."
+       },
+       {
+        "en": "Let's not bring up the old issue again today.",
+        "ko": "오늘은 그 오래된 문제는 다시 꺼내지 말죠."
+       }
+      ]
+     },
+     {
+      "phrase": "be on the same page",
+      "match": "",
+      "meaning": "같은 생각이나 이해를 공유하고 있다",
+      "quote": "Okay, so here's where I'd like us to land by the end of this session. We agree on the root causes, we assign owners for each action item, and we set a realistic deadline.",
+      "quoteKo": "자, 이번 회의가 끝날 때 어디까지 가면 좋을지 말해 볼게요. 근본 원인에 합의하고, 실행 항목마다 담당자를 정하고, 현실적인 기한을 잡는 거예요.",
+      "work": "Before the client call, let's make sure we're all on the same page about the scope.",
+      "workKo": "고객 통화 전에 범위에 대해 다들 같은 생각인지 확인합시다.",
+      "life": "We're on the same page about the vacation, so let's book it this week.",
+      "lifeKo": "휴가에 대해서는 우리 생각이 같으니까 이번 주에 예약하자.",
+      "tip": "'Same page'는 '같은 책을 펴고 있다'에서 왔고, 이해가 맞았다는 뜻이야. 'Agree'보다 가볍고 이해의 일치를 강조해. 한국인은 '같은 생각'을 직역해 'the same thought'라고 하기 쉬운데 'on the same page'가 훨씬 자연스러워.",
+      "speak": [
+       {
+        "en": "Are we on the same page about the deadline?",
+        "ko": "마감 기한에 대해서는 다들 생각이 같은 거죠?"
+       },
+       {
+        "en": "I think we're on the same page now.",
+        "ko": "이제 우리 생각이 맞는 것 같아요."
+       },
+       {
+        "en": "Let's get everyone on the same page before we start.",
+        "ko": "시작하기 전에 모두가 같은 이해를 갖도록 하죠."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why did Minji decide to skip the small talk?",
+      "a": "Because the team had a packed week and she wanted to focus on the agenda right away."
+     },
+     {
+      "q": "What were the three questions Minji used to frame the meeting?",
+      "a": "What happened, why it happened, and what they were going to do about it."
+     },
+     {
+      "q": "What did Minji do with Sung-ho's supplier issue?",
+      "a": "She asked him to park it and revisit it during the last ten minutes of the meeting."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "바로 본론으로 들어가죠. 시간이 많지 않아요.",
+      "en": "Let's get straight to the point, since we don't have much time."
+     },
+     {
+      "ko": "안건을 하나씩 차례로 검토해 봅시다.",
+      "en": "Let's go through the agenda one item at a time."
+     },
+     {
+      "ko": "그 얘기는 일단 보류하고 나중에 다시 다룹시다.",
+      "en": "Let's park that for now and come back to it later."
+     },
+     {
+      "ko": "우리 모두 같은 이해를 갖고 있는지 먼저 확인해 봐요.",
+      "en": "Let's first make sure we're all on the same page."
+     },
+     {
+      "ko": "10시 전에 회의를 마무리하도록 흐름을 잘 잡아 볼게요.",
+      "en": "I'll keep us on track so we can wrap up before ten."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write a short paragraph (6 to 8 sentences) describing how you would open a team meeting about a missed deadline. Include how you would set the agenda, handle a side issue, and define what a successful outcome looks like.",
+     "ko": "오늘 표현을 써서 마감을 놓친 팀 회의를 여는 상황을 영어로 6~8문장 써 봐. 최소 네 개 이상의 표현을 넣고, 안건을 어떻게 잡을지, 곁가지 이슈를 어떻게 다룰지, 회의가 성공했다는 건 뭘 말하는지 꼭 담아 봐."
+    },
+    "takeaway": {
+     "en": "Good meetings are not about talking the longest, but about giving everyone a clear path to the same destination.",
+     "ko": "좋은 회의는 누가 오래 말하느냐가 아니라, 모두가 같은 목적지로 가는 분명한 길을 보여 주는 데 있다."
+    },
+    "words": 464,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "A project kickoff meeting where the team lead opens the session and sets the agenda",
+    "scenarioKo": "팀장이 회의를 열고 안건을 정리하는 프로젝트 킥오프 회의",
+    "intro": "다른 팀의 프로젝트 킥오프 장면이야. 팀장이 회의를 어떻게 여는지 잘 들어 봐.",
+    "speakers": [
+     {
+      "name": "Hannah",
+      "role": "Team lead",
+      "gender": "female"
+     },
+     {
+      "name": "Jisoo",
+      "role": "Designer",
+      "gender": "female"
+     },
+     {
+      "name": "Mark",
+      "role": "Engineer",
+      "gender": "male"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Hannah",
+      "en": "Morning, everyone. Thanks for making it. I know it's a busy week, so I'll get straight to the point.",
+      "ko": "다들 좋은 아침이에요. 와 줘서 고마워요. 이번 주 바쁜 거 아니까 바로 본론으로 갈게요."
+     },
+     {
+      "speaker": "Mark",
+      "en": "Sure. What's on the agenda?",
+      "ko": "좋아요. 오늘 안건이 뭐예요?"
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Three items. The launch timeline, the design review, and the budget. Let's go through them one by one.",
+      "ko": "세 가지예요. 출시 일정, 디자인 리뷰, 예산이요. 하나씩 차례로 봅시다."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Before we dive in, can I bring up a concern about the design files?",
+      "ko": "본격적으로 시작하기 전에, 디자인 파일 관련해서 걱정되는 점 하나 말해도 될까요?"
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Of course. Quick question first though. Is it urgent?",
+      "ko": "물론이죠. 그런데 먼저 짧게 물어볼게요. 급한 얘기예요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "It's not urgent, but it might affect the timeline.",
+      "ko": "급하진 않은데, 일정에 영향이 있을 수도 있어요."
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Then let's park it for now and come back to it in the last ten minutes. We don't want to lose the thread.",
+      "ko": "그럼 일단 보류하고 마지막 10분에 다시 얘기하죠. 흐름을 놓치면 안 되니까요."
+     },
+     {
+      "speaker": "Mark",
+      "en": "Sounds good to me. I have a deployment at eleven, so I'd like to wrap up on time.",
+      "ko": "저는 좋아요. 11시에 배포가 있어서 제시간에 끝났으면 해요."
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Agreed. Let's aim to finish by ten-thirty, and I'll keep us on track.",
+      "ko": "동의해요. 10시 30분까지 끝내는 걸 목표로 하고, 제가 흐름 잡을게요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Great. Are we on the same page about the launch date?",
+      "ko": "좋아요. 출시일에 대해서는 우리 생각이 같은 거죠?"
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Not yet, which is why we're here. Let's lock in the date once we've heard everyone.",
+      "ko": "아직이요. 그래서 우리가 모인 거죠. 모두의 얘기를 듣고 나서 날짜를 확정하죠."
+     },
+     {
+      "speaker": "Mark",
+      "en": "Fair enough. I'll share the current status first.",
+      "ko": "좋아요. 저는 현재 상황을 먼저 공유할게요."
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Thanks, Mark. Go ahead.",
+      "ko": "고마워요, 마크. 말씀하세요."
+     },
+     {
+      "speaker": "Mark",
+      "en": "The backend is almost done. The main risk is the payment integration, which is still in testing.",
+      "ko": "백엔드는 거의 끝났어요. 주된 리스크는 결제 연동인데, 아직 테스트 중이에요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "That's the piece that worries me too. If it slips, the design handoff slips.",
+      "ko": "그게 저도 걱정되는 부분이에요. 그게 밀리면 디자인 전달도 밀려요."
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Right. That's a dependency we need to track carefully.",
+      "ko": "맞아요. 우리가 주의 깊게 추적해야 할 의존 관계네요."
+     },
+     {
+      "speaker": "Mark",
+      "en": "I can give you a firmer estimate by Thursday.",
+      "ko": "목요일까지 좀 더 확실한 추정치를 드릴 수 있어요."
+     },
+     {
+      "speaker": "Hannah",
+      "en": "Perfect. Let's make that the checkpoint. Then we can lock in the launch date next week.",
+      "ko": "좋아요. 그걸 체크포인트로 잡죠. 그러면 다음 주에 출시일을 확정할 수 있어요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "That works for me. Thanks for keeping this focused.",
+      "ko": "저한테도 좋아요. 흐트러지지 않게 정리해 줘서 고마워요."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 0,
+      "answer": "get straight to the point"
+     },
+     {
+      "line": 2,
+      "answer": "go through them one by one"
+     },
+     {
+      "line": 3,
+      "answer": "dive in"
+     },
+     {
+      "line": 6,
+      "answer": "park it for now"
+     },
+     {
+      "line": 7,
+      "answer": "wrap up on time"
+     }
+    ],
+    "questions": [
+     {
+      "q": "What does Hannah suggest doing with Jisoo's concern about the design files?",
+      "a": "She suggests parking it and coming back to it in the last ten minutes."
+     },
+     {
+      "q": "When does Mark have to leave the meeting?",
+      "a": "He has a deployment at eleven, so he wants to wrap up on time."
+     },
+     {
+      "q": "When will the launch date be locked in?",
+      "a": "Next week, after the checkpoint on Thursday."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "get straight to the point",
+      "meaning": "바로 핵심부터 말하다",
+      "example": "I'll get straight to the point: we need the report by Friday."
+     },
+     {
+      "phrase": "stay on track",
+      "meaning": "흐름이나 계획에서 벗어나지 않다",
+      "example": "Let's stay on track so we finish the review today."
+     },
+     {
+      "phrase": "be on the same page",
+      "meaning": "같은 이해를 공유하고 있다",
+      "example": "Are we all on the same page about the next step?"
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:57:34.404Z"
+  }
+ ]
+}

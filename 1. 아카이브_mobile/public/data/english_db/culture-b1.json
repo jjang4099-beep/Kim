@@ -1,0 +1,511 @@
+{
+ "topic": "culture",
+ "level": "B1",
+ "items": [
+  {
+   "id": "en-culture-b1-001",
+   "topic": "culture",
+   "level": "B1",
+   "subtopic": "소설",
+   "title": "The Last Train Home",
+   "titleKo": "마지막 기차를 타고",
+   "reading": {
+    "genreKo": "소설",
+    "intro": "오늘은 소설 편이야. 늦은 밤 시골 역에서 마지막 기차를 놓칠 뻔한 대학생 이야기지. 'catch up with', 'hold on', 'make it' 같은 표현을 챙기면 좋아.",
+    "paragraphs": [
+     {
+      "en": "It was almost eleven o'clock when Minho reached the small station. He had spent the whole day at his friend's house, and now he was running late. The last train to Seoul would leave in five minutes. He ran across the empty platform with his heavy backpack bouncing on his shoulders.",
+      "ko": "민호가 작은 역에 도착했을 때는 거의 밤 11시였다. 그는 하루 종일 친구 집에 있다가 지금 늦어 버렸다. 서울행 마지막 기차가 5분 뒤에 떠날 예정이었다. 그는 무거운 배낭을 어깨에 덜컹거리며 텅 빈 승강장을 가로질러 뛰었다."
+     },
+     {
+      "en": "At the ticket gate, an old woman was struggling with two big bags. One of them had come open, and oranges were rolling across the floor. Minho stopped without thinking. \"Let me help you,\" he said, and he bent down to pick up the fruit.",
+      "ko": "개찰구에서 한 할머니가 큰 가방 두 개를 들고 애를 쓰고 있었다. 그중 하나가 열려서 오렌지들이 바닥에 굴러다녔다. 민호는 생각할 틈도 없이 멈춰 섰다. \"제가 도와드릴게요.\" 그는 이렇게 말하고 허리를 숙여 과일을 주웠다."
+     },
+     {
+      "en": "The woman smiled at him. \"Thank you, young man. My son usually picks me up, but tonight he could not come. I have to get on the train to my village.\" Minho looked at the clock. He still had two minutes, but the bags were very heavy.",
+      "ko": "할머니가 그를 보고 미소 지었다. \"고마워요, 젊은이. 보통은 아들이 마중 나오는데, 오늘 밤에는 못 왔어요. 나는 우리 마을로 가는 기차를 타야 해요.\" 민호는 시계를 보았다. 아직 2분이 남아 있었지만, 가방은 아주 무거웠다."
+     },
+     {
+      "en": "\"Hold on, I'll carry them,\" Minho said. He picked up both bags and started to run again. The old woman laughed and walked as fast as she could behind him. When they reached the platform, the doors of the train were already closing. For a second, Minho thought they would miss it.",
+      "ko": "\"잠깐만요, 제가 들게요.\" 민호는 가방 두 개를 집어 들고 다시 뛰기 시작했다. 할머니는 웃으면서 할 수 있는 한 빨리 그의 뒤를 따랐다. 승강장에 도착했을 때 기차 문은 이미 닫히고 있었다. 순간 민호는 기차를 놓칠 거라고 생각했다."
+     },
+     {
+      "en": "But the conductor saw them and waved his arm. The doors opened again, and they jumped inside just in time. Minho dropped the bags on the floor and breathed hard. The old woman patted his arm and said, \"You made it. Good boy.\"",
+      "ko": "그런데 승무원이 그들을 보고 팔을 흔들었다. 문이 다시 열렸고, 그들은 간신히 기차 안으로 뛰어올랐다. 민호는 가방을 바닥에 내려놓고 거칠게 숨을 쉬었다. 할머니는 그의 팔을 토닥이며 말했다. \"잘 탔네요. 착한 청년이에요.\""
+     },
+     {
+      "en": "They sat together for the whole trip. The old woman shared her oranges, and she told him stories about her village by the sea. When the train finally stopped in Seoul, Minho realized he had almost forgotten his own tiredness. He carried her bags to the exit, and she waved goodbye with a warm smile.",
+      "ko": "그들은 기차를 타고 가는 내내 나란히 앉았다. 할머니는 오렌지를 나눠 주었고, 바다 옆 마을 이야기를 들려주었다. 기차가 마침내 서울에 멈췄을 때, 민호는 자신의 피곤함을 거의 잊고 있었다는 걸 깨달았다. 그는 할머니의 가방을 출구까지 들어다 주었고, 할머니는 따뜻하게 웃으며 손을 흔들었다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "run late",
+      "match": "running late",
+      "meaning": "시간보다 늦다, 늦어지다",
+      "quote": "now he was running late.",
+      "quoteKo": "지금 늦어 버렸다.",
+      "work": "회의가 예상보다 길어져서 다음 일정이 늦어지고 있어요.",
+      "workKo": "회의가 예상보다 길어져서 다음 일정이 늦어지고 있어요.",
+      "life": "약속 장소에 버스가 막혀서 10분쯤 늦어질 것 같아.",
+      "lifeKo": "약속 장소에 버스가 막혀서 10분쯤 늦어질 것 같아.",
+      "tip": "'late'만 쓰면 '늦은 상태'이고, 'run late'는 '늦어지고 있는 중'이라는 느낌이야. 한국인은 'be late'를 더 많이 쓰니까 이 차이를 기억해 둬.",
+      "speak": [
+       {
+        "en": "Sorry, I'm running late. I'll be there in fifteen minutes.",
+        "ko": "미안, 늦어지고 있어. 15분 안에 도착할게."
+       },
+       {
+        "en": "We're running late because of the traffic.",
+        "ko": "교통 체증 때문에 늦어지고 있어."
+       },
+       {
+        "en": "Don't wait for me if you're running late.",
+        "ko": "네가 늦을 것 같으면 나 기다리지 마."
+       }
+      ]
+     },
+     {
+      "phrase": "hold on",
+      "match": "Hold on",
+      "meaning": "잠깐 기다리다, 잠깐만 있어 보다",
+      "quote": "\"Hold on, I'll carry them,\" Minho said.",
+      "quoteKo": "\"잠깐만요, 제가 들게요.\" 민호는 말했다.",
+      "work": "잠깐만요, 그 파일을 찾을 때까지 기다려 주세요.",
+      "workKo": "잠깐만요, 그 파일을 찾을 때까지 기다려 주세요.",
+      "life": "잠깐만, 지금 전화 받고 있어.",
+      "lifeKo": "잠깐만, 지금 전화 받고 있어.",
+      "tip": "전화에서 '잠깐만 기다려'라고 할 때 가장 많이 써. 'Wait'보다 짧고 부드럽게 들려.",
+      "speak": [
+       {
+        "en": "Hold on, let me check my schedule.",
+        "ko": "잠깐만, 내 일정 좀 확인해 볼게."
+       },
+       {
+        "en": "Hold on a second, I'm almost done.",
+        "ko": "잠깐만, 거의 다 됐어."
+       },
+       {
+        "en": "Could you hold on for a moment?",
+        "ko": "잠시만 기다려 주실래요?"
+       }
+      ]
+     },
+     {
+      "phrase": "make it",
+      "match": "made it",
+      "meaning": "(제시간에) 도착하다, 해내다, 성공하다",
+      "quote": "You made it. Good boy.",
+      "quoteKo": "잘 탔네요. 착한 청년이에요.",
+      "work": "프레젠테이션 마감 시간 안에 자료를 다 넣었어요, 그러니 제시간에 맞췄어요.",
+      "workKo": "프레젠테이션 마감 시간 안에 자료를 다 넣었어요, 그러니 제시간에 맞췄어요.",
+      "life": "비가 왔지만 결국 콘서트 시작 전에 도착했어.",
+      "lifeKo": "비가 왔지만 결국 콘서트 시작 전에 도착했어.",
+      "tip": "'도착하다'라는 뜻으로 'arrive'보다 자주 써. 'make it' 뒤에 'to'나 'on time'을 붙이면 의미가 더 분명해져.",
+      "speak": [
+       {
+        "en": "Did you make it to the meeting on time?",
+        "ko": "회의에 제시간에 도착했어?"
+       },
+       {
+        "en": "I didn't think we'd make it, but we did.",
+        "ko": "우리가 해낼 거라고 생각 못 했는데, 해냈어."
+       },
+       {
+        "en": "Text me when you make it home.",
+        "ko": "집에 도착하면 문자 줘."
+       }
+      ]
+     },
+     {
+      "phrase": "pick up",
+      "match": "pick up",
+      "meaning": "(사람을) 차로 데리러 가다, 집어 들다",
+      "quote": "My son usually picks me up, but tonight he could not come.",
+      "quoteKo": "보통은 아들이 마중 나오는데, 오늘 밤에는 못 왔어요.",
+      "work": "제가 회의실 앞에서 손님을 모셔 올게요.",
+      "workKo": "제가 회의실 앞에서 손님을 모셔 올게요.",
+      "life": "퇴근하고 학교 앞에서 아이를 데려와야 해.",
+      "lifeKo": "퇴근하고 학교 앞에서 아이를 데려와야 해.",
+      "tip": "'pick up'은 물건을 집을 때도, 사람을 차로 데리러 갈 때도 써. 사람일 때는 'pick someone up'처럼 사람이 가운데 들어가는 것을 기억해 둬.",
+      "speak": [
+       {
+        "en": "Can you pick me up at the station?",
+        "ko": "역에서 나 좀 데리러 와 줄래?"
+       },
+       {
+        "en": "I'll pick up the documents from the printer.",
+        "ko": "프린터에서 서류 가져올게."
+       },
+       {
+        "en": "What time should I pick you up?",
+        "ko": "몇 시에 데리러 갈까?"
+       }
+      ]
+     },
+     {
+      "phrase": "help out",
+      "match": "help you",
+      "meaning": "(어려운 사람을) 도와주다, 거들다",
+      "quote": "\"Let me help you,\" he said, and he bent down to pick up the fruit.",
+      "quoteKo": "\"제가 도와드릴게요.\" 그는 이렇게 말하고 허리를 숙여 과일을 주웠다.",
+      "work": "팀이 바쁘니까 이번 주 보고서 작성을 좀 도와줄 수 있을까요?",
+      "workKo": "팀이 바쁘니까 이번 주 보고서 작성을 좀 도와줄 수 있을까요?",
+      "life": "이사할 때 친구가 와서 짐 옮기는 걸 도와줬어.",
+      "lifeKo": "이사할 때 친구가 와서 짐 옮기는 걸 도와줬어.",
+      "tip": "'help you'는 가장 쉽고 자연스러운 표현이야. 'help out'은 상대가 힘든 상황일 때 '좀 거들다'라는 느낌이 있어.",
+      "speak": [
+       {
+        "en": "Do you need help with those boxes?",
+        "ko": "그 상자들 옮기는 거 도움 필요해?"
+       },
+       {
+        "en": "Can you help me out with this report?",
+        "ko": "이 보고서 좀 도와줄 수 있어?"
+       },
+       {
+        "en": "I'm happy to help out if you're busy.",
+        "ko": "바쁘면 내가 기꺼이 도와줄게."
+       }
+      ]
+     },
+     {
+      "phrase": "be about to",
+      "match": "were already closing",
+      "meaning": "막 ~하려고 하다",
+      "quote": "When they reached the platform, the doors of the train were already closing.",
+      "quoteKo": "승강장에 도착했을 때 기차 문은 이미 닫히고 있었다.",
+      "work": "회의가 막 시작하려는데 노트북이 꺼져 버렸어요.",
+      "workKo": "회의가 막 시작하려는데 노트북이 꺼져 버렸어요.",
+      "life": "나 지금 막 나가려던 참이었어.",
+      "lifeKo": "나 지금 막 나가려던 참이었어.",
+      "tip": "'be about to'는 '바로 그 순간'을 말할 때 써. 'already'와 함께 쓰면 '벌써 그렇게 되고 있다'는 느낌을 줘.",
+      "speak": [
+       {
+        "en": "I'm about to leave the office.",
+        "ko": "나 지금 막 사무실에서 나가려던 참이야."
+       },
+       {
+        "en": "The meeting is about to start.",
+        "ko": "회의가 곧 시작하려고 해."
+       },
+       {
+        "en": "We were about to order when you called.",
+        "ko": "네가 전화했을 때 우리는 막 주문하려던 참이었어."
+       }
+      ]
+     },
+     {
+      "phrase": "carry on",
+      "match": "",
+      "meaning": "(무엇을) 들고 가다, 계속하다",
+      "quote": "He picked up both bags and started to run again.",
+      "quoteKo": "그는 가방 두 개를 집어 들고 다시 뛰기 시작했다.",
+      "work": "다들 짐을 들고 회의실로 옮겨 주세요.",
+      "workKo": "다들 짐을 들고 회의실로 옮겨 주세요.",
+      "life": "무거운 장바구니를 들고 계단을 오르느라 힘들었어.",
+      "lifeKo": "무거운 장바구니를 들고 계단을 오르느라 힘들었어.",
+      "tip": "'carry on'은 '계속하다'라는 뜻이 더 흔해. 이 글에서는 'carried'처럼 '들다'의 뜻으로 쓰였어. 헷갈리지 않게 문장 흐름으로 뜻을 잡아.",
+      "speak": [
+       {
+        "en": "Can you carry this box to the car?",
+        "ko": "이 상자 차까지 들어 줄래?"
+       },
+       {
+        "en": "Please carry on with your work.",
+        "ko": "하던 일 계속 해 주세요."
+       },
+       {
+        "en": "She carried her son up the stairs.",
+        "ko": "그녀는 아들을 계단 위까지 안고 갔다."
+       }
+      ]
+     },
+     {
+      "phrase": "breathe hard",
+      "match": "breathed hard",
+      "meaning": "거칠게 숨을 쉬다, 숨이 가쁘다",
+      "quote": "Minho dropped the bags on the floor and breathed hard.",
+      "quoteKo": "민호는 가방을 바닥에 내려놓고 거칠게 숨을 쉬었다.",
+      "work": "계단을 뛰어 올라가서 아직도 숨이 가빠요.",
+      "workKo": "계단을 뛰어 올라가서 아직도 숨이 가빠요.",
+      "life": "버스 놓칠 뻔해서 뛰었더니 숨이 찬다.",
+      "lifeKo": "버스 놓칠 뻔해서 뛰었더니 숨이 찬다.",
+      "tip": "'숨이 차다'를 'breathe hard'로 말하면 자연스러워. 'I'm out of breath'도 같은 뜻으로 많이 써.",
+      "speak": [
+       {
+        "en": "I'm breathing hard after running up the stairs.",
+        "ko": "계단을 뛰어 올라갔더니 숨이 가빠."
+       },
+       {
+        "en": "Don't breathe hard, just take a rest.",
+        "ko": "숨 가쁘게 쉬지 말고 그냥 좀 쉬어."
+       },
+       {
+        "en": "He was breathing hard when he arrived.",
+        "ko": "그는 도착했을 때 숨이 차 있었다."
+       }
+      ]
+     },
+     {
+      "phrase": "drop by",
+      "match": "drop",
+      "meaning": "잠깐 들르다",
+      "quote": "Minho dropped the bags on the floor",
+      "quoteKo": "민호는 가방을 바닥에 내려놓고",
+      "work": "회의 끝나고 제 자리에 잠깐 들러 주세요.",
+      "workKo": "회의 끝나고 제 자리에 잠깐 들러 주세요.",
+      "life": "퇴근길에 너희 집에 잠깐 들를게.",
+      "lifeKo": "퇴근길에 너희 집에 잠깐 들를게.",
+      "tip": "'drop'은 여기서 '떨어뜨리다, 내려놓다'의 뜻이야. 'drop by'처럼 쓰면 '잠깐 들르다'가 돼. 이 글에서는 'drop'의 본래 뜻으로 쓰였어.",
+      "speak": [
+       {
+        "en": "I'll drop by your office after lunch.",
+        "ko": "점심 후에 사무실에 잠깐 들를게."
+       },
+       {
+        "en": "Feel free to drop by anytime.",
+        "ko": "언제든 편하게 들러."
+       },
+       {
+        "en": "Can I drop by to pick up the file?",
+        "ko": "파일 가지러 잠깐 들러도 돼?"
+       }
+      ]
+     },
+     {
+      "phrase": "tell about",
+      "match": "told him stories about",
+      "meaning": "~에 대해 이야기해 주다",
+      "quote": "she told him stories about her village by the sea.",
+      "quoteKo": "그녀는 바다 옆 마을 이야기를 들려주었다.",
+      "work": "지난 프로젝트에 대해 간단히 설명해 주시겠어요?",
+      "workKo": "지난 프로젝트에 대해 간단히 설명해 주시겠어요?",
+      "life": "여행 가서 본 것들에 대해 친구에게 한참 얘기했어.",
+      "lifeKo": "여행 가서 본 것들에 대해 친구에게 한참 얘기했어.",
+      "tip": "'tell stories about'는 '~에 관한 이야기를 해 주다'야. 한국인은 'talk about'과 헷갈리는데, 'tell'은 누군가에게 이야기를 '들려주는' 느낌이야.",
+      "speak": [
+       {
+        "en": "Can you tell me about your hometown?",
+        "ko": "너희 고향에 대해 얘기해 줄래?"
+       },
+       {
+        "en": "He told us stories about his childhood.",
+        "ko": "그는 어린 시절 이야기를 우리에게 들려주었다."
+       },
+       {
+        "en": "I'll tell you about the new project later.",
+        "ko": "새 프로젝트에 대해서는 나중에 얘기해 줄게."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why was Minho running at the station?",
+      "a": "Because he was running late for the last train to Seoul."
+     },
+     {
+      "q": "What did the old woman's bags contain?",
+      "a": "Oranges, and the bags were very heavy."
+     },
+     {
+      "q": "How did the old woman feel at the end of the trip?",
+      "a": "She felt warm and happy, and she smiled at Minho."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "나 지금 막 집을 나서려던 참이야.",
+      "en": "I'm about to leave the house right now."
+     },
+     {
+      "ko": "버스가 막혀서 10분쯤 늦어질 것 같아.",
+      "en": "The bus is stuck in traffic, so I'm running about ten minutes late."
+     },
+     {
+      "ko": "잠깐만, 전화 받고 있어.",
+      "en": "Hold on, I'm on the phone."
+     },
+     {
+      "ko": "보통은 엄마가 나를 역에서 데리러 와.",
+      "en": "Usually my mom picks me up at the station."
+     },
+     {
+      "ko": "제 시간에 도착하려고 정말 열심히 뛰었어요.",
+      "en": "I ran really hard to make it on time."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write a short story (4-6 sentences) about a time you helped a stranger or a stranger helped you. Use at least three of today's expressions.",
+     "ko": "낯선 사람을 도와준 적이나 누군가 너를 도와준 적을 떠올려서 3~5문장으로 써 봐. 오늘 표현을 세 개 이상 꼭 넣어야 해."
+    },
+    "takeaway": {
+     "en": "A small act of help can make a long night feel warm.",
+     "ko": "작은 도움 하나가 긴 밤을 따뜻하게 만들 수 있다."
+    },
+    "words": 293,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "Asking a friend for a ride to the station",
+    "scenarioKo": "친구에게 역까지 태워 달라고 부탁하기",
+    "intro": "늦은 저녁, 친구에게 역까지 데리러 와 달라고 부탁하는 장면이야.",
+    "speakers": [
+     {
+      "name": "Jisoo",
+      "role": "friend who is driving",
+      "gender": "female"
+     },
+     {
+      "name": "Daniel",
+      "role": "traveler who needs a ride",
+      "gender": "male"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Daniel",
+      "en": "Hi Jisoo, are you still at home?",
+      "ko": "지수야, 아직 집이야?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Yes, I'm just getting ready. What's up?",
+      "ko": "응, 막 준비하는 중이야. 무슨 일이야?"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "My train is leaving at nine thirty, and I'm running late.",
+      "ko": "내 기차가 9시 반에 떠나는데, 나 지금 늦어지고 있어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Oh no. Do you need me to pick you up?",
+      "ko": "어머나. 나더러 데리러 와 달라는 거야?"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Would you mind? I have two heavy bags.",
+      "ko": "괜찮겠어? 무거운 가방이 두 개나 있어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Hold on, let me grab my keys.",
+      "ko": "잠깐만, 열쇠 좀 챙기고."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Thanks a lot. I really appreciate it.",
+      "ko": "정말 고마워. 진짜 감사해."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Don't mention it. I'll be there in ten minutes.",
+      "ko": "별말씀을. 10분 안에 도착할게."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Great. I'll wait by the entrance.",
+      "ko": "좋아. 입구에서 기다릴게."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Do you want me to drop by the convenience store first?",
+      "ko": "편의점 먼저 들러 줄까?"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "No, just go straight to the station. I don't want to miss it.",
+      "ko": "아니, 그냥 곧장 역으로 가 줘. 기차 놓치기 싫어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Okay, I'm leaving now.",
+      "ko": "알았어, 지금 나간다."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Thanks, you saved my night.",
+      "ko": "고마워, 너 덕분에 살았어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Haha, you'd do the same for me.",
+      "ko": "하하, 너도 나한테 똑같이 해 줬을 거잖아."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Of course I would. See you soon.",
+      "ko": "당연하지. 곧 보자."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Bye, be careful on the platform!",
+      "ko": "잘 가, 승강장에서 조심해!"
+     }
+    ],
+    "gaps": [
+     {
+      "line": 2,
+      "answer": "running late"
+     },
+     {
+      "line": 3,
+      "answer": "pick you up"
+     },
+     {
+      "line": 5,
+      "answer": "Hold on"
+     },
+     {
+      "line": 9,
+      "answer": "drop by"
+     },
+     {
+      "line": 10,
+      "answer": "go straight"
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why does Daniel need a ride?",
+      "a": "Because he is running late for his train."
+     },
+     {
+      "q": "How long will it take Jisoo to get there?",
+      "a": "About ten minutes."
+     },
+     {
+      "q": "Where will Daniel wait for Jisoo?",
+      "a": "By the entrance of the station."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "run late",
+      "meaning": "늦어지다",
+      "example": "I'm running late, so please start without me."
+     },
+     {
+      "phrase": "pick up",
+      "meaning": "차로 데리러 가다",
+      "example": "Can you pick up the kids from school today?"
+     },
+     {
+      "phrase": "hold on",
+      "meaning": "잠깐 기다리다",
+      "example": "Hold on, I need to find my wallet."
+     },
+     {
+      "phrase": "drop by",
+      "meaning": "잠깐 들르다",
+      "example": "Let's drop by the café before the meeting."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:56:42.088Z"
+  }
+ ]
+}

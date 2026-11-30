@@ -1,0 +1,507 @@
+{
+ "topic": "travel",
+ "level": "B1",
+ "items": [
+  {
+   "id": "en-travel-b1-001",
+   "topic": "travel",
+   "level": "B1",
+   "subtopic": "공항 체크인·수하물",
+   "title": "Checking In with a Heavy Bag",
+   "titleKo": "무거운 짐 들고 체크인하기",
+   "reading": {
+    "genreKo": "여행",
+    "intro": "오늘은 여행 편이야. 김수진이 인천공항 카운터에서 짐이 무게 제한을 넘어서 당황하는 이야기야. 오늘은 check in, go over the limit, cut down 같은 표현을 챙기면 좋아.",
+    "paragraphs": [
+     {
+      "en": "Sujin arrived at Incheon Airport at six in the morning. She was flying to Osaka for a four-day trip with her friend Mina. Her suitcase was packed with winter clothes, two pairs of shoes, and a few gifts. She checked in at the counter and put the suitcase on the scale.",
+      "ko": "수진은 아침 여섯 시에 인천공항에 도착했다. 친구 미나와 함께 나흘 동안 오사카로 떠나는 여행이었다. 그녀의 여행 가방에는 겨울옷, 신발 두 켤레, 그리고 선물 몇 개가 들어 있었다. 그녀는 카운터에서 체크인을 하고 가방을 저울 위에 올렸다."
+     },
+     {
+      "en": "The agent looked at the screen and frowned. \"Your bag is 27 kilograms. The limit is 23. You are over the limit by four kilograms.\" Sujin felt her face get warm. She had not weighed the bag at home, and she had no idea it was so heavy.",
+      "ko": "직원은 화면을 보더니 얼굴을 찡그렸다. \"가방이 27킬로그램이에요. 제한은 23킬로그램이고요. 4킬로그램 초과했어요.\" 수진은 얼굴이 화끈해졌다. 집에서 가방 무게를 재 보지 않았고, 이렇게 무거울 줄은 몰랐다."
+     },
+     {
+      "en": "\"I can pay the extra fee,\" Sujin said. \"How much is it?\" The agent typed on the keyboard for a moment. \"For four kilograms, it is 60,000 won. You can also take out some items and carry them on board. That is another option.\" Sujin thought about her options. Paying 60,000 won felt like a lot for a short trip.",
+      "ko": "\"추가 요금을 낼게요,\" 수진이 말했다. \"얼마예요?\" 직원은 잠시 키보드를 두드렸다. \"4킬로그램이면 6만 원이에요. 물건 몇 개를 꺼내서 기내에 들고 타셔도 돼요. 그것도 방법이에요.\" 수진은 선택지를 생각했다. 짧은 여행에 6만 원은 큰 돈처럼 느껴졌다."
+     },
+     {
+      "en": "Mina came over with her own bag. \"Why don't you move the heavy shoes to my suitcase? My bag is only 19 kilograms.\" Sujin smiled. \"That's a great idea. Let's figure it out together.\" The two friends opened the suitcase right there at the counter and sorted the items quickly.",
+      "ko": "미나가 자기 가방을 들고 다가왔다. \"무거운 신발은 내 가방으로 옮기는 게 어때? 내 가방은 19킬로그램밖에 안 돼.\" 수진이 웃었다. \"좋은 생각이야. 같이 해결해 보자.\" 두 친구는 카운터에서 바로 가방을 열고 물건을 빠르게 나누었다."
+     },
+     {
+      "en": "After a few minutes, the weight came down to 22.5 kilograms. The agent nodded and printed the boarding pass. \"You are all set now. Have a safe trip to Osaka.\" Sujin picked up her boarding pass and let out a long breath. She had saved 60,000 won, and she had learned a useful lesson.",
+      "ko": "몇 분 뒤 무게는 22.5킬로그램으로 줄었다. 직원은 고개를 끄덕이고 탑승권을 출력했다. \"이제 준비 끝났어요. 오사카 여행 잘 다녀오세요.\" 수진은 탑승권을 받아 들고 길게 숨을 내쉬었다. 6만 원을 아꼈고, 유용한 교훈도 얻었다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "check in",
+      "match": "checked in",
+      "meaning": "공항 카운터에서 탑승 수속을 하다",
+      "quote": "She checked in at the counter and put the suitcase on the scale.",
+      "quoteKo": "그녀는 카운터에서 체크인을 하고 가방을 저울 위에 올렸다.",
+      "work": "Our team checked in with the client before the meeting started.",
+      "workKo": "우리 팀은 회의가 시작되기 전에 고객과 연락을 주고받으며 확인했다.",
+      "life": "I always check in online the day before my flight.",
+      "lifeKo": "나는 항상 비행기 타기 하루 전에 온라인으로 체크인해.",
+      "tip": "호텔에서 체크인할 때도 같은 표현을 써. 짐 맡기는 게 아니라 '수속하다'라는 뜻이라고 생각하면 편해.",
+      "speak": [
+       {
+        "en": "I'd like to check in, please.",
+        "ko": "체크인하고 싶어요."
+       },
+       {
+        "en": "Can I check in for the 9 a.m. flight?",
+        "ko": "오전 9시 비행기 체크인 할 수 있어요?"
+       },
+       {
+        "en": "We checked in at the hotel around noon.",
+        "ko": "우리는 정오쯤에 호텔에 체크인했어."
+       }
+      ]
+     },
+     {
+      "phrase": "go over the limit",
+      "match": "over the limit",
+      "meaning": "허용된 한도를 넘다",
+      "quote": "You are over the limit by four kilograms.",
+      "quoteKo": "4킬로그램 초과했어요.",
+      "work": "We went over the limit on the project budget, so we need approval.",
+      "workKo": "프로젝트 예산이 한도를 넘어서 승인이 필요해.",
+      "life": "I went over the limit on my credit card last month.",
+      "lifeKo": "지난달에 신용카드 한도를 넘겨 버렸어.",
+      "tip": "'over the limit'은 주로 무게, 돈, 속도 같은 제한에 써. 'exceed'보다 말할 때 훨씬 자연스러워.",
+      "speak": [
+       {
+        "en": "Sorry, my bag is over the limit.",
+        "ko": "죄송해요, 제 가방이 무게 제한을 넘었어요."
+       },
+       {
+        "en": "You're going over the limit on data again.",
+        "ko": "너 또 데이터 한도 넘었어."
+       },
+       {
+        "en": "Don't go over the limit on the spending.",
+        "ko": "지출 한도 넘기지 마."
+       }
+      ]
+     },
+     {
+      "phrase": "pay extra",
+      "match": "pay the extra fee",
+      "meaning": "기본 금액 말고 추가로 돈을 내다",
+      "quote": "\"I can pay the extra fee,\" Sujin said.",
+      "quoteKo": "\"추가 요금을 낼게요,\" 수진이 말했다.",
+      "work": "We may have to pay extra for express delivery to the client.",
+      "workKo": "고객에게 빠른 배송을 하려면 추가 비용을 내야 할지도 몰라.",
+      "life": "We didn't want to pay extra for the late checkout, so we left early.",
+      "lifeKo": "늦은 체크아웃에 돈을 더 내기 싫어서 일찍 나왔어.",
+      "tip": "'pay extra'는 'pay more'와 비슷하지만, 원래 정해진 금액 외에 덧붙이는 돈이라는 느낌이야.",
+      "speak": [
+       {
+        "en": "Do I have to pay extra for a window seat?",
+        "ko": "창가 좌석은 추가로 돈 내야 해요?"
+       },
+       {
+        "en": "Breakfast is included, so you don't pay extra.",
+        "ko": "아침 식사가 포함돼 있어서 추가 요금은 없어."
+       },
+       {
+        "en": "I'd rather pay extra than wait in line.",
+        "ko": "줄 서서 기다리느니 돈을 더 내는 게 낫겠어."
+       }
+      ]
+     },
+     {
+      "phrase": "cut down",
+      "match": "",
+      "meaning": "양이나 수를 줄이다",
+      "quote": "You can also take out some items and carry them on board.",
+      "quoteKo": "물건 몇 개를 꺼내서 기내에 들고 타셔도 돼요.",
+      "work": "We need to cut down the meeting time to thirty minutes.",
+      "workKo": "회의 시간을 30분으로 줄여야 해.",
+      "life": "I'm trying to cut down on coffee after lunch.",
+      "lifeKo": "점심 후 커피를 줄이려고 노력 중이야.",
+      "tip": "'cut down on'은 무언가를 '덜 하다'는 뜻이야. 'cut down'만 쓰면 나무를 베다, 수를 줄이다처럼 뜻이 달라질 수 있어.",
+      "speak": [
+       {
+        "en": "Let's cut down the number of slides.",
+        "ko": "슬라이드 수를 줄이자."
+       },
+       {
+        "en": "I should cut down on sweets.",
+        "ko": "단 음식 좀 줄여야겠어."
+       },
+       {
+        "en": "They cut down the list to five candidates.",
+        "ko": "그들은 후보자 명단을 다섯 명으로 줄였어."
+       }
+      ]
+     },
+     {
+      "phrase": "figure out",
+      "match": "figure it out",
+      "meaning": "방법을 찾아내다, 해결하다",
+      "quote": "\"That's a great idea. Let's figure it out together.\"",
+      "quoteKo": "\"좋은 생각이야. 같이 해결해 보자.\"",
+      "work": "I'm still figuring out how the new system works.",
+      "workKo": "새 시스템이 어떻게 작동하는지 아직 알아내는 중이야.",
+      "life": "Can you help me figure out this bill?",
+      "lifeKo": "이 청구서 내용 좀 같이 알아봐 줄래?",
+      "tip": "'solve'는 문제 자체를 해결한다는 느낌이고, 'figure out'은 방법이나 답을 알아내는 느낌이야.",
+      "speak": [
+       {
+        "en": "I can't figure out the password.",
+        "ko": "비밀번호를 도무지 모르겠어."
+       },
+       {
+        "en": "Let's figure out a way to save time.",
+        "ko": "시간을 아낄 방법을 찾아보자."
+       },
+       {
+        "en": "Take your time to figure it out.",
+        "ko": "천천히 생각해서 알아내 봐."
+       }
+      ]
+     },
+     {
+      "phrase": "sort out",
+      "match": "sorted the items",
+      "meaning": "여러 물건을 종류별로 나누어 정리하다",
+      "quote": "The two friends opened the suitcase right there at the counter and sorted the items quickly.",
+      "quoteKo": "두 친구는 카운터에서 바로 가방을 열고 물건을 빠르게 나누었다.",
+      "work": "Please sort the documents by date before the meeting.",
+      "workKo": "회의 전에 문서를 날짜별로 정리해 줘.",
+      "life": "I sorted my old clothes into piles to donate.",
+      "lifeKo": "기부할 옛날 옷들을 종류별로 나눠 쌓아 두었어.",
+      "tip": "'sort'는 같은 종류끼리 나누는 것, 'organize'는 전체를 체계적으로 정리하는 것이라고 생각하면 돼.",
+      "speak": [
+       {
+        "en": "Let me sort these receipts by month.",
+        "ko": "이 영수증들 월별로 정리할게."
+       },
+       {
+        "en": "Can you sort the mail for me?",
+        "ko": "우편물 좀 나눠 줄래?"
+       },
+       {
+        "en": "I'll sort out the seating later.",
+        "ko": "좌석 배치는 나중에 정리할게."
+       }
+      ]
+     },
+     {
+      "phrase": "come down to",
+      "match": "came down to",
+      "meaning": "결국 어떤 수준이나 숫자에 이르다",
+      "quote": "After a few minutes, the weight came down to 22.5 kilograms.",
+      "quoteKo": "몇 분 뒤 무게는 22.5킬로그램으로 줄었다.",
+      "work": "The price came down to a reasonable amount after we negotiated.",
+      "workKo": "협상 후에 가격이 합리적인 수준으로 내려갔어.",
+      "life": "My monthly budget came down to almost nothing after the trip.",
+      "lifeKo": "여행 후에 한 달 예산이 거의 바닥났어.",
+      "tip": "'come down to'는 줄어든 최종 결과를 말할 때 써. 'decrease'보다 말투가 부드러워.",
+      "speak": [
+       {
+        "en": "The weight came down to 20 kilos.",
+        "ko": "무게가 20킬로로 줄었어."
+       },
+       {
+        "en": "The temperature came down to zero last night.",
+        "ko": "어젯밤 기온이 영하 0도까지 떨어졌어."
+       },
+       {
+        "en": "It all came down to money.",
+        "ko": "결국 다 돈 문제였어."
+       }
+      ]
+     },
+     {
+      "phrase": "set aside",
+      "match": "save",
+      "meaning": "나중을 위해 따로 떼어 두다",
+      "quote": "She had saved 60,000 won, and she had learned a useful lesson.",
+      "quoteKo": "6만 원을 아꼈고, 유용한 교훈도 얻었다.",
+      "work": "We set aside budget for training every quarter.",
+      "workKo": "우리는 분기마다 교육비를 따로 떼어 둬.",
+      "life": "I set aside some money each month for travel.",
+      "lifeKo": "나는 여행비를 위해 매달 얼마씩 따로 떼어 둬.",
+      "tip": "이 본문에서는 'save'를 썼지만, 같은 의미로 'set aside'도 많이 써. 돈이나 시간을 따로 빼둔다는 느낌이야.",
+      "speak": [
+       {
+        "en": "Let's set aside an hour for lunch.",
+        "ko": "점심시간 한 시간은 따로 빼 두자."
+       },
+       {
+        "en": "I'm setting aside some money for a new laptop.",
+        "ko": "새 노트북 살 돈을 조금씩 떼어 두고 있어."
+       },
+       {
+        "en": "Please set aside time to review the report.",
+        "ko": "보고서 검토할 시간 좀 따로 빼 줘."
+       }
+      ]
+     },
+     {
+      "phrase": "take out",
+      "match": "take out",
+      "meaning": "꺼내다, 빼내다",
+      "quote": "You can also take out some items and carry them on board.",
+      "quoteKo": "물건 몇 개를 꺼내서 기내에 들고 타셔도 돼요.",
+      "work": "Please take out the old files from the cabinet.",
+      "workKo": "캐비닛에서 오래된 파일들 좀 꺼내 줘.",
+      "life": "I took out my phone to check the map.",
+      "lifeKo": "지도를 보려고 휴대폰을 꺼냈어.",
+      "tip": "가방에서 무언가를 꺼낼 때 가장 많이 써. 'take off'(벗다, 이륙하다)와 헷갈리지 않게 조심해.",
+      "speak": [
+       {
+        "en": "Can you take out the trash?",
+        "ko": "쓰레기 좀 버려 줄래?"
+       },
+       {
+        "en": "I took out some cash at the ATM.",
+        "ko": "ATM에서 현금을 좀 뽑았어."
+       },
+       {
+        "en": "Please take out your laptop at security.",
+        "ko": "보안 검색대에서 노트북 꺼내 주세요."
+       }
+      ]
+     },
+     {
+      "phrase": "carry on",
+      "match": "carry them on board",
+      "meaning": "기내 반입용 가방으로 들고 타다",
+      "quote": "You can also take out some items and carry them on board.",
+      "quoteKo": "물건 몇 개를 꺼내서 기내에 들고 타셔도 돼요.",
+      "work": "Our manager asked us to carry on the presentation files on a USB.",
+      "workKo": "매니저가 발표 파일을 USB에 담아 들고 다니라고 했어.",
+      "life": "I always carry on my passport and charger.",
+      "lifeKo": "나는 여권이랑 충전기는 항상 기내에 들고 타.",
+      "tip": "'carry on'은 기내 반입 가방이라는 명사로도 써. 'carry'만 쓰면 그냥 들고 간다는 뜻이라 구별해야 해.",
+      "speak": [
+       {
+        "en": "I only have one carry-on bag.",
+        "ko": "기내용 가방 하나만 있어."
+       },
+       {
+        "en": "Can I carry on this small bag?",
+        "ko": "이 작은 가방 기내에 들고 타도 돼요?"
+       },
+       {
+        "en": "Keep your valuables in your carry-on.",
+        "ko": "귀중품은 기내용 가방에 넣어 둬."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "How much was the extra fee for four kilograms?",
+      "a": "It was 60,000 won."
+     },
+     {
+      "q": "Why did Mina offer to take some of Sujin's things?",
+      "a": "Because her own bag was only 19 kilograms, so she had room."
+     },
+     {
+      "q": "What was the final weight of Sujin's bag?",
+      "a": "It was 22.5 kilograms."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "제 가방이 제한 무게를 넘었어요.",
+      "en": "My bag is over the weight limit."
+     },
+     {
+      "ko": "추가 요금 얼마인지 알려 주실래요?",
+      "en": "Could you tell me how much the extra fee is?"
+     },
+     {
+      "ko": "짐을 조금 꺼내서 기내에 들고 탈게요.",
+      "en": "I'll take some things out and carry them on board."
+     },
+     {
+      "ko": "친구 가방에 무거운 물건을 옮겨도 될까요?",
+      "en": "Can I move some heavy items to my friend's bag?"
+     },
+     {
+      "ko": "무게를 줄이려고 같이 정리해 보자.",
+      "en": "Let's sort things out together to cut down the weight."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write about a time you had to deal with extra fees or limits when traveling or shopping. Use at least three of today's expressions.",
+     "ko": "여행이나 쇼핑을 하면서 추가 요금이나 제한 때문에 곤란했던 경험을 써 봐. 오늘 표현을 세 개 이상 써서 3~5문장으로 쓰면 돼."
+    },
+    "takeaway": {
+     "en": "Weigh your bag before you go, and you can save money and stress at the counter.",
+     "ko": "떠나기 전에 가방 무게를 미리 재 보면, 카운터에서 돈과 스트레스를 아낄 수 있어."
+    },
+    "words": 263,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "At the airport check-in counter, a traveler finds out their bag is overweight.",
+    "scenarioKo": "공항 체크인 카운터에서 여행객이 가방 무게가 초과된 것을 알게 된다.",
+    "intro": "공항 체크인 카운터에서 가방 무게가 초과된 손님과 직원이 해결 방법을 찾는 장면이야.",
+    "speakers": [
+     {
+      "name": "Jisoo",
+      "role": "traveler",
+      "gender": "female"
+     },
+     {
+      "name": "Daniel",
+      "role": "airline agent",
+      "gender": "male"
+     },
+     {
+      "name": "Haeun",
+      "role": "friend",
+      "gender": "female"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Daniel",
+      "en": "Good morning. May I see your passport, please?",
+      "ko": "좋은 아침입니다. 여권 좀 보여 주시겠어요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Sure. Here you go.",
+      "ko": "네. 여기요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Thank you. Would you like to check any bags today?",
+      "ko": "감사합니다. 오늘 수하물 부치실 건가요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Yes, just this one suitcase.",
+      "ko": "네, 이 여행 가방 하나만요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Please put it on the scale. Oh, it's 25 kilograms.",
+      "ko": "저울 위에 올려 주세요. 아, 25킬로그램이네요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Really? I thought it was lighter than that.",
+      "ko": "정말요? 그보다 가벼운 줄 알았어요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "The limit is 23 kilograms, so you are over the limit by two kilograms.",
+      "ko": "제한은 23킬로그램이라서 2킬로그램 초과하셨어요."
+     },
+     {
+      "speaker": "Haeun",
+      "en": "Jisoo, my bag has some room. Want to move a few things to mine?",
+      "ko": "지수야, 내 가방에 여유 있어. 몇 개 옮길래?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "That would be great. Let me take out my winter jacket first.",
+      "ko": "그러면 정말 좋지. 일단 겨울 재킷부터 꺼낼게."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Thanks for helping each other out. Could you try the scale again?",
+      "ko": "서로 도와주셔서 고마워요. 다시 저울에 올려 주시겠어요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Okay. Now it should be about 22 kilograms.",
+      "ko": "네. 이제 22킬로그램쯤 될 거예요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Yes, that works. You are good to go. Here is your boarding pass.",
+      "ko": "네, 괜찮아요. 이제 가셔도 돼요. 여기 탑승권이요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Thank you so much. You made it easy.",
+      "ko": "정말 감사합니다. 덕분에 쉽게 해결됐어요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Happy to help. Your gate is B12, and boarding starts at nine thirty.",
+      "ko": "도움이 되어 기쁩니다. 탑승구는 B12이고, 탑승은 9시 30분에 시작해요."
+     },
+     {
+      "speaker": "Haeun",
+      "en": "Let's grab some coffee before we go to the gate.",
+      "ko": "탑승구 가기 전에 커피 한 잔 하자."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Good idea. I need something warm after that stress.",
+      "ko": "좋은 생각이야. 그 스트레스 받고 나니 뭔가 따뜻한 게 필요해."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 3,
+      "answer": "just this one suitcase"
+     },
+     {
+      "line": 4,
+      "answer": "put it on the scale"
+     },
+     {
+      "line": 5,
+      "answer": "lighter than that"
+     },
+     {
+      "line": 7,
+      "answer": "move a few things"
+     },
+     {
+      "line": 9,
+      "answer": "try the scale again"
+     }
+    ],
+    "questions": [
+     {
+      "q": "How much was Jisoo's bag over the limit?",
+      "a": "It was over the limit by two kilograms."
+     },
+     {
+      "q": "How did Haeun help Jisoo?",
+      "a": "She offered to move some of Jisoo's things into her own bag."
+     },
+     {
+      "q": "What time does boarding start?",
+      "a": "Boarding starts at nine thirty."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "over the limit",
+      "meaning": "허용된 한도를 넘다",
+      "example": "My bag is over the limit by two kilograms."
+     },
+     {
+      "phrase": "move things",
+      "meaning": "물건을 다른 곳으로 옮기다",
+      "example": "Can you move a few things to my bag?"
+     },
+     {
+      "phrase": "try again",
+      "meaning": "다시 시도하다",
+      "example": "Let's try again after we fix the problem."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:55:03.747Z"
+  }
+ ]
+}

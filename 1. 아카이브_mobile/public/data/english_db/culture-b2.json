@@ -1,0 +1,516 @@
+{
+ "topic": "culture",
+ "level": "B2",
+ "items": [
+  {
+   "id": "en-culture-b2-001",
+   "topic": "culture",
+   "level": "B2",
+   "subtopic": "소설",
+   "title": "The Last Train Home",
+   "titleKo": "마지막 막차",
+   "reading": {
+    "genreKo": "소설",
+    "intro": "오늘은 교양 소설 편이야. 야근 끝에 막차를 놓친 직장인이 역 앞에서 겪는 밤 이야기인데, 여기서 ‘miss the last train’, ‘hold on’, ‘run into’ 같은 표현 2~3개를 챙기면 실생활에서 바로 쓸 수 있어.",
+    "paragraphs": [
+     {
+      "en": "It was almost eleven when Minho finally saved the report and shut down his laptop. The office had emptied out hours ago, and only the cleaning crew's vacuum hummed somewhere down the hall. He had promised his manager the draft by Friday, and tonight he had finally ironed out the last few kinks in the numbers.",
+      "ko": "밍호가 마침내 보고서를 저장하고 노트북을 끈 건 밤 11시가 다 되어서였다. 사무실은 몇 시간 전에 이미 비어 있었고, 복도 어딘가에서 청소 직원의 진공청소기 소리만 웅웅거렸다. 그는 금요일까지 초안을 주겠다고 팀장에게 약속했었고, 오늘 밤에야 숫자의 마지막 문제들을 간신히 정리해 냈다."
+     },
+     {
+      "en": "He grabbed his coat and sprinted to the subway, but when he reached the platform, the display showed the last train had already pulled out. He stood there for a moment, staring at the empty tracks, and let out a long sigh. Missing the last train was the one thing he had hoped to avoid tonight.",
+      "ko": "그는 코트를 집어 들고 지하철역까지 뛰었지만, 승강장에 도착했을 때 전광판에는 막차가 이미 떠났다고 떠 있었다. 그는 잠시 그 자리에 서서 텅 빈 선로를 바라보다가 길게 한숨을 쉬었다. 오늘 밤만큼은 막차를 놓치지 않으려고 그렇게 애를 썼는데."
+     },
+     {
+      "en": "Outside the station, the street was quiet except for a few taxis idling at the curb. Minho pulled out his phone and checked the app, but the estimated wait was over forty minutes. He could walk, of course, but it was a good hour to his apartment, and his feet already ached from the long day.",
+      "ko": "역 밖 거리는 조용했고, 연석 옆에 택시 몇 대만 공회전하고 있었다. 밍호는 휴대폰을 꺼내 앱을 확인했지만 예상 대기 시간이 40분이 넘었다. 물론 걸어갈 수도 있었지만 집까지는 족히 한 시간은 걸렸고, 긴 하루 때문에 이미 발이 욱신거렸다."
+     },
+     {
+      "en": "A woman in a faded red raincoat was standing near the bus shelter, holding a paper cup of coffee and glancing at her watch every few seconds. When she caught his eye, she gave a tired smile. \"Waiting for a cab too?\" she asked. Minho nodded. \"Looks like we're in the same boat tonight.\"",
+      "ko": "버스 정류장 근처에는 낡은 빨간 비옷을 입은 여자가 종이컵 커피를 들고 몇 초마다 시계를 흘끔거리며 서 있었다. 그녀가 그와 눈이 마주치자 지친 얼굴로 웃었다. \"당신도 택시 기다려요?\" 밍호는 고개를 끄덕였다. \"오늘 밤엔 우리 둘 다 같은 처지인 것 같네요.\""
+     },
+     {
+      "en": "They talked while they waited. She had missed her train too, after a long shift at the hospital, and she laughed about how the city seemed to go to sleep earlier every year. Minho found himself telling her about the report, the endless revisions, and his manager who always seemed to change the deadline at the last minute.",
+      "ko": "둘은 기다리는 동안 이야기를 나눴다. 그녀도 병원에서 긴 근무를 마치고 기차를 놓쳤다고 했고, 도시가 해마다 일찍 잠드는 것 같다며 웃었다. 밍호는 어느새 보고서 이야기, 끝없는 수정 작업, 그리고 마감일을 늘 막판에 바꾸는 팀장 이야기를 털어놓고 있었다."
+     },
+     {
+      "en": "When a yellow cab finally turned the corner, she waved it down and then turned to him. \"Want to split it? We're going the same direction, I think.\" Minho hesitated for a second, then smiled. For the first time all evening, the night felt a little less heavy, and he realized the long wait had not been wasted after all.",
+      "ko": "마침내 노란 택시가 모퉁이를 돌아 나타나자 그녀는 손을 흔들어 세우고는 그를 돌아보았다. \"같이 나눠 탈래요? 방향이 같은 것 같은데.\" 밍호는 잠깐 망설이다가 웃었다. 오늘 저녁 처음으로 밤이 조금 가벼워진 느낌이었고, 그 긴 기다림이 헛되지 않았다는 생각이 들었다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "miss the last train",
+      "match": "missed her train",
+      "meaning": "막차(마지막 열차)를 놓치다",
+      "quote": "She had missed her train too, after a long shift at the hospital, and she laughed about how the city seemed to go to sleep earlier every year.",
+      "quoteKo": "그녀도 병원에서 긴 근무를 마치고 기차를 놓쳤다고 했고, 도시가 해마다 일찍 잠드는 것 같다며 웃었다.",
+      "work": "I missed the last train, so I'm stuck here until the first one tomorrow morning.",
+      "workKo": "막차를 놓쳐서 내일 아침 첫차 때까지 여기 발이 묶였어.",
+      "life": "We missed the last train because the movie ran long, so we took a taxi home.",
+      "lifeKo": "영화가 길어져서 막차를 놓쳤고, 그래서 우리는 택시를 타고 집에 갔어.",
+      "tip": "‘놓치다’는 miss를 쓰는 게 자연스러워. ‘take the last train’은 막차를 타는 거니까 헷갈리지 마.",
+      "speak": [
+       {
+        "en": "Hurry up, or we'll miss the last train!",
+        "ko": "서둘러, 안 그러면 막차 놓치겠어!"
+       },
+       {
+        "en": "I think I missed the last bus again.",
+        "ko": "아무래도 또 막차를 놓친 것 같아."
+       },
+       {
+        "en": "Let's grab a cab. We can't miss the last train tonight.",
+        "ko": "택시 타자. 오늘 밤 막차는 놓치면 안 돼."
+       }
+      ]
+     },
+     {
+      "phrase": "iron out",
+      "match": "ironed out",
+      "meaning": "(문제·세부 사항을) 해결하여 정리하다",
+      "quote": "He had promised his manager the draft by Friday, and tonight he had finally ironed out the last few kinks in the numbers.",
+      "quoteKo": "그는 금요일까지 초안을 주겠다고 팀장에게 약속했었고, 오늘 밤에야 숫자의 마지막 문제들을 간신히 정리해 냈다.",
+      "work": "Let's meet tomorrow to iron out the details of the vendor contract.",
+      "workKo": "내일 만나서 협력사 계약의 세부 사항을 정리하자.",
+      "life": "We ironed out the travel plans over coffee, so there's no confusion now.",
+      "lifeKo": "커피를 마시며 여행 계획을 정리했으니 이제 헷갈릴 일은 없어.",
+      "tip": "문제가 있던 걸 ‘다듬어서 깔끔하게 정리했다’는 뜻이야. solve와 달리 세부적인 걸 조율할 때 자주 써.",
+      "speak": [
+       {
+        "en": "We still need to iron out a few things before the launch.",
+        "ko": "출시 전에 몇 가지를 더 정리해야 해."
+       },
+       {
+        "en": "Can we iron out the schedule this afternoon?",
+        "ko": "오늘 오후에 일정 좀 정리할 수 있을까?"
+       },
+       {
+        "en": "Let's iron out the money part first.",
+        "ko": "돈 문제부터 먼저 정리하자."
+       }
+      ]
+     },
+     {
+      "phrase": "in the same boat",
+      "match": "in the same boat",
+      "meaning": "같은 처지에 있다, 같은 어려움을 겪고 있다",
+      "quote": "\"Looks like we're in the same boat tonight.\"",
+      "quoteKo": "\"오늘 밤엔 우리 둘 다 같은 처지인 것 같네요.\"",
+      "work": "We're all in the same boat with these tight deadlines, so let's help each other.",
+      "workKo": "다들 빠듯한 마감 때문에 같은 처지니까 서로 도와주자.",
+      "life": "We're in the same boat with the rent increase, so we're splitting costs.",
+      "lifeKo": "다들 월세가 올라서 같은 처지라 비용을 나눠 내기로 했어.",
+      "tip": "‘같은 상황에 놓인’ 사람끼리 쓰는 표현이야. 상대를 위로하거나 공감할 때 자연스럽게 쓰여.",
+      "speak": [
+       {
+        "en": "Don't worry, we're all in the same boat.",
+        "ko": "걱정 마, 우리 다 같은 처지야."
+       },
+       {
+        "en": "I'm in the same boat as you on this one.",
+        "ko": "이번 건은 나도 너랑 같은 처지야."
+       },
+       {
+        "en": "Looks like we're in the same boat with the budget cuts.",
+        "ko": "예산 삭감 때문에 우리 다 같은 처지인 것 같네."
+       }
+      ]
+     },
+     {
+      "phrase": "hold on",
+      "match": "",
+      "meaning": "기다리다, 잠깐만 있어 보다",
+      "quote": "Minho nodded. \"Looks like we're in the same boat tonight.\"",
+      "quoteKo": "밍호는 고개를 끄덕였다. \"오늘 밤엔 우리 둘 다 같은 처지인 것 같네요.\"",
+      "work": "Hold on, I'll pull up the latest version of the report.",
+      "workKo": "잠깐만, 보고서 최신 버전 띄워 볼게.",
+      "life": "Hold on a second, I'm almost ready to leave.",
+      "lifeKo": "잠깐만, 거의 다 준비됐어.",
+      "tip": "전화에서 “잠깐만 끊지 말고 기다려”라고 할 때도 쓰고, 대화 중에 잠깐 멈추라고 할 때도 써. wait보다 구어적이야.",
+      "speak": [
+       {
+        "en": "Hold on, let me check the calendar.",
+        "ko": "잠깐만, 일정 좀 확인해 볼게."
+       },
+       {
+        "en": "Hold on, I think I left my wallet in the cab.",
+        "ko": "잠깐, 택시에 지갑을 두고 온 것 같아."
+       },
+       {
+        "en": "Hold on a minute, I need to finish this email.",
+        "ko": "잠깐만, 이 메일 마저 끝내야 해."
+       }
+      ]
+     },
+     {
+      "phrase": "run late",
+      "match": "",
+      "meaning": "늦어지다, 예정보다 늦다",
+      "quote": "He could walk, of course, but it was a good hour to his apartment, and his feet already ached from the long day.",
+      "quoteKo": "물론 걸어갈 수도 있었지만 집까지는 족히 한 시간은 걸렸고, 긴 하루 때문에 이미 발이 욱신거렸다.",
+      "work": "Sorry, I'm running late for the meeting, so please start without me.",
+      "workKo": "죄송해요, 회의에 늦어지고 있으니 저 없이 시작하세요.",
+      "life": "I'm running late for dinner, so order whatever you want.",
+      "lifeKo": "저녁 약속에 늦을 것 같으니까 먹고 싶은 거 시켜.",
+      "tip": "be late와 비슷하지만 ‘늦어지는 중’이라는 진행 느낌이 강해. 이 글에서는 ‘running late’ 자체를 match로 잡진 않았어. 본문에선 ‘ran’ 같은 활용을 찾으면 돼.",
+      "speak": [
+       {
+        "en": "I'm running late, so I'll be there in ten minutes.",
+        "ko": "늦어지고 있어서 10분 뒤에 도착할 거야."
+       },
+       {
+        "en": "Don't wait for me, I'm running late.",
+        "ko": "나 기다리지 마, 늦고 있어."
+       },
+       {
+        "en": "Sorry we're running late, the traffic is terrible.",
+        "ko": "늦어서 미안, 길이 너무 막혀."
+       }
+      ]
+     },
+     {
+      "phrase": "take a long shift",
+      "match": "a long shift",
+      "meaning": "긴 근무(교대 근무)를 하다",
+      "quote": "She had missed her train too, after a long shift at the hospital, and she laughed about how the city seemed to go to sleep earlier every year.",
+      "quoteKo": "그녀도 병원에서 긴 근무를 마치고 기차를 놓쳤다고 했고, 도시가 해마다 일찍 잠드는 것 같다며 웃었다.",
+      "work": "I just finished a long shift at the front desk, so I'm exhausted.",
+      "workKo": "방금 프런트에서 긴 근무를 끝냈더니 완전히 지쳤어.",
+      "life": "After a long shift at the café, I just want to lie down.",
+      "lifeKo": "카페에서 긴 근무를 마치고 그냥 눕고 싶어.",
+      "tip": "‘shift’는 교대 근무 한 번을 가리켜. ‘long day’와 달리 근무 시간 단위를 말할 때 써.",
+      "speak": [
+       {
+        "en": "I've been on a long shift all day.",
+        "ko": "하루 종일 긴 근무를 했어."
+       },
+       {
+        "en": "She's coming off a long shift at the hospital.",
+        "ko": "그녀는 병원에서 긴 근무를 마치고 오는 중이야."
+       },
+       {
+        "en": "After a long shift, all I want is a hot shower.",
+        "ko": "긴 근무 끝나고 나면 뜨거운 샤워만 생각나."
+       }
+      ]
+     },
+     {
+      "phrase": "go to sleep",
+      "match": "go to sleep",
+      "meaning": "잠들다, 잠자리에 들다 (도시나 장소가 조용해지는 것을 가리키기도 함)",
+      "quote": "and she laughed about how the city seemed to go to sleep earlier every year.",
+      "quoteKo": "그리고 도시가 해마다 일찍 잠드는 것 같다며 웃었다.",
+      "work": "The office goes to sleep after six, so the cleaning crew comes in later.",
+      "workKo": "사무실은 6시 넘으면 조용해져서 청소 팀이 나중에 들어와.",
+      "life": "Our neighborhood goes to sleep around ten, so it's really quiet at night.",
+      "lifeKo": "우리 동네는 열 시쯤이면 조용해져서 밤에 정말 고요해.",
+      "tip": "사람이 잠드는 것뿐 아니라 ‘도시·동네가 조용해지다’라는 비유로도 자주 써. ‘fall asleep’은 잠이 드는 순간을 강조해.",
+      "speak": [
+       {
+        "en": "I'm ready to go to sleep, I'm so tired.",
+        "ko": "이제 자려고, 너무 피곤해."
+       },
+       {
+        "en": "The town seems to go to sleep early in winter.",
+        "ko": "겨울엔 동네가 일찍 조용해지는 것 같아."
+       },
+       {
+        "en": "Try to go to sleep early tonight.",
+        "ko": "오늘 밤엔 일찍 자도록 해."
+       }
+      ]
+     },
+     {
+      "phrase": "Want to split it?",
+      "match": "split it",
+      "meaning": "(비용을) 나눠 내자, 반반 부담하자",
+      "quote": "\"Want to split it? We're going the same direction, I think.\"",
+      "quoteKo": "\"같이 나눠 탈래요? 방향이 같은 것 같은데.\"",
+      "work": "The team lunch was expensive, so we split the bill evenly.",
+      "workKo": "팀 점심이 비싸서 계산은 똑같이 나눴어.",
+      "life": "Let's split the taxi fare, since we're heading to the same place.",
+      "lifeKo": "같은 곳으로 가니까 택시비는 나눠 내자.",
+      "tip": "‘split the bill’(계산서를 나누다)과 함께 익혀 두면 좋아. 비용을 나눌 때 가장 자연스러운 표현이야.",
+      "speak": [
+       {
+        "en": "Want to split the bill?",
+        "ko": "계산은 나눌까?"
+       },
+       {
+        "en": "Let's split the cost of the gift.",
+        "ko": "선물 비용은 나눠 내자."
+       },
+       {
+        "en": "I'll pay for the drinks if you split the snacks.",
+        "ko": "간식 나눠 내면 음료는 내가 살게."
+       }
+      ]
+     },
+     {
+      "phrase": "turn out",
+      "match": "turned the corner",
+      "meaning": "(결과적으로) 밝혀지다, 결국 ~으로 드러나다 — 여기선 ‘모퉁이를 돌다’의 구동사 turn으로 쓰임",
+      "quote": "When a yellow cab finally turned the corner, she waved it down and then turned to him.",
+      "quoteKo": "마침내 노란 택시가 모퉁이를 돌아 나타나자 그녀는 손을 흔들어 세우고는 그를 돌아보았다.",
+      "work": "The meeting turned out to be shorter than we expected.",
+      "workKo": "회의는 우리가 예상한 것보다 짧게 끝나는 것으로 밝혀졌어.",
+      "life": "The trip turned out better than I thought, so I'm glad I went.",
+      "lifeKo": "여행이 생각보다 좋게 풀려서 가길 잘했어.",
+      "tip": "match는 ‘turned the corner’로 본문 그대로 잡혀 있어. 이 표현 자체는 ‘모퉁이를 돌다’, ‘고비를 넘기다’(turn the corner)로 알아 두면 좋아. turn out은 결과가 드러날 때 쓰는 별개 표현이야.",
+      "speak": [
+       {
+        "en": "It turned out to be a great day after all.",
+        "ko": "결국 좋은 하루였던 것으로 드러났어."
+       },
+       {
+        "en": "I think the project is finally turning the corner.",
+        "ko": "프로젝트가 드디어 고비를 넘긴 것 같아."
+       },
+       {
+        "en": "As it turns out, the store closes early today.",
+        "ko": "알고 보니 오늘 가게가 일찍 닫아."
+       }
+      ]
+     },
+     {
+      "phrase": "long wait",
+      "match": "the long wait",
+      "meaning": "긴 기다림, 오래 기다림",
+      "quote": "For the first time all evening, the night felt a little less heavy, and he realized the long wait had not been wasted after all.",
+      "quoteKo": "오늘 저녁 처음으로 밤이 조금 가벼워진 느낌이었고, 그 긴 기다림이 헛되지 않았다는 생각이 들었다.",
+      "work": "The long wait for approval slowed down the whole project.",
+      "workKo": "승인까지 오래 기다린 탓에 프로젝트 전체가 느려졌어.",
+      "life": "The long wait at the clinic was annoying, but the doctor was great.",
+      "lifeKo": "병원에서 오래 기다린 건 짜증났지만, 의사 선생님은 좋았어.",
+      "tip": "‘waiting time’보다 ‘the long wait’이 감정이 실린 표현이야. 길게 기다린 끝에 무언가 얻었을 때 자주 써.",
+      "speak": [
+       {
+        "en": "The long wait was worth it, the food is amazing.",
+        "ko": "오래 기다린 보람이 있네, 음식이 정말 맛있어."
+       },
+       {
+        "en": "After the long wait, the results finally came in.",
+        "ko": "오랜 기다림 끝에 드디어 결과가 나왔어."
+       },
+       {
+        "en": "Sorry for the long wait, here's your table.",
+        "ko": "오래 기다리셨습니다, 자리 준비됐어요."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why did Minho miss the last train?",
+      "a": "He stayed late at the office to finish his report, so he missed the last train."
+     },
+     {
+      "q": "What did the woman in the red raincoat suggest at the end?",
+      "a": "She suggested splitting the taxi because they were going in the same direction."
+     },
+     {
+      "q": "How did Minho feel by the end of the story?",
+      "a": "He felt less heavy and realized the long wait had not been wasted."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "막차를 놓쳐서 택시를 기다리고 있어.",
+      "en": "I missed the last train, so I'm waiting for a cab."
+     },
+     {
+      "ko": "이 문제만 정리하면 보고서는 끝나.",
+      "en": "Once we iron out this issue, the report is done."
+     },
+     {
+      "ko": "우리 다 같은 처지니까 서로 좀 도와주자.",
+      "en": "We're all in the same boat, so let's help each other out."
+     },
+     {
+      "ko": "잠깐만, 지금 메일 확인하고 있어.",
+      "en": "Hold on, I'm checking my email right now."
+     },
+     {
+      "ko": "방향이 같으니까 택시비 나눠 낼래?",
+      "en": "We're going the same way, so want to split the fare?"
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write about a time you missed a bus, train, or flight and had to find another way home or to your destination. Use at least three of today's expressions, such as miss the last train, hold on, in the same boat, or split it.",
+     "ko": "버스나 기차, 비행기를 놓쳐서 다른 방법으로 집이나 목적지에 가야 했던 경험을 써 봐. 오늘 배운 표현 중에서 최소 3개 이상, 예를 들어 miss the last train, hold on, in the same boat, split it을 골라 써 봐. 5~7문장 정도면 충분해."
+    },
+    "takeaway": {
+     "en": "Sometimes a long wait turns into an unexpected connection.",
+     "ko": "때로는 길고 지루한 기다림이 뜻밖의 인연으로 이어지기도 한다."
+    },
+    "words": 340,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "Two strangers share a taxi after missing the last train from a train station.",
+    "scenarioKo": "막차를 놓친 두 낯선 사람이 택시를 같이 타게 되는 장면.",
+    "intro": "역 앞에서 막차를 놓친 두 사람이 택시를 같이 타기로 하는 장면이야. 빈칸을 채우면서 듣고 따라 말해 봐.",
+    "speakers": [
+     {
+      "name": "Jisoo",
+      "role": "office worker who missed the last train",
+      "gender": "female"
+     },
+     {
+      "name": "Daniel",
+      "role": "stranger waiting at the same taxi stand",
+      "gender": "male"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Jisoo",
+      "en": "Ugh, I just missed the last train home.",
+      "ko": "아, 방금 막차를 놓쳤어."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Me too. I'm running late for nothing, I guess.",
+      "ko": "나도 그래. 괜히 늦은 셈이네."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Are you waiting for a cab as well?",
+      "ko": "당신도 택시 기다리는 거예요?"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Yeah, the app says it'll be forty minutes at least.",
+      "ko": "응, 앱에 따르면 최소 40분은 걸린대."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Forty minutes? That's way too long.",
+      "ko": "40분? 너무 길다."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Looks like we're in the same boat tonight.",
+      "ko": "오늘 밤엔 우리 둘 다 같은 처지인 것 같네."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Hold on, let me check if there's a shared option.",
+      "ko": "잠깐만, 같이 타는 옵션이 있는지 확인해 볼게."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Good idea. Where are you headed?",
+      "ko": "좋은 생각이야. 어디로 가는데요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Near Yeouido. You?",
+      "ko": "여의도 쪽이요. 당신은요?"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Same direction, actually. Want to split it?",
+      "ko": "사실 방향이 같아요. 나눠 탈래요?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "That sounds perfect. Thanks for offering.",
+      "ko": "좋아요. 제안해 줘서 고마워요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "No problem. I was getting pretty tired of waiting.",
+      "ko": "별말씀을요. 기다리는 게 꽤 지겨웠거든요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Me too. It's been a long shift at the clinic.",
+      "ko": "나도요. 병원에서 긴 근무를 했거든요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "I can imagine. Here's the cab, finally.",
+      "ko": "그럴 것 같아요. 드디어 택시 왔네요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Great, let's jump in before it turns around.",
+      "ko": "좋아요, 돌아가기 전에 얼른 타요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "I'll tell the driver the first stop, then the second.",
+      "ko": "첫 번째 목적지를 기사님께 말씀드리고, 그다음에 두 번째도요."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Thanks. This evening turned out better than I expected.",
+      "ko": "고마워요. 오늘 저녁이 예상보다 괜찮게 풀렸네요."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Same here. Sometimes a long wait is worth it.",
+      "ko": "저도요. 가끔은 긴 기다림도 보람이 있죠."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 0,
+      "answer": "missed the last train"
+     },
+     {
+      "line": 5,
+      "answer": "in the same boat"
+     },
+     {
+      "line": 6,
+      "answer": "Hold on"
+     },
+     {
+      "line": 9,
+      "answer": "split it"
+     },
+     {
+      "line": 12,
+      "answer": "a long shift"
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why is Daniel waiting for a cab?",
+      "a": "Because he also missed the last train and needs a ride home."
+     },
+     {
+      "q": "Where are Jisoo and Daniel going?",
+      "a": "They are heading in the same direction, near Yeouido."
+     },
+     {
+      "q": "What does Jisoo suggest about the cab?",
+      "a": "She suggests they check for a shared option before taking it."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "in the same boat",
+      "meaning": "같은 처지에 있다",
+      "example": "We're both stuck tonight, so we're in the same boat."
+     },
+     {
+      "phrase": "split it",
+      "meaning": "(비용을) 나눠 내다",
+      "example": "The fare is high, so let's split it."
+     },
+     {
+      "phrase": "Hold on",
+      "meaning": "잠깐만 기다리다",
+      "example": "Hold on, I'm almost ready."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:57:26.326Z"
+  }
+ ]
+}

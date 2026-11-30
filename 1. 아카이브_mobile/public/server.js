@@ -49,7 +49,11 @@ const MonthlyLetter = require('./lib/monthlyLetter');
 const EnglishDaily = require('./lib/englishDaily');
 const { activeFeeds } = require('./lib/feedIds');
 const DailyDoneDB = require('./db/dailyDone');        // 11-29 재구성: 오늘 끝낸 것(형광펜·연속일)
-const RecordSummary = require('./lib/recordSummary'); // 홈 [나의 기록] 요약   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
+const RecordSummary = require('./lib/recordSummary'); // 홈 [나의 기록] 요약
+const EnglishLib  = require('./lib/englishLibrary');  // 매일 영어 — 주제·수준표·검증
+const EnglishPlan = require('./lib/englishPlan');     // 오늘 주제·한 편 고르기
+const EnglishLibraryDB = require('./db/englishLibrary');
+const EnglishUserDB    = require('./db/englishUser');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
 const PORT                   = process.env.PORT || 3000;
 /* DATA_DIR: Fly.io 볼륨 경로(/data)를 env로 주입, 로컬은 기존 경로 유지 */
@@ -106,6 +110,7 @@ app.use(cors());
 app.use(cookieParser());
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
+app.use('/data/english_db', (req, res) => res.status(404).end());   // 매일 영어 라이브러리는 API로만(11-30)
 app.use(express.static(__dirname));  // server.js가 public/ 안에 있으므로 __dirname이 곧 public 폴더
 // 업로드된 이미지 정적 서빙 (URL: /uploads/파일명)
 app.use('/uploads', express.static(UPLOADS_DIR));
@@ -6201,33 +6206,60 @@ app.get('/api/record/summary', (req, res) => {
   res.json({ success: true, today, done: map[today] || {}, streak: RecordSummary.streak(map, today), week: RecordSummary.week(map, today), ...s });
 });
 
-/* 목표형 영어(11-28, 설계 docs/superpowers/specs/2026-11-28-english-goal-design.md)
-   목표 저장·불러오기 + 오늘 묶음. 1단계: 그날 처음 열 때 고른 수준의 모델로 한 번 만들어 그날 내내 캐시(밤에 미리 만들기는 2단계). */
-app.get('/api/english/goal', (req, res) => {
-  res.json({ success: true, goal: EnglishGoalsDB.getGoal(req.userId), tiers: EnglishDaily.TIERS, levels: EnglishDaily.LEVELS });
-});
-app.post('/api/english/goal', (req, res) => {
-  const v = EnglishDaily.validateGoal(req.body || {});
-  if (!v.ok) return res.status(400).json({ success: false, error: v.error });
-  res.json({ success: true, goal: EnglishGoalsDB.setGoal(req.userId, v.goal) });
-});
-app.get('/api/english/daily', async (req, res) => {
-  const goal = EnglishGoalsDB.getGoal(req.userId);
-  if (!goal) return res.json({ success: true, needGoal: true });
+/* 매일 영어(11-30 — 설계 docs/superpowers/specs/2026-11-28-english-daily-design.md, 화면은 재구성 설계 §7)
+   주제·수준별로 미리 쌓은 라이브러리에서 그날 한 편을 배정한다. 옛 목표형 영어(사람마다 생성)는 걷어 냄. */
+function _enMeta() {
+  return {
+    topics: Object.entries(EnglishLib.TOPICS).map(([k, t]) => ({ key: k, ko: t.ko, open: t.open })),
+    levels: Object.entries(EnglishLib.LEVELS).map(([k, l]) => ({ key: l.key, ko: l.ko, code: k })),
+  };
+}
+app.get('/api/english/today', (req, res) => {
+  const p = EnglishUserDB.getProfile(req.userId);
+  if (!p) return res.json({ success: true, needProfile: true, ..._enMeta() });
   const today = toDateStr();
-  const cached = EnglishGoalsDB.getDaily(req.userId, today);
-  if (cached && cached.goalText === goal.text && cached.tier === goal.tier) return res.json({ success: true, goal, daily: cached });
-  try {
-    const tier = EnglishDaily.TIERS[goal.tier] || EnglishDaily.TIERS.basic;
-    const { system, user } = EnglishDaily.dailyPrompt({ goal, date: today, recent: EnglishGoalsDB.recentTitles(req.userId) });
-    const raw = await callClaude({ model: tier.model, maxTokens: 8000, system, messages: [{ role: 'user', content: user }] });
-    const daily = { ...EnglishDaily.parseDaily(raw), date: today, tier: goal.tier, goalText: goal.text, model: tier.model };
-    EnglishGoalsDB.setDaily(req.userId, today, daily);
-    res.json({ success: true, goal, daily });
-  } catch (e) {
-    console.warn('[English] 오늘 묶음 실패:', e.message);
-    res.status(502).json({ success: false, error: '오늘 묶음을 만들지 못했어요. 잠시 뒤 다시 열어 주세요' });
+  const level = EnglishLib.levelOf(p.level);
+  const doneToday = !!DailyDoneDB.doneMap(req.userId)[today]?.english;
+  let a = EnglishUserDB.getAssigned(req.userId, today);
+  const open = EnglishPlan.openTopics(p.topics);
+  const stale = a && (a.level !== level || !open.includes(a.topic));
+  if (!a || (stale && !doneToday)) {
+    const topic = EnglishPlan.todayTopic(p, today, EnglishUserDB.lastTopic(req.userId, today));
+    const others = open.filter(t => t !== topic).flatMap(t => EnglishLibraryDB.listCombo(t, level));
+    const pick = EnglishPlan.pickItem(EnglishLibraryDB.listCombo(topic, level), others, EnglishUserDB.readMap(req.userId));
+    if (!pick) return res.json({ success: true, empty: true, profile: p, ..._enMeta() });
+    a = { itemId: pick.item.id, topic: pick.item.topic, level, reused: pick.reused };
+    EnglishUserDB.setAssigned(req.userId, today, a);
   }
+  const item = EnglishLibraryDB.getItem(a.itemId);
+  if (!item) return res.json({ success: true, empty: true, profile: p, ..._enMeta() });
+  if (!EnglishUserDB.readMap(req.userId)[item.id]) {
+    EnglishUserDB.markRead(req.userId, item.id, today);
+    EnglishUserDB.addToBank(req.userId, item.reading.expressions.map(x => ({ phrase: x.phrase, meaning: x.meaning, example: x.work })), 'reading', today);
+  }
+  const bank = Object.fromEntries(EnglishUserDB.listBank(req.userId).map(b => [b.slug, { status: b.status, confused: b.confused }]));
+  res.json({ success: true, profile: p, date: today, topic: item.topic, topicKo: EnglishLib.TOPICS[item.topic]?.ko || '',
+    levelKo: EnglishLib.LEVELS[level].ko, reused: !!a.reused, item, bank, ..._enMeta() });
+});
+app.post('/api/english/profile', (req, res) => {
+  const b = req.body || {};
+  const levels = Object.values(EnglishLib.LEVELS).map(l => l.key);
+  const keys = Object.keys(EnglishLib.TOPICS);
+  const topics = [...new Set((Array.isArray(b.topics) ? b.topics : []).filter(t => keys.includes(t)))];
+  if (!levels.includes(b.level)) return res.status(400).json({ success: false, error: '수준을 골라 주세요' });
+  if (!topics.length) return res.status(400).json({ success: false, error: '받고 싶은 주제를 하나 이상 골라 주세요' });
+  const mode = b.mode === 'weekday' ? 'weekday' : 'random';
+  const weekday = {};
+  for (const d of EnglishPlan.DAYS) weekday[d] = topics.includes(b.weekday?.[d]) ? b.weekday[d] : topics[0];
+  res.json({ success: true, profile: EnglishUserDB.setProfile(req.userId, { level: b.level, topics, mode, weekday }) });
+});
+app.get('/api/english/bank', (req, res) => {
+  res.json({ success: true, bank: EnglishUserDB.listBank(req.userId) });
+});
+app.post('/api/english/bank/:slug', (req, res) => {
+  const b = EnglishUserDB.setBankState(req.userId, String(req.params.slug || ''), req.body || {});
+  if (!b) return res.status(404).json({ success: false, error: '표현을 찾지 못했어요' });
+  res.json({ success: true, entry: b });
 });
 
 /**

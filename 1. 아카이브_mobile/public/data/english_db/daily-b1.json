@@ -1,0 +1,496 @@
+{
+ "topic": "daily",
+ "level": "B1",
+ "items": [
+  {
+   "id": "en-daily-b1-001",
+   "topic": "daily",
+   "level": "B1",
+   "subtopic": "날씨·계절 스몰토크",
+   "title": "It's Freezing Outside!",
+   "titleKo": "밖이 너무 추워요!",
+   "reading": {
+    "genreKo": "일상",
+    "intro": "오늘은 날씨 스몰토크 편이야. 한파 출근길에 엘리베이터에서 이웃을 만나 날씨 얘기를 나누는 장면이라, 일상 대화에서 바로 쓸 수 있는 표현 2~3개를 챙기면 좋아. 특히 bundle up, be on the way, and it's supposed to 같은 표현을 눈여겨봐.",
+    "paragraphs": [
+     {
+      "en": "On Monday morning, Hana stepped into the elevator of her apartment building with a warm coffee in her hand. It was barely seven o'clock, and the air outside was bitterly cold. Her neighbor, Mr. Kim, was already inside, wearing a thick scarf and a heavy coat.",
+      "ko": "월요일 아침, 하나는 따뜻한 커피를 손에 들고 아파트 엘리베이터에 탔다. 아직 일곱 시도 안 됐는데 바깥 공기는 살을 에듯 추웠다. 엘리베이터 안에는 두꺼운 목도리와 무거운 코트를 입은 이웃 김 씨가 이미 있었다."
+     },
+     {
+      "en": "\"Good morning! Wow, you really bundled up today,\" Hana said with a smile. Mr. Kim laughed and pulled his scarf a little tighter. \"Yeah, I had to. It's freezing outside. I think it's the coldest day this winter.\"",
+      "ko": "\"좋은 아침이에요! 와, 오늘 진짜 단단히 껴입으셨네요,\" 하나가 웃으며 말했다. 김 씨는 웃으면서 목도리를 조금 더 바짝 여몄다. \"네, 그래야 했어요. 밖이 얼어붙을 것 같아요. 이번 겨울에 제일 추운 날인 것 같아요.\""
+     },
+     {
+      "en": "Hana looked at the small screen above the elevator door. The weather forecast said that the temperature would drop even more in the afternoon. \"It's supposed to snow tonight, too,\" she said. \"I hope the buses are still running on time.\"",
+      "ko": "하나는 엘리베이터 문 위에 있는 작은 화면을 쳐다봤다. 일기예보에서는 오후에 기온이 더 떨어진다고 했다. \"오늘 밤에도 눈이 온대요,\" 그녀가 말했다. \"버스가 아직 제시간에 다니면 좋겠어요.\""
+     },
+     {
+      "en": "Mr. Kim nodded. \"Me too. Last week my bus was late, so I had to wait in the cold for almost twenty minutes. My fingers were numb by the time it came.\" He shook his head and laughed a little. \"Now I always keep gloves in my bag.\"",
+      "ko": "김 씨가 고개를 끄덕였다. \"저도요. 지난주에는 버스가 늦어서 추위 속에서 거의 이십 분을 기다렸어요. 버스가 왔을 때는 손가락이 얼얼했어요.\" 그는 고개를 젓고 살짝 웃었다. \"이제는 가방에 장갑을 꼭 넣어 다녀요.\""
+     },
+     {
+      "en": "The elevator stopped at the lobby, and the doors opened. Hana took a sip of her coffee and sighed. \"I wish spring would come soon. I'm so tired of this weather.\" Mr. Kim agreed. \"Me too. But at least the days are getting a little longer now.\"",
+      "ko": "엘리베이터가 로비에서 멈추고 문이 열렸다. 하나는 커피를 한 모금 마시고 한숨을 쉬었다. \"봄이 빨리 왔으면 좋겠어요. 이 날씨는 정말 지긋지긋해요.\" 김 씨도 동의했다. \"저도요. 그래도 이제 낮이 조금씩 길어지고 있잖아요.\""
+     },
+     {
+      "en": "As they walked out together, Hana zipped up her jacket all the way to her chin. \"Well, have a warm day, Mr. Kim!\" \"You too, Hana. Stay warm!\" They waved at each other and hurried toward their separate ways through the bright, cold morning.",
+      "ko": "둘이 함께 걸어 나오면서 하나는 재킷 지퍼를 턱 끝까지 올렸다. \"그럼 따뜻하게 보내세요, 김 씨!\" \"하나 씨도요. 따뜻하게 있어요!\" 둘은 손을 흔들고 환하고 추운 아침 속으로 각자 서둘러 걸어갔다."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "bundle up",
+      "match": "bundled up",
+      "meaning": "따뜻하게 옷을 껴입다",
+      "quote": "Wow, you really bundled up today,",
+      "quoteKo": "와, 오늘 진짜 단단히 껴입으셨네요,",
+      "work": "Our client's office is in a cold district, so please bundle up before the site visit.",
+      "workKo": "고객사 사무실이 추운 지역에 있으니, 현장 방문 전에 따뜻하게 껴입으세요.",
+      "life": "It's windy outside, so bundle up before you go out.",
+      "lifeKo": "밖에 바람이 부니까 나가기 전에 따뜻하게 껴입어.",
+      "tip": "추울 때 옷을 여러 겹 든든하게 입는다는 뜻이야. 그냥 wear warm clothes보다 훨씬 자연스러워. 'bundle'의 과거형 bundled도 같이 기억해 둬.",
+      "speak": [
+       {
+        "en": "It's really cold, so you should bundle up.",
+        "ko": "정말 추우니까 든든하게 껴입어."
+       },
+       {
+        "en": "I bundled up in three layers this morning.",
+        "ko": "오늘 아침엔 세 겹이나 껴입었어."
+       },
+       {
+        "en": "Make sure you bundle up before you leave the office.",
+        "ko": "사무실 나서기 전에 꼭 따뜻하게 입어."
+       }
+      ]
+     },
+     {
+      "phrase": "be freezing",
+      "match": "freezing",
+      "meaning": "너무 추워서 얼어붙을 것 같다",
+      "quote": "It's freezing outside.",
+      "quoteKo": "밖이 얼어붙을 것 같아요.",
+      "work": "The meeting room is freezing, so can we turn up the heat?",
+      "workKo": "회의실이 너무 추우니까 난방 좀 올릴 수 있을까요?",
+      "life": "Close the window, I'm freezing!",
+      "lifeKo": "창문 닫아, 나 너무 추워!",
+      "tip": "'매우 춥다'를 강하게 말하는 표현이야. 'cold'보다 감정이 세고 일상 대화에서 많이 써. very cold보다 자연스러워.",
+      "speak": [
+       {
+        "en": "I'm freezing. Can I borrow your jacket?",
+        "ko": "너무 추워. 네 재킷 빌려도 돼?"
+       },
+       {
+        "en": "The office is freezing this morning.",
+        "ko": "오늘 아침 사무실이 엄청 추워."
+       },
+       {
+        "en": "It's freezing in here, isn't it?",
+        "ko": "여기 진짜 춥지 않아?"
+       }
+      ]
+     },
+     {
+      "phrase": "it's supposed to",
+      "match": "supposed to",
+      "meaning": "~할 예정이다, ~라고 한다",
+      "quote": "It's supposed to snow tonight, too,",
+      "quoteKo": "오늘 밤에도 눈이 온대요,",
+      "work": "The shipment is supposed to arrive by Friday, so let's check the schedule.",
+      "workKo": "물건이 금요일까지 도착할 예정이니 일정을 확인해 봅시다.",
+      "life": "The package is supposed to come today.",
+      "lifeKo": "택배가 오늘 올 예정이야.",
+      "tip": "예정이나 예보를 말할 때 많이 써. 'It will'보다 '원래 그렇게 되기로 되어 있다'는 느낌이 있어. 뒤에 동사 원형이 와.",
+      "speak": [
+       {
+        "en": "It's supposed to rain this weekend.",
+        "ko": "이번 주말에 비가 온대."
+       },
+       {
+        "en": "The meeting is supposed to start at ten.",
+        "ko": "회의는 열 시에 시작하기로 되어 있어."
+       },
+       {
+        "en": "I'm supposed to call him after lunch.",
+        "ko": "점심 먹고 그 사람한테 전화하기로 했어."
+       }
+      ]
+     },
+     {
+      "phrase": "on time",
+      "match": "on time",
+      "meaning": "제시간에",
+      "quote": "I hope the buses are still running on time.",
+      "quoteKo": "버스가 아직 제시간에 다니면 좋겠어요.",
+      "work": "Please send the report on time so the team can review it.",
+      "workKo": "팀이 검토할 수 있게 보고서를 제시간에 보내 주세요.",
+      "life": "I want to be on time for dinner tonight.",
+      "lifeKo": "오늘 저녁 약속에 늦지 않고 제시간에 가고 싶어.",
+      "tip": "'늦지 않게'라는 뜻으로 아주 자주 써. 'in time'과 헷갈리는데, on time은 정해진 시각에 맞춘다는 뜻이야.",
+      "speak": [
+       {
+        "en": "Are you coming on time tomorrow?",
+        "ko": "내일 제시간에 올 거야?"
+       },
+       {
+        "en": "The train was on time today.",
+        "ko": "오늘 기차가 제시간에 왔어."
+       },
+       {
+        "en": "Let's try to finish on time.",
+        "ko": "제시간에 끝내도록 해 보자."
+       }
+      ]
+     },
+     {
+      "phrase": "be late",
+      "match": "was late",
+      "meaning": "늦다, 지각하다",
+      "quote": "Last week my bus was late,",
+      "quoteKo": "지난주에는 버스가 늦어서",
+      "work": "Sorry I'm late, the traffic was terrible on the highway.",
+      "workKo": "늦어서 미안해요, 고속도로 교통이 정말 엉망이었어요.",
+      "life": "Don't be late for your appointment.",
+      "lifeKo": "약속에 늦지 마.",
+      "tip": "'늦다'는 be late가 가장 기본이고 자연스러워. 사람뿐 아니라 버스, 기차, 택배 같은 사물이 늦을 때도 써.",
+      "speak": [
+       {
+        "en": "Sorry, I'm late. I got stuck in traffic.",
+        "ko": "미안, 늦었어. 길이 막혔어."
+       },
+       {
+        "en": "The delivery was late again.",
+        "ko": "배송이 또 늦었어."
+       },
+       {
+        "en": "You're never late for work, right?",
+        "ko": "너 출근 늦는 법이 없지, 그렇지?"
+       }
+      ]
+     },
+     {
+      "phrase": "wait in the cold",
+      "match": "wait in the cold",
+      "meaning": "추위 속에서 기다리다",
+      "quote": "so I had to wait in the cold for almost twenty minutes.",
+      "quoteKo": "그래서 추위 속에서 거의 이십 분을 기다려야 했어요.",
+      "work": "We had to wait in the cold outside the building before the guests arrived.",
+      "workKo": "손님들이 도착하기 전에 건물 밖에서 추위 속에 기다려야 했어요.",
+      "life": "Let's go inside, I don't want to wait in the cold anymore.",
+      "lifeKo": "안으로 들어가자, 더는 추위 속에서 기다리기 싫어.",
+      "tip": "'in the cold' 자체가 '추위 속에서'라는 뜻이라 wait in the cold로 쓰면 자연스러워. 'wait at the cold'처럼 전치사를 바꾸면 어색해.",
+      "speak": [
+       {
+        "en": "I don't want to wait in the cold for another hour.",
+        "ko": "추위 속에서 한 시간을 더 기다리고 싶지 않아."
+       },
+       {
+        "en": "We waited in the cold for the bus.",
+        "ko": "우리는 추위 속에서 버스를 기다렸어."
+       },
+       {
+        "en": "Why do you always wait in the cold?",
+        "ko": "너는 왜 맨날 추위 속에서 기다려?"
+       }
+      ]
+     },
+     {
+      "phrase": "keep something in",
+      "match": "keep",
+      "meaning": "~를 (어디에) 넣어 두다",
+      "quote": "Now I always keep gloves in my bag.",
+      "quoteKo": "이제는 가방에 장갑을 꼭 넣어 다녀요.",
+      "work": "Please keep the spare keys in the drawer so everyone can find them.",
+      "workKo": "모두가 찾을 수 있게 여분 열쇠는 서랍에 넣어 두세요.",
+      "life": "I keep an umbrella in my car.",
+      "lifeKo": "나는 차에 우산을 넣어 둬.",
+      "tip": "'보관해 두다, 늘 갖고 다니다'라는 뜻으로 일상에서 많이 써. put보다 '계속 그 상태로 둔다'는 느낌이 있어.",
+      "speak": [
+       {
+        "en": "I keep a snack in my bag just in case.",
+        "ko": "혹시 몰라서 가방에 간식을 넣어 둬."
+       },
+       {
+        "en": "Keep your phone charged for the trip.",
+        "ko": "여행 가는 동안 휴대폰 충전 잘 해 둬."
+       },
+       {
+        "en": "We keep extra paper in the office.",
+        "ko": "사무실에 여분 용지를 넣어 둬요."
+       }
+      ]
+     },
+     {
+      "phrase": "I wish",
+      "match": "I wish",
+      "meaning": "~였으면 좋겠다, ~하면 좋을 텐데",
+      "quote": "I wish spring would come soon.",
+      "quoteKo": "봄이 빨리 왔으면 좋겠어요.",
+      "work": "I wish we had more time to prepare for the presentation.",
+      "workKo": "발표 준비할 시간이 더 있었으면 좋겠어요.",
+      "life": "I wish it would stop raining.",
+      "lifeKo": "비가 그쳤으면 좋겠다.",
+      "tip": "이루기 어려운 바람을 말할 때 써. 'I hope'는 실현 가능한 기대, 'I wish'는 아쉬움이나 현실과 다른 바람에 더 가까워.",
+      "speak": [
+       {
+        "en": "I wish I could take a day off tomorrow.",
+        "ko": "내일 하루 쉴 수 있으면 좋겠다."
+       },
+       {
+        "en": "I wish the weather were warmer.",
+        "ko": "날씨가 좀 더 따뜻했으면 좋겠어."
+       },
+       {
+        "en": "I wish you had told me earlier.",
+        "ko": "좀 더 일찍 말해 줬으면 좋았을 텐데."
+       }
+      ]
+     },
+     {
+      "phrase": "be tired of",
+      "match": "tired of",
+      "meaning": "~에 질리다, 지긋지긋하다",
+      "quote": "I'm so tired of this weather.",
+      "quoteKo": "이 날씨는 정말 지긋지긋해요.",
+      "work": "The team is tired of the same old reports, so let's try a new format.",
+      "workKo": "팀이 늘 똑같은 보고서에 지쳤으니 새로운 형식을 시도해 봅시다.",
+      "life": "I'm tired of eating the same lunch every day.",
+      "lifeKo": "매일 같은 점심 먹는 것에 이제 질렸어.",
+      "tip": "무언가가 너무 지겹고 싫증날 때 써. 'I'm tired'는 피곤하다는 뜻이라 헷갈리지 않게 'tired of'를 함께 기억해.",
+      "speak": [
+       {
+        "en": "I'm tired of waiting for the bus.",
+        "ko": "버스 기다리는 거 이제 지긋지긋해."
+       },
+       {
+        "en": "She's tired of hearing the same complaint.",
+        "ko": "그녀는 같은 불만을 듣는 데 질렸어."
+       },
+       {
+        "en": "Aren't you tired of this noise?",
+        "ko": "이 소음 지겹지 않아?"
+       }
+      ]
+     },
+     {
+      "phrase": "at least",
+      "match": "at least",
+      "meaning": "적어도, 그나마",
+      "quote": "But at least the days are getting a little longer now.",
+      "quoteKo": "그래도 이제 낮이 조금씩 길어지고 있잖아요.",
+      "work": "The project is delayed, but at least the client is happy with the progress.",
+      "workKo": "프로젝트는 늦어졌지만 적어도 고객이 진행 상황에 만족하고 있어요.",
+      "life": "It's raining, but at least it's not snowing.",
+      "lifeKo": "비가 오긴 하지만 그나마 눈은 안 와.",
+      "tip": "좋지 않은 상황에서 한 가지 위안을 찾을 때 써. 'at last(마침내)'와 발음·철자가 비슷해 헷갈리니 주의해.",
+      "speak": [
+       {
+        "en": "The food was cold, but at least it was free.",
+        "ko": "음식은 식었지만 그나마 공짜였어."
+       },
+       {
+        "en": "We're late, but at least we made it.",
+        "ko": "늦긴 했지만 그래도 도착은 했네."
+       },
+       {
+        "en": "At least you have a day off tomorrow.",
+        "ko": "그래도 내일은 쉬잖아."
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why was Mr. Kim wearing a thick scarf and heavy coat?",
+      "a": "Because it was freezing outside."
+     },
+     {
+      "q": "What happened to Mr. Kim last week?",
+      "a": "His bus was late, so he waited in the cold for almost twenty minutes."
+     },
+     {
+      "q": "What does Hana wish for?",
+      "a": "She wishes spring would come soon."
+     }
+    ],
+    "challenge": [
+     {
+      "ko": "밖이 너무 추워서 든든하게 껴입었어요.",
+      "en": "It's freezing outside, so I bundled up."
+     },
+     {
+      "ko": "오늘 밤에 눈이 온대요.",
+      "en": "It's supposed to snow tonight."
+     },
+     {
+      "ko": "버스가 제시간에 오면 좋겠어요.",
+      "en": "I wish the bus would come on time."
+     },
+     {
+      "ko": "지난주에는 버스가 늦어서 추위 속에서 기다렸어요.",
+      "en": "Last week the bus was late, so I waited in the cold."
+     },
+     {
+      "ko": "이 추위는 정말 지긋지긋해요. 그래도 낮이 길어지고 있잖아요.",
+      "en": "I'm so tired of this cold. But at least the days are getting longer."
+     }
+    ],
+    "writingPrompt": {
+     "en": "Write a short paragraph about the weather today and how it affects your daily routine.",
+     "ko": "오늘 날씨 이야기를 짧게 써 봐. 오늘 배운 표현을 3개 이상 넣어서 3~5문장으로 쓰면 돼. 날씨가 하루 일과에 어떤 영향을 줬는지도 함께 적어 보자."
+    },
+    "takeaway": {
+     "en": "Small talk about the weather is a simple way to start a friendly conversation.",
+     "ko": "날씨 얘기는 가볍게 대화를 여는 가장 쉬운 방법이다."
+    },
+    "words": 264,
+    "audio": null
+   },
+   "listening": {
+    "scenario": "Two coworkers chat about the weather in the office lobby on a snowy afternoon.",
+    "scenarioKo": "눈 오는 오후, 사무실 로비에서 두 동료가 날씨 얘기를 나눈다.",
+    "intro": "같은 날씨 스몰토크 장면이지만 이번엔 사무실 로비야. 눈 오는 날 우산과 퇴근길 얘기를 들어 봐.",
+    "speakers": [
+     {
+      "name": "Jisoo",
+      "role": "coworker leaving work",
+      "gender": "female"
+     },
+     {
+      "name": "Daniel",
+      "role": "coworker waiting for a taxi",
+      "gender": "male"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "Jisoo",
+      "en": "Wow, it's really snowing now.",
+      "ko": "와, 이제 진짜 눈 많이 온다."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Yeah, it's freezing out there. Are you heading home?",
+      "ko": "응, 밖이 얼어붙을 것 같아. 너 집에 가는 중이야?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "I am. I was supposed to take the subway, but the trains are slow today.",
+      "ko": "응. 지하철 타려고 했는데 오늘 열차가 느리네."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Oh no. Did you bring an umbrella?",
+      "ko": "아이고. 우산은 챙겼어?"
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Not really. I always keep one in my bag, but I forgot it this morning.",
+      "ko": "그게, 항상 가방에 넣어 두는데 오늘 아침에 깜빡했어."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Well, you can share mine. I'm waiting for a taxi anyway.",
+      "ko": "그럼 내 우산 같이 써. 어차피 택시 기다리는 중이야."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Really? That's so nice of you. I'm tired of getting wet every time it snows.",
+      "ko": "정말? 고마워. 눈만 오면 젖는 거 이제 지긋지긋해."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "I know. At least the snow looks pretty tonight.",
+      "ko": "그렇지. 그래도 오늘 밤 눈은 예쁘긴 하다."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "True. Oh, wait, my bus is coming. I hope it's on time!",
+      "ko": "맞아. 어, 잠깐, 내 버스 온다. 제시간에 왔으면 좋겠다!"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "Good luck! Bundle up before you go.",
+      "ko": "행운을 빌어! 나가기 전에 따뜻하게 껴입어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "I will. See you Monday!",
+      "ko": "그럴게. 월요일에 봐!"
+     },
+     {
+      "speaker": "Daniel",
+      "en": "See you! Stay warm.",
+      "ko": "또 봐! 따뜻하게 있어."
+     },
+     {
+      "speaker": "Jisoo",
+      "en": "Thanks again for the umbrella.",
+      "ko": "우산 다시 한번 고마워."
+     },
+     {
+      "speaker": "Daniel",
+      "en": "No problem at all.",
+      "ko": "천만에."
+     }
+    ],
+    "gaps": [
+     {
+      "line": 0,
+      "answer": "it's really snowing"
+     },
+     {
+      "line": 1,
+      "answer": "it's freezing out there"
+     },
+     {
+      "line": 4,
+      "answer": "keep one in my bag"
+     },
+     {
+      "line": 6,
+      "answer": "I'm tired of getting wet"
+     },
+     {
+      "line": 8,
+      "answer": "I hope it's on time"
+     }
+    ],
+    "questions": [
+     {
+      "q": "Why does Jisoo need an umbrella?",
+      "a": "Because it's snowing and she forgot hers."
+     },
+     {
+      "q": "Why is Daniel still outside?",
+      "a": "He's waiting for a taxi."
+     },
+     {
+      "q": "What does Daniel suggest at the end?",
+      "a": "He suggests she bundle up before she goes."
+     }
+    ],
+    "expressions": [
+     {
+      "phrase": "be freezing",
+      "meaning": "너무 추워서 얼어붙을 것 같다",
+      "example": "It's freezing out there, so wear a coat."
+     },
+     {
+      "phrase": "keep something in",
+      "meaning": "~를 (어디에) 넣어 두다",
+      "example": "I always keep a spare charger in my bag."
+     },
+     {
+      "phrase": "be tired of",
+      "meaning": "~에 질리다, 지긋지긋하다",
+      "example": "I'm tired of this rain."
+     }
+    ],
+    "audio": null
+   },
+   "createdAt": "2026-11-28T12:58:23.553Z"
+  }
+ ]
+}

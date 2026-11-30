@@ -6855,3 +6855,31 @@ html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !importa
 #viewSummary .mvw-lib-date-header { font-family: var(--font-book); color: var(--text-1) !important; }
 #viewSummary .mvw-lib-empty { color: var(--text-3) !important; }
 #viewSummary .mvw-lib-empty i { opacity: .5; }
+
+/* ── 소중한 날(11-30) ── */
+#viewSummary.is-days .mvw-library-wrap > *:not(.sub-tabs):not(#footDays) { display: none !important; }
+#viewSummary:not(.is-days) #footDays { display: none; }
+.dy { padding: 16px 20px 32px; }
+.dy-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.dy-lede { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--text-2); word-break: keep-all; }
+.dy-head .rd-save { flex: none; }
+.dy-list { list-style: none; margin: 16px 0 0; padding: 0; border-bottom: 1px solid var(--border); }
+.dy-list li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
+.dy-row { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 0; text-align: left; color: var(--text-1); }
+.dy-when { flex: none; min-width: 52px; font-family: var(--font-book); font-size: 17px; font-weight: 800; color: var(--text-2); }
+.dy-when.is-near { color: var(--text-1); background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); }
+.dy-main { display: flex; flex-direction: column; gap: 2px; }
+.dy-main b { font-size: 16px; font-weight: 800; }
+.dy-main small { font-size: 13px; color: var(--text-2); }
+.dy-call { flex: none; min-height: 40px; min-width: 52px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid var(--text-1); border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--text-1); text-decoration: none; }
+.dy-empty { margin: 24px 0 0; font-family: var(--font-book); font-size: 16px; line-height: 1.8; color: var(--text-2); }
+.dy-title { margin: 4px 0 0; font-family: var(--font-book); font-size: 22px; font-weight: 800; color: var(--text-1); }
+.dy-next { margin: 6px 0 0; font-size: 14.5px; color: var(--text-2); }
+.dy-callbtn { text-decoration: none; display: inline-flex; align-items: center; }
+.dy-edit { display: flex; gap: 18px; margin-top: 14px; }
+.dy-del { color: var(--text-3) !important; }
+.dy-datebox { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: stretch; }
+.dy-lunar span { padding: 0 14px; }
+.dy-home { margin: 0 0 6px; }
+.dy-home-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }
+.dy-home-main { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; text-align: left; font-size: 15px; color: var(--text-1); }

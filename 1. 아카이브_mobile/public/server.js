@@ -53,7 +53,9 @@ const RecordSummary = require('./lib/recordSummary'); // 홈 [나의 기록] 요
 const EnglishLib  = require('./lib/englishLibrary');  // 매일 영어 — 주제·수준표·검증
 const EnglishPlan = require('./lib/englishPlan');     // 오늘 주제·한 편 고르기
 const EnglishLibraryDB = require('./db/englishLibrary');
-const EnglishUserDB    = require('./db/englishUser');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
+const EnglishUserDB    = require('./db/englishUser');
+const SpecialDays   = require('./lib/specialDays');   // 소중한 날(11-30) — 음력 포함 다음 날짜 계산
+const SpecialDaysDB = require('./db/specialDays');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
 const PORT                   = process.env.PORT || 3000;
 /* DATA_DIR: Fly.io 볼륨 경로(/data)를 env로 주입, 로컬은 기존 경로 유지 */
@@ -6253,6 +6255,25 @@ app.post('/api/english/profile', (req, res) => {
   for (const d of EnglishPlan.DAYS) weekday[d] = topics.includes(b.weekday?.[d]) ? b.weekday[d] : topics[0];
   res.json({ success: true, profile: EnglishUserDB.setProfile(req.userId, { level: b.level, topics, mode, weekday }) });
 });
+/* 소중한 날(11-30) — 발자취의 [소중한 날] 탭·홈 [오늘] 맨 위 한 줄 */
+app.get('/api/days', (req, res) => {
+  const today = toDateStr();
+  res.json({ success: true, today, kinds: SpecialDays.KINDS, days: SpecialDays.upcoming(SpecialDaysDB.list(req.userId), today) });
+});
+app.post('/api/days', (req, res) => {
+  const v = SpecialDays.validateDay(req.body || {});
+  if (!v.ok) return res.status(400).json({ success: false, error: v.error });
+  const id = req.body?.id ? String(req.body.id) : null;
+  const e = SpecialDaysDB.save(req.userId, v.entry, id);
+  if (!e) return res.status(id ? 404 : 400).json({ success: false, error: id ? '그 날을 찾지 못했어요' : '더는 넣을 수 없어요' });
+  res.json({ success: true, day: e });
+});
+app.delete('/api/days/:id', (req, res) => {
+  const ok = SpecialDaysDB.remove(req.userId, String(req.params.id || ''));
+  if (!ok) return res.status(404).json({ success: false, error: '그 날을 찾지 못했어요' });
+  res.json({ success: true });
+});
+
 app.get('/api/english/bank', (req, res) => {
   res.json({ success: true, bank: EnglishUserDB.listBank(req.userId) });
 });

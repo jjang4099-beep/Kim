@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=114"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=115"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -205,10 +205,12 @@
       <!-- ══ 발자취(11-29) — 남기기 + 올해 한눈에(옛 관리 탭의 통계·편지, 4단계에서 새로) ══ -->
       <div class="sub-tabs" role="tablist" aria-label="발자취 보기">
         <button type="button" role="tab" id="footTabChron" aria-selected="true" onclick="Mob.footTab('chron')">연대기</button>
+        <button type="button" role="tab" id="footTabDays" aria-selected="false" onclick="Mob.footTab('days')">소중한 날</button>
         <button type="button" role="tab" id="footTabAll" aria-selected="false" onclick="Mob.footTab('all')">모아 보기</button>
         <button type="button" class="foot-leave" onclick="Mob.openAdd()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>남기기</button>
       </div>
       <div class="embed-pane" id="footChron"><iframe class="embed-frame" title="연대기" data-src="chronicle.html?embed=foot"></iframe></div>
+      <div id="footDays"></div>
       <section id="footYear">
       <!-- 통계 카드 -->
       <div class="mvw-stats-row">
@@ -924,13 +926,14 @@
 <!-- 토스트 -->
 <div class="mob-toast" id="mobToast" hidden></div>
 
-<script src="js/core.js?v=22"></script>
+<script src="js/core.js?v=23"></script>
 <script src="js/auth.js?v=2"></script>
-<script src="js/home.js?v=46"></script>
+<script src="js/home.js?v=47"></script>
 <script src="js/feed.js?v=26"></script>
 <script src="js/library.js?v=11"></script>
 <script src="js/manage.js?v=12"></script>
 <script src="js/english.js?v=2"></script>
+<script src="js/days.js?v=2"></script>
 <script src="js/add.js?v=6"></script>
 <script src="js/app_exam.js?v=11"></script>
 <script src="js/pwa.js?v=3"></script>

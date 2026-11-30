@@ -143,6 +143,7 @@ const FEED_ARCHIVE_MAP = {
 ────────────────────────────────────────────── */
 const state = {
   record           : null,   /* 홈 [나의 기록] 요약·오늘 끝낸 것(GET /api/record/summary, 11-29) */
+  days             : null,   /* 소중한 날 — GET /api/days(다가오는 순·지난 날짜), 11-30 */
   english          : null,   /* 오늘의 영어 — GET /api/english/today(프로필·오늘 한 편·뱅크 상태), 11-30 */
   currentUser      : null,   /* 로그인한 유저 { id, email, name, currentMode } — checkAuth()가 채움 */
   currentView      : 'home',

@@ -416,12 +416,16 @@ Object.assign(Mob, {
     if (map) this._embedLoad('learnMap');
   },
   footTab(tab) {
-    const chron = tab !== 'all';
-    try { localStorage.setItem('footTab', chron ? 'chron' : 'all'); } catch {}
-    el('viewSummary')?.classList.toggle('is-chron', chron);
-    el('footTabChron')?.setAttribute('aria-selected', chron);
-    el('footTabAll')?.setAttribute('aria-selected', !chron);
-    if (chron) this._embedLoad('footChron');
+    const t = ['chron', 'days', 'all'].includes(tab) ? tab : 'chron';
+    try { localStorage.setItem('footTab', t); } catch {}
+    const v = el('viewSummary');
+    v?.classList.toggle('is-chron', t === 'chron');
+    v?.classList.toggle('is-days', t === 'days');
+    el('footTabChron')?.setAttribute('aria-selected', t === 'chron');
+    el('footTabDays')?.setAttribute('aria-selected', t === 'days');
+    el('footTabAll')?.setAttribute('aria-selected', t === 'all');
+    if (t === 'chron') this._embedLoad('footChron');
+    if (t === 'days') this.renderDays?.();
   },
 
   /* ══════════════════════════════════════════
@@ -561,10 +565,12 @@ Object.assign(Mob, {
     </div>`;
     if (load) { feed.prepend(load); load.style.display = 'none'; }
     this._hmLoadRecord();
+    this._dyHomeInsert?.();   /* 소중한 날이 사흘 안이면 [오늘] 맨 위에 한 줄 */
     if (!state.english) this._enLoadToday().then(() => {   /* 오늘의 영어가 오면 [오늘] 목록을 다시 그린다 */
       const box = el('hmToday'); if (!box) return;
       box.innerHTML = this._hmTodayHTML(items);
       if (state.record) this._hmMarkToday(state.record);
+      this._dyHomeInsert?.();
     });
   },
 

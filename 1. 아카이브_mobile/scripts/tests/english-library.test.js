@@ -117,3 +117,11 @@ test('itemPrompt: 주제·수준 단어 범위·피할 표현이 들어간다', 
 test('열린 주제는 news를 뺀 4개', () => {
   assert.deepStrictEqual(Object.keys(L.TOPICS).filter(k => L.TOPICS[k].open), ['daily', 'travel', 'business', 'culture']);
 });
+
+test('validateItem: 형광 글자가 표현과 상관없는 단어면 형광을 빼고 센다(set aside ↔ save)', () => {
+  const raw = fakeItem();
+  raw.expressions[0].phrase = 'set aside'; raw.expressions[0].match = 'word';   // 본문에 있지만 표현과 무관한 단어
+  const r = L.validateItem(raw, META);
+  assert.ok(r.ok, r.errors.join(', '));
+  assert.strictEqual(r.item.reading.expressions[0].match, '');
+});

@@ -13,7 +13,9 @@ const WON_PER_USD = 1400;
 
 /** 생성 요청 파라미터 — 생각(thinking)은 끈다(출력 토큰 절약), 샘플링 파라미터·prefill 없음 */
 function buildParams({ model = HAIKU, system, user, schema, maxTokens = 16000 }) {
-  const p = { model, max_tokens: maxTokens, messages: [{ role: 'user', content: user }], thinking: { type: 'disabled' } };
+  /* 생각 끄기: Haiku 5.5는 'disabled', Sonnet 5.5는 'disabled'가 400이라 'between_tools'(claude-api 스킬 models.md) */
+  const thinking = /sonnet-5-5/.test(model) ? { type: 'between_tools' } : { type: 'disabled' };
+  const p = { model, max_tokens: maxTokens, messages: [{ role: 'user', content: user }], thinking };
   if (system) p.system = system;
   if (schema) p.output_config = { format: { type: 'json_schema', schema } };
   return p;

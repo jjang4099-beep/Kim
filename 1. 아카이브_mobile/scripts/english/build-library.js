@@ -80,7 +80,7 @@ async function batch() {
   const requests = [];
   for (const c of COMBOS) {
     const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
-    cur.entries.forEach((e, i) => requests.push({ custom_id: idOf(c, i + 1), params: itemParams(c, e) }));
+    cur.entries.slice(0, 30).forEach((e, i) => requests.push({ custom_id: idOf(c, i + 1), params: itemParams(c, e) }));
   }
   const b = await C.createBatch(requests);
   wr(path.join(OUT, 'batch.json'), { id: b.id, count: requests.length, createdAt: new Date().toISOString() });
@@ -96,7 +96,7 @@ async function collect() {
   for (const c of COMBOS) {
     const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
     const items = [];
-    for (let i = 0; i < cur.entries.length; i++) {
+    for (let i = 0; i < Math.min(30, cur.entries.length); i++) {
       const cid = idOf(c, i + 1), r = byId.get(cid), entry = cur.entries[i];
       let item = null;
       if (r) { spent += C.costWon(r.usage || {}, { batch: true }); if (r.ok) { const v = Lib.validateItem(r.text, { id: cid, ...c, entry }); if (v.ok) item = v.item; } }
@@ -104,12 +104,81 @@ async function collect() {
       if (item) items.push(item);
     }
     wr(path.join(DB_DIR, `${key(c)}.json`), { topic: c.topic, level: c.level, items });
-    console.log(`✓ ${key(c)} ${items.length}/${cur.entries.length}편`);
+    console.log(`✓ ${key(c)} ${items.length}/${Math.min(30, cur.entries.length)}편`);
+  }
+}
+
+/* ── 품질 검사 에이전트(설계 §14): 생성 Haiku → 검사 Sonnet 5.5, pass·fix·regen ── */
+const QA = require(path.join(ROOT, 'public/lib/englishQA'));
+const QA_MODEL = 'claude-sonnet-5-5';
+const qaParams = item => { const { system, user } = QA.qaPrompt(item); return C.buildParams({ model: QA_MODEL, system, user, schema: QA.qaSchema(), maxTokens: 6000 }); };
+const allItems = () => COMBOS.flatMap(c => (fs.existsSync(path.join(DB_DIR, `${key(c)}.json`)) ? rd(path.join(DB_DIR, `${key(c)}.json`)).items : []));
+const stillWhole = it => it.reading.expressions.length === 10 && it.reading.expressions.every(x => x.meaning && x.work && x.life && x.tip) && it.reading.paragraphs.every(p => p.ko);
+
+async function qa() {
+  const items = allItems();
+  const b = await C.createBatch(items.map(it => ({ custom_id: it.id, params: qaParams(it) })));
+  wr(path.join(OUT, 'qa-batch.json'), { id: b.id, count: items.length, createdAt: new Date().toISOString() });
+  console.log(`검사 배치 제출 ${b.id} — ${items.length}편, 상태 ${b.processing_status}`);
+}
+
+async function qaCollect() {
+  const { id } = rd(path.join(OUT, 'qa-batch.json'));
+  const b = await C.getBatch(id);
+  if (b.processing_status !== 'ended') { console.log(`아직 검사 중: ${JSON.stringify(b.request_counts)}`); return false; }
+  const byId = new Map((await C.fetchResults(b.results_url)).map(r => [r.custom_id, r]));
+  const report = { at: new Date().toISOString(), combos: {}, issues: {}, fixed: [], regen: [], failed: [] };
+  for (const c of COMBOS) {
+    const f = path.join(DB_DIR, `${key(c)}.json`); if (!fs.existsSync(f)) continue;
+    const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
+    const db = rd(f), stat = report.combos[key(c)] = { pass: 0, fix: 0, regen: 0, kept: 0 };
+    const out = [];
+    for (const it of db.items) {
+      const r = byId.get(it.id);
+      if (r) spent += C.costWon(r.usage || {}, { batch: true, model: QA_MODEL });
+      const v = r?.ok ? QA.parseVerdict(r.text) : null;
+      if (!v) { stat.kept++; report.failed.push(it.id); out.push(it); continue; }
+      v.issues.forEach(s => { const k = String(s).slice(0, 40); report.issues[k] = (report.issues[k] || 0) + 1; });
+      if (v.verdict === 'pass') { stat.pass++; out.push(it); continue; }
+      if (v.verdict === 'fix') {
+        const fx = QA.applyFixes(it, v.fixes);
+        if (stillWhole(fx.item)) { stat.fix++; report.fixed.push({ id: it.id, applied: fx.applied, skipped: fx.skipped }); out.push({ ...fx.item, qa: 'fixed' }); }
+        else { stat.kept++; out.push(it); }
+        continue;
+      }
+      /* regen — 그 편만 다시 만들고(최대 1회) 한 번 더 검사해 fix까지 반영 */
+      const n = Number(it.id.slice(-3)), entry = cur.entries[n - 1];
+      const g = entry ? await generateOne(c, entry, it.id) : { error: '커리큘럼 없음' };
+      if (!g.item) { stat.kept++; report.regen.push({ id: it.id, ok: false, why: g.error }); out.push(it); continue; }
+      const r2 = await C.sendMessage(qaParams(g.item)); spent += C.costWon(r2.usage || {}, { model: QA_MODEL });
+      const v2 = r2.ok ? QA.parseVerdict(r2.text) : null;
+      let fresh = g.item;
+      if (v2?.verdict === 'fix') { const fx2 = QA.applyFixes(fresh, v2.fixes); if (stillWhole(fx2.item)) fresh = fx2.item; }
+      stat.regen++; report.regen.push({ id: it.id, ok: true, second: v2?.verdict || 'unknown' });
+      out.push({ ...fresh, qa: 'regenerated' });
+    }
+    wr(f, { ...db, items: out });
+    console.log(`✓ ${key(c)} 통과 ${stat.pass} · 고침 ${stat.fix} · 다시 만듦 ${stat.regen} · 그대로 ${stat.kept}`);
+  }
+  report.topIssues = Object.entries(report.issues).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  wr(path.join(OUT, 'qa-report.json'), report);
+  console.log('자주 걸린 문제:', report.topIssues.slice(0, 8).map(([k, n]) => `${k}(${n})`).join(' / '));
+  return true;
+}
+
+/* 배치가 끝날 때까지 1분마다 확인 후 이어서 실행 — kind: gen(생성→collect) | qa(검사→qa-collect) */
+async function waitFor(kind) {
+  const file = path.join(OUT, kind === 'qa' ? 'qa-batch.json' : 'batch.json');
+  for (let i = 0; i < 24 * 60; i++) {
+    const b = await C.getBatch(rd(file).id);
+    if (b.processing_status === 'ended') { console.log(`배치 끝: ${JSON.stringify(b.request_counts)}`); return kind === 'qa' ? qaCollect() : collect(); }
+    if (i % 5 === 0) console.log(`진행 중 ${new Date().toLocaleTimeString()} ${JSON.stringify(b.request_counts)}`);
+    await new Promise(r => setTimeout(r, 60000));
   }
 }
 
 (async () => {
-  const [cmd] = process.argv.slice(2);
+  const [cmd, arg] = process.argv.slice(2);
   const countArg = process.argv.indexOf('--count');
   const count = countArg > 0 ? Number(process.argv[countArg + 1]) : 30;
   if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY가 .env에 없어요'); process.exit(1); }
@@ -117,6 +186,9 @@ async function collect() {
   else if (cmd === 'sample') await sample();
   else if (cmd === 'batch') await batch();
   else if (cmd === 'collect') await collect();
-  else { console.log('사용법: curriculum | sample | batch | collect'); process.exit(1); }
+  else if (cmd === 'qa') await qa();
+  else if (cmd === 'qa-collect') await qaCollect();
+  else if (cmd === 'wait') await waitFor(arg);
+  else { console.log('사용법: curriculum | sample | batch | collect | qa | qa-collect | wait gen|qa'); process.exit(1); }
   console.log(`비용(추정): 약 ${Math.round(spent * 10) / 10}원`);
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -128,10 +128,17 @@ function findMatch(paragraphs, match) {
   return (paragraphs || []).some(p => normQuote(p.en).includes(m));
 }
 /* 형광 후보 — match가 본문 글자와 조금 달라도 phrase(앞의 be·to 뗀 것 포함)로 다시 찾는다. 찾은 글자를 돌려준다 */
+/* 형광 글자가 표현과 같은 단어를 하나 이상 품어야 한다(앞 4글자 비교 — checked/check). 'set aside'에 'save'가 걸리는 일 막기 */
+const STOP = new Set(['the', 'and', 'someone', 'something', "one's", 'sb', 'sth', 'be', 'to', 'a', 'an', 'of', 'on', 'in', 'up', 'out', 'for', 'with', 'about']);
+const stems = s => normQuote(s).split(/[^a-z']+/).filter(w => w.length >= 3 && !STOP.has(w)).map(w => w.slice(0, 4));
+function sharesWord(match, phrase) {
+  const p = new Set(stems(phrase));
+  return !p.size || stems(match).some(w => p.has(w));
+}
 function resolveMatch(paragraphs, x) {
   const ph = String(x.phrase || '');
   const cands = [x.match, ph, ph.replace(/^(be|to)\s+/i, ''), ph.replace(/\s+(sb|sth|someone|something|one's)\b.*$/i, '')];
-  for (const c of cands) if (String(c || '').trim().length >= 3 && findMatch(paragraphs, c)) return String(c).trim();
+  for (const c of cands) if (String(c || '').trim().length >= 3 && sharesWord(c, ph) && findMatch(paragraphs, c)) return String(c).trim();
   return '';
 }
 function slugify(phrase) {

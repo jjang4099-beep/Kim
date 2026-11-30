@@ -6804,3 +6804,54 @@ html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !importa
 .mob-onboarding-desc { color: var(--text-2) !important; }
 .mob-onboarding-btn { background: var(--text-1) !important; color: var(--bg) !important; }
 .mob-onboarding-skip { display: block; width: 100%; min-height: 44px; margin-top: 8px; font-weight: 700; color: var(--text-2); }
+
+/* ── 배우기 '내 공부' — 수첩 줄로(11-30) ── */
+#viewCourses .mvw-section-block { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 18px 20px !important; }
+#viewCourses .mvw-block-title { font-family: var(--font-book); font-size: 18px; font-weight: 700; color: var(--text-1); }
+#viewCourses .mvw-block-title .ti { display: none; }
+.en-set summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; }
+.en-set summary::-webkit-details-marker { display: none; }
+.en-set-now { font-size: 15px; font-weight: 600; color: var(--text-1); word-break: keep-all; }
+.en-set-btn { flex: none; font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.en-set[open] .en-set-btn { color: var(--text-3); }
+.mvw-crs-back, .mvw-crs-stats, .mvw-crs-field-ic { display: none !important; }
+.mvw-crs-wrap { padding: 0 20px 28px !important; background: transparent !important; }
+.mvw-crs-intro { margin: 18px 0 0 !important; font-size: 14px !important; line-height: 1.7 !important; color: var(--text-2) !important; background: none !important; border: 0 !important; padding: 0 !important; }
+.mvw-crs-now { margin: 16px 0 0 !important; padding: 16px 0 !important; background: transparent !important; border: 0 !important; border-top: 2px solid var(--text-1) !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; }
+.mvw-crs-now-lbl { font-size: 12.5px !important; font-weight: 700 !important; color: var(--text-2) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.mvw-crs-now-title { margin-top: 4px !important; font-family: var(--font-book) !important; font-size: 20px !important; font-weight: 800 !important; color: var(--text-1) !important; }
+.mvw-crs-now-meta { margin-top: 6px !important; font-size: 13.5px !important; color: var(--text-2) !important; line-height: 1.6 !important; }
+.mvw-crs-bar { height: 3px !important; margin-top: 10px !important; background: var(--border) !important; border-radius: 3px !important; overflow: hidden; }
+.mvw-crs-bar i { background: var(--text-1) !important; }
+.mvw-crs-field { margin: 26px 0 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.mvw-crs-field-hd { font-family: var(--font-book); color: var(--text-1) !important; }
+.mvw-crs-group { margin-top: 14px !important; font-size: 12.5px !important; font-weight: 800 !important; color: var(--text-2) !important; }
+.mvw-crs-course { background: transparent !important; border: 0 !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+.mvw-crs-course.cur { border-left: 0 !important; }
+.mvw-crs-course-hd { padding: 14px 0 !important; min-height: 56px; background: transparent !important; }
+.mvw-crs-stage { background: transparent !important; border: 1px solid var(--border) !important; color: var(--text-2) !important; border-radius: 999px !important; font-weight: 700 !important; }
+.mvw-crs-course-title { color: var(--text-1) !important; font-weight: 800 !important; }
+.mvw-crs-course-desc { color: var(--text-2) !important; }
+.mvw-crs-count { color: var(--text-2) !important; font-weight: 700 !important; }
+.mvw-crs-badge { background: transparent !important; border: 1px solid var(--text-1) !important; color: var(--text-1) !important; }
+.mvw-crs-badge.done { border-color: var(--border) !important; color: var(--text-3) !important; }
+.mvw-crs-pick, .mvw-crs-auto { background: transparent !important; border: 1px solid var(--text-1) !important; color: var(--text-1) !important; border-radius: 999px !important; box-shadow: none !important; min-height: 44px; font-weight: 700 !important; }
+.mvw-crs-parts li { border-color: var(--border) !important; color: var(--text-1) !important; }
+.mvw-crs-parts li.got .mvw-crs-part-t { background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); }
+
+/* ── 발자취 '모아 보기' — 수첩 줄로(11-30) ── */
+#viewSummary #summaryBlock { padding: 18px 20px 20px !important; margin: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+#viewSummary #summaryBlock .mvw-block-title { font-family: var(--font-book); font-size: 18px; font-weight: 700; color: var(--text-1); }
+#viewSummary .mvw-letter-lede { color: var(--text-2); font-size: 13.5px; }
+.mvw-letter-chip { background: transparent !important; border: 1px solid var(--border) !important; border-radius: 12px !important; box-shadow: none !important; color: var(--text-1) !important; min-height: 56px; }
+.mvw-letter-chip.is-now { border: 2px solid var(--text-1) !important; }
+.mvw-letter-chip * { color: inherit; }
+#viewSummary .km-filter-tab { background: transparent !important; border: 1px solid var(--border) !important; color: var(--text-2) !important; box-shadow: none !important; border-radius: 999px !important; min-height: 36px; }
+#viewSummary .km-filter-tab.active { background: var(--text-1) !important; color: var(--bg) !important; border-color: var(--text-1) !important; }
+#viewSummary .km-view-btn { background: transparent !important; border: 1px solid var(--border) !important; color: var(--text-3) !important; box-shadow: none !important; }
+#viewSummary .km-view-btn.active { color: var(--text-1) !important; border-color: var(--text-1) !important; }
+#viewSummary [class*="search"]:not(input) { background: var(--surface) !important; border-color: var(--border) !important; box-shadow: none !important; }
+#viewSummary [class*="search"] input { background: transparent !important; border: 0 !important; outline: none; box-shadow: none !important; color: var(--text-1) !important; }
+#viewSummary .mvw-lib-date-header { font-family: var(--font-book); color: var(--text-1) !important; }
+#viewSummary .mvw-lib-empty { color: var(--text-3) !important; }
+#viewSummary .mvw-lib-empty i { opacity: .5; }

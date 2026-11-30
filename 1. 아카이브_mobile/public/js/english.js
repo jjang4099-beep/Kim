@@ -190,7 +190,11 @@ Object.assign(Mob, {
     if (title) title.textContent = '오늘의 영어';
     const d = await this._enLoadToday(true);
     if (d.error) { box.innerHTML = '<p class="mvw-letter-lede">설정을 불러오지 못했어요.</p>'; return; }
-    box.innerHTML = this._enSettingsHTML(d.profile || {}, d);
+    if (!d.profile) { box.innerHTML = this._enSettingsHTML({}, d); return; }
+    const p = d.profile, ko = k => (d.topics.find(t => t.key === k) || {}).ko || k;
+    const lv = (d.levels.find(l => l.key === p.level) || {}).ko || '';
+    const summary = `${p.topics.filter(t => (d.topics.find(x => x.key === t) || {}).open).map(ko).join('·')}, ${lv}, ${p.mode === 'weekday' ? '요일 지정' : '하루하루 랜덤'}`;
+    box.innerHTML = `<details class="en-set"><summary><span class="en-set-now">${this._hmEsc(summary)}</span><span class="en-set-btn">바꾸기</span></summary>${this._enSettingsHTML(p, d)}</details>`;
   },
   _enSettingsHTML(p, meta) {
     const e = s => this._hmEsc(s);

@@ -1630,10 +1630,10 @@ Object.assign(Mob, {
 
     const now = cur ? `
       <div class="mvw-crs-now">
-        <div class="mvw-crs-now-lbl">지금 받는 과정${d.chosen ? '' : ' · 자동'}</div>
-        <div class="mvw-crs-now-title">${cur.field.icon} ${cur.field.label} · ${cur.title}</div>
+        <div class="mvw-crs-now-lbl">지금 받는 과정${d.chosen ? '' : '(정해진 순서)'}</div>
+        <div class="mvw-crs-now-title">${cur.field.label}, ${cur.title}</div>
         <div class="mvw-crs-bar"><i style="width:${pct(cur)}%"></i></div>
-        <div class="mvw-crs-now-meta"><b>${cur.done}/${cur.total}편</b>${cur.next ? ` · 다음 편: ${cur.next}` : ' · 다 받았어요'}</div>
+        <div class="mvw-crs-now-meta"><b>${cur.done}/${cur.total}편</b>${cur.next ? `, 다음 편은 ${cur.next}` : ', 다 받았어요'}</div>
       </div>` : `
       <div class="mvw-crs-now">
         <div class="mvw-crs-now-lbl">지금 받는 과정</div>
@@ -1699,7 +1699,7 @@ Object.assign(Mob, {
       <button class="mvw-crs-back" onclick="Mob.switchView('home', el('bnHome'))"><i class="ti ti-chevron-left"></i> 홈</button>
       <div class="mvw-crs-intro">받고 싶은 과정을 고르면, <b>지식 한줌</b>의 이야기가 매일 아침 그 과정의 다음 편으로 옵니다. 한 과정을 마치면 같은 갈래의 다음 단계로 넘어가요.</div>
       ${now}${stats}${fields}
-      ${d.chosen ? `<button class="mvw-crs-auto" onclick="Mob._selectCourse('', this)">고르기 풀기 — 정해진 순서대로 받기</button>` : ''}
+      ${d.chosen ? `<button class="mvw-crs-auto" onclick="Mob._selectCourse('', this)">고르기 풀고 정해진 순서대로 받기</button>` : ''}
       <a class="mob-kmap-link" href="chronicle.html#kmap">
         <i class="ti ti-map-2"></i><span><b>지식 지도</b> 분야별 단계 길과 보스전 — 어디까지 왔나</span><i class="ti ti-chevron-right"></i></a>`;
   },

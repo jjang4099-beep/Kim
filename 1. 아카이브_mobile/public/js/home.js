@@ -413,7 +413,7 @@ Object.assign(Mob, {
     el('viewCourses')?.classList.toggle('is-map', map);
     el('learnTabMap')?.setAttribute('aria-selected', map);
     el('learnTabList')?.setAttribute('aria-selected', !map);
-    if (map) this._embedLoad('learnMap');
+    if (map) { this.kmTimeline?.(false); this.renderKMap?.(); }   /* 12-01: 지식의 대륙(앱 안 지도), 연표는 그 안의 링크로 */
   },
   footTab(tab) {
     const t = ['chron', 'days', 'all'].includes(tab) ? tab : 'chron';

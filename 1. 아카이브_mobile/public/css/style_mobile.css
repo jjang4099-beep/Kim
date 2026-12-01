@@ -6952,3 +6952,55 @@ html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dar
 .ms-more span { font-size: 13px; color: var(--text-2); text-align: right; }
 .ms-map { margin-top: 16px; }
 #viewCourses .mvw-crs-wrap { padding: 0 !important; }
+
+/* ── 배우기 [지식 지도] 지식의 대륙(12-01) — 밝은 종이 위 탐험 지도 + 별 ── */
+#viewCourses #learnMap .embed-pane { height: calc(100dvh - var(--topbar-h) - var(--bottom-h) - var(--safe-b) - 95px); }
+.km { padding: 14px 16px 28px; }
+.km-head { padding: 0 4px 10px; }
+.km-sum { margin: 0; font-family: var(--font-book); font-size: 19px; font-weight: 700; color: var(--text-1); }
+.km-sum b { font-weight: 800; background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); }
+.km-sub { margin: 4px 0 0; font-size: 13px; color: var(--text-2); }
+.km-svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); }
+.km-sea { fill: #E6EDEC; } .km-grid { fill: none; stroke: #D3DCDB; stroke-width: .6; }
+.km-shape { fill: url(#kmFog); stroke: #97A4B1; stroke-width: 1; stroke-dasharray: 4 3; }
+.km-land.is-explored .km-shape { fill: #FAFBF9; stroke: var(--text-1); stroke-width: 1.4; stroke-dasharray: none; }
+.km-land { cursor: pointer; } .km-land:focus { outline: none; } .km-land:focus-visible .km-shape { stroke: var(--accent); stroke-width: 2.4; }
+.km-fog-bg { fill: #EDF1EF; } .km-fog-dot { fill: #C2CBCC; }
+.km-name { font-family: var(--font-book); font-size: 12px; font-weight: 800; fill: var(--text-1); }
+.km-land:not(.is-explored) .km-name { fill: #6E7B88; }
+.km-title { font-family: var(--font-book); font-size: 15px; font-weight: 800; fill: var(--text-1); }
+.km-title.sea { fill: #2F5D8A; }
+.km-course { font-size: 8.6px; font-weight: 600; fill: #8A96A1; }
+.km-course.on { fill: var(--text-1); font-weight: 700; }
+.km-course.is-cur { fill: #9A5B34; font-weight: 800; }
+.km-link { fill: none; stroke: #C2CBCC; stroke-width: .9; }
+.km-link.is-cur { stroke: #9A5B34; stroke-width: 1.3; stroke-dasharray: 2 2.4; }
+.km-star { fill: none; stroke: #A9B4BF; stroke-width: .9; }
+.km-star.on { fill: var(--text-1); stroke: none; }
+.km-glow { fill: var(--hl); opacity: .85; }
+.km-spark { fill: #8FB4DA; opacity: .7; }
+.km-wave { fill: none; stroke: #2F5D8A; stroke-width: 1; opacity: .4; }
+.km-tl, .km-back { display: inline-block; margin: 14px 4px 0; min-height: 44px; }
+.km-back { margin: 8px 20px 4px; }
+.km-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.km-row { padding: 14px 0; border-top: 1px solid var(--border); }
+.km-row-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.km-row-top b { font-family: var(--font-book); font-size: 16px; font-weight: 800; color: var(--text-1); }
+.km-row-top span { flex: none; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.km-row .rd-save { margin-top: 10px; }
+.km-now { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #9A5B34; }
+html[data-theme="dark"] .km-sea { fill: #18222E; } html[data-theme="dark"] .km-grid { stroke: #24303D; }
+html[data-theme="dark"] .km-fog-bg { fill: #1C2633; } html[data-theme="dark"] .km-fog-dot { fill: #33404F; }
+html[data-theme="dark"] .km-land.is-explored .km-shape { fill: #223041; stroke: #C9D3DC; }
+html[data-theme="dark"] .km-star.on { fill: #F3F5F2; } html[data-theme="dark"] .km-glow { opacity: .55; }
+html[data-theme="dark"] .km-course.is-cur, html[data-theme="dark"] .km-now { fill: #C99573; color: #C99573; } html[data-theme="dark"] .km-link.is-cur { stroke: #C99573; }
+.km-cont { fill: #F0F3F1; stroke: #C9D1D4; stroke-width: 1; }
+.km-land.is-soon .km-shape { stroke-dasharray: 2 3; opacity: .85; }
+html[data-theme="dark"] .km-cont { fill: #1A2430; stroke: #2B3644; }
+.km-name { font-size: 15px !important; }
+.km-course { font-size: 11px !important; }
+.km-count { font-size: 11px; font-weight: 700; fill: var(--text-2); }
+.km-here { font-size: 9.5px; font-weight: 800; fill: #9A5B34; }
+html[data-theme="dark"] .km-here { fill: #C99573; }
+.km-cont { fill: rgba(250,251,249,.55) !important; stroke: #B9C3C6 !important; stroke-dasharray: 1 3; }
+html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #3A4656 !important; }

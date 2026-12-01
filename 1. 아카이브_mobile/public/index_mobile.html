@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=118"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=120"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -600,7 +600,13 @@
         <button type="button" role="tab" id="learnTabList" aria-selected="true" onclick="Mob.learnTab('list')">내 공부</button>
         <button type="button" role="tab" id="learnTabMap" aria-selected="false" onclick="Mob.learnTab('map')">지식 지도</button>
       </div>
-      <div class="embed-pane" id="learnMap"><iframe class="embed-frame" title="지식 지도" data-src="chronicle.html?embed=learn"></iframe></div>
+      <div id="learnMap">
+        <div id="kmapNative"></div>
+        <div id="kmapTimeline" hidden>
+          <button type="button" class="hm-link km-back" onclick="Mob.kmTimeline(false)">지식의 대륙으로 돌아가기</button>
+          <div class="embed-pane"><iframe class="embed-frame" title="역사 연표" data-src="chronicle.html?embed=learn"></iframe></div>
+        </div>
+      </div>
       <!-- ══ 목표형 영어(11-28) ══ -->
       <div class="mvw-section-block" id="engGoalBlock">
         <div class="mvw-block-title">
@@ -928,7 +934,7 @@
 
 <script src="js/core.js?v=23"></script>
 <script src="js/auth.js?v=2"></script>
-<script src="js/home.js?v=49"></script>
+<script src="js/home.js?v=50"></script>
 <script src="js/feed.js?v=29"></script>
 <script src="js/library.js?v=11"></script>
 <script src="js/manage.js?v=12"></script>
@@ -936,7 +942,8 @@
 <script src="js/days.js?v=2"></script>
 <script src="js/add.js?v=6"></script>
 <script src="js/app_exam.js?v=11"></script>
-<script src="js/back.js?v=2"></script>
+<script src="js/kmap.js?v=3"></script>
+<script src="js/back.js?v=3"></script>
 <script src="js/pwa.js?v=3"></script>
 <!-- 인증 확인 → 스플래시/모드선택 진입 로직은 home.js의 Mob.init()이 전담
      (DOMContentLoaded 리스너가 home.js 파일 끝에 이미 등록되어 있음) -->

@@ -1301,6 +1301,21 @@ html[data-embed="foot"]:not(.show-filters) .cats{display:none!important}
 html[data-embed="foot"] .embed-filter-btn{display:inline-flex;align-items:center;min-height:36px;margin:2px 0 10px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 13px var(--sans);cursor:pointer}
 html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);border-color:var(--text-1)}
 </style>
+<style id="msStyle">
+/* 12-01 올해의 이정표 — 큰 숫자 칸 대신 한 문장, 다녀온 곳은 이정표 안, 올해/모든 해 */
+.review__grid .fig{display:none}
+.rev-line{margin:10px 0 0; font-family:var(--serif); font-size:17px; line-height:1.8; color:var(--text-1)}
+.ms-scope{display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden}
+.ms-scope button{min-height:34px; padding:0 14px; border:0; background:transparent; color:var(--text-2); font:600 13px var(--sans); cursor:pointer}
+.ms-scope button[aria-pressed="true"]{background:var(--text-1); color:var(--bg)}
+.ms-travel-sum{margin:6px 0 10px}
+.ms-days-lbl{margin:22px 0 8px}
+/* 올해 쌓은 것 — 큰 숫자 카드 대신 괘선 줄(이름 왼쪽, 수 오른쪽) */
+.tally{display:grid!important; grid-template-columns:1fr 1fr; gap:0 18px!important}
+.tally__cell{display:flex!important; flex-direction:row-reverse!important; justify-content:space-between!important; align-items:baseline!important; padding:10px 0!important; border:0!important; border-top:1px solid var(--border)!important; border-radius:0!important; background:transparent!important; box-shadow:none!important}
+.tally__cell b{font-family:var(--serif); font-size:17px!important; font-weight:800}
+.tally__cell span{font-size:13.5px!important; color:var(--text-2)}
+</style>
 </head>
 <body>
 
@@ -1397,16 +1412,17 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
   <section class="review">
     <h2>올해를 돌아보며</h2>
     <p class="lede">한 해 동안 어디에 시간이 몰렸는지 남겨 두었어요.</p>
+    <p class="rev-line" id="revLine"></p>
     <div class="review__grid">
-      <div>
+      <div class="fig">
         <div class="figure__num" id="revBusy">—<small>월</small></div>
         <div class="figure__label">가장 많이 기록한 달</div>
       </div>
-      <div>
+      <div class="fig">
         <div class="figure__num" id="revStreak">—<small>일</small></div>
         <div class="figure__label">가장 길게 이어간 날</div>
       </div>
-      <div>
+      <div class="fig">
         <div class="figure__num" id="revPhoto">—<small>장</small></div>
         <div class="figure__label">남긴 사진</div>
       </div>
@@ -1422,17 +1438,20 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
     <div class="subhead"><h3>올해 쌓은 것</h3><span class="muted" id="tallyDays"></span></div>
     <div class="tally" id="tally"></div>
 
-    <div class="subhead"><h3>올해의 이정표</h3><span class="muted">누르면 그날로 가요</span></div>
-    <div class="scenes" id="scenes"></div>
-
+    <div class="subhead"><h3 id="msTitle">올해의 이정표</h3>
+      <span class="ms-scope" role="group" aria-label="보기 범위"><button type="button" id="msYear" aria-pressed="true">올해</button><button type="button" id="msAll" aria-pressed="false">모든 해</button></span></div>
     <!-- 올해 다녀온 곳 — 사진의 위치(life.place)로 나라를 칠하고, 여행을 누르면 앨범 -->
     <div id="travelBox" hidden>
-      <div class="subhead"><h3>다녀온 곳</h3><span class="muted" id="travelSum"></span></div>
+      <p class="ms-travel-sum muted" id="travelSum"></p>
       <div class="travel">
         <div class="travel__map" id="travelMap" aria-label="세계 지도"></div>
         <div class="travel__trips" id="travelTrips"></div>
       </div>
     </div>
+    <p class="ms-days-lbl muted">글과 사진을 남긴 날이에요. 누르면 그날로 가요</p>
+    <div class="scenes" id="scenes"></div>
+
+
 
     <div class="months-review" id="monthsReview"></div>
 
@@ -1466,6 +1485,6 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
   </article>
 </div>
 
-<script src="js/chronicle.js?v=53"></script>
+<script src="js/chronicle.js?v=54"></script>
 </body>
 </html>

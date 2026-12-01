@@ -1548,6 +1548,10 @@
     $('revBusy').innerHTML   = (total ? busy + 1 : '—') + '<small>월</small>';
     $('revStreak').innerHTML = best + '<small>일</small>';
     $('revPhoto').innerHTML  = photos + '<small>장</small>';
+    /* 12-01: 큰 숫자 칸 대신 한 문장으로 */
+    if ($('revLine')) $('revLine').textContent = total
+      ? `${busy + 1}월에 가장 많이 남겼고, 가장 길게는 ${best}일을 이어 갔어요.${photos ? ` 사진은 ${photos}장을 남겼어요.` : ''}`
+      : '올해의 첫 기록을 남기면 여기에 한 해의 흐름이 쌓여요.';
 
     const sum = Object.values(mix).reduce((a, b) => a + b, 0) || 1;
     const ordered = Object.entries(mix).sort((a, b) => b[1] - a[1]);
@@ -1640,8 +1644,8 @@
      추억 기록의 life.place(나라·도시 — 공유할 때 사진 GPS로 채울 자리)를 모아 여행 단위로 묶고,
      세계 지도에 칠한다. 지도 데이터(world-atlas 110m)와 d3-geo는 여행이 있을 때만 불러온다. */
   const shortMD = k => `${Number(k.slice(5, 7))}/${Number(k.slice(8, 10))}`;
-  function tripsOf() {
-    const lifes = yearRaw().filter(it => isLife(it) && it.life?.place?.code)
+  function tripsOf(allYears) {
+    const lifes = (allYears ? state.raw : yearRaw()).filter(it => isLife(it) && it.life?.place?.code)
       .sort((a, b) => dateKey(a).localeCompare(dateKey(b)) || String(a.createdAt).localeCompare(String(b.createdAt)));
     const trips = [];
     for (const it of lifes) {
@@ -1676,13 +1680,26 @@
     return _geo;
   }
 
+  /* 올해의 이정표 — 올해 / 모든 해(12-01: "이정표가 쌓여 그땐 그랬지, 2022년엔 그랬지") */
+  let msAll = false;
+  function bindMsScope() {
+    if (!$('msYear') || $('msYear')._b) return;
+    $('msYear')._b = true;
+    const set = all => { msAll = all; $('msYear').setAttribute('aria-pressed', String(!all)); $('msAll').setAttribute('aria-pressed', String(all));
+      $('msTitle').textContent = all ? '지나온 이정표' : '올해의 이정표'; renderTravel(); };
+    $('msYear').addEventListener('click', () => set(false));
+    $('msAll').addEventListener('click', () => set(true));
+  }
   function renderTravel() {
-    const trips = tripsOf();
+    bindMsScope();
+    const trips = tripsOf(msAll);
     $('travelBox').hidden = !trips.length;
     if (!trips.length) return;
     const countries = new Set(trips.map(t => t.place.code));
     const days = new Set(trips.flatMap(t => t.items.map(dateKey)));
-    $('travelSum').textContent = `${countries.size}개국 · 여행 ${trips.length}번 · 기록한 날 ${days.size}일`;
+    const years = new Set(trips.map(t => t.from.slice(0, 4)));
+    $('travelSum').textContent = `${msAll ? `${years.size}해 동안 ` : ''}${countries.size}개 나라, 여행 ${trips.length}번, 기록한 날 ${days.size}일`;
+    if (msAll) trips.forEach(t => { if (!t.label.startsWith(t.from.slice(0, 4))) t.label = `${t.from.slice(0, 4)} ${t.label}`; });
 
     $('travelTrips').innerHTML = trips.slice().reverse().map((t, i) => `<button type="button" class="trip" data-t="${trips.length - 1 - i}">
         <span class="flag">${esc(t.place.flag || '📍')}</span>

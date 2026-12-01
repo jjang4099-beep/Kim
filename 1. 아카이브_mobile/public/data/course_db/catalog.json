@@ -8,7 +8,7 @@
         { "id": "korea", "label": "한국사", "lane": "한국", "courses": ["samguk", "goryeo", "joseon_early", "modern_korea"] },
         { "id": "china", "label": "중국사", "lane": "중국", "courses": ["chunqiu", "qinhan"] },
         { "id": "japan", "label": "일본사", "lane": "일본", "courses": ["sengoku"] },
-        { "id": "west",  "label": "유럽사·미국사", "lane": "서양", "courses": ["greece", "rome", "voyage", "tudor", "usa"] }
+        { "id": "west",  "label": "유럽사·미국사", "lane": "서양", "courses": ["greece", "rome", "voyage", "tudor", "marie_antoinette", "usa"] }
       ]
     },
     {
@@ -40,6 +40,7 @@
     "rome":         { "desc": "한니발의 알프스에서 토이토부르크 숲까지 — 공화정에서 제국으로", "sub": "한니발 · 카이사르" },
     "voyage":       { "desc": "정화의 원정에서 튤립 파동까지 — 세계가 하나로 이어지던 때", "sub": "정화 · 카를 5세" },
     "tudor":        { "desc": "헨리 8세의 결혼에서 무적함대까지", "sub": "헨리 8세 · 엘리자베스" },
+    "marie_antoinette": { "desc": "오스트리아 공주에서 단두대까지", "sub": "마리 앙투아네트 · 페르센" },
     "usa":          { "desc": "독립 선언에서 알래스카 매입까지", "sub": "워싱턴 · 링컨" },
     "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들" },
     "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로" }

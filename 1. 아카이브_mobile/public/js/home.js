@@ -596,8 +596,11 @@ Object.assign(Mob, {
       } else if (f.subId === 'daily_knowledge') {
         const sr = f.series;
         tasks.push({ part: 'knowledge', group: 'daily_knowledge',
-          kicker: sr ? `${sr.title} 연재 ${sr.no}편째` : '지식 한줌',
-          title: f.title || '오늘의 지식', sub: wisdom ? `오늘의 지혜 한 장이 같이 와요. ${wisdom.title || ''}` : (f.summary || '') });
+          kicker: sr ? `역사, ${sr.title} 연재 ${sr.no}편째` : '역사',
+          title: f.title || '오늘의 역사', sub: [f.period, f.region].filter(Boolean).join(', ') });
+      } else if (f.subId === 'daily_wisdom') {   /* 12-01: 역사와 따로 — 홈 세 줄(영어 · 역사 · 오늘의 지혜) */
+        tasks.push({ part: 'wisdom', group: 'daily_wisdom', kicker: '오늘의 지혜',
+          title: f.quote || f.title || '오늘의 지혜', sub: [f.book, f.author && f.author !== f.book ? f.author : ''].filter(Boolean).join(', ') });
       }
     }
     return tasks;
@@ -629,7 +632,8 @@ Object.assign(Mob, {
       state.record = { ...(state.record || {}), done: { ...(state.record?.done || {}), [part]: true } };
       fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000).catch(() => {});
     }
-    if (group === 'daily_knowledge') return this.openReader();   /* 11-30: 옛 배달 카드 대신 한 편 읽기 화면 */
+    if (group === 'daily_knowledge') return this.openReader('knowledge');   /* 한 편 읽기 화면 */
+    if (group === 'daily_wisdom') return this.openReader('wisdom');
     if (group === 'english') return this.openEnglish();
     this._goToFeedFiltered(group);
   },

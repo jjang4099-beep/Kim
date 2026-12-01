@@ -6883,3 +6883,39 @@ html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !importa
 .dy-home { margin: 0 0 6px; }
 .dy-home-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }
 .dy-home-main { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; text-align: left; font-size: 15px; color: var(--text-1); }
+
+/* ── 읽기 화면 가독성(12-01) — 핵심 한 줄 먼저, 짧은 문단, 깊이 읽기는 접기, 색 쉼표 ── */
+.rd-progress { position: sticky; top: 0; z-index: 3; height: 3px; margin: 0 -20px; background: transparent; }
+.rd-progress i { display: block; height: 100%; width: 0; background: var(--text-1); transition: width .1s linear; }
+.rd.is-history { --rd-tone: #9A5B34; }
+.rd.is-wisdom { --rd-tone: #5E7D5A; }
+html[data-theme="dark"] .rd.is-history { --rd-tone: #C99573; }
+html[data-theme="dark"] .rd.is-wisdom { --rd-tone: #9DBB97; }
+.rd-kicker { color: var(--rd-tone, var(--text-2)) !important; }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.rd-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--text-2); background: var(--surface); }
+.rd-lead { margin: 18px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-family: var(--font-book); font-size: 17px; font-weight: 700; line-height: 1.7; word-break: keep-all; }
+.rd-lead-lbl { display: block; margin-bottom: 4px; font-family: var(--font-ui); font-size: 12px; font-weight: 800; color: var(--rd-tone, var(--text-2)); }
+.rd-body p, .rd-sec p { color: #2A3644; }
+html[data-theme="dark"] .rd-body p, html[data-theme="dark"] .rd-sec p { color: #D5DCE3; }
+.rd-body p:first-child { font-size: 18.5px; line-height: 1.85; color: var(--text-1); }
+.rd-body p + p, .rd-sec p + p { margin-top: 16px; }
+.rd-sec h3 { display: flex; align-items: center; gap: 8px; }
+.rd-sec h3::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: var(--rd-tone, var(--accent)); }
+.rd-talk { margin: 30px 0 0 !important; padding: 18px 18px !important; border: 0 !important; border-radius: 14px; background: var(--surface) !important; font-family: var(--font-book); font-size: 18px !important; font-weight: 600; line-height: 1.75 !important; color: var(--text-1); }
+.rd-talk span { display: block; margin-bottom: 6px; font-family: var(--font-ui); font-size: 12px; font-weight: 800; color: var(--rd-tone, var(--text-2)); }
+.rd-deep { margin-top: 26px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.rd-deep summary { list-style: none; display: flex; align-items: baseline; gap: 10px; min-height: 52px; padding: 14px 0; cursor: pointer; font-weight: 800; font-size: 15.5px; color: var(--text-1); }
+.rd-deep summary::-webkit-details-marker { display: none; }
+.rd-deep summary::after { content: '펼치기'; margin-left: auto; font-size: 13px; font-weight: 700; color: var(--accent); }
+.rd-deep[open] summary::after { content: '접기'; color: var(--text-3); }
+.rd-deep summary small { font-size: 12.5px; font-weight: 500; color: var(--text-3); }
+.rd-deep[open] { padding-bottom: 18px; }
+.rd-deep .rd-sec:first-of-type { margin-top: 6px; }
+.rd-terms div { padding: 12px 14px !important; margin-top: 8px; border: 1px solid var(--border) !important; border-radius: 12px; background: var(--surface); }
+.rd-terms dt { color: var(--rd-tone, var(--text-1)); }
+.rd-next { display: flex; flex-direction: column; gap: 4px; }
+.rd-next span { font-size: 12px; font-weight: 800; color: var(--rd-tone, var(--text-2)); }
+.rd.is-wisdom .rd-quote { margin-top: 12px; font-size: 24px; line-height: 1.55; }
+.rd-today { padding: 2px 0 0; }
+.rd-source { margin: 22px 0 0; font-size: 12.5px; color: var(--text-3); word-break: keep-all; }

@@ -449,7 +449,7 @@ Object.assign(Mob, {
 
     if (viewName === 'home')    this.renderFeed(state.items);
     if (viewName === 'feed')    this._loadFeedView();
-    if (viewName === 'courses') { this.learnTab(this._savedTab('learnTab', 'map')); this._loadCoursesView(); this._loadEngGoal(); }   /* 배우기 — 지식 지도 / 과정과 영어 */
+    if (viewName === 'courses') { this.learnTab(this._savedTab('learnTab', 'list')); this._loadCoursesView(); }   /* 배우기 — 내 공부(영어 포함) / 지식 지도 */
     if (viewName === 'summary') { this.footTab(this._savedTab('footTab', 'chron')); this._loadFootStats(); }                         /* 발자취 — 연대기 / 모아 보기 */
     if (viewName === 'manage')  {
       this._loadManageView();

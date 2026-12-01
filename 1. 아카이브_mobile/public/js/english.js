@@ -235,7 +235,7 @@ Object.assign(Mob, {
       if (!d?.success) throw new Error(d?.error || '');
       state.english = null;
       toast('오늘의 영어 설정을 저장했어요', 'ok');
-      await this._loadEngGoal();
+      await this._loadCoursesView();
     } catch (e) { if (err) err.textContent = e.message || '저장하지 못했어요'; }
   },
 });

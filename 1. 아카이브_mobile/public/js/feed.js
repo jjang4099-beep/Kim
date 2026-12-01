@@ -1604,19 +1604,21 @@ Object.assign(Mob, {
 ══════════════════════════════════════════════════════════════ */
 Object.assign(Mob, {
 
+  /* ══════════════════════════════════════════
+     배우기 [내 공부] — 나의 공부 수첩(12-01)
+     지금 배우는 것(영어·연재) · 다 읽은 과정 · 더 배울 수 있는 것. 전체 과정 목록은 [지식 지도]에만 둔다(겹침 정리).
+  ══════════════════════════════════════════ */
   async _loadCoursesView() {
     const wrap = el('coursesWrap');
     if (!wrap) return;
     if (!state.courses) wrap.innerHTML = `<div class="mob-loading"><span class="mob-spin"></span></div>`;
     try {
-      const data = await fetchJSON('/api/courses', {}, 15000);
+      const [data] = await Promise.all([fetchJSON('/api/courses', {}, 15000), this._enLoadToday?.(true)]);
       if (!data?.success) throw new Error(data?.error || '');
       state.courses = data;
-      if (!state.courseOpen) state.courseOpen = data.current || '';
       this._renderCourses();
     } catch {
-      if (!state.courses) wrap.innerHTML = `<div class="mvw-crs-empty">지식 과정을 불러오지 못했어요.<br>
-        <button class="mvw-crs-pick" onclick="Mob._loadCoursesView()">다시 시도</button></div>`;
+      if (!state.courses) wrap.innerHTML = `<p class="ms-empty">공부 기록을 불러오지 못했어요. <button type="button" class="hm-link" onclick="Mob._loadCoursesView()">다시 불러오기</button></p>`;
     }
   },
 
@@ -1624,84 +1626,57 @@ Object.assign(Mob, {
     const wrap = el('coursesWrap');
     const d = state.courses;
     if (!wrap || !d) return;
-    const all = d.fields.flatMap(f => f.groups.flatMap(g => g.courses.map(c => ({ ...c, field: f, group: g }))));
+    const e = s => this._hmEsc(s);
+    const all = d.fields.flatMap(f => f.groups.flatMap(g => g.courses.map(c => ({ ...c, field: f }))));
     const cur = all.find(c => c.id === d.current);
-    const pct = c => c.total ? Math.round(c.done / c.total * 100) : 0;
+    const finished = all.filter(c => c.total && c.done === c.total)
+      .map(c => ({ ...c, at: c.items.map(x => x.got).filter(Boolean).sort().pop() || '' }))
+      .sort((a, b) => b.at.localeCompare(a.at));
+    const dateKo = s => s ? `${Number(s.slice(5, 7))}월 ${Number(s.slice(8, 10))}일` : '';
 
-    const now = cur ? `
-      <div class="mvw-crs-now">
-        <div class="mvw-crs-now-lbl">지금 받는 과정${d.chosen ? '' : '(정해진 순서)'}</div>
-        <div class="mvw-crs-now-title">${cur.field.label}, ${cur.title}</div>
-        <div class="mvw-crs-bar"><i style="width:${pct(cur)}%"></i></div>
-        <div class="mvw-crs-now-meta"><b>${cur.done}/${cur.total}편</b>${cur.next ? `, 다음 편은 ${cur.next}` : ', 다 받았어요'}</div>
-      </div>` : `
-      <div class="mvw-crs-now">
-        <div class="mvw-crs-now-lbl">지금 받는 과정</div>
-        <div class="mvw-crs-now-title">아직 고른 과정이 없어요</div>
-        <div class="mvw-crs-now-meta">아래에서 과정을 눌러 "이 과정 받기"를 고르면 내일 아침부터 그 이야기가 옵니다.</div>
-      </div>`;
+    /* 영어 한 줄 */
+    const en = state.english || {};
+    let enRow;
+    if (en.needProfile || !en.profile) {
+      enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
+          <p class="ms-title">아직 정하지 않았어요</p><p class="ms-sub">수준과 주제를 고르면 매일 한 편씩 홈에 와요.</p>
+          <details class="en-set ms-set" open><summary><span class="en-set-now">고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
+    } else {
+      const p = en.profile, ko = k => (en.topics.find(t => t.key === k) || {}).ko || k;
+      const lv = (en.levels.find(l => l.key === p.level) || {}).ko || '';
+      const topics = p.topics.filter(t => (en.topics.find(x => x.key === t) || {}).open).map(ko).join('·');
+      const bank = Object.values(en.bank || {}), mastered = bank.filter(b => b.status === 'mastered').length;
+      enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
+          <details class="en-set ms-set"><summary><span class="ms-title">${e(`${topics}, ${lv}`)}</span><span class="en-set-btn">바꾸기</span></summary>${this._enSettingsHTML?.(p, en) || ''}</details>
+          <p class="ms-sub">${p.mode === 'weekday' ? '요일마다 정한 주제로' : '하루하루 다른 주제로'} 와요. ${bank.length ? `표현 ${bank.length}개를 만났어요${mastered ? `, 그중 ${mastered}개를 익혔어요` : ''}.` : '첫 글을 열면 표현이 쌓이기 시작해요.'}</p></div></div>`;
+    }
 
-    const tile = (n, unit, lbl) => `<div class="mvw-crs-stat"><b>${n}<small>${unit}</small></b><span>${lbl}</span></div>`;
-    const stats = `<div class="mvw-crs-stats">
-      ${tile(d.stats.parts, '편', '받은 이야기')}
-      ${tile(`${d.stats.coursesDone}<i>/${d.stats.coursesTotal}</i>`, '', '마친 과정')}
-      ${tile(d.stats.fieldsStarted, '개', '시작한 분야')}
+    /* 지금 읽는 연재 — 편수만큼 책갈피 눈금 */
+    const ticks = c => `<ol class="ms-ticks" aria-label="${c.total}편 중 ${c.done}편 읽음">${c.items.map((x, i) => `<li class="${x.got ? 'is-got' : ''}${!x.got && i === c.done ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`;
+    const curRow = cur ? `<div class="ms-row"><span class="ms-field is-hist">${e(cur.field.label)}</span><div class="ms-main">
+        <p class="ms-title">${e(cur.title)}<span class="ms-count">${cur.done} / ${cur.total}편</span></p>
+        ${ticks(cur)}
+        <p class="ms-sub">${cur.next ? `다음 편, ${e(cur.next)}` : '이 연재를 다 읽었어요.'}</p>
+        ${d.chosen ? `<button type="button" class="hm-link ms-auto" onclick="Mob._selectCourse('', this)">정해진 순서대로 받기로 돌리기</button>` : ''}
+      </div></div>`
+      : `<div class="ms-row"><span class="ms-field is-hist">지식</span><div class="ms-main"><p class="ms-title">아직 고른 과정이 없어요</p>
+        <p class="ms-sub">지식 지도에서 마음에 드는 길을 고르면 내일 아침부터 한 편씩 와요.</p></div></div>`;
+
+    /* 다 읽은 과정 */
+    const doneHTML = finished.length
+      ? `<ul class="ms-done">${finished.map(c => `<li><span class="hl-mark">${e(c.title)}</span><small>${e(c.field.label)}, ${c.total}편${c.at ? `, ${dateKo(c.at)}에 마침` : ''}</small></li>`).join('')}</ul>`
+      : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 쌓여요.</p>`;
+
+    /* 더 배울 수 있는 것 — 분야별로 몇 개 중 몇 개 */
+    const fields = d.fields.filter(f => !f.soon && f.coursesTotal);
+    const moreHTML = `<ul class="ms-more">${fields.map(f => `<li><b>${e(f.label)}</b><span>${f.coursesTotal}개 과정${f.coursesDone ? ` 중 ${f.coursesDone}개를 마쳤어요` : ''}</span></li>`).join('')}</ul>
+      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 고르기</button>`;
+
+    wrap.innerHTML = `<div class="ms">
+      <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${curRow}</section>
+      <section class="ms-sec"><h3>다 읽은 과정</h3>${doneHTML}</section>
+      <section class="ms-sec"><h3>더 배울 수 있는 것</h3>${moreHTML}</section>
     </div>`;
-
-    const courseRow = c => {
-      const open   = state.courseOpen === c.id;
-      const isCur  = d.current === c.id;
-      const isDone = c.total > 0 && c.done === c.total;
-      const badge  = isCur ? `<span class="mvw-crs-badge on">받는 중</span>`
-                   : isDone ? `<span class="mvw-crs-badge done">완료</span>`
-                   : d.chosen === c.id ? `<span class="mvw-crs-badge">고름</span>` : '';
-      const dots = c.items.map(x => `<i class="${x.got ? 'on' : ''}"></i>`).join('');
-      const parts = open ? `
-        <ol class="mvw-crs-parts">${c.items.map((x, i) => `
-          <li class="${x.got ? 'got' : ''}"><span class="mvw-crs-part-no">${x.got ? '<i class="ti ti-check"></i>' : i + 1}</span>
-            <span class="mvw-crs-part-t">${x.title}</span>${x.got ? `<time>${fmt(x.got)}</time>` : ''}</li>`).join('')}
-        </ol>
-        ${isCur ? `<div class="mvw-crs-note">지금 받고 있는 과정이에요. 매일 한 편씩 이어집니다.</div>`
-          : isDone ? `<div class="mvw-crs-note">다 받은 과정이에요.</div>`
-          : `<button class="mvw-crs-pick" onclick="event.stopPropagation();Mob._selectCourse('${c.id}', this)">
-               <i class="ti ti-player-play"></i> 이 과정 받기${c.done ? ` (${c.done + 1}편부터 이어서)` : ''}</button>`}` : '';
-      return `
-      <div class="mvw-crs-course${open ? ' open' : ''}${isCur ? ' cur' : ''}">
-        <button class="mvw-crs-course-hd" onclick="Mob._toggleCourse('${c.id}')">
-          <span class="mvw-crs-stage">${c.stage}단계</span>
-          <span class="mvw-crs-course-main">
-            <span class="mvw-crs-course-title">${c.title}${badge}</span>
-            <span class="mvw-crs-course-desc">${c.desc}</span>
-            <span class="mvw-crs-dots">${dots}</span>
-          </span>
-          <span class="mvw-crs-count">${c.done}/${c.total}</span>
-          <i class="ti ti-chevron-down"></i>
-        </button>
-        ${parts}
-      </div>`;
-    };
-
-    const fields = d.fields.map(f => f.soon ? `
-      <section class="mvw-crs-field soon">
-        <div class="mvw-crs-field-hd"><span class="mvw-crs-field-ic">${f.icon}</span>
-          <div><b>${f.label}</b><span>${f.desc}</span></div><em>준비 중</em></div>
-      </section>` : `
-      <section class="mvw-crs-field">
-        <div class="mvw-crs-field-hd"><span class="mvw-crs-field-ic">${f.icon}</span>
-          <div><b>${f.label}</b><span>${f.desc}</span></div><em>${f.done}/${f.total}편</em></div>
-        <div class="mvw-crs-bar thin"><i style="width:${pct(f)}%"></i></div>
-        ${f.groups.map(g => `
-          ${f.groups.length > 1 || g.label !== f.label ? `<div class="mvw-crs-group">${g.label}</div>` : ''}
-          ${g.courses.map(courseRow).join('')}`).join('')}
-      </section>`).join('');
-
-    wrap.innerHTML = `
-      <button class="mvw-crs-back" onclick="Mob.switchView('home', el('bnHome'))"><i class="ti ti-chevron-left"></i> 홈</button>
-      <div class="mvw-crs-intro">받고 싶은 과정을 고르면, <b>지식 한줌</b>의 이야기가 매일 아침 그 과정의 다음 편으로 옵니다. 한 과정을 마치면 같은 갈래의 다음 단계로 넘어가요.</div>
-      ${now}${stats}${fields}
-      ${d.chosen ? `<button class="mvw-crs-auto" onclick="Mob._selectCourse('', this)">고르기 풀고 정해진 순서대로 받기</button>` : ''}
-      <a class="mob-kmap-link" href="chronicle.html#kmap">
-        <i class="ti ti-map-2"></i><span><b>지식 지도</b> 분야별 단계 길과 보스전 — 어디까지 왔나</span><i class="ti ti-chevron-right"></i></a>`;
   },
 
   _toggleCourse(id) {

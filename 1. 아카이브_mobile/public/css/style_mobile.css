@@ -6919,3 +6919,36 @@ html[data-theme="dark"] .rd-body p, html[data-theme="dark"] .rd-sec p { color: #
 .rd.is-wisdom .rd-quote { margin-top: 12px; font-size: 24px; line-height: 1.55; }
 .rd-today { padding: 2px 0 0; }
 .rd-source { margin: 22px 0 0; font-size: 12.5px; color: var(--text-3); word-break: keep-all; }
+
+/* ── 배우기 [내 공부] — 공부 수첩 목차(12-01) ── */
+#engGoalBlock { display: none !important; }
+.ms { padding: 4px 20px 32px; }
+.ms-sec { margin-top: 26px; }
+.ms-sec > h3 { margin: 0 0 4px; font-family: var(--font-book); font-size: 19px; font-weight: 800; color: var(--text-1); }
+.ms-row { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--border); }
+.ms-row:last-child { border-bottom: 1px solid var(--border); }
+.ms-field { padding-top: 3px; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.ms-field.is-en { color: #2F5D8A; } .ms-field.is-hist { color: #9A5B34; }
+html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dark"] .ms-field.is-hist { color: #C99573; }
+.ms-main { min-width: 0; }
+.ms-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-family: var(--font-book); font-size: 17.5px; font-weight: 800; line-height: 1.45; color: var(--text-1); word-break: keep-all; }
+.ms-count { flex: none; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--text-2); }
+.ms-sub { margin: 6px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--text-2); word-break: keep-all; }
+.ms-set summary { min-height: 0; padding: 0; }
+.ms-set[open] > summary { margin-bottom: 10px; }
+.ms-ticks { list-style: none; display: flex; gap: 4px; margin: 10px 0 0; padding: 0; }
+.ms-ticks li { flex: 1; max-width: 28px; height: 6px; border-radius: 3px; background: var(--border); }
+.ms-ticks li.is-got { background: var(--text-1); }
+.ms-ticks li.is-next { background: var(--hl); }
+.ms-auto { margin-top: 8px; min-height: 36px; font-size: 13px; }
+.ms-done { list-style: none; margin: 8px 0 0; padding: 0; }
+.ms-done li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border); }
+.ms-done li span { align-self: flex-start; font-family: var(--font-book); font-size: 16.5px; font-weight: 700; color: var(--text-1); }
+.ms-done li small { font-size: 12.5px; color: var(--text-2); }
+.ms-empty { margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: var(--text-3); }
+.ms-more { list-style: none; margin: 8px 0 0; padding: 0; }
+.ms-more li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); font-size: 14.5px; }
+.ms-more b { font-weight: 800; color: var(--text-1); }
+.ms-more span { font-size: 13px; color: var(--text-2); text-align: right; }
+.ms-map { margin-top: 16px; }
+#viewCourses .mvw-crs-wrap { padding: 0 !important; }

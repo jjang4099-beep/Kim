@@ -6,7 +6,7 @@
       "guardian": { "kind": "sphinx", "name": "스핑크스", "song": "시간의 문을 지키는 스핑크스가 묻는다. 우리는 어디서 왔는가?" },
       "desc": "사람 이야기로 읽는 역사 — 사건만이 아니라 그 배경까지",
       "groups": [
-        { "id": "korea", "label": "한국사", "lane": "한국", "courses": ["samguk", "goryeo", "joseon_early", "modern_korea"] },
+        { "id": "korea", "label": "한국사", "lane": "한국", "courses": ["samguk", "goryeo", "joseon_early", "sejong", "yisunsin", "modern_korea"] },
         { "id": "china", "label": "중국사", "lane": "중국", "courses": ["chunqiu", "qinhan"] },
         { "id": "japan", "label": "일본사", "lane": "일본", "courses": ["sengoku"] },
         { "id": "west",  "label": "유럽사·미국사", "lane": "서양", "courses": ["greece", "rome", "voyage", "tudor", "marie_antoinette", "france", "usa"] }
@@ -36,7 +36,9 @@
   "courses": {
     "samguk":       { "desc": "진대법에서 백제의 마지막 날까지 — 세 나라가 다투던 시대", "sub": "을지문덕 · 김춘추", "relic": { "name": "금관", "glyph": "crown" } },
     "goryeo":       { "desc": "서희의 담판에서 팔만대장경까지 — 거란·여진·몽골과 맞선 고려", "sub": "서희 · 강감찬", "relic": { "name": "고려청자", "glyph": "vase" } },
-    "joseon_early": { "desc": "정도전의 설계에서 이이의 경고까지 — 조선이 틀을 잡던 200년", "sub": "정도전 · 이황", "relic": { "name": "훈민정음 해례본", "glyph": "scroll" } },
+    "joseon_early": { "desc": "정도전의 설계에서 이이의 경고까지 — 조선이 틀을 잡던 200년", "sub": "정도전 · 이황", "relic": { "name": "경국대전", "glyph": "scroll" } },
+    "sejong":       { "desc": "셋째 아들의 즉위에서 훈민정음 반포까지", "sub": "세종 · 최만리", "relic": { "name": "훈민정음 해례본", "glyph": "scroll" } },
+    "yisunsin":     { "desc": "늦은 급제에서 노량의 마지막 날까지", "sub": "이순신 · 유성룡", "relic": { "name": "난중일기", "glyph": "scroll" } },
     "modern_korea": { "desc": "척화비에서 3·1 운동까지 — 나라를 지키려 한 사람들", "sub": "전봉준 · 안중근", "relic": { "name": "태극기", "glyph": "flag" } },
     "chunqiu":      { "desc": "손무·공자에서 진시황까지 — 제후들이 다투던 500년", "sub": "공자 · 손무", "relic": { "name": "죽간", "glyph": "scroll" } },
     "qinhan":       { "desc": "홍문의 연회에서 종이의 발명까지 — 첫 통일 제국", "sub": "한신 · 장건", "relic": { "name": "황제의 옥새", "glyph": "seal" } },

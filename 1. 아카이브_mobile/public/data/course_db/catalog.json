@@ -3,6 +3,7 @@
   "fields": [
     {
       "id": "history", "label": "역사", "icon": "🏛️",
+      "guardian": { "kind": "sphinx", "name": "스핑크스", "song": "시간의 문을 지키는 스핑크스가 묻는다. 우리는 어디서 왔는가?" },
       "desc": "사람 이야기로 읽는 역사 — 사건만이 아니라 그 배경까지",
       "groups": [
         { "id": "korea", "label": "한국사", "lane": "한국", "courses": ["samguk", "goryeo", "joseon_early", "modern_korea"] },
@@ -13,6 +14,7 @@
     },
     {
       "id": "economy", "label": "경제", "icon": "💰",
+      "guardian": { "kind": "kraken", "name": "크라켄", "song": "처음 동전을 찍어 낸 나라는 어디였을까?" },
       "desc": "돈·은행·물가·금리 — 뉴스에 나오는 말이 어디서 왔는지",
       "groups": [
         { "id": "economy_basic", "label": "경제 기초", "lane": "경제", "courses": ["econ_money"] }
@@ -20,30 +22,33 @@
     },
     {
       "id": "science", "label": "과학", "icon": "🔬",
+      "guardian": { "kind": "hydra", "name": "히드라", "song": "목욕하다 뛰쳐나온 학자는 무엇을 외쳤을까?" },
       "desc": "세상을 보는 눈을 바꾼 발견과 사람들",
       "groups": [
         { "id": "science_people", "label": "과학사", "lane": "과학", "courses": ["science"] }
       ]
     },
-    { "id": "mech", "label": "기계공학", "icon": "⚙️", "soon": true, "desc": "지렛대에서 엔진까지 — 힘을 다루는 기술" },
-    { "id": "elec", "label": "전기공학", "icon": "⚡", "soon": true, "desc": "번개에서 반도체까지 — 전기를 길들인 이야기" }
+    { "id": "mech", "label": "기계공학", "icon": "⚙️", "soon": true, "desc": "지렛대에서 엔진까지 — 힘을 다루는 기술",
+      "guardian": { "kind": "golem", "name": "강철 거인", "song": "증기 한 줄기가 세상을 바꾼 날, 무슨 일이 있었을까?" } },
+    { "id": "elec", "label": "전기공학", "icon": "⚡", "soon": true, "desc": "번개에서 반도체까지 — 전기를 길들인 이야기",
+      "guardian": { "kind": "eel", "name": "번개 뱀장어", "song": "번개를 병에 담으려던 사람이 있었다." } }
   ],
   "courses": {
-    "samguk":       { "desc": "진대법에서 백제의 마지막 날까지 — 세 나라가 다투던 시대", "sub": "을지문덕 · 김춘추" },
-    "goryeo":       { "desc": "서희의 담판에서 팔만대장경까지 — 거란·여진·몽골과 맞선 고려", "sub": "서희 · 강감찬" },
-    "joseon_early": { "desc": "정도전의 설계에서 이이의 경고까지 — 조선이 틀을 잡던 200년", "sub": "정도전 · 이황" },
-    "modern_korea": { "desc": "척화비에서 3·1 운동까지 — 나라를 지키려 한 사람들", "sub": "전봉준 · 안중근" },
-    "chunqiu":      { "desc": "손무·공자에서 진시황까지 — 제후들이 다투던 500년", "sub": "공자 · 손무" },
-    "qinhan":       { "desc": "홍문의 연회에서 종이의 발명까지 — 첫 통일 제국", "sub": "한신 · 장건" },
-    "sengoku":      { "desc": "천하를 두고 다툰 무장들의 100년", "sub": "노부나가 · 이에야스" },
-    "greece":       { "desc": "솔론의 개혁에서 소크라테스의 독배까지 — 민주정이 태어난 도시들", "sub": "솔론 · 소크라테스" },
-    "rome":         { "desc": "한니발의 알프스에서 토이토부르크 숲까지 — 공화정에서 제국으로", "sub": "한니발 · 카이사르" },
-    "voyage":       { "desc": "정화의 원정에서 튤립 파동까지 — 세계가 하나로 이어지던 때", "sub": "정화 · 카를 5세" },
-    "tudor":        { "desc": "헨리 8세의 결혼에서 무적함대까지", "sub": "헨리 8세 · 엘리자베스" },
-    "marie_antoinette": { "desc": "오스트리아 공주에서 단두대까지", "sub": "마리 앙투아네트 · 페르센" },
-    "france": { "desc": "클로비스의 세례에서 드골까지", "sub": "잔 다르크 · 나폴레옹 · 드골" },
-    "usa":          { "desc": "독립 선언에서 알래스카 매입까지", "sub": "워싱턴 · 링컨" },
-    "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들" },
-    "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로" }
+    "samguk":       { "desc": "진대법에서 백제의 마지막 날까지 — 세 나라가 다투던 시대", "sub": "을지문덕 · 김춘추", "relic": { "name": "금관", "glyph": "crown" } },
+    "goryeo":       { "desc": "서희의 담판에서 팔만대장경까지 — 거란·여진·몽골과 맞선 고려", "sub": "서희 · 강감찬", "relic": { "name": "고려청자", "glyph": "vase" } },
+    "joseon_early": { "desc": "정도전의 설계에서 이이의 경고까지 — 조선이 틀을 잡던 200년", "sub": "정도전 · 이황", "relic": { "name": "훈민정음 해례본", "glyph": "scroll" } },
+    "modern_korea": { "desc": "척화비에서 3·1 운동까지 — 나라를 지키려 한 사람들", "sub": "전봉준 · 안중근", "relic": { "name": "태극기", "glyph": "flag" } },
+    "chunqiu":      { "desc": "손무·공자에서 진시황까지 — 제후들이 다투던 500년", "sub": "공자 · 손무", "relic": { "name": "죽간", "glyph": "scroll" } },
+    "qinhan":       { "desc": "홍문의 연회에서 종이의 발명까지 — 첫 통일 제국", "sub": "한신 · 장건", "relic": { "name": "황제의 옥새", "glyph": "seal" } },
+    "sengoku":      { "desc": "천하를 두고 다툰 무장들의 100년", "sub": "노부나가 · 이에야스", "relic": { "name": "무장의 가문 문장", "glyph": "seal" } },
+    "greece":       { "desc": "솔론의 개혁에서 소크라테스의 독배까지 — 민주정이 태어난 도시들", "sub": "솔론 · 소크라테스", "relic": { "name": "올리브관", "glyph": "laurel" } },
+    "rome":         { "desc": "한니발의 알프스에서 토이토부르크 숲까지 — 공화정에서 제국으로", "sub": "한니발 · 카이사르", "relic": { "name": "월계관", "glyph": "laurel" } },
+    "voyage":       { "desc": "정화의 원정에서 튤립 파동까지 — 세계가 하나로 이어지던 때", "sub": "정화 · 카를 5세", "relic": { "name": "나침반", "glyph": "compass" } },
+    "tudor":        { "desc": "헨리 8세의 결혼에서 무적함대까지", "sub": "헨리 8세 · 엘리자베스", "relic": { "name": "튜더 장미", "glyph": "rose" } },
+    "marie_antoinette": { "desc": "오스트리아 공주에서 단두대까지", "sub": "마리 앙투아네트 · 페르센", "relic": { "name": "왕비의 관", "glyph": "crown" } },
+    "france": { "desc": "클로비스의 세례에서 드골까지", "sub": "잔 다르크 · 나폴레옹 · 드골", "relic": { "name": "백합 문장", "glyph": "lily" } },
+    "usa":          { "desc": "독립 선언에서 알래스카 매입까지", "sub": "워싱턴 · 링컨", "relic": { "name": "자유의 종", "glyph": "bell" } },
+    "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들", "relic": { "name": "암호의 열쇠", "glyph": "key" } },
+    "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } }
   }
 }

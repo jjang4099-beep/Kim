@@ -6918,11 +6918,13 @@ function buildCourses() {
         const done  = items.filter(x => x.got).length;
         return { id: s.id, title: s.title, stage: i + 1, desc: catalog.courses[s.id]?.desc || '',
                  total: items.length, done, items,
+                 relic: catalog.courses[s.id]?.relic || null,   /* 12-02 지식의 대륙: 길 끝의 보물 */
                  next: plain(items.find(x => !x.got)?.title || '') };
       }),
     }));
     const all = groups.flatMap(g => g.courses);
     return { id: f.id, label: f.label, icon: f.icon || '', desc: f.desc || '', soon: !!f.soon || !all.length, groups,
+             guardian: f.guardian || null,   /* 12-02 지식의 대륙: 미지의 땅을 지키는 괴수 */
              total: all.reduce((n, c) => n + c.total, 0), done: all.reduce((n, c) => n + c.done, 0),
              coursesDone: all.filter(c => c.total && c.done === c.total).length, coursesTotal: all.length };
   });

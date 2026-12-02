@@ -599,8 +599,11 @@ Object.assign(Mob, {
           kicker: sr ? `역사, ${sr.title} 연재 ${sr.no}편째` : '역사',
           title: f.title || '오늘의 역사', sub: [f.period, f.region].filter(Boolean).join(', ') });
       } else if (f.subId === 'daily_wisdom') {   /* 12-01: 역사와 따로 — 홈 세 줄(영어 · 역사 · 오늘의 지혜) */
-        tasks.push({ part: 'wisdom', group: 'daily_wisdom', kicker: '오늘의 지혜',
-          title: f.quote || f.title || '오늘의 지혜', sub: [f.book, f.author && f.author !== f.book ? f.author : ''].filter(Boolean).join(', ') });
+        /* 12-02: 갈래마다 칸이 다르다 — 고사성어는 뜻, 인사이트는 한 줄 머리말을 아래에 */
+        const w = f.subType === 'idiom'   ? { k: '오늘의 지혜, 고사성어', t: f.idiom || f.title, s: f.meaning }
+                : f.subType === 'insight' ? { k: '오늘의 지혜', t: f.topic || f.title, s: f.headline }
+                : { k: '오늘의 지혜', t: f.quote || f.title, s: [f.book, f.author && f.author !== f.book ? f.author : ''].filter(Boolean).join(', ') };
+        tasks.push({ part: 'wisdom', group: 'daily_wisdom', kicker: w.k, title: w.t || '오늘의 지혜', sub: w.s || '' });
       }
     }
     return tasks;

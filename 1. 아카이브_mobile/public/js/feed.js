@@ -1770,17 +1770,33 @@ Object.assign(Mob, {
     const n = texts.join('').replace(/\s/g, '').length;
     return Math.max(1, Math.round(n / 500));
   },
+  _rdSec(label, html, cls = '') {
+    return html ? `<section class="rd-sec ${cls}"><h3>${label}</h3>${html}</section>` : '';
+  },
+  /* 깊이 읽기 접기 — 역사·지혜 공용(배경 / 알아 두면 좋은 말 / 그 후) */
+  _rdDeepHTML(dp = {}) {
+    const e = s => this._hmEsc(s), terms = dp.terms || [];
+    if (!dp.background && !dp.after && !terms.length) return '';
+    const what = [dp.background && '배경', terms.length && '알아 두면 좋은 말', dp.after && '그 후'].filter(Boolean).join(', ');
+    return `<details class="rd-deep"><summary>더 깊이 읽기<small>${what}</small></summary>
+        ${this._rdSec('배경', this._rdParas(dp.background, 3))}
+        ${this._rdSec('알아 두면 좋은 말', terms.length ? `<dl class="rd-terms">${terms.map(t => `<div><dt>${e(t.t)}</dt><dd>${e(t.d)}</dd></div>`).join('')}</dl>` : '')}
+        ${this._rdSec('그 후', this._rdParas(dp.after, 3))}
+      </details>`;
+  },
+  _rdLeadHTML(lesson) {
+    return lesson ? `<p class="rd-lead"><span class="rd-lead-lbl">오늘의 한 줄</span><span class="hl-mark">${this._hmEsc(lesson)}</span></p>` : '';
+  },
+  _rdTalkHTML(talk) {
+    return talk ? `<blockquote class="rd-talk"><span>써먹는 한마디</span>${this._hmEsc(talk)}</blockquote>` : '';
+  },
   _rdKnowledgeHTML(k) {
     const e = s => this._hmEsc(s), dp = k.deep || {}, sr = k.series;
     const lesson = dp.lesson || k.lesson;
-    const sec = (label, html, cls = '') => html ? `<section class="rd-sec ${cls}"><h3>${label}</h3>${html}</section>` : '';
+    const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
     const chips = [k.period, k.region, `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
       .map(c => `<span class="rd-chip">${e(c)}</span>`).join('');
-    const deep = (dp.background || dp.after || (dp.terms || []).length) ? `<details class="rd-deep"><summary>더 깊이 읽기<small>배경${(dp.terms || []).length ? ', 알아 두면 좋은 말' : ''}${dp.after ? ', 그 후' : ''}</small></summary>
-        ${sec('배경', this._rdParas(dp.background, 3))}
-        ${sec('알아 두면 좋은 말', (dp.terms || []).length ? `<dl class="rd-terms">${dp.terms.map(t => `<div><dt>${e(t.t)}</dt><dd>${e(t.d)}</dd></div>`).join('')}</dl>` : '')}
-        ${sec('그 후', this._rdParas(dp.after, 3))}
-      </details>` : '';
+    const deep = this._rdDeepHTML(dp);
     return `<header class="rd-head">
         <p class="rd-kicker">${e(sr ? `${sr.title} 연재 ${sr.no}편째` : (k.label || '역사'))}</p>
         <h2 class="rd-title">${e(k.title)}</h2>
@@ -1794,18 +1810,50 @@ Object.assign(Mob, {
       <div class="rd-actions">${this._rdSaveBtn(k)}</div>
       ${sr?.next ? `<p class="rd-next"><span>다음 편</span>${e(sr.next)}</p>` : ''}`;
   },
+  /* 오늘의 지혜 — 고전(liber)·고사성어(idiom)·인사이트(insight)가 하루씩 돌아가고, 칸 이름이 저마다 다르다.
+     12-02: 고전 칸만 읽던 탓에 고사성어·인사이트 날은 제목만 남고 빈 화면이었다. 갈래별로 그린다. */
   _rdWisdomHTML(w) {
-    const e = s => this._hmEsc(s);
+    const e = s => this._hmEsc(s), dp = w.deep || {};
+    const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
+    const tail = `${this._rdTalkHTML(dp.talk)}${this._rdDeepHTML(dp)}
+      <div class="rd-actions">${this._rdSaveBtn(w)}</div>`;
+    if (w.subType === 'idiom') {
+      return `<header class="rd-head">
+          <p class="rd-kicker">오늘의 지혜, 고사성어</p>
+          <h2 class="rd-title">${e(w.idiom || w.title)}</h2>
+          ${w.hanja ? `<p class="rd-hanja" lang="zh">${e(w.hanja)}</p>` : ''}
+        </header>
+        ${this._rdLeadHTML(dp.lesson)}
+        <div class="rd-body">${this._rdParas(w.meaning, 2)}</div>
+        ${sec('유래', this._rdParas(w.origin, 2))}
+        ${sec('오늘에 비추면', this._rdParas(w.application, 2), 'rd-today')}
+        ${w.story && !dp.talk ? `<blockquote class="rd-talk"><span>이렇게 써요</span>${e(w.story)}</blockquote>` : ''}
+        ${tail}`;
+    }
+    if (w.subType === 'insight') {
+      const field = String(w.title || '').split(' — ')[0];
+      return `<header class="rd-head">
+          <p class="rd-kicker">오늘의 지혜${field && field !== w.topic ? `, ${e(field)}` : ''}</p>
+          <h2 class="rd-title">${e(w.topic || w.title)}</h2>
+          ${w.headline ? `<p class="rd-meta rd-headline">${e(w.headline)}</p>` : ''}
+        </header>
+        ${this._rdLeadHTML(dp.lesson)}
+        <div class="rd-body">${this._rdParas(w.body, 2)}</div>
+        ${sec('일상에서 보면', this._rdParas(w.realLife, 2), 'rd-today')}
+        ${w.question ? `<blockquote class="rd-talk"><span>오늘 생각해 볼 것</span>${e(w.question)}</blockquote>` : ''}
+        ${tail}`;
+    }
     const who = [w.book, w.author && w.author !== w.book ? w.author : '', w.era].filter(Boolean).join(', ');
     return `<header class="rd-head">
         <p class="rd-kicker">오늘의 지혜${w.theme ? `, ${e(w.theme)}` : ''}</p>
         ${w.quote ? `<blockquote class="rd-quote">${e(w.quote)}</blockquote>` : `<h2 class="rd-title">${e(w.title)}</h2>`}
         ${who ? `<p class="rd-meta">${e(who)}</p>` : ''}
       </header>
-      ${w.backstory ? `<section class="rd-sec"><h3>이야기</h3>${this._rdParas(w.backstory, 2)}</section>` : ''}
-      ${w.context ? `<section class="rd-sec rd-today"><h3>오늘에 비추면</h3>${this._rdParas(w.context, 2)}</section>` : ''}
+      ${this._rdLeadHTML(dp.lesson)}
+      ${sec('이야기', this._rdParas(w.backstory, 2))}
+      ${sec('오늘에 비추면', this._rdParas(w.context, 2), 'rd-today')}
       ${w.source ? `<p class="rd-source">${e(w.source)}</p>` : ''}
-      <div class="rd-actions">${this._rdSaveBtn(w)}</div>`;
+      ${tail}`;
   },
 
 });

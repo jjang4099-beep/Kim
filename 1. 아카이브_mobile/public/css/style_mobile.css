@@ -7004,3 +7004,7 @@ html[data-theme="dark"] .km-cont { fill: #1A2430; stroke: #2B3644; }
 html[data-theme="dark"] .km-here { fill: #C99573; }
 .km-cont { fill: rgba(250,251,249,.55) !important; stroke: #B9C3C6 !important; stroke-dasharray: 1 3; }
 html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #3A4656 !important; }
+
+/* ── 오늘의 지혜 갈래별(12-02) — 고사성어 한자, 인사이트 머리말 ── */
+.rd-hanja { margin: 4px 0 0; font-family: var(--font-book); font-size: 17px; font-weight: 600; letter-spacing: .18em; color: var(--text-2); }
+.rd-headline { font-size: 15px; line-height: 1.6; color: var(--text-1); word-break: keep-all; }

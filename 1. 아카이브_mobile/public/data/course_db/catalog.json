@@ -17,7 +17,7 @@
       "guardian": { "kind": "kraken", "name": "크라켄", "song": "처음 동전을 찍어 낸 나라는 어디였을까?" },
       "desc": "돈·은행·물가·금리 — 뉴스에 나오는 말이 어디서 왔는지",
       "groups": [
-        { "id": "economy_basic", "label": "경제 기초", "lane": "경제", "courses": ["econ_money"] }
+        { "id": "economy_basic", "label": "경제 기초", "lane": "경제", "courses": ["econ_money", "econ_crisis"] }
       ]
     },
     {
@@ -51,6 +51,7 @@
     "france": { "desc": "클로비스의 세례에서 드골까지", "sub": "잔 다르크 · 나폴레옹 · 드골", "relic": { "name": "백합 문장", "glyph": "lily" } },
     "usa":          { "desc": "독립 선언에서 알래스카 매입까지", "sub": "워싱턴 · 링컨", "relic": { "name": "자유의 종", "glyph": "bell" } },
     "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들", "relic": { "name": "암호의 열쇠", "glyph": "key" } },
-    "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } }
+    "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } },
+    "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } }
   }
 }

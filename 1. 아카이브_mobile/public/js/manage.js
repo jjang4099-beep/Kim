@@ -451,8 +451,12 @@ Object.assign(Mob, {
     const now = new Date(); let y = now.getFullYear(), q = Math.floor(now.getMonth() / 3) + 1;
     const list = [];
     for (let k = 0; k < 4; k++) { list.push([y, q]); if (--q < 1) { q = 4; y--; } }
-    box.innerHTML = list.map(([yy, qq], k) => `<button type="button" class="mvw-letter-chip${k === 0 ? ' is-now' : ''}" onclick="Mob.openLetter('${yy}-Q${qq}')">
-        <small>${yy}</small><b>${qq}분기</b><span>${k === 0 ? '이번 분기' : k === 1 ? '지난 분기' : ''}</span></button>`).join('');
+    /* 12-02 모아 보기 정리: 네모 넷 → 이번 분기 한 줄 + 지난 편지 글자 버튼(해가 바뀐 분기만 연도를 붙인다) */
+    const [[y0, q0], ...past] = list;
+    box.innerHTML = `<button type="button" class="ml-now" onclick="Mob.openLetter('${y0}-Q${q0}')">
+        <b>${y0}년 ${q0}분기 편지</b><small>이번 분기</small></button>
+      <div class="ml-past"><span>지난 편지</span>${past.map(([yy, qq]) =>
+        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>`;
   },
   async openLetter(ym) {
     const view = el('letterView'), body = el('letterBody'); if (!view || !body) return;

@@ -7008,3 +7008,34 @@ html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #
 /* ── 오늘의 지혜 갈래별(12-02) — 고사성어 한자, 인사이트 머리말 ── */
 .rd-hanja { margin: 4px 0 0; font-family: var(--font-book); font-size: 17px; font-weight: 600; letter-spacing: .18em; color: var(--text-2); }
 .rd-headline { font-size: 15px; line-height: 1.6; color: var(--text-1); word-break: keep-all; }
+
+/* ── 모아 보기 정리(12-02) — 분기 편지 한 줄, 갈래 칸, 달별 줄 목록, 다녀온 곳 ── */
+#letterMonths.mvw-letter-chips { display: block; margin-top: 12px; }
+.ml-now { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 14px 2px; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: transparent; color: var(--text-1); text-align: left; cursor: pointer; }
+.ml-now b { font-family: var(--font-book); font-size: 17px; font-weight: 700; }
+.ml-now small { flex: none; font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+.ml-past { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
+.ml-past span { margin-right: 8px; font-size: 12.5px; color: var(--text-2); }
+.ml-past button { min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--text-1); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 5px; cursor: pointer; }
+#viewSummary .mvw-lib-search-wrap { margin: 10px 20px 2px; box-shadow: none; }
+.lib-kinds { display: flex; gap: 18px; overflow-x: auto; padding: 0 20px; margin: 6px 0 0; scrollbar-width: none; }
+.lib-kinds::-webkit-scrollbar { display: none; }
+.lib-kinds button { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-2); font-size: 14px; font-weight: 600; cursor: pointer; }
+.lib-kinds button span { margin-left: 4px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.lib-kinds button[aria-selected="true"] { color: var(--text-1); font-weight: 800; border-bottom-color: var(--text-1); }
+#viewSummary #libTimeline { padding: 0 20px 32px; }
+.ml-month { margin-top: 20px; }
+.ml-month h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 4px; font-family: var(--font-book); font-size: 16px; font-weight: 700; color: var(--text-1); }
+.ml-month h3 span { font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+.ml-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 10px; width: 100%; min-height: 48px; padding: 12px 0; border: 0; border-top: 1px solid var(--border); background: transparent; color: var(--text-1); text-align: left; cursor: pointer; }
+.ml-row:active { background: var(--bg); }
+.ml-d { font-size: 12.5px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.ml-t { font-family: var(--font-book); font-size: 15.5px; line-height: 1.5; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ml-k { font-size: 12px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.ml-empty { margin: 22px 0 14px; font-size: 14px; line-height: 1.7; color: var(--text-2); word-break: keep-all; }
+.ml-empty-life { padding: 0 20px; }
+.ml-first { min-height: 44px; padding: 0 18px; border: 1px solid var(--text-1); border-radius: 999px; background: transparent; color: var(--text-1); font-weight: 700; cursor: pointer; }
+#lifeYearBar { display: flex; gap: 18px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; background: transparent; }
+#viewSummary .mvw-life-year-chip { flex: none; min-height: 44px; padding: 0; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: transparent !important; color: var(--text-2) !important; font-size: 14px; font-weight: 600; box-shadow: none !important; }
+#viewSummary .mvw-life-year-chip.active { color: var(--text-1) !important; font-weight: 800; border-bottom-color: var(--text-1) !important; }
+#viewSummary .mvw-life-meta { display: block; margin: 6px 0 0; font-size: 12.5px; color: var(--text-2); }

@@ -1902,7 +1902,7 @@ Object.assign(Mob, {
         btn.innerHTML = `<i class="ti ${newStarred ? 'ti-star-filled' : 'ti-star'}"></i>`;
       }
       toast(newStarred ? '★ 즐겨찾기에 추가됐습니다' : '☆ 즐겨찾기 해제됐습니다', 'ok');
-      if (state.currentView === 'summary') this._renderLibraryTimeline(this._applyLibraryFilters());
+      if (state.currentView === 'summary') this._applyLibraryFilters(this._currentLibSearch?.());
     } catch { toast('즐겨찾기 실패', 'err'); }
   },
 

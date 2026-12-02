@@ -1281,6 +1281,29 @@ html[data-embed="learn"] .wrap > *:not(#kmap){display:none!important}
 html[data-embed="learn"] #kmap{margin-top:0}
 html[data-embed="learn"] #kmap > h2{display:none}
 html[data-embed="learn"] #kmap > .lede{margin-top:4px;font-size:13.5px}
+/* 12-02 지식의 대륙(항해와 미지의 땅)과 같은 종이 해도 톤 — 분야 고르기·레벨 이름·접기는 빼고 역사 연표만.
+   칩은 해도 위 지명표처럼(투명 바탕, 얇은 잉크 테두리, 세리프 이름), 지금 시대는 벽돌 점선, 다 읽은 시대는 잉크 */
+html[data-embed="learn"] #kmap > .lede, html[data-embed="learn"] #kqTabs, html[data-embed="learn"] .kqm__fold{display:none!important}
+html[data-embed="learn"] #kmap{--kq-c:#9A5B34; --kq-gold:#3F4A55; --kq-c-soft:rgba(154,91,52,.07)}
+html[data-embed="learn"][data-theme="dark"] #kmap{--kq-c:#C99573; --kq-gold:#C9D3DC; --kq-c-soft:rgba(201,149,115,.1)}
+html[data-embed="learn"] .ktl{background:transparent; border:0; box-shadow:none; padding:0}
+html[data-embed="learn"] .ktl__head h3{font-size:20px}
+html[data-embed="learn"] .ktl__map{padding:12px 10px 14px; border:1px solid #D3DAD7; border-radius:14px;
+  background-color:#E6EDEC; background-image:linear-gradient(#D3DCDB 1px, transparent 1px), linear-gradient(90deg, #D3DCDB 1px, transparent 1px); background-size:40px 40px}
+html[data-embed="learn"][data-theme="dark"] .ktl__map{border-color:#2B3644; background-color:#18222E; background-image:linear-gradient(#24303D 1px, transparent 1px), linear-gradient(90deg, #24303D 1px, transparent 1px)}
+html[data-embed="learn"] .ktl-chip{background:rgba(250,251,249,.88); border:1px solid #97A4B1; border-radius:10px; box-shadow:none}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip{background:rgba(34,48,65,.9); border-color:#3A4656}
+html[data-embed="learn"] .ktl-chip b{font-family:var(--serif); font-weight:800}
+html[data-embed="learn"] .ktl-chip.is-prog{border-color:var(--text-1)}
+html[data-embed="learn"] .ktl-chip.is-cur{border:1.5px dashed var(--kq-c); background:rgba(250,251,249,.96); padding:6px 11px 8px}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-cur{background:rgba(34,48,65,.96)}
+html[data-embed="learn"] .ktl-chip.is-clr{border-color:var(--text-1); background:rgba(250,251,249,.96)}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-clr{background:rgba(34,48,65,.96)}
+html[data-embed="learn"] .ktl-chip.is-clr b::after{content:" ★"; font-size:11px; color:var(--text-1)}
+html[data-embed="learn"] .ktl-chip__pg{height:2px}
+html[data-embed="learn"] .ktl-era{border-radius:10px; background:transparent}
+html[data-embed="learn"] .ktl-era[aria-pressed="true"]{border-color:var(--text-1); background:rgba(250,251,249,.9)}
+html[data-embed="learn"][data-theme="dark"] .ktl-era[aria-pressed="true"]{background:rgba(34,48,65,.9)}
 /* 분야 색 — 앱의 분야 구분색(영어 잉크 파랑·역사 벽돌·지혜 이끼)으로 */
 html[data-embed]{--d-language:#2F5D8A;--d-humanities:#9A5B34;--d-life:#5E7D5A}
 html[data-embed][data-theme="dark"]{--d-language:#8FB4DA;--d-humanities:#C99573;--d-life:#9DBB97}
@@ -1485,6 +1508,6 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
   </article>
 </div>
 
-<script src="js/chronicle.js?v=54"></script>
+<script src="js/chronicle.js?v=55"></script>
 </body>
 </html>

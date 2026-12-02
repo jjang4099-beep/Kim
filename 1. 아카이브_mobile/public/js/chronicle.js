@@ -2024,6 +2024,8 @@
         km.cat = d.categories.some(c => c.id === saved.cat && !c.soon) ? saved.cat : byGot[0].id;
         km.theme = saved.theme || {};
         km.mapOff = !!saved.mapOff;
+        /* 12-02: 앱 지식의 대륙의 '역사를 연표로 자세히 보기'는 늘 펼친 역사 연표로(PC에 고른 분야는 저장하지 않음) */
+        if (EMBED === 'learn' && d.categories.some(c => c.id === 'history' && !c.soon)) { km.cat = 'history'; km.mapOff = false; }
       }
       $('kmap').hidden = false;
       renderKmap();

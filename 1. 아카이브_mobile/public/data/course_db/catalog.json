@@ -36,8 +36,14 @@
         { "id": "mech_basic", "label": "기계공학 기초", "lane": "기계", "courses": ["mech_machines"] }
       ]
     },
-    { "id": "elec", "label": "전기공학", "icon": "⚡", "soon": true, "desc": "번개에서 반도체까지 — 전기를 길들인 이야기",
-      "guardian": { "kind": "eel", "name": "번개 뱀장어", "song": "번개를 병에 담으려던 사람이 있었다." } }
+    {
+      "id": "elec", "label": "전기공학", "icon": "⚡",
+      "guardian": { "kind": "eel", "name": "번개 뱀장어", "song": "호박 조각을 털가죽에 문지르면 무슨 일이 일어날까?" },
+      "desc": "번개에서 반도체까지 — 전기를 길들인 이야기",
+      "groups": [
+        { "id": "elec_basic", "label": "전기공학 기초", "lane": "전기", "courses": ["elec_story"] }
+      ]
+    }
   ],
   "courses": {
     "samguk":       { "desc": "진대법에서 백제의 마지막 날까지 — 세 나라가 다투던 시대", "sub": "을지문덕 · 김춘추", "relic": { "name": "금관", "glyph": "crown" } },
@@ -59,6 +65,7 @@
     "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들", "relic": { "name": "암호의 열쇠", "glyph": "key" } },
     "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } },
     "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } },
-    "mech_machines": { "desc": "지렛대에서 제트 엔진까지 — 기계가 움직이는 원리 10편", "relic": { "name": "황동 톱니바퀴", "glyph": "gear" } }
+    "mech_machines": { "desc": "지렛대에서 제트 엔진까지 — 기계가 움직이는 원리 10편", "relic": { "name": "황동 톱니바퀴", "glyph": "gear" } },
+    "elec_story":   { "desc": "탈레스의 호박에서 트랜지스터까지 — 전기를 길들인 이야기 10편", "relic": { "name": "필라멘트 전구", "glyph": "bulb" } }
   }
 }

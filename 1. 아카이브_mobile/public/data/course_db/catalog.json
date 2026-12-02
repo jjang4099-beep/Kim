@@ -25,7 +25,7 @@
       "guardian": { "kind": "hydra", "name": "히드라", "song": "목욕하다 뛰쳐나온 학자는 무엇을 외쳤을까?" },
       "desc": "세상을 보는 눈을 바꾼 발견과 사람들",
       "groups": [
-        { "id": "science_people", "label": "과학사", "lane": "과학", "courses": ["science"] }
+        { "id": "science_people", "label": "과학사", "lane": "과학", "courses": ["science", "science_body"] }
       ]
     },
     {
@@ -66,6 +66,7 @@
     "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } },
     "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } },
     "mech_machines": { "desc": "지렛대에서 제트 엔진까지 — 기계가 움직이는 원리 10편", "relic": { "name": "황동 톱니바퀴", "glyph": "gear" } },
-    "elec_story":   { "desc": "탈레스의 호박에서 트랜지스터까지 — 전기를 길들인 이야기 10편", "relic": { "name": "필라멘트 전구", "glyph": "bulb" } }
+    "elec_story":   { "desc": "탈레스의 호박에서 트랜지스터까지 — 전기를 길들인 이야기 10편", "relic": { "name": "필라멘트 전구", "glyph": "bulb" } },
+    "science_body": { "desc": "하비의 혈액 순환에서 mRNA 백신까지 — 의학과 생명 10편", "relic": { "name": "파스퇴르의 플라스크", "glyph": "flask" } }
   }
 }

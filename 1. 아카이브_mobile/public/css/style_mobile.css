@@ -7039,3 +7039,53 @@ html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #
 #viewSummary .mvw-life-year-chip { flex: none; min-height: 44px; padding: 0; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: transparent !important; color: var(--text-2) !important; font-size: 14px; font-weight: 600; box-shadow: none !important; }
 #viewSummary .mvw-life-year-chip.active { color: var(--text-1) !important; font-weight: 800; border-bottom-color: var(--text-1) !important; }
 #viewSummary .mvw-life-meta { display: block; margin: 6px 0 0; font-size: 12.5px; color: var(--text-2); }
+
+/* ── 지식의 대륙 B안 '항해와 미지의 땅'(12-02) — 세계 해도·대륙 화면·괴수·보물·항해 일지 ── */
+.km-wc { cursor: pointer; } .km-wc:focus { outline: none; } .km-wc:focus-visible .km-wc-shape { stroke: var(--accent); stroke-width: 2.4; }
+.km-wc-shape { fill: url(#kmFog); stroke: #97A4B1; stroke-width: 1; stroke-dasharray: 4 3; }
+.km-wc.is-found .km-wc-shape { fill: #FAFBF9; stroke: var(--text-1); stroke-width: 1.5; stroke-dasharray: none; }
+.km-wc-name { font-family: var(--font-book); font-size: 13px; font-weight: 800; fill: var(--text-1); }
+.km-wc-fog { font-family: var(--font-book); font-size: 12px; font-weight: 700; fill: #8A96A1; }
+.km-wc-sub { font-size: 9.5px; font-weight: 600; fill: var(--text-2); }
+.km-wc-fogcover { fill: url(#kmFog); stroke: none; pointer-events: none; animation: kmFogOut 1.4s ease-out .3s forwards; }
+@keyframes kmFogOut { to { opacity: 0; } }
+.km-guard { color: #5B6570; opacity: .9; }
+.km-guard-hit { cursor: pointer; } .km-guard-hit:focus { outline: none; } .km-guard-hit:focus-visible .km-guard { color: var(--accent); }
+.km-route { fill: none; stroke: #9A5B34; stroke-width: 1.5; stroke-dasharray: 2 3; }
+.km-harbor { fill: #9A5B34; }
+.km-harbor-name { font-family: var(--font-book); font-size: 10px; font-weight: 700; fill: var(--text-1); pointer-events: none; }
+.km-ship path { fill: var(--text-1); }
+.km-ship .km-ship-sail { fill: #FAFBF9; stroke: var(--text-1); stroke-width: 1.2; }
+.km-compass circle { fill: none; stroke: #8A96A1; stroke-width: 1; } .km-compass path { fill: #8A96A1; }
+.km-moment { margin: 0 4px 12px; padding: 12px 14px; border-left: 3px solid #9A5B34; background: var(--surface); border-radius: 0 12px 12px 0; animation: kmMoment .5s ease-out; }
+.km-moment b { display: block; font-family: var(--font-book); font-size: 16px; font-weight: 800; color: var(--text-1); }
+.km-moment small { display: block; margin-bottom: 4px; font-size: 13px; color: var(--text-2); }
+@keyframes kmMoment { from { opacity: 0; transform: translateY(-6px); } }
+.km-next { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.km-next-t { margin: 0; font-family: var(--font-book); font-size: 16px; font-weight: 800; color: var(--text-1); }
+.km-next-s { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.km-next-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.km-next-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--text-1); color: var(--bg); font-size: 14px; font-weight: 700; cursor: pointer; }
+.km-next-btn:disabled { opacity: .5; }
+.km-sec { margin: 22px 4px 4px; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.km-log { list-style: none; margin: 0; padding: 0 4px; }
+.km-log li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.55; color: var(--text-1); word-break: keep-all; }
+.km-log li b { font-size: 12.5px; font-weight: 700; color: #9A5B34; font-variant-numeric: tabular-nums; }
+.km-log-empty { margin: 6px 4px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.km-back-world { display: inline-block; min-height: 44px; margin: 0 4px 2px; }
+.km-relics { display: flex; flex-wrap: wrap; gap: 14px 18px; list-style: none; margin: 8px 4px 0; padding: 0; }
+.km-relics li { display: flex; flex-direction: column; align-items: center; width: 76px; text-align: center; }
+.km-relic { width: 40px; height: 40px; color: #9A5B34; }
+.km-relics b { margin-top: 4px; font-family: var(--font-book); font-size: 13px; font-weight: 700; color: var(--text-1); line-height: 1.35; word-break: keep-all; }
+.km-relics small { font-size: 11px; color: var(--text-2); }
+.km-g-art { display: block; width: 150px; height: auto; margin: 10px 0 2px; color: var(--text-2); }
+.km-g-song { margin: 12px 0 6px; font-family: var(--font-book); font-size: 17px; font-weight: 700; line-height: 1.75; color: var(--text-1); word-break: keep-all; }
+.km-g-p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-1); word-break: keep-all; }
+#dySheet .km-next-btn { margin-top: 14px; }
+html[data-theme="dark"] .km-wc.is-found .km-wc-shape { fill: #223041; stroke: #C9D3DC; }
+html[data-theme="dark"] .km-guard { color: #A7B3BF; }
+html[data-theme="dark"] .km-route { stroke: #C99573; } html[data-theme="dark"] .km-harbor { fill: #C99573; }
+html[data-theme="dark"] .km-ship .km-ship-sail { fill: #223041; }
+html[data-theme="dark"] .km-log li b { color: #C99573; } html[data-theme="dark"] .km-relic { color: #C99573; }
+html[data-theme="dark"] .km-moment { border-left-color: #C99573; }
+@media (prefers-reduced-motion: reduce) { .km-wc-fogcover { animation: none; opacity: 0; } .km-moment { animation: none; } }

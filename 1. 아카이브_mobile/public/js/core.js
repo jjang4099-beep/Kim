@@ -157,6 +157,9 @@ const state = {
   examDaily        : null,   /* 수험생 모드 오늘의 배달(영어단어+한국사) */
   courses          : null,   /* 지식 과정 — /api/courses 응답 { chosen, current, fields, stats } */
   courseOpen       : '',     /* 지식 과정 화면에서 펼쳐 둔 과정 id */
+  kmCont           : null,   /* 지식의 대륙 — 열어 둔 대륙 id(null = 세계 해도), 12-02 */
+  kmLands          : null,   /* 지식의 대륙 — 대륙 화면의 땅 {key: land} (땅 시트용) */
+  kmMoment         : null,   /* 지식의 대륙 — 발견·괴수 순간 { m, until } (두 번 그려져도 한 번 보이게) */
   onThisDay        : null,   /* 1년 전 오늘 — { date, years:[{year,ago,date,items}] } (그날 한 번만 받는다) */
   wrongItems       : [],     /* 오답노트 전체(과목 필터·기간 그룹용 캐시) */
   wrongFilter      : 'all',  /* 오답노트 과목 필터 (all | math | korean | …) */

@@ -28,8 +28,14 @@
         { "id": "science_people", "label": "과학사", "lane": "과학", "courses": ["science"] }
       ]
     },
-    { "id": "mech", "label": "기계공학", "icon": "⚙️", "soon": true, "desc": "지렛대에서 엔진까지 — 힘을 다루는 기술",
-      "guardian": { "kind": "golem", "name": "강철 거인", "song": "증기 한 줄기가 세상을 바꾼 날, 무슨 일이 있었을까?" } },
+    {
+      "id": "mech", "label": "기계공학", "icon": "⚙️",
+      "guardian": { "kind": "golem", "name": "강철 거인", "song": "막대 하나로 지구를 움직이겠다고 큰소리친 사람이 있었다." },
+      "desc": "지렛대에서 엔진까지 — 힘을 다루는 기술",
+      "groups": [
+        { "id": "mech_basic", "label": "기계공학 기초", "lane": "기계", "courses": ["mech_machines"] }
+      ]
+    },
     { "id": "elec", "label": "전기공학", "icon": "⚡", "soon": true, "desc": "번개에서 반도체까지 — 전기를 길들인 이야기",
       "guardian": { "kind": "eel", "name": "번개 뱀장어", "song": "번개를 병에 담으려던 사람이 있었다." } }
   ],
@@ -52,6 +58,7 @@
     "usa":          { "desc": "독립 선언에서 알래스카 매입까지", "sub": "워싱턴 · 링컨", "relic": { "name": "자유의 종", "glyph": "bell" } },
     "science":      { "desc": "아르키메데스에서 튜링까지 — 과학을 만든 사람들", "relic": { "name": "암호의 열쇠", "glyph": "key" } },
     "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "relic": { "name": "리디아 금화", "glyph": "coin" } },
-    "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } }
+    "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } },
+    "mech_machines": { "desc": "지렛대에서 제트 엔진까지 — 기계가 움직이는 원리 10편", "relic": { "name": "황동 톱니바퀴", "glyph": "gear" } }
   }
 }

@@ -93,16 +93,23 @@ async function collect() {
   if (b.processing_status !== 'ended') { console.log(`아직 진행 중: ${JSON.stringify(b.request_counts)}`); return; }
   const results = await C.fetchResults(b.results_url);
   const byId = new Map(results.map(r => [r.custom_id, r]));
+  const resume = process.argv.includes('resume');
   for (const c of COMBOS) {
     const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
-    const items = [];
-    for (let i = 0; i < Math.min(30, cur.entries.length); i++) {
-      const cid = idOf(c, i + 1), r = byId.get(cid), entry = cur.entries[i];
-      let item = null;
-      if (r) { spent += C.costWon(r.usage || {}, { batch: true }); if (r.ok) { const v = Lib.validateItem(r.text, { id: cid, ...c, entry }); if (v.ok) item = v.item; } }
-      if (!item) { const g = await generateOne(c, entry, cid); if (g.item) item = g.item; else console.log(`✗ ${cid} ${g.error}`); }
-      if (item) items.push(item);
+    const dbFile = path.join(DB_DIR, `${key(c)}.json`);
+    if (resume && fs.existsSync(dbFile) && rd(dbFile).items.length >= 20) { console.log(`- ${key(c)} 이미 모음(${rd(dbFile).items.length}편)`); continue; }
+    const n = Math.min(30, cur.entries.length), slots = new Array(n).fill(null), redo = [];
+    for (let i = 0; i < n; i++) {
+      const cid = idOf(c, i + 1), r = byId.get(cid);
+      if (r) { spent += C.costWon(r.usage || {}, { batch: true }); if (r.ok) { const v = Lib.validateItem(r.text, { id: cid, ...c, entry: cur.entries[i] }); if (v.ok) slots[i] = v.item; } }
+      if (!slots[i]) redo.push(i);
     }
+    /* 떨어진 편은 4편씩 동시에 다시 만든다(한 편씩이면 조합당 10분이 넘게 걸렸다) */
+    await pool(redo.map(i => async () => {
+      const cid = idOf(c, i + 1), g = await generateOne(c, cur.entries[i], cid);
+      if (g.item) slots[i] = g.item; else console.log(`✗ ${cid} ${g.error}`);
+    }), 4);
+    const items = slots.filter(Boolean);
     wr(path.join(DB_DIR, `${key(c)}.json`), { topic: c.topic, level: c.level, items });
     console.log(`✓ ${key(c)} ${items.length}/${Math.min(30, cur.entries.length)}편`);
   }

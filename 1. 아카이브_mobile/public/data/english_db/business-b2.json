@@ -75,7 +75,7 @@
       "workKo": "이걸 고객에게 보내기 전에, 마감일에 대해 모두 같은 생각인지 확인합시다.",
       "life": "We need to be on the same page about who picks up the kids on Friday.",
       "lifeKo": "금요일에 누가 아이들을 데리러 갈지 우리가 같이 맞춰 둬야 해.",
-      "tip": "'생각이 같다'는 뜻으로 자주 쓰여. 'agree'는 동의할 때, 이 표현은 이해와 방향을 맞출 때 써. 한국인은 'on the same page'를 직역해 '같은 페이지에'라고 어색하게 말하기 쉬워.",
+      "tip": "'생각이 같다'는 뜻으로 자주 쓰여. 'agree'는 의견에 동의할 때, 'on the same page'는 이해와 방향을 맞출 때 써.",
       "speak": [
        {
         "en": "Let's make sure we're on the same page before we move on.",
@@ -101,7 +101,7 @@
       "workKo": "인수인계 날짜를 놓치는 사람이 없도록 일정을 한 번 더 검토할게요.",
       "life": "Let's go over the house rules before the guests arrive.",
       "lifeKo": "손님 오기 전에 집안 규칙을 한번 같이 살펴보자.",
-      "tip": "'go over'는 '넘다'가 아니라 '검토하다'라는 뜻이 핵심이야. 'review'보다 가볍고 구어적이라 회의에서 편하게 써. 'go over the top'처럼 다른 뜻으로 쓰일 때와 헷갈리지 마.",
+      "tip": "'go over'는 '넘다'가 아니라 '검토하다, 훑어보다'라는 뜻이 핵심이야. 'review'보다 가볍고 구어적이라 회의에서 편하게 써.",
       "speak": [
        {
         "en": "Let's go over the agenda before we start.",
@@ -174,7 +174,7 @@
       "match": "runs long",
       "meaning": "예정보다 길어지다",
       "quote": "\"If something runs long, I'll let you know and we can take it offline.\"",
-      "quoteKo": "\"혹시 길어지면 알려 주고, 그건 회의 끝나고 따로 얘기해요.\"",
+      "quoteKo": "\"혹시 길어지면 알려 주고, 그건 회의 끝나고 따로 얘기해요.\" 중 '길어지면' 부분이 이 표현이야.",
       "work": "The client presentation ran long, so the afternoon session got pushed back.",
       "workKo": "고객 발표가 길어져서 오후 회의가 밀렸어요.",
       "life": "The wedding ceremony ran long, so we missed the dinner reservation.",
@@ -226,7 +226,7 @@
       "match": "",
       "meaning": "지명하다, 발언하도록 부르다",
       "quote": "I'll call on you after the update.",
-      "quoteKo": "업데이트 끝나고 지목할게요.",
+      "quoteKo": "본문에는 직접 나오지 않지만, 회의에서 누군가를 지목해 발언하게 할 때 자주 쓰는 표현이야.",
       "work": "I'll call on each team lead to share their status, starting with sales.",
       "workKo": "각 팀장에게 현황을 공유해 달라고 지목할게요. 영업팀부터요.",
       "life": "The teacher called on me to read the paragraph aloud.",
@@ -252,7 +252,7 @@
       "match": "",
       "meaning": "계속 파악하다, 놓치지 않고 관리하다",
       "quote": "Minjun had planned to fix that by keeping track of every update in one place.",
-      "quoteKo": "민준은 모든 업데이트를 한곳에서 관리해 이를 고치려고 계획해 두었다.",
+      "quoteKo": "본문에는 직접 나오지 않지만, 회의 후 액션 아이템이나 변경 사항을 놓치지 않고 챙길 때 자주 쓰는 표현이야.",
       "work": "Who's going to keep track of the action items after today's meeting?",
       "workKo": "오늘 회의 후 액션 아이템은 누가 관리하나요?",
       "life": "I can never keep track of who's bringing what to the picnic.",
@@ -485,7 +485,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.429Z"
+   "createdAt": "2026-12-02T13:54:36.429Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-002",
@@ -512,7 +513,7 @@
      },
      {
       "en": "Daniel leaned back and frowned slightly. \"Hmm, that's fair. But the brand awareness we get from a famous face is hard to put a number on.\" Hana nodded. \"Totally agree, awareness matters. Maybe we could run a smaller test first and see where it goes? That way we don't put the whole budget on one bet.\"",
-      "ko": "대니얼은 등받이에 몸을 기대며 살짝 미간을 찌푸렸다. \"음, 그건 일리가 있네요. 하지만 유명인을 쓰면 얻는 브랜드 인지도는 숫자로 环 측정하기 어렵잖아요.\" 하나는 고개를 끄덕였다. \"완전 동의해요, 인지도도 중요하죠. 그러면 먼저 작게 테스트해 보고 결과를 보는 건 어떨까요? 그러면 예산 전체를 한 번에 걸지 않아도 되잖아요.\""
+      "ko": "대니얼은 등받이에 몸을 기대며 살짝 미간을 찌푸렸다. \"음, 그건 일리가 있네요. 하지만 유명인을 쓰면 얻는 브랜드 인지도는 숫자로 측정하기 어렵잖아요.\" 하나는 고개를 끄덕였다. \"완전 동의해요, 인지도도 중요하죠. 그러면 먼저 작게 테스트해 보고 결과를 보는 건 어떨까요? 그러면 예산 전체를 한 번에 걸지 않아도 되잖아요.\""
      },
      {
       "en": "The room went quiet for a moment. Minho, a designer who had been silent so far, spoke up. \"I think Hana has a point. Our last two launches worked better with smaller, more targeted campaigns. We could turn the savings into a better creative.\" Daniel looked around the table and rubbed his chin.",
@@ -520,7 +521,7 @@
      },
      {
       "en": "\"Okay, you've convinced me to play devil's advocate on my own idea,\" Daniel finally said with a smile. \"Let's run a two-week pilot with the smaller budget and review the numbers next Friday. If it doesn't perform, we go with your approach.\" Hana smiled back. Sometimes the best way to disagree is to give the other person a way to save face.",
-      "ko": "\"좋아요, 제 아이디어에 대해 스스로 반대 의견을 내 보라는 건지 알겠어요,\" 대니얼이 결국 웃으며 말했다. \"그럼 예산을 줄여서 2주짜리 파일럿을 돌리고 다음 주 금요일에 수치를 검토합시다. 성과가 안 나오면 그때 하나 씨 방식으로 가죠.\" 하나도 미소로 답했다. 때로는 반대하는 가장 좋은 방법이 상대가 체면을 지킬 수 있는 길을 열어 주는 것이다."
+      "ko": "\"좋아요, 제가 제 아이디어에 일부러 반대 입장을 취해 본 셈이네요,\" 대니얼이 결국 웃으며 말했다. \"그럼 예산을 줄여서 2주짜리 파일럿을 돌리고 다음 주 금요일에 수치를 검토합시다. 성과가 안 나오면 그때 하나 씨 방식으로 가죠.\" 하나도 미소로 답했다. 때로는 반대하는 가장 좋은 방법이 상대가 체면을 지킬 수 있는 길을 열어 주는 것이다."
      }
     ],
     "expressions": [
@@ -581,7 +582,7 @@
       "match": "play devil's advocate",
       "meaning": "일부러 반대 입장을 취해 논의를 검토하다",
       "quote": "\"Okay, you've convinced me to play devil's advocate on my own idea,\" Daniel finally said with a smile.",
-      "quoteKo": "\"좋아요, 제 아이디어에 대해 스스로 반대 의견을 내 보라는 건지 알겠어요,\" 대니얼이 결국 웃으며 말했다.",
+      "quoteKo": "\"좋아요, 제가 제 아이디어에 일부러 반대 입장을 취해 본 셈이네요,\" 대니얼이 결국 웃으며 말했다.",
       "work": "Let me play devil's advocate for a second. What if the client says no to the new pricing?",
       "workKo": "잠깐 반대 입장에서 얘기해 볼게요. 고객이 새 가격을 거절하면 어떡하죠?",
       "life": "My brother always plays devil's advocate when we plan trips, so we end up with a better plan.",
@@ -685,12 +686,12 @@
       "match": "",
       "meaning": "(분위기·상황을) 감지하다, 대충 파악하다",
       "quote": "For a second, Hana could get a sense of the room, and it seemed everyone was leaning toward Daniel.",
-      "quoteKo": "하나는 잠깐 회의실 분위기를 감지할 수 있었고, 모두가 대니얼 쪽으로 기우는 것 같았다.",
-      "work": "After two client calls, I got a sense of what they really care about.",
-      "workKo": "고객과 두 번 통화하고 나니 그들이 진짜 뭘 중요하게 여기는지 감이 왔어요.",
+      "quoteKo": "이 표현은 본문 대신 듣기 대화에서 나와: Kevin이 \"I can get a sense of their priorities from the last call\"이라고 말해.",
+      "work": "After a couple of client calls, I got a sense of how they feel about the new pricing.",
+      "workKo": "고객과 몇 번 통화하고 나니 새 가격에 대해 어떻게 느끼는지 감이 왔어요.",
       "life": "I got a sense that my friend was upset, so I asked her what was wrong.",
       "lifeKo": "친구가 기분이 안 좋은 것 같아서 무슨 일 있냐고 물어봤어.",
-      "tip": "'sense'는 명확한 정보가 아니라 느낌이나 분위기를 말해. 확신이 없을 때 쓰면 자연스러워.",
+      "tip": "'sense'는 정확한 정보가 아니라 느낌이나 분위기를 뜻해. 확신이 없을 때 'get a sense of'를 쓰면 자연스러워.",
       "speak": [
        {
         "en": "I get a sense the team isn't convinced yet.",
@@ -1000,7 +1001,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:56:29.860Z"
+   "createdAt": "2026-12-02T13:56:29.860Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-003",
@@ -1023,7 +1025,7 @@
      },
      {
       "en": "Priya took a deep breath and started over. She reached out to everyone and asked them to share their availability for the next two days. This time, she was careful to list every option in the sender's time zone, so no one would have to do the math in their head. The responses trickled in slowly, and a few people had to decline before she finally saw an overlap that wasn't ridiculous. Still, it was only a one-hour window, and it fell right in the middle of Toronto's lunch.",
-      "ko": "프리야는 숨을 한 번 고르고 처음부터 다시 시작했다. 모두에게 연락해서 앞으로 이틀 동안 가능한 시간을 알려 달라고 했다. 이번에는 보내는 사람의 시간대 기준으로 가능한 옵션을 전부 적어서, 아무도 머릿속으로 계산할 필요가 없게 했다. 답은 천천히 들어왔고, 몇 명은 못 한다고 거절해야 했다. 결국 말도 안 되지 않은 겹치는 시간이 보였지만, 딱 한 시간이었고 토론토 점심시간 한가운데였다."
+      "ko": "프리야는 숨을 한 번 고르고 처음부터 다시 시작했다. 모두에게 연락해서 앞으로 이틀 동안 가능한 시간을 알려 달라고 했다. 이번에는 보내는 사람의 시간대 기준으로 가능한 옵션을 전부 적어서, 아무도 머릿속으로 계산할 필요가 없게 했다. 답은 천천히 들어왔고, 몇 명은 불가능하다고 거절해야 했다. 마침내 그럭저럭 쓸 만한 겹치는 시간이 보였지만, 딱 한 시간뿐이었고 토론토 점심시간 한가운데였다."
      },
      {
       "en": "That was when Daniel suggested something new. \"What if we split the meeting? Half the agenda could be a short update by email, and we'd only need thirty minutes live.\" Priya liked the idea, but she wanted to make sure nobody felt left out. She decided to circle back with the Toronto partner before committing to anything. Sure enough, the partner said a shorter call would be fine as long as the important decisions were made on the video call.",
@@ -1031,7 +1033,7 @@
      },
      {
       "en": "Once the plan was clear, Priya made sure everyone was on the same page. She sent a short summary listing the new time, the agenda, and what each team needed to prepare. Min-jun read it and gave her a thumbs-up. \"Nice work. You really worked it out.\" Priya smiled, though she admitted it had been more stressful than she expected.",
-      "ko": "계획이 명확해지자 프리야는 모두가 같은 생각을 하도록 신경 썼다. 새 시간, 안건, 각 팀이 준비할 것을 적은 짧은 요약문을 보냈다. 민준은 그걸 읽고 엄지를 세워 보였다. \"잘했어요. 정말 잘 풀었네요.\" 프리야는 웃었지만, 생각보다 훨씬 스트레스 받는 일이었다고 속으로 인정했다."
+      "ko": "계획이 명확해지자 프리야는 모두가 같은 이해를 하고 있는지 확인했다. 새 시간, 안건, 각 팀이 준비할 것을 적은 짧은 요약문을 보냈다. 민준은 그걸 읽고 엄지를 세워 보였다. \"잘했어요. 정말 잘 풀었네요.\" 프리야는 웃었지만, 생각보다 훨씬 스트레스가 컸다는 걸 속으로 인정했다."
      },
      {
       "en": "The next morning, a last-minute change came from London. Daniel had a conflict and asked if they could move the call by an hour. Priya's first instinct was to panic, but she took a moment to think it through. She checked the calendars, confirmed the new time with Seoul and Toronto, and sent an updated invite before lunch. Nobody complained, and the meeting finally happened the way it was supposed to.",
@@ -1209,7 +1211,7 @@
       "workKo": "고객과 얘기하기 전에 숫자를 한번 살펴보자.",
       "life": "I took a look at the menu and decided to order the pasta.",
       "lifeKo": "메뉴를 한번 보고 파스타를 주문하기로 했어.",
-      "tip": "'take one look at'처럼 'one look'이 들어가면 '한눈에 보고'라는 뉘앙스가 살아나. 'see'보다 살펴보는 느낌이 강해.",
+      "tip": "'take a look at'은 '한번 살펴보다'라는 뜻이야. 본문의 'took one look at'은 '한 번 쓱 보고'라는 뉘앙스라서, 한눈에 판단했다는 느낌이 더해져.",
       "speak": [
        {
         "en": "Can you take a look at this draft?",
@@ -1230,12 +1232,12 @@
       "match": "",
       "meaning": "결국 ~하게 되다",
       "quote": "Sure enough, the partner said a shorter call would be fine as long as the important decisions were made on the video call.",
-      "quoteKo": "역시나 파트너는 중요한 결정은 화상 회의에서 내리기만 한다면 짧은 통화도 괜찮다고 답했다.",
+      "quoteKo": "결국 파트너는 중요한 결정만 화상 회의에서 내린다면 짧은 통화도 괜찮다고 답했다.",
       "work": "If we don't plan ahead, we'll end up rescheduling the whole workshop.",
       "workKo": "미리 계획하지 않으면 워크숍 전체를 결국 다시 잡게 될 거야.",
       "life": "We were going to cook at home, but we ended up ordering takeout.",
       "lifeKo": "집에서 요리하려고 했는데 결국 배달시켜 먹었어.",
-      "tip": "'결국 그렇게 된다'는 뜻으로 'finally become'보다 자연스러워. 원래 계획과 다른 결과를 말할 때 특히 잘 맞아.",
+      "tip": "'end up ~ing'는 '결국 ~하게 되다'라는 뜻이야. 의도하지 않았거나 원래 계획과 다른 결과를 말할 때 특히 자연스러워. 'finally become'은 어색하니 이 표현을 써.",
       "speak": [
        {
         "en": "We might end up meeting in the middle.",
@@ -1256,7 +1258,7 @@
       "match": "",
       "meaning": "(내용을) 검토하다, 다시 살펴보다",
       "quote": "Once the plan was clear, Priya made sure everyone was on the same page.",
-      "quoteKo": "계획이 명확해지자 프리야는 모두가 같은 생각을 하도록 신경 썼다.",
+      "quoteKo": "계획이 명확해지자 프리야는 모두가 같은 이해를 하고 있는지 확인했다.",
       "work": "Before the call, let's go over the agenda one more time.",
       "workKo": "통화 전에 안건을 한 번 더 검토하자.",
       "life": "Let's go over the budget before we book anything.",
@@ -1282,7 +1284,7 @@
       "match": "works for",
       "meaning": "(사람·상황에) 괜찮다, 맞다, 편하다",
       "quote": "Can we find a time that works for everybody?",
-      "quoteKo": "다들 되는 시간 찾을 수 있을까요?",
+      "quoteKo": "다들 되는 시간 찾을 수 있을까?",
       "work": "Does Thursday afternoon work for you? I'd like to set up the review.",
       "workKo": "목요일 오후 괜찮으세요? 검토 자리를 잡고 싶어서요.",
       "life": "Does this restaurant work for you, or should we try somewhere else?",
@@ -1494,7 +1496,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:56:15.865Z"
+   "createdAt": "2026-12-02T13:56:15.865Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-005",
@@ -1725,19 +1728,19 @@
       "meaning": "다시 연락해 확인하다, 진행 상황을 점검하다",
       "quote": "Minjun made a mental note to follow up,",
       "quoteKo": "민준은 나중에 꼭 확인하겠다고 속으로 다짐했다.",
-      "work": "I'll follow up with the vendor tomorrow to confirm the delivery date.",
-      "workKo": "배송 날짜를 확인하려고 내일 협력사에 다시 연락할게요.",
-      "life": "I'll follow up with the landlord about the broken heater.",
-      "lifeKo": "고장 난 히터 건으로 집주인에게 다시 연락해 볼게.",
-      "tip": "follow up은 'follow up on/with'처럼 전치사와 함께 써. 명사로 'a follow-up email'처럼도 자주 써. 'follow'만 쓰면 '따라가다' 뜻이 되니 구분해.",
+      "work": "I'll check in with the vendor tomorrow to confirm the delivery date.",
+      "workKo": "배송 날짜를 확인하려고 내일 협력사에 다시 연락해 볼게요.",
+      "life": "I'll check in with my landlord about the broken heater.",
+      "lifeKo": "고장 난 히터 건으로 집주인에게 다시 연락해서 확인해 볼게.",
+      "tip": "'check in with + 사람'은 진행 상황을 확인하려고 다시 연락한다는 뜻이야. follow up과 비슷하게 쓰지만 가볍게 안부나 상황을 묻는 느낌이 더 강해. 호텔에서 체크인한다는 뜻의 check in과는 다르니 문맥을 봐.",
       "speak": [
        {
-        "en": "I'll follow up on the invoice this afternoon.",
-        "ko": "오늘 오후에 청구서 건 다시 확인할게."
+        "en": "I'll check in with the team after lunch.",
+        "ko": "점심 먹고 나서 팀에 진행 상황을 확인해 볼게."
        },
        {
-        "en": "Let's follow up after the meeting with the client.",
-        "ko": "고객 미팅 끝나고 다시 얘기하자."
+        "en": "Let's check in with the client before we finalize this.",
+        "ko": "이거 확정하기 전에 고객에게 한번 확인해 보자."
        },
        {
         "en": "I sent a follow-up email to confirm the time.",
@@ -2008,7 +2011,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.430Z"
+   "createdAt": "2026-12-02T13:54:36.430Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-006",
@@ -2161,7 +2165,7 @@
       "workKo": "실적 발표가 예상을 웃돌자 주가가 회복하기 시작했다.",
       "life": "It took me days to recover from the flu.",
       "lifeKo": "독감에서 회복하는 데 며칠이 걸렸어.",
-      "tip": "'원래 상태로 돌아오다'를 뜻해. bounce back이 구어적이라면 recover는 수치·건강·경기에 두루 쓰는 정중한 표현이야.",
+      "tip": "'원래 상태로 돌아오다'를 뜻해. 수치·경기·건강에 두루 쓰는 무난한 표현이라 bounce back보다 조금 정중한 느낌이야.",
       "speak": [
        {
         "en": "The market should recover by spring.",
@@ -2182,7 +2186,7 @@
       "match": "break the numbers down",
       "meaning": "(항목별로) 쪼개서 자세히 보다, 분석하다",
       "quote": "She offered to break the numbers down further by client",
-      "quoteKo": "그녀는 고객별로 수치를 더 쪼개 보고 싶다고 제안했다.",
+      "quoteKo": "그녀는 고객별로 수치를 더 쪼개 보고 다음 회의에 분기 전체 비교 자료를 가져오겠다고 제안했다.",
       "work": "Can you break down the costs by department for the review?",
       "workKo": "검토를 위해 부서별 비용을 자세히 나눠 줄 수 있어요?",
       "life": "Let me break down the bill so you can see what each item costs.",
@@ -2234,12 +2238,12 @@
       "match": "jump to conclusions",
       "meaning": "성급하게 결론을 내리다",
       "quote": "\"I'd rather we dig into it properly than jump to conclusions,\" she said.",
-      "quoteKo": "\"성급하게 결론 내리기보다 제대로 파고드는 게 낫다고 생각합니다.\" 그녀가 말했다.",
+      "quoteKo": "\"성급하게 결론 내리기보다 제대로 파고드는 게 낫다고 생각합니다.\"",
       "work": "Let's gather the facts before we jump to conclusions about the vendor.",
       "workKo": "협력사에 대해 섣불리 결론 내리기 전에 사실부터 모으자.",
       "life": "Don't jump to conclusions about the noise next door.",
       "lifeKo": "옆집에서 나는 소리를 가지고 섣불리 단정하지 마.",
-      "tip": "근거가 충분하기 전에 판단한다는 뜻이야. 한국인이 'jump the gun'과 헷갈리기 쉬운데, jump the gun은 '너무 일찍 행동하다'고 조금 다른 뉘앙스야.",
+      "tip": "근거가 충분하기 전에 판단해 버린다는 뜻이야. 'jump to a conclusion'이 아니라 conclusions로 복수형을 쓰는 게 자연스러워.",
       "speak": [
        {
         "en": "Don't jump to conclusions before you hear both sides.",
@@ -2260,7 +2264,7 @@
       "match": "follow up",
       "meaning": "후속 조치를 하다, 다시 확인하고 연락하다",
       "quote": "The CFO nodded and told her to follow up by Friday.",
-      "quoteKo": "CFO는 고개를 끄덕이며 금요일까지 후속 보고를 하라고 했다.",
+      "quoteKo": "그녀는 고객별로 수치를 더 쪼개 보고 다음 회의에 분기 전체 비교 자료를 가져오겠다고 제안했다.",
       "work": "I'll follow up with the client after the call to confirm the next steps.",
       "workKo": "다음 단계를 확인하기 위해 통화 후 고객사에 후속 연락을 할게요.",
       "life": "I'll follow up with the landlord about the broken heater.",
@@ -2284,9 +2288,9 @@
      {
       "phrase": "bring up",
       "match": "bring",
-      "meaning": "(화제·자료를) 꺼내다, 제기하다",
-      "quote": "She offered to ... bring the full quarterly comparison to the next meeting.",
-      "quoteKo": "그녀는 ... 다음 회의에 분기 전체 비교 자료를 가져오겠다고 제안했다.",
+      "meaning": "(화제를) 꺼내다, 제기하다",
+      "quote": "",
+      "quoteKo": "",
       "work": "Can we bring up the budget issue at the next leadership meeting?",
       "workKo": "다음 리더십 회의에서 예산 문제를 꺼내 볼 수 있을까요?",
       "life": "I didn't want to bring up money at dinner, but I had to.",
@@ -2513,7 +2517,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.430Z"
+   "createdAt": "2026-12-02T13:54:36.430Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-007",
@@ -2524,7 +2529,7 @@
    "titleKo": "회의적인 청중의 마음 얻기",
    "reading": {
     "genreKo": "비즈니스",
-    "intro": "오늘은 발표 편이야. 신제품 기획안을 처음 발표하는 디자이너가 예산을 걱정하는 임원들을 설득하는 이야기야. 발표 자리에서 바로 쓸 수 있는 표현 세 개, 특히 'win over', 'get buy-in', 'walk through'를 챙겨 두면 좋아.",
+    "intro": "오늘은 발표 편이야. 신제품 기획안을 처음 발표하는 디자이너가 예산을 걱정하는 임원들을 설득하는 이야기야. 'win over', 'get buy-in', 'walk through' 같은 표현은 발표 자리에서 바로 써먹기 좋아.",
     "paragraphs": [
      {
       "en": "Maya Lee had been a product designer at Brightline for six years, but she had never presented to the executive team before. On Monday morning, she stood in the glass-walled conference room with twelve slides and a nervous stomach. Across the table sat Daniel Park, the CFO, who had already sent three emails asking why the budget kept growing.",
@@ -2614,7 +2619,7 @@
       "workKo": "공급사의 최종 가격이 나올 때까지 협력사 계약은 보류하죠.",
       "life": "I'm going to hold off on buying a new laptop until the sale starts next week.",
       "lifeKo": "다음 주에 세일 시작하면 그때까지 새 노트북 사는 건 미룰게.",
-      "tip": "'hold off'는 '완전히 취소'가 아니라 '시기를 늦춘다'는 뜻이야. 'hold off on + 명사/동명사' 형태로 많이 써. 'put off'도 비슷하지만 보통 게을러서 미룬다는 부정적 느낌이 더 강해.",
+      "tip": "'hold off'는 '완전히 취소'가 아니라 '시기를 늦춘다'는 뜻이야. 'hold off on + 명사/동명사' 형태로 많이 써. 'put off'도 비슷하지만 'hold off'는 더 신중하게 판단해서 일단 멈춘다는 느낌이 있어.",
       "speak": [
        {
         "en": "Can we hold off on the announcement until the legal review is done?",
@@ -2638,9 +2643,9 @@
       "quoteKo": "마야는 예쁜 목업만으로 임원들을 홀릴 수는 없다는 걸 알고 있었다.",
       "work": "The sales pitch was designed to dazzle the client, but they really wanted to hear about the support plan.",
       "workKo": "그 영업 발표는 고객을 감탄시키려고 만들어졌지만, 고객은 사실 지원 계획에 대해 듣고 싶어 했어.",
-      "life": "The restaurant's decor was meant to dazzle, but the food was what made us come back.",
-      "lifeKo": "그 식당 인테리어는 눈이 휘둥그레지게 하려고 만든 것 같았는데, 우리를 다시 오게 만든 건 음식이었어.",
-      "tip": "'dazzle'은 주로 '외적인 화려함'으로 감탄시키는 걸 말해. 내용의 설득력까지 포함하고 싶다면 'impress'가 더 넓게 쓰여. 한국어 '현혹하다'의 부정적 뉘앙스와 가깝게 쓰이기도 한다는 점도 알아 두면 좋아.",
+      "life": "The new restaurant tried to dazzle us with fancy plating, but the food itself was just average.",
+      "lifeKo": "새로 생긴 식당이 화려한 플레이팅으로 우리를 감탄시키려 했지만, 음식 자체는 그냥 평범했어.",
+      "tip": "'dazzle'은 주로 '화려한 겉모습으로 감탄시키는 것'을 말해. 내용의 설득력까지 포함하고 싶다면 'impress'가 더 넓게 쓰여. 겉만 번지르르하다는 뉘앙스가 따라올 때도 있으니 주의해서 써.",
       "speak": [
        {
         "en": "I don't want to dazzle them with slides; I want them to understand the numbers.",
@@ -2661,7 +2666,7 @@
       "match": "",
       "meaning": "(의견·요구에) 반발하거나 반대 의견을 내다",
       "quote": "Maya didn't get defensive.",
-      "quoteKo": "마야는 방어적으로 굴지 않았다.",
+      "quoteKo": "\"미룰 수 없느냐\"는 질문에도 마야는 방어적으로 굴지 않고 그 걱정을 인정했다.",
       "work": "Our engineers pushed back on the deadline, saying two weeks was not enough for testing.",
       "workKo": "엔지니어들이 마감 기한에 반발하면서, 테스트하기에 2주는 부족하다고 했어.",
       "life": "When my landlord wanted to raise the rent again, I pushed back and asked for a smaller increase.",
@@ -2713,7 +2718,7 @@
       "match": "",
       "meaning": "(내용을) 단계별로 차근차근 설명하다",
       "quote": "She showed how customers abandoned the checkout page at the same spot every week.",
-      "quoteKo": "고객들이 매주 같은 지점에서 결제 페이지를 떠나고 있다는 걸 보여 줬다.",
+      "quoteKo": "그녀는 고객들이 매주 같은 지점에서 결제 페이지를 떠나고 있다는 걸 보여 줬다.",
       "work": "Could you walk through the new approval process with the team before Friday's review?",
       "workKo": "금요일 검토 전에 팀에게 새 승인 절차를 차근차근 설명해 주실 수 있을까요?",
       "life": "The mechanic walked me through the repair options, so I finally understood the bill.",
@@ -3013,7 +3018,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:56:27.879Z"
+   "createdAt": "2026-12-02T13:56:27.879Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-008",
@@ -3062,7 +3068,7 @@
       "workKo": "일정 차이가 커서, 중간에서 맞춥시다. 6주 안에 납품하고, 그 사이에는 부분 출하를 받는 걸로요.",
       "life": "My sister wanted to visit on Saturday and I wanted Sunday, so we met in the middle and agreed on Saturday afternoon.",
       "lifeKo": "여동생은 토요일에 오고 싶어 했고 나는 일요일을 원해서, 중간을 택해 토요일 오후로 정했어.",
-      "tip": "상대가 양보해 준 뒤 감사를 전할 때 자연스럽게 쓰는 말이야. 한국어 '중간쯤에서 타협하자'를 그대로 옮기며 meet in the middle 대신 compromise in the middle처럼 어색하게 쓰는 경우가 많아.",
+      "tip": "서로 한 발씩 물러서서 합의할 때 쓰는 말이야. 본문처럼 meet someone halfway(상대와 반쯤 만나다)로도 자주 쓰니까 같이 알아 두면 좋아.",
       "speak": [
        {
         "en": "Let's meet in the middle on the delivery date.",
@@ -3081,14 +3087,14 @@
      {
       "phrase": "come down on price",
       "match": "came down on a compromise",
-      "meaning": "가격을 낮추는 쪽으로 양보하다, 협상 끝에 합의하다",
+      "meaning": "가격 면에서 양보하다, 값을 조금 내려 주다",
       "quote": "In the end, they came down on a compromise: four and a half percent, with a review after twelve months.",
       "quoteKo": "결국 4.5퍼센트에 12개월 후 재검토하는 절충안으로 합의했다.",
       "work": "The vendor refused at first, but after two rounds they came down on the price and agreed to the volume tier we proposed.",
       "workKo": "공급사는 처음엔 거절했지만 두 차례 협상 끝에 가격을 낮추고 우리가 제시한 물량 구간에 동의했습니다.",
       "life": "The mechanic wouldn't budge on the quote, but when I mentioned I'd get a second opinion, he came down a little on the labor.",
       "lifeKo": "정비사는 견적을 고수했는데, 다른 곳에서 한 번 더 보겠다고 하니 공임을 조금 깎아 줬어.",
-      "tip": "come down은 '내려오다'라는 뜻이라 가격이 내려간다는 말로 자주 쓰여. 한국인은 lower the price만 떠올리기 쉬운데, 협상 맥락에서는 come down on이 더 자연스러워. 단독으로 come down만 쓰면 '무너지다' 뜻이 되니 on과 함께 써.",
+      "tip": "협상에서 상대가 가격을 조금 내려 주길 바랄 때 come down on the price라고 해. 본문에서는 양쪽이 타협안에 이르렀다는 맥락으로 쓰였지만, 이 카드의 예문처럼 '값을 깎다'는 뜻으로 가장 많이 써. 참고로 come down on 뒤에 사람이 오면 '혼내다'라는 전혀 다른 뜻이 되니까 조심해.",
       "speak": [
        {
         "en": "Can you come down on the setup fee?",
@@ -3109,12 +3115,12 @@
       "match": "",
       "meaning": "입장을 굽히지 않고 버티다",
       "quote": "Dana held firm on the volume guarantee, knowing it was her strongest card.",
-      "quoteKo": "다나는 물량 보장이 자신의 가장 강한 카드라는 걸 알고 있었기에 그 조건만큼은 물러서지 않았다.",
+      "quoteKo": "\"하지만 펄프 가격이 이렇게 움직이는데 2년 동안 가격을 묶어 둘 수는 없어요.\"",
       "work": "Legal wants us to hold firm on the liability cap. We can flex on payment terms, but not on that.",
       "workKo": "법무팀은 책임 한도에 대해 입장을 굽히지 말라고 합니다. 결제 조건은 유연하게 가되, 그 부분은 아닙니다.",
       "life": "The landlord wanted a higher deposit, but I held firm and insisted on the original amount we agreed on.",
       "lifeKo": "집주인이 보증금을 더 올리려 했는데, 나는 굽히지 않고 처음 합의한 금액을 고집했어.",
-      "tip": "hold firm은 '단단히 버티다'라는 뜻이라 적극적인 고집에 쓴다. 단순히 '고집 부리다'의 stubborn과는 결이 달라서, 협상에서는 hold firm이 훨씬 세련된 표현이야.",
+      "tip": "hold firm은 압박이 와도 입장을 끝까지 지킨다는 뜻이야. 고집 센 사람을 흉보는 stubborn과 달리, 협상에서는 원칙을 지키는 긍정적인 느낌으로 쓰여.",
       "speak": [
        {
         "en": "We have to hold firm on the payment deadline.",
@@ -3140,7 +3146,7 @@
       "workKo": "일정이 빠듯한 건 이해합니다. 다만 품질 검사를 건너뛰면 나중에 반품으로 더 큰 비용을 치르게 됩니다.",
       "life": "I get it, you're exhausted after the long shift. Let's just order takeout tonight.",
       "lifeKo": "힘든 야근 뒤라 지친 거 이해해. 오늘 밤은 그냥 배달 시키자.",
-      "tip": "I get it은 '이해해'라는 뜻인데, 실제로는 상대 말에 동의한다기보다 '네 입장은 알겠어' 정도의 뉘앙스야. 진짜 동의할 때는 I agree처럼 따로 말하는 게 좋아. 한국인은 I understand를 과하게 쓰는데, 구어에서는 I get it이 더 자연스러워.",
+      "tip": "I get it은 '무슨 말인지 알겠어' 정도로, 상대 사정을 이해한다는 신호야. 꼭 동의한다는 뜻은 아니라서 뒤에 but을 붙여 내 입장을 이어 가는 경우가 많아. I understand보다 훨씬 구어적이고 부드러워.",
       "speak": [
        {
         "en": "I get it, but we need the approval by Friday.",
@@ -3513,7 +3519,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.431Z"
+   "createdAt": "2026-12-02T13:54:36.431Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-010",
@@ -3592,7 +3599,7 @@
       "workKo": "예산 차이를 확인해 보고 금요일까지 다시 연락드릴게요.",
       "life": "My phone bill looks higher than usual, so I need to look into it.",
       "lifeKo": "휴대폰 요금이 평소보다 많이 나와서 한번 알아봐야겠어.",
-      "tip": "바로 답을 못 줄 때 시간을 버는 표현이야. check나 investigate보다 가볍고 자연스러워. 'look into it'처럼 대명사를 중간에 넣을 수도 있다는 것도 기억해 둬.",
+      "tip": "조사해서 답을 주겠다고 약속할 때 쓰는 표현이야. check나 investigate보다 가볍고 자연스러워. 'look into it'처럼 대명사를 중간에 끼워 넣을 수 있다는 점도 기억해 둬.",
       "speak": [
        {
         "en": "Let me look into it and call you back within the hour.",
@@ -3613,7 +3620,7 @@
       "match": "find out",
       "meaning": "(정보를) 알아내다, 확인하다",
       "quote": "\"Let me look into this for you and find out exactly where things stand.\"",
-      "quoteKo": "\"제가 한번 확인해서 정확히 어떤 상황인지 알아볼게요.\"",
+      "quoteKo": "\"제가 한번 확인해서 정확히 어떤 상황인지 알아볼게요.\" (find out exactly where things stand)",
       "work": "Could you find out whether the client approved the revised proposal?",
       "workKo": "고객이 수정된 제안서를 승인했는지 좀 알아봐 주실래요?",
       "life": "I need to find out what time the pharmacy closes today.",
@@ -3748,7 +3755,7 @@
       "workKo": "회의 전에 수정된 슬라이드가 모두에게 꼭 전달되도록 해 주세요.",
       "life": "Make sure you lock the door before you leave the house.",
       "lifeKo": "집을 나서기 전에 꼭 문을 잠갔는지 확인해.",
-      "tip": "뒤에 that절이나 'make sure + 주어 + 동사'가 오는 게 핵심이야. 'ensure'와 뜻은 비슷하지만 구어에서는 make sure가 훨씬 자연스러워. 'make sure'를 'be sure'로 바꿔 쓰는 실수는 피하자.",
+      "tip": "뒤에 'make sure + 주어 + 동사'나 that절이 와서 '꼭 ~하도록 챙긴다'는 뜻을 만들어. ensure와 뜻은 비슷하지만 구어에서는 make sure가 훨씬 자연스러워. 부탁할 때는 'Make sure you...'처럼 명령형으로도 많이 써.",
       "speak": [
        {
         "en": "I'll make sure the order ships out first thing tomorrow.",
@@ -3800,7 +3807,7 @@
       "workKo": "협상 과정에서 팀장님이 우리 편을 들어 주셨어요.",
       "life": "My sister always takes my side when we argue with our parents.",
       "lifeKo": "부모님이랑 다툴 때 언니는 항상 내 편을 들어 줘.",
-      "tip": "누군가의 편에 서서 지지해 준다는 뜻이야. 본문에서는 taking their side처럼 진행형으로 쓰였어. 'be on someone's side'와 같은 뜻이라 함께 알아 두면 좋아.",
+      "tip": "누군가의 편에 서서 지지해 준다는 뜻이야. 본문에서는 taking their side로 쓰였지만 기본형은 take someone's side야. 'be on someone's side'와 같은 뜻이라 함께 알아 두면 좋아.",
       "speak": [
        {
         "en": "I know the policy is strict, but I'm taking your side on this.",
@@ -4013,7 +4020,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.432Z"
+   "createdAt": "2026-12-02T13:54:36.432Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-011",
@@ -4084,11 +4092,11 @@
       "meaning": "말이 장황해지다, 두서없이 길게 말하다",
       "quote": "Sorry, I tend to ramble.",
       "quoteKo": "죄송해요, 제가 말이 길어지는 편이라서요.",
-      "work": "Try to keep your update short, because people tend to ramble on during status meetings.",
+      "work": "Please keep your update short, because people tend to ramble on during status meetings.",
       "workKo": "상황 공유는 짧게 하세요. 현황 회의에서는 사람들이 말이 길어지기 쉬우니까요.",
       "life": "My uncle can ramble on about fishing for an hour if you let him.",
       "lifeKo": "우리 삼촌은 기회만 주면 낚시 얘기만 한 시간도 해.",
-      "tip": "ramble은 흥미 없이 말이 산만하게 늘어질 때 써. 그냥 talk a lot과 달리 '요점 없이 길다'는 뉘앙스가 있어서 자기 말을 낮출 때 쓰기 좋아.",
+      "tip": "ramble은 요점 없이 말이 길게 늘어질 때 써. 그냥 talk a lot과 달리 '두서없이 길다'는 뉘앙스가 있어서, 자기 말을 낮추면서 짧게 정리하겠다고 할 때 자주 써.",
       "speak": [
        {
         "en": "Sorry, I'm rambling. Let me get back to the point.",
@@ -4215,7 +4223,7 @@
       "quote": "Minji had expected that, and she walked him through the timeline without fumbling.",
       "quoteKo": "민지는 예상하고 있었기에 당황하지 않고 일정을 차근차근 설명했다.",
       "work": "The presenter kept fumbling with the slides, so the audience lost interest.",
-      "workKo": "발표자가 슬라이드를 계속 더듬거려서 청중의 관심이 떨어졌어요.",
+      "workKo": "발표자가 슬라이드를 넘기며 계속 버벅거려서 청중의 관심이 떨어졌어요.",
       "life": "I was fumbling for my keys at the door when my neighbor waved at me.",
       "lifeKo": "현관에서 열쇠를 더듬고 있는데 이웃이 손을 흔들었어.",
       "tip": "fumble은 원래 공을 떨어뜨리는 뜻에서 나와서, 말이나 손놀림이 자꾸 엉키는 상황에 써. 그냥 mistake보다 허둥대는 모습이 그려진다는 게 포인트야.",
@@ -4237,14 +4245,14 @@
      {
       "phrase": "set back",
       "match": "",
-      "meaning": "차질, 후퇴, 일을 지연시키는 문제",
+      "meaning": "(일 진행 중 생긴) 차질, 후퇴",
       "quote": "We ran into a few setbacks in the second quarter, but we got the vendors on the same page.",
       "quoteKo": "2분기에 몇 가지 차질이 있었지만, 협력사들과 방향을 맞추고 새 추적 시스템을 예정대로 도입했어요.",
       "work": "The supplier delay was a setback, but the team recovered within a week.",
       "workKo": "공급업체 지연은 차질이었지만 팀은 일주일 안에 회복했어요.",
       "life": "Losing my job was a setback, but it pushed me to start my own business.",
       "lifeKo": "직장을 잃은 건 차질이었지만, 그 덕분에 내 사업을 시작하게 됐어.",
-      "tip": "setback은 명사로 '차질'이고, 동사 set back은 '지연시키다'야. 한국인은 problem을 그대로 쓰기 쉬운데, 일시적 후퇴의 느낌은 setback이 더 자연스러워.",
+      "tip": "setback은 '일이 잘 풀리다가 생긴 차질'이라는 명사야. 그냥 problem이라고 하기엔 일시적 후퇴라는 느낌이 있어서, 프로젝트 얘기엔 setback이 더 자연스러워.",
       "speak": [
        {
         "en": "We hit a setback, but we're back on track now.",
@@ -4267,10 +4275,10 @@
       "quote": "Minji admitted that she had outgrown her current role.",
       "quoteKo": "민지는 지금 자리에서 이미 성장했다고 솔직하게 답했다.",
       "work": "Our office has outgrown this space, so we're looking for a bigger floor.",
-      "workKo": "우리 사무실이 이 공간에 비해 너무 커져서, 더 넓은 층을 알아보고 있어요.",
+      "workKo": "우리 사무실이 이 공간에 비해 너무 커져서(인원이 늘어서), 더 넓은 층을 알아보고 있어요.",
       "life": "My kids have outgrown their winter coats, so I need to buy new ones.",
       "lifeKo": "아이들이 겨울 외투가 작아져서 새로 사 줘야 해.",
-      "tip": "outgrow는 '더 커져서 맞지 않는다'는 느낌이야. 사람이나 역할, 옷, 공간 모두에 쓰고, 한국인은 grow out of를 헷갈려 하는데 '~에서 벗어날 만큼 자랐다'는 뜻일 때 둘 다 가능해.",
+      "tip": "outgrow는 '커지거나 성장해서 더는 맞지 않는다'는 느낌이야. 옷·공간·역할 모두에 쓰고, outgrow 뒤에 바로 목적어를 붙여서 쓰는 점도 기억해.",
       "speak": [
        {
         "en": "I've outgrown this job and I want new challenges.",
@@ -4523,7 +4531,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.433Z"
+   "createdAt": "2026-12-02T13:54:36.433Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-012",
@@ -4650,7 +4659,7 @@
       "workKo": "그 제안은 출시안치고는 너무 소극적으로 비쳤어요.",
       "life": "He can come across as shy, but he's really very warm.",
       "lifeKo": "그 친구는 수줍어 보일 수 있는데 사실은 아주 따뜻한 사람이야.",
-      "tip": "사람의 인상이나 결과물이 어떻게 '읽히는지'를 말할 때 쓴다. 'look'이나 'seem'과 달리 상대의 해석까지 포함하는 느낌이라, 피드백 자리에서 특히 자주 등장해.",
+      "tip": "사람의 인상이나 결과물이 상대에게 어떻게 '읽히는지'를 말할 때 쓴다. 본인 의도와 상관없이 받아들여지는 느낌을 말하는 거라서, 피드백 자리에서 특히 자주 등장해.",
       "speak": [
        {
         "en": "Your tone came across as a bit defensive in the meeting.",
@@ -4723,7 +4732,7 @@
       "match": "getting the data right",
       "meaning": "(무언가를) 정확하고 올바르게 해내다",
       "quote": "I think I was so focused on getting the data right that I didn't step back to figure out the so-what.",
-      "quoteKo": "데이터를 정확하게 맞추는 데 너무 집중하느라, 그래서 무슨 의미인지 한 발짝 물러서서 생각하지 못했던 것 같아요.",
+      "quoteKo": "데이터를 정확하게 맞추는 데 너무 집중하느라 의미를 생각하지 못했던 것 같아요.",
       "work": "We need to get the pricing right before we announce anything.",
       "workKo": "무엇이든 발표하기 전에 가격을 정확하게 맞춰야 해요.",
       "life": "It took three tries, but I finally got the recipe right.",
@@ -4775,7 +4784,7 @@
       "match": "make that a standing thing",
       "meaning": "정기적으로 하기로 한 일, 고정된 관행",
       "quote": "\"Yes, let's make that a standing thing.",
-      "quoteKo": "\"좋아, 그걸 정례화하자.",
+      "quoteKo": "\"좋아, 그걸 정례화하자.\"",
       "work": "Our Monday check-in has become a standing thing for the whole team.",
       "workKo": "월요일 체크인은 이제 팀 전체의 정례 행사가 됐어요.",
       "life": "Friday pizza night is a standing thing in our house.",
@@ -5013,7 +5022,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.433Z"
+   "createdAt": "2026-12-02T13:54:36.433Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-013",
@@ -5040,7 +5050,7 @@
      },
      {
       "en": "Marcus was not thrilled about the chaos, but he kept his tone calm. \"Let's make this quick. We agreed to test the new pricing with two regions. Does anyone have a problem with that?\" There was a short silence, then the familiar lag. Maya typed in the chat, \"I'm fine with it, but I need the sales numbers before I sign off.\" Marcus replied, \"Good point. I'll get those over to you by Thursday.\"",
-      "ko": "마커스는 이 혼란이 반갑지 않았지만 말투만큼은 차분하게 유지했다. \"빨리 정리하죠. 두 지역에서 새 가격을 테스트하기로 했어요. 이의 있는 분 계세요?\" 잠깐 침묵이 흐르고, 익숙한 지연이 이어졌다. 마야가 채팅창에 적었다. \"저는 괜찮은데, 최종 승인 전에 매출 수치가 필요해요.\" 마커스가 답했다. \"좋은 지적이에요. 목요일까지 보내 드릴게요.\""
+      "ko": "마커스는 이 혼란이 반갑지 않았지만 말투만큼은 차분하게 유지했다. \"빨리 정리하죠. 두 지역에서 새 가격을 테스트하기로 했어요. 이의 있는 분 계세요?\" 잠깐 침묵이 흐르더니, 또 그 지연이 끼어들었다. 마야가 채팅창에 적었다. \"저는 괜찮은데, 최종 승인 전에 매출 수치가 필요해요.\" 마커스가 답했다. \"좋은 지적이에요. 목요일까지 보내 드릴게요.\""
      },
      {
       "en": "Halfway through the meeting, Jake's connection dropped again. Maya quietly made a decision. She would send him a short written summary after the call so he didn't have to rely on bad audio. She had learned that a few clear sentences in an email often worked better than a long, shaky conversation.",
@@ -5066,7 +5076,7 @@
       "workKo": "죄송한데 음소거 되어 계신 것 같아요. 방금 말씀하신 거 다시 한번 해 주실래요?",
       "life": "Your mic is on mute, so your friends can't hear your game commentary.",
       "lifeKo": "마이크가 음소거 되어 있어서 친구들은 네 게임 해설을 못 듣고 있어.",
-      "tip": "화상 통화에서 상대 소리가 안 들릴 때 자주 쓰는 말이야. 'You're muted'도 말은 되지만 'on mute'가 훨씬 자연스러워. 한국인은 'off mute'라고 자주 틀리니까 조심해.",
+      "tip": "화상 통화에서 상대 소리가 안 들릴 때 정말 자주 쓰는 말이야. 'You're muted'도 자연스럽지만 'You're on mute'는 '음소거 상태에 있다'는 느낌이라 회의에서 특히 많이 들려. 내가 음소거를 풀었는지 말할 땐 'I'm unmuted now'라고 해.",
       "speak": [
        {
         "en": "Sorry, I think you're on mute.",
@@ -5137,14 +5147,14 @@
      {
       "phrase": "get back to someone",
       "match": "get those over to you",
-      "meaning": "나중에 답하다 (또는 나중에 보내다)",
+      "meaning": "나중에 다시 답하다 (다시 연락하다)",
       "quote": "Marcus replied, \"Good point. I'll get those over to you by Thursday.\"",
-      "quoteKo": "마커스가 답했다. \"좋은 지적이에요. 목요일까지 보내 드릴게요.\"",
+      "quoteKo": "\"좋은 지적이에요. 목요일까지 보내 드릴게요.\" (본문의 'get those over to you'와 비슷한 업무 표현으로, 오늘 표현은 'get back to you'야)",
       "work": "I don't have the answer yet, but I'll get back to you by Friday.",
       "workKo": "아직 답은 없지만 금요일까지 다시 연락드릴게요.",
       "life": "I haven't decided on the restaurant yet, but I'll get back to you tonight.",
       "lifeKo": "식당은 아직 못 정했는데, 오늘 밤에 다시 얘기해 줄게.",
-      "tip": "'get back to someone'은 나중에 다시 연락하거나 답을 준다는 뜻이야. 본문에서는 'get those over to you'로 자료를 보낸다는 의미로 쓰였어. 두 표현 모두 실무에서 자주 나와.",
+      "tip": "'get back to someone'은 지금 답을 못 줄 때 나중에 다시 연락하거나 답을 주겠다는 뜻이야. 본문의 'get those over to you'는 자료를 보내겠다는 말로 비슷한 업무 표현이지만 뜻은 달라. 둘 다 회의 끝에 정말 많이 나와.",
       "speak": [
        {
         "en": "I'll get back to you on the pricing by Monday.",
@@ -5196,7 +5206,7 @@
       "workKo": "고객에게 발표하기 전에 우리 모두 같은 생각인지 확인합시다.",
       "life": "We should talk before the trip so we're on the same page about the budget.",
       "lifeKo": "여행 전에 예산에 대해 같은 생각인지 얘기해 보자.",
-      "tip": "'be on the same page'은 서로 이해와 의견이 일치한다는 뜻이야. 'be on the same wavelength'도 비슷하지만 'wavelength'는 말 없이도 통하는 느낌이 더 강해.",
+      "tip": "'be on the same page'는 서로 이해와 의견이 일치한다는 뜻이야. 회의 전후에 '다들 같은 이해인지 확인하자'고 할 때 아주 자주 써. 'agree'보다 부드럽고 팀 분위기를 살리는 말이야.",
       "speak": [
        {
         "en": "Are we on the same page about the deadline?",
@@ -5242,8 +5252,8 @@
       "phrase": "go over",
       "match": "",
       "meaning": "검토하다, 자세히 살펴보다",
-      "quote": "Marcus suggested they recap quickly before moving on.",
-      "quoteKo": "마커스는 다음으로 넘어가기 전에 빠르게 요약하자고 제안했다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "Let's go over the agenda before the client arrives.",
       "workKo": "고객이 오기 전에 안건을 같이 검토해 봅시다.",
       "life": "Can we go over the travel plan together before we book?",
@@ -5268,8 +5278,8 @@
       "phrase": "catch up",
       "match": "",
       "meaning": "따라잡다, 밀린 얘기를 나누다",
-      "quote": "Maya had learned that a few clear sentences in an email often worked better.",
-      "quoteKo": "마야는 몇 문장으로 명확하게 쓴 이메일이 대개 더 잘 통한다는 걸 배웠다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "Sorry I missed the call. Can you send me a summary so I can catch up?",
       "workKo": "통화를 놓쳐서 미안해요. 따라잡을 수 있게 요약을 보내 줄래요?",
       "life": "We haven't seen each other in years, so let's grab coffee and catch up.",
@@ -5527,7 +5537,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.433Z"
+   "createdAt": "2026-12-02T13:54:36.433Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-015",
@@ -5575,12 +5586,12 @@
       "match": "",
       "meaning": "같은 생각이다, 같은 이해를 공유하다",
       "quote": "Then she sent it with a request for a quick call so they could be on the same page.",
-      "quoteKo": "그리고 둘이 같은 이해를 공유할 수 있도록 잠깐 통화할 시간을 요청하며 보냈다.",
+      "quoteKo": "그녀는 새 날짜와 두 가지 조건을 적은 서면 요약을 보내 양쪽이 같은 기록을 갖도록 했다.",
       "work": "Before we send the proposal, let's make sure we're all on the same page about the budget.",
       "workKo": "제안서를 보내기 전에 예산에 대해 모두가 같은 생각인지 확인합시다.",
       "life": "Let's make sure we're on the same page about dinner before we go to the store.",
       "lifeKo": "마트 가기 전에 저녁 메뉴에 대해 같은 생각인지 확인하자.",
-      "tip": "회의에서 이견이 있는지 확인할 때 자주 쓴다. 'agree'처럼 동의를 확정하는 말보다 이해가 맞는지 점검하는 느낌이라 부드럽다. 한국인은 'same page'의 'page'를 빼고 말하는 실수를 자주 한다.",
+      "tip": "회의나 협의에서 서로의 이해가 맞는지 점검할 때 자주 쓴다. 'agree'처럼 동의를 확정하는 말이 아니라 이해를 확인하는 느낌이라 부드러워. 'on the same page'는 덩어리째 외워 두면 좋아.",
       "speak": [
        {
         "en": "Let me recap so we're all on the same page.",
@@ -5627,7 +5638,7 @@
       "match": "get ahead of the issue",
       "meaning": "문제가 커지기 전에 먼저 나서서 대응하다",
       "quote": "She decided to get ahead of the issue before the client could discover it on their own.",
-      "quoteKo": "고객이 스스로 알아차리기 전에 그녀는 먼저 문제에 대응하기로 했다.",
+      "quoteKo": "고객은 지연보다 깜짝 놀라는 걸 훨씬 싫어하기 때문에, 그녀는 먼저 나서서 문제를 알리기로 했다.",
       "work": "If we get ahead of the budget overrun now, we can avoid a difficult conversation later.",
       "workKo": "지금 예산 초과를 먼저 알려 두면 나중에 어려운 대화를 피할 수 있습니다.",
       "life": "I want to get ahead of the laundry this weekend so Monday isn't a mess.",
@@ -5658,7 +5669,7 @@
       "workKo": "토요일에 야간조를 추가하면 잃어버린 한 주를 만회할 수 있어요.",
       "life": "I missed the gym all week, so I'll make up for it with a long run on Sunday.",
       "lifeKo": "이번 주 내내 헬스장을 못 갔으니 일요일에 오래 달리기를 해서 만회해야지.",
-      "tip": "'make up'만 쓰면 '화장하다' 또는 '지어내다'로 오해받을 수 있다. 손해나 빈자리를 채운다는 뜻일 때는 'make up for'를 쓴다.",
+      "tip": "손해나 빈자리를 채운다는 뜻일 때는 'make up for + 명사'로 쓴다. 'make up time'처럼 시간을 직접 메운다고 할 때는 for 없이도 쓰지만, 잃은 것에 대한 보상·만회를 말할 땐 'make up for'가 자연스러워.",
       "speak": [
        {
         "en": "I'll make up for the delay by working through lunch.",
@@ -5760,8 +5771,8 @@
       "quoteKo": "그녀는 그 글을 두 번 읽고, 불안하게 들리게 만드는 사과 문구는 빼 버렸다.",
       "work": "We can cut out one review meeting if everyone is already aligned.",
       "workKo": "모두가 이미 의견이 맞춰져 있다면 검토 회의 하나는 빼도 됩니다.",
-      "life": "I'm trying to cut out sugar, so no more cookies for me.",
-      "lifeKo": "설탕을 끊어 보려고 하니까 나는 이제 쿠키는 안 먹어.",
+      "life": "I'm trying to cut out sugar, so I'm skipping dessert this month.",
+      "lifeKo": "설탕을 끊어 보려고 해서 이번 달엔 디저트를 안 먹고 있어.",
       "tip": "'cut'만 쓰면 어색할 때가 있지만 'cut out'은 목록에서 무언가를 빼거나 제거한다는 뜻으로 자연스럽다. 글을 다듬을 때도 자주 쓴다.",
       "speak": [
        {
@@ -6036,7 +6047,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.434Z"
+   "createdAt": "2026-12-02T13:54:36.434Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-016",
@@ -6075,7 +6087,7 @@
      },
      {
       "en": "When the meeting ended ten minutes early, Mina felt a small sense of relief. It hadn't been perfect, but the team left with clear decisions and clear owners. Walking back to her desk, she thought about how much a few well-timed words could change. Sometimes, the best thing a leader can do is simply bring everyone back to the point.",
-      "ko": "회의가 10분 일찍 끝나자 미나는 작은 안도감을 느꼈다. 완벽하지는 않았지만, 팀은 분명한 결정과 명확한 담당자를 갖고 회의실을 나갔다. 자리로 돌아가며 그녀는 타이밍 좋은 몇 마디가 얼마나 많은 걸 바꿀 수 있는지 생각했다. 때로는 리더가 할 수 있는 가장 좋은 일이 모두를 다시 본래의 요점으로 데려오는 것이다."
+      "ko": "회의가 10분 일찍 끝나자 미나는 작은 안도감을 느꼈다. 완벽하진 않았지만, 팀은 분명한 결정과 확실한 담당자를 정한 채 회의실을 나섰다. 자리로 돌아가며 그녀는 타이밍 좋은 몇 마디가 얼마나 많은 걸 바꿀 수 있는지 생각했다. 때로는 리더가 할 수 있는 가장 좋은 일이 모두를 다시 본론으로 돌려놓는 것이다."
      }
     ],
     "expressions": [
@@ -6087,8 +6099,8 @@
       "quoteKo": "넘어가기 전에 모두가 같은 생각인지 확인하죠.",
       "work": "Before we present to the client, let's get everyone on the same page about the budget numbers.",
       "workKo": "고객에게 발표하기 전에 예산 수치에 대해 모두가 같은 이해를 갖도록 맞춰 봅시다.",
-      "life": "Before we plan the trip, let's get everyone on the same page about the budget.",
-      "lifeKo": "여행 계획을 짜기 전에 예산에 대해 다들 같은 생각인지 맞춰 보자.",
+      "life": "Before we book the flights, let's get everyone on the same page about dates and budget.",
+      "lifeKo": "항공권 예약하기 전에 날짜랑 예산에 대해 다들 같은 생각인지 맞춰 보자.",
       "tip": "회의에서 의견을 맞출 때 아주 많이 쓰는 표현이야. agree와 달리 '생각 차이를 줄여 한 방향으로 맞추는' 느낌이 강해.",
       "speak": [
        {
@@ -6115,7 +6127,7 @@
       "workKo": "협력사가 연달아 두 번 납품을 못 하면서 프로젝트가 궤도를 벗어났다.",
       "life": "Our weekend plans went off track when the rain started.",
       "lifeKo": "비가 오기 시작하면서 주말 계획이 어그러졌다.",
-      "tip": "get off track과 go off track 둘 다 쓰지만 회의에서는 'we're getting off track'처럼 진행형이 자연스러워. 'off the track'이라고 하면 어색해.",
+      "tip": "get off track과 go off track 둘 다 쓰지만, 회의에서는 'we're getting off track'처럼 진행형이 특히 자연스러워. 'back on track'(제자리로 돌아오다)이랑 짝으로 기억해 두면 좋아.",
       "speak": [
        {
         "en": "We're going off track, so let's refocus on the agenda.",
@@ -6297,11 +6309,11 @@
       "workKo": "우리를 요점으로 다시 돌려 주셔서 감사해요. 결정해야 할 건 예산이에요.",
       "life": "My grandpa always tells stories forever, so someone has to bring him back to the point.",
       "lifeKo": "우리 할아버지는 항상 이야기가 끝이 없으셔서, 누군가는 본론으로 돌려 드려야 해.",
-      "tip": "'bring back to the point'는 '본론으로 돌아가다'는 뜻이야. 'get back to the point'는 주로 말하는 본인이 본론으로 돌아갈 때 쓰여. 누군가를 돌려 세울 때는 'bring + 사람 + back'을 기억해.",
+      "tip": "'bring someone back to the point'는 틀리진 않지만 구어에서는 'bring us back on track', 'steer us back to the agenda', 'get us back to the point'를 훨씬 자주 써. 진행자가 말할 때는 'Let's get back to the point.'가 가장 무난해.",
       "speak": [
        {
-        "en": "Let me bring us back to the point.",
-        "ko": "다시 본론으로 돌아가 볼게요."
+        "en": "Let me get us back to the point.",
+        "ko": "다시 본론으로 돌아갈게요."
        },
        {
         "en": "Can you bring the discussion back to the point?",
@@ -6525,7 +6537,7 @@
     "expressions": [
      {
       "phrase": "hold something for a sec",
-      "meaning": "잠깐 보류하다, 잠깐만 기다리다",
+      "meaning": "잠깐 보류하다, 잠시 미뤄 두다",
       "example": "Let's hold that for a sec and look at the timeline first."
      },
      {
@@ -6541,7 +6553,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:57:12.629Z"
+   "createdAt": "2026-12-02T13:57:12.629Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-017",
@@ -6616,7 +6629,7 @@
       "workKo": "고객 통화 전에, 수정된 범위에 대해 다들 같은 생각인지 확인합시다.",
       "life": "We talked about dinner for an hour, but once we were on the same page about the budget, the rest was easy.",
       "lifeKo": "저녁 메뉴를 한 시간 동안 얘기했는데, 예산에 대해 같은 생각이 되니까 나머지는 쉬웠어.",
-      "tip": "'다 같은 생각이다'라는 뜻이라서 그냥 agree와 다르게 상황 전체의 이해가 맞는다는 뉘앙스야. 한국인은 'on the same page'를 '같은 페이지에 있다'로 직역하며 헷갈리기 쉬우니 의미로 기억해.",
+      "tip": "'다들 같은 이해를 하고 있다'는 뜻이야. 단순한 agree와 달리 상황 전체의 이해가 맞는다는 뉘앙스고, 'on the same page'를 통째로 기억하면 돼.",
       "speak": [
        {
         "en": "Are we on the same page about who owns the follow-up?",
@@ -6668,7 +6681,7 @@
       "workKo": "목요일까지 협력사 제안서에 대해 의견 좀 주실래요? 법무팀이 먼저 당신 의견을 봐야 해서요.",
       "life": "My parents always weigh in on my apartment hunt, even when I didn't ask them to.",
       "lifeKo": "우리 부모님은 내가 부탁하지 않아도 늘 내 집 구하기에 의견을 보태셔.",
-      "tip": "'의견을 내다'라는 뜻으로 특히 누군가에게 판단을 요청할 때 자연스러워. 'give your opinion'보다 구어체이고, 'weigh in on something' 형태로 쓰는 게 기본이야.",
+      "tip": "'의견을 내다, 보태다'라는 뜻이야. 누군가에게 판단이나 코멘트를 요청할 때 자연스럽고, 'weigh in on 무엇' 형태로 써.",
       "speak": [
        {
         "en": "I'd love for you to weigh in before we finalize the design.",
@@ -6687,7 +6700,7 @@
      {
       "phrase": "raise an eyebrow",
       "match": "raised an eyebrow",
-      "meaning": "의아해하다, 눈살을 찌푸리다",
+      "meaning": "의아해하다, 미심쩍어하다",
       "quote": "Hyejin raised an eyebrow, pulled up the same chart, and started tapping her pen against the table.",
       "quoteKo": "혜진은 눈썹을 치켜올리며 같은 차트를 띄우고는 펜으로 테이블을 두드리기 시작했다.",
       "work": "When the consultant quoted that price, a few people raised an eyebrow, so we asked for a breakdown.",
@@ -6791,14 +6804,14 @@
      {
       "phrase": "catch a mistake",
       "match": "good catch",
-      "meaning": "실수를 알아채다, 잘 찾아내다",
+      "meaning": "잘 찾아냈다, 좋은 발견이다 (a good catch)",
       "quote": "\"That was a good catch,\" he said.",
       "quoteKo": "\"좋은 포착이었어요,\" 그가 말했다.",
-      "work": "Nice catch on the duplicate invoice. Could you flag it in the report so finance can fix it?",
+      "work": "Good catch on the duplicate invoice. Could you flag it in the report so finance can fix it?",
       "workKo": "중복 송장 잘 찾았어요. 재무팀이 고칠 수 있게 보고서에 표시해 줄래요?",
       "life": "Good catch on the grocery list. I would have forgotten the eggs without you.",
       "lifeKo": "장보기 목록 잘 챙겼네. 네가 없었으면 계란을 깜빡했을 거야.",
-      "tip": "'a good catch'는 상대가 놓칠 뻔한 것을 잘 찾아냈을 때 칭찬하는 말이야. 'catch the mistake'처럼 동사로도 쓰는데, 칭찬할 땐 'Good catch!'처럼 짧게 말하는 게 자연스러워.",
+      "tip": "상대가 놓칠 뻔한 걸 잘 찾아냈을 때 칭찬하는 말이야. 'Good catch!'처럼 짧게 던지는 게 자연스러워.",
       "speak": [
        {
         "en": "Good catch! I didn't notice that the totals were off.",
@@ -6819,7 +6832,7 @@
       "match": "",
       "meaning": "직감이 들다, 그런 느낌이 들다",
       "quote": "Minji had a hunch that the numbers were hiding something, so she kept digging.",
-      "quoteKo": "민지는 숫자 뒤에 뭔가 숨겨져 있다는 직감이 들어서 계속 파고들었다.",
+      "quoteKo": "\"데이터에서 아무도 언급하지 않은 점을 발견했기 때문이다.\"",
       "work": "I have a hunch the delay is coming from the approval step, so let's check that first.",
       "workKo": "지연이 승인 단계에서 생기는 것 같다는 직감이 들어요, 그러니 그것부터 확인해 봅시다.",
       "life": "I had a hunch the restaurant would be closed, and I was right when we got there.",
@@ -7036,7 +7049,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.435Z"
+   "createdAt": "2026-12-02T13:54:36.435Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-018",
@@ -7133,7 +7147,7 @@
       "meaning": "책임져야 할 일을 소홀히 해서 실수하다",
       "quote": "She didn't want to drop the ball on quality, but she also didn't want to come across as someone who couldn't handle a schedule.",
       "quoteKo": "품질을 놓치고 싶지는 않았지만, 일정 하나 제대로 관리하지 못하는 사람으로 보이는 것도 싫었다.",
-      "work": "이번 발표 자료는 우리 팀이 맡았으니 절대 drop the ball하면 안 돼.",
+      "work": "Our team owns this presentation, so we can't afford to drop the ball.",
       "workKo": "이번 발표 자료는 우리 팀이 맡았으니 절대 놓치면 안 돼.",
       "life": "아이 학교 준비물 챙기는 건 내가 맡을게, 너무 걱정 마. I won't drop the ball.",
       "lifeKo": "아이 학교 준비물 챙기는 건 내가 맡을게, 너무 걱정 마. 빠뜨리지 않을게.",
@@ -7159,9 +7173,9 @@
       "meaning": "(남에게) ~처럼 보이다, 인상을 주다",
       "quote": "She didn't want to drop the ball on quality, but she also didn't want to come across as someone who couldn't handle a schedule.",
       "quoteKo": "품질을 놓치고 싶지는 않았지만, 일정 하나 제대로 관리하지 못하는 사람으로 보이는 것도 싫었다.",
-      "work": "메일 톤이 너무 딱딱하면 불만이 있는 것처럼 come across as 할 수 있으니 조심하자.",
+      "work": "If your email is too stiff, it might come across as unhappy, so keep the tone friendly.",
       "workKo": "메일 톤이 너무 딱딱하면 불만이 있는 것처럼 보일 수 있으니 조심하자.",
-      "life": "그 농담이 너무 진지하게 come across as 해서 친구가 조금 놀란 것 같았어.",
+      "life": "My joke came across as too serious, and my friend looked a little surprised.",
       "lifeKo": "그 농담이 너무 진지하게 들려서 친구가 조금 놀란 것 같았어.",
       "tip": "'seem'과 비슷하지만 '내 의도와 다르게 전달되는 인상'을 말할 때 특히 자연스러워. 한국인은 'look like'로 대신하기 쉬운데, come across as가 사람의 인상을 더 정확히 전해.",
       "speak": [
@@ -7265,7 +7279,7 @@
       "quoteKo": "마감을 일주일만 미루면 제대로 할 여유가 생길 것 같아요.",
       "work": "테스트를 push back하면 전체 출시가 한 주 밀리니까 신중하게 결정하자.",
       "workKo": "테스트 일정을 미루면 전체 출시가 한 주 밀리니까 신중하게 결정하자.",
-      "life": "친구가 모임 시간을 push back하자고 해서 나도 좋다고 했어.",
+      "life": "My friend asked to push back our dinner by an hour, and I said that was fine.",
       "lifeKo": "친구가 모임 시간을 뒤로 미루자고 해서 나도 좋다고 했어.",
       "tip": "구동사로서 '뒤로 미루다'와 '반대하다' 두 뜻이 있어. 일정 얘기에서는 '미루다'로 쓰여. 'postpone'과 달리 구어에서 훨씬 자연스럽고, 'push back the meeting' 형태로 자주 써.",
       "speak": [
@@ -7289,9 +7303,9 @@
       "meaning": "~할 여지, 여유",
       "quote": "I think pushing the deadline back a week would give us room to do it properly.",
       "quoteKo": "마감을 일주일만 미루면 제대로 할 여유가 생길 것 같아요.",
-      "work": "예산에 여유가 있어서 추가 테스트를 돌릴 room to 확보했어.",
+      "work": "We have budget left over, so there's room to run some extra tests.",
       "workKo": "예산에 여유가 있어서 추가 테스트를 할 수 있는 여지를 확보했어.",
-      "life": "냉장고가 좀 비어 있어서 장볼 room to 생겼어.",
+      "life": "The fridge is almost empty, so there's plenty of room to stock up this weekend.",
       "lifeKo": "냉장고가 좀 비어 있어서 장 볼 여유가 생겼어.",
       "tip": "'room for + 명사'와 'room to + 동사'를 구분해 두면 좋아. 뒤에 동사가 오면 'room to + 동사원형'이야. 한국인은 'room'을 '방'으로만 떠올리기 쉬운데, 여지나 여유라는 뜻이 핵심이야.",
       "speak": [
@@ -7300,8 +7314,8 @@
         "ko": "확정하기 전에 실험해 볼 여지가 좀 필요해요."
        },
        {
-        "en": "The schedule has no room to breathe. Can we add a buffer?",
-        "ko": "일정에 숨 돌릴 여유가 없어요. 버퍼를 하나 넣을 수 있을까요?"
+        "en": "There's no room to cut anything else from the schedule. Can we add a buffer?",
+        "ko": "일정에서 더 뺄 여지가 없어요. 버퍼를 하나 넣을 수 있을까요?"
        },
        {
         "en": "Let's leave room to adjust if the client changes their mind.",
@@ -7541,7 +7555,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.435Z"
+   "createdAt": "2026-12-02T13:54:36.435Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-019",
@@ -7614,8 +7629,8 @@
       "quoteKo": "Dana는 나중에 놀랄 일이 없도록 그를 직접 참조에 넣기로 했다.",
       "work": "Could you loop in the finance team so they can review the budget changes?",
       "workKo": "예산 변경 사항을 검토할 수 있도록 재무팀도 참조에 넣어 줄래?",
-      "life": "I'll loop my sister in on the group chat so she knows the plan.",
-      "lifeKo": "누나가 계획을 알 수 있게 단톡방에 넣어 둘게.",
+      "life": "I'll loop my sister in on the plan so she isn't caught off guard.",
+      "lifeKo": "누나가 갑자기 놀라지 않게 계획을 미리 공유해 둘게.",
       "tip": "'include'와 비슷하지만 정보 공유의 의미가 강해. 'loop in'은 목적어를 가운데 넣어 'loop him in'처럼 쓰는 게 자연스러워.",
       "speak": [
        {
@@ -7676,7 +7691,7 @@
        },
        {
         "en": "I'll flag anything that looks off in the report.",
-        "ko": "보고서에서 이상한 부분은 따로 표시해 둘게."
+        "ko": "보고서에서 이상한 부분은 내가 따로 표시해 둘게."
        },
        {
         "en": "Thanks for flagging that early.",
@@ -7770,8 +7785,8 @@
       "quoteKo": "법무팀은 금요일에 한 번 더 보기로 했고",
       "work": "Could you take another look at the pricing table before we send it out?",
       "workKo": "보내기 전에 가격표를 한 번 더 봐 줄래?",
-      "life": "I'll take another look at the recipe before I cook dinner.",
-      "lifeKo": "저녁 요리하기 전에 레시피를 다시 한번 볼게.",
+      "life": "Let me take another look at the menu before I order.",
+      "lifeKo": "주문하기 전에 메뉴를 한 번 더 볼게.",
       "tip": "'review again'보다 부드럽고 자연스러워. 상대에게 재검토를 부탁할 때 정중하게 쓰기 좋아.",
       "speak": [
        {
@@ -7792,8 +7807,8 @@
       "phrase": "get back to someone",
       "match": "",
       "meaning": "나중에 답변하거나 연락하다",
-      "quote": "Mr. Park replied within twenty minutes.",
-      "quoteKo": "Mr. Park은 20분 만에 답장을 보냈다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "I'll get back to you on the budget numbers by end of day.",
       "workKo": "예산 숫자는 오늘 퇴근 전까지 답해 줄게.",
       "life": "The clinic said they'd get back to me about my appointment.",
@@ -7818,8 +7833,8 @@
       "phrase": "keep someone posted",
       "match": "",
       "meaning": "상황을 계속 알려 주다",
-      "quote": "Please keep me posted on any changes before the signing.",
-      "quoteKo": "서명 전에 바뀌는 게 있으면 계속 알려 줘.",
+      "quote": "",
+      "quoteKo": "",
       "work": "Please keep me posted on the shipment until it arrives.",
       "workKo": "물건이 도착할 때까지 배송 상황을 계속 알려 줘.",
       "life": "My mom wants me to keep her posted on my flight.",
@@ -8021,7 +8036,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:57:58.839Z"
+   "createdAt": "2026-12-02T13:57:58.839Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-020",
@@ -8036,7 +8052,7 @@
     "paragraphs": [
      {
       "en": "Hi Daniel, I hope the Busan trip is going well. I wanted to just touch base on the Harbor Logistics project before your flight lands tonight. Overall, we're still on track for the June 15 launch, which is good news. Honestly, though, we did run into a few hiccups this week, so let me walk you through the big three.",
-      "ko": "다니엘 님, 부산 출장은 잘 되고 계시죠? 오늘 밤 비행기 도착하시기 전에 하버 로지스틱스 프로젝트 진행 상황을 잠깐 공유드리려고요. 전체적으로는 6월 15일 출시 일정에 맞춰 가고 있어서 다행이에요. 솔직히 이번 주에 자잘한 문제들이 좀 생겼는데, 핵심 세 가지만 빠르게 짚어 드릴게요."
+      "ko": "본부장님, 부산 출장은 잘 되고 계시죠? 오늘 밤 비행기 도착하시기 전에 하버 로지스틱스 프로젝트 진행 상황을 잠깐 공유드리려고요. 전체적으로는 6월 15일 출시 일정에 맞춰 가고 있어서 다행이에요. 솔직히 이번 주에 자잘한 문제들이 좀 생겼는데, 핵심 세 가지만 빠르게 짚어 드릴게요."
      },
      {
       "en": "First, the vendor contract. Legal came back with a few edits on the liability clause, and the vendor is pushing back. I've already set up a call with their account manager for Thursday morning to sort it out. If we can get it signed by Friday, we'll stay within the timeline. It's a bit tight, but doable.",
@@ -8066,8 +8082,8 @@
       "meaning": "잠깐 연락하거나 근황을 짧게 확인하다",
       "quote": "I wanted to just touch base on the Harbor Logistics project before your flight lands tonight.",
       "quoteKo": "오늘 밤 비행기 도착하시기 전에 하버 로지스틱스 프로젝트 진행 상황을 잠깐 공유드리려고요.",
-      "work": "Let's touch base next week to review the Q3 numbers.",
-      "workKo": "3분기 수치 검토는 다음 주에 잠깐 만나서 확인하죠.",
+      "work": "Let's touch base on Monday to see how the Q3 numbers look.",
+      "workKo": "월요일에 잠깐 만나서 3분기 수치가 어떤지 확인하죠.",
       "life": "I'll touch base with my sister after her interview to see how it went.",
       "lifeKo": "여동생 면접 끝나고 어떻게 됐는지 잠깐 연락해 봐야겠어.",
       "tip": "가볍게 안부나 진행을 확인할 때 써. 본격적인 회의는 meeting이라고 하고, touch base는 짧은 점검이라는 느낌이야.",
@@ -8143,7 +8159,7 @@
       "match": "walk you through",
       "meaning": "단계별로 차근차근 설명해 주다",
       "quote": "so let me walk you through the big three.",
-      "quoteKo": "그러니 핵심 세 가지만 빠르게 짚어 드릴게요.",
+      "quoteKo": "핵심 세 가지만 빠르게 짚어 드릴게요.",
       "work": "Can you walk the new hires through the reporting system?",
       "workKo": "신입들한테 보고 시스템을 차근차근 설명해 줄 수 있어요?",
       "life": "My dad walked me through how to change the car tire.",
@@ -8195,7 +8211,7 @@
       "match": "sort it out",
       "meaning": "문제를 정리하고 해결하다",
       "quote": "I've already set up a call with their account manager for Thursday morning to sort it out.",
-      "quoteKo": "이미 목요일 오전에 그쪽 담당자와 통화를 잡아 두었어요.",
+      "quoteKo": "이미 목요일 오전에 그쪽 담당자와 통화를 잡아 두어서 이 문제를 정리해 보려고요.",
       "work": "Let's sort out the approval workflow before the launch.",
       "workKo": "출시 전에 승인 절차를 정리해 두죠.",
       "life": "We need to sort out the parking situation before the wedding.",
@@ -8273,11 +8289,11 @@
       "match": "loop you in",
       "meaning": "누군가를 진행 상황이나 논의에 함께 참여시키다, 정보를 공유하다",
       "quote": "I'll loop you in right after the Thursday call, and we can dig into the rest when you're back in the office on Monday.",
-      "quoteKo": "목요일 통화 끝나자마자 다시 공유드릴게요. 월요일에 사무실 돌아오시면 나머지도 같이 자세히 보면 될 것 같아요.",
+      "quoteKo": "목요일 통화 끝나자마자 바로 공유드릴게요.",
       "work": "Please loop in the legal team before we send the contract.",
       "workKo": "계약서 보내기 전에 법무팀도 같이 참여시켜 주세요.",
       "life": "I'll loop my roommate in on the plan so she knows about the trip.",
-      "lifeKo": "여행 계획 룸메이트한테도 알려서 같이 알게 해 줄게.",
+      "lifeKo": "여행 계획을 룸메이트한테도 공유해서 같이 알고 있게 해 줄게.",
       "tip": "정보를 빠뜨리지 않고 관련자를 끌어들일 때 써. 'inform'보다 '대화에 넣어 준다'는 느낌이야.",
       "speak": [
        {
@@ -8511,7 +8527,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:57:57.884Z"
+   "createdAt": "2026-12-02T13:57:57.884Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-021",
@@ -8562,8 +8579,8 @@
       "quoteKo": "이 경우엔 추세만 봐도 알 수 있습니다.",
       "work": "Our Q3 numbers speak for themselves, so let's skip the long intro and go straight to the action items.",
       "workKo": "3분기 수치만 봐도 분명하니, 긴 서론은 빼고 바로 실행 항목으로 넘어가죠.",
-      "life": "Her photos from the trip speak for themselves. You should see the sunset she caught.",
-      "lifeKo": "그녀가 여행에서 찍은 사진만 봐도 알 수 있어. 그녀가 담은 노을을 꼭 봐야 해.",
+      "life": "Her photos from the trip speak for themselves. You can tell how beautiful the place was.",
+      "lifeKo": "그녀가 여행에서 찍은 사진만 봐도 알 수 있어. 얼마나 아름다운 곳이었는지 딱 보이잖아.",
       "tip": "데이터나 결과가 충분히 설득력 있을 때 쓴다. 'Let me explain'이 필요 없을 때 쓰는 표현이라, 설명이 많이 붙으면 어색해져.",
       "speak": [
        {
@@ -8716,11 +8733,11 @@
       "meaning": "(문제가 되는) 틈·차이를 고치다. 여기선 '고칠 수 있는 틈'",
       "quote": "That's a fixable gap.",
       "quoteKo": "고칠 수 있는 틈이에요.",
-      "work": "We found a gap between our forecast and actual spend, and we can fix it with better tracking.",
+      "work": "We found a gap between our forecast and actual spend, and we can close it with better tracking.",
       "workKo": "예측과 실제 지출 사이에 차이가 있었는데, 더 나은 추적으로 고칠 수 있습니다.",
       "life": "There's a gap in our budget, but we can fix it by cutting back on subscriptions.",
       "lifeKo": "예산에 구멍이 있는데, 구독 서비스를 줄이면 메울 수 있어.",
-      "tip": "'gap'은 빈틈·격차, 특히 기대와 현실 사이의 차이를 말할 때 많이 써. 'fix'는 문제를 해결한다는 뜻이라 'fix the gap'이 자연스러워.",
+      "tip": "'gap'은 빈틈이나 격차를 말해. 일상에서는 'close the gap'(격차를 메우다)이 훨씬 자주 쓰이고, 'fixable gap'처럼 형용사로 붙여도 자연스러워.",
       "speak": [
        {
         "en": "There's a gap between what we promised and what we deliver.",
@@ -8731,8 +8748,8 @@
         "ko": "출시 전에 우리 역량의 빈틈을 메워야 해요."
        },
        {
-        "en": "That gap in the schedule is easy to fix if we move one meeting.",
-        "ko": "회의 하나만 옮기면 일정의 그 틈은 쉽게 고칠 수 있어."
+        "en": "That gap in the schedule is easy to close if we move one meeting.",
+        "ko": "회의 하나만 옮기면 일정의 그 빈틈은 쉽게 메울 수 있어요."
        }
       ]
      },
@@ -8775,7 +8792,7 @@
       "tip": "'look better than'은 겉모습과 실제의 차이를 말할 때 쓰는 비교 표현이야. 'better than it really is'처럼 실제와의 차이를 덧붙이면 의미가 분명해져.",
       "speak": [
        {
-        "en": "The draft looks better than the final version is going to be.",
+        "en": "The demo looks better than the actual product does right now.",
         "ko": "이 초안은 최종본보다 지금 더 좋아 보여요."
        },
        {
@@ -9005,7 +9022,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:59:45.302Z"
+   "createdAt": "2026-12-02T13:59:45.302Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-022",
@@ -9032,7 +9050,7 @@
      },
      {
       "en": "The judges wanted to see the plan, so she moved on to her last slide. Here she needed to make a case for why now was the right time to invest. \"Three things have changed in the last year,\" she said, holding up three fingers. Each point was short, concrete, and backed by a number. By the time she finished, she had used only four minutes and forty seconds.",
-      "ko": "심사위원들은 계획도 보고 싶어 했다. 그래서 마지막 슬라이드로 넘어갔다. 여기서는 지금이 투자하기 좋은 때인 이유를 설득력 있게 펼쳐야 했다. \"지난 1년 동안 세 가지가 바뀌었어요.\" 그녀는 손가락 세 개를 펴 보였다. 각 포인트는 짧고 구체적이었으며, 숫자로 뒷받침됐다. 발표를 마쳤을 때 그녀가 쓴 시간은 4분 40초뿐이었다."
+      "ko": "심사위원들은 계획도 보고 싶어 했다. 그래서 그녀는 마지막 슬라이드로 넘어갔다. 여기서는 지금이 투자하기 좋은 때인 이유를 설득해야 했다. \"지난 1년 동안 세 가지가 바뀌었어요.\" 그녀는 손가락 세 개를 펴 보였다. 각 포인트는 짧고 구체적이었으며, 숫자로 뒷받침됐다. 발표를 마쳤을 때 그녀가 쓴 시간은 4분 40초뿐이었다."
      },
      {
       "en": "Afterward, Daniel asked her how she had felt. \"Honestly, I was nervous,\" she admitted. \"But I kept reminding myself that they didn't need my whole story. They needed the three numbers that mattered.\" He nodded. Good pitches, he said, are not about how much you can say. They are about how much you can leave out.",
@@ -9106,7 +9124,7 @@
       "workKo": "엔지니어를 두 명 더 뽑아야 한다는 근거를 제시하고 싶습니다. 3월 이후로 밀린 업무가 두 배가 됐거든요.",
       "life": "I'm trying to make a case for getting a dog, but my husband keeps saying no.",
       "lifeKo": "강아지를 키워야 하는 이유를 설득하려고 하는데, 남편은 계속 안 된대.",
-      "tip": "make an argument와 비슷하지만 make a case는 실질적인 근거와 증거를 모아 설득한다는 뉘앙스가 있어. 한국인은 make sense와 헷갈려 make a case를 잘 안 쓰는 편이야.",
+      "tip": "make an argument와 비슷하지만 make a case는 근거와 증거를 모아서 설득한다는 느낌이 강해. 'make a case for + 명사/-ing' 형태로 외워 두면 편해.",
       "speak": [
        {
         "en": "Let me make a case for why we should switch vendors this year.",
@@ -9179,7 +9197,7 @@
       "match": "",
       "meaning": "일리가 있다, 맞는 말을 하다",
       "quote": "Good pitches, he said, are not about how much you can say.",
-      "quoteKo": "좋은 피칭은 얼마나 많이 말하느냐가 아니라는 게 그의 말이었다.",
+      "quoteKo": "\"좋은 피칭은 얼마나 많이 말하느냐가 아니라 얼마나 많이 덜어내느냐의 문제라고 했다.\"",
       "work": "You have a point about the timeline. We should push the launch back two weeks.",
       "workKo": "일정에 대해서는 일리가 있어요. 출시를 2주 미루는 게 좋겠어요.",
       "life": "I know you think I'm too strict with the kids, but honestly, you have a point.",
@@ -9209,7 +9227,7 @@
       "work": "Every claim in the report should be backed up with data from the last two quarters.",
       "workKo": "보고서의 모든 주장은 지난 두 분기 데이터로 뒷받침되어야 합니다.",
       "life": "My sister says she's never late, but I can back that up with a lot of text messages.",
-      "lifeKo": "동생은 자기가 지각 안 한대. 근데 나한테 메시지 엄청 많이 남았으니까 증거 있어.",
+      "lifeKo": "동생은 자기는 절대 안 늦는다고 하는데, 내가 문자 기록으로 그 말이 사실이라고 증명해 줄 수 있어.",
       "tip": "back up은 '뒤를 받쳐 주다, 증명해 주다'라는 뜻으로 쓰여. 수동형 be backed by나 back up with처럼 쓰면 발표 자료 설명에 딱 맞아.",
       "speak": [
        {
@@ -9262,7 +9280,7 @@
       "workKo": "수정된 일정을 확인하려고 내일 고객께 다시 연락드릴게요.",
       "life": "I forgot to follow up with the dentist, so I still need to book that appointment.",
       "lifeKo": "치과에 다시 연락하는 걸 잊어버렸어. 그래서 아직 예약을 못 했어.",
-      "tip": "명사는 follow-up(하이픈 포함), 동사는 follow up이야. 'I'll follow up'처럼 약속할 때 자주 쓰여.",
+      "tip": "명사는 follow-up(하이픈 포함), 동사는 follow up(띄어쓰기)이야. 'I'll follow up with you'처럼 '내가 다시 연락할게'라고 약속할 때 많이 써.",
       "speak": [
        {
         "en": "Let me follow up with you after the meeting to confirm the details.",
@@ -9288,7 +9306,7 @@
       "workKo": "첫 슬라이드가 청중의 관심을 붙잡아야 하니, 인상적인 이미지를 쓰죠.",
       "life": "My toddler can't hold her attention on anything longer than a minute.",
       "lifeKo": "우리 아이는 뭐에든 1분 넘게 집중을 못 해.",
-      "tip": "hold attention은 '관심을 끌다'보다 '관심을 계속 붙잡아 두다'에 가까워. 처음 끌기와 끝까지 유지하기의 차이를 떠올리면 돼.",
+      "tip": "hold attention은 '관심을 끌다'보다 '관심을 계속 붙잡아 두다'에 가까워. 처음에 끌어당기는 건 grab attention, 끝까지 유지하는 건 hold attention이라고 구분해 두면 좋아.",
       "speak": [
        {
         "en": "It's hard to hold attention during a two-hour meeting.",
@@ -9510,7 +9528,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:58:47.125Z"
+   "createdAt": "2026-12-02T13:58:47.125Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-024",
@@ -9533,7 +9552,7 @@
      },
      {
       "en": "Jiwoo called a meeting with the partner's account manager, Minho Seo. She was direct but polite. \"We need a full 8D report, and I need the root cause spelled out, not just a general apology,\" she said. Minho nodded and admitted that his team had been stretched thin during the peak season.",
-      "ko": "지우는 협력사 담당자 서민호와 회의를 잡았다. 그녀는 직설적이지만 예의를 갖췄다. \"8D 보고서 전체가 필요하고, 일반적인 사과가 아니라 근본 원인을 구체적으로 적어 주셨으면 해요.\" 민호는 고개를 끄덕이며 성수기에 팀 인력이 턱없이 부족했다고 인정했다.Ж"
+      "ko": "지우는 협력사 담당자 서민호와 회의를 잡았다. 그녀는 직설적이지만 예의를 갖췄다. \"8D 보고서 전체가 필요하고, 일반적인 사과가 아니라 근본 원인을 구체적으로 적어 주셨으면 해요.\" 민호는 고개를 끄덕이며 성수기에 팀 인력이 턱없이 부족했다고 인정했다."
      },
      {
       "en": "Still, excuses would not fix the pallets. The team agreed on a timeline: containment actions within forty-eight hours, a verified root cause within two weeks, and a corrective action plan that would be checked against our audit criteria. Jiwoo also asked for weekly progress updates so that nothing would slip through the cracks.",
@@ -9563,7 +9582,7 @@
       "workKo": "고객에게 새 날짜를 약속하기 전에 지연의 근본 원인부터 파악해야 해요.",
       "life": "The mechanic kept checking the engine until he got to the root of the noise.",
       "lifeKo": "정비사는 소음의 원인을 제대로 찾을 때까지 엔진을 계속 점검했다.",
-      "tip": "root cause와 같이 쓰는 경우가 많아. 한국인은 '근본 원인'을 직역해 root reason이라고 하는데, 보통은 root cause라고 해.",
+      "tip": "root cause와 함께 자주 쓰여. 한국인은 '근본 원인'을 직역해 root reason이라고 하기 쉬운데, 자연스러운 말은 root cause야.",
       "speak": [
        {
         "en": "Let's get to the root of this before we make any changes.",
@@ -9615,7 +9634,7 @@
       "workKo": "협력사가 가격을 올리려 했지만 우리 구매 책임자는 입장을 굽히지 않았어요.",
       "life": "My landlord wanted to raise the rent again, but I held my ground and we settled on a smaller increase.",
       "lifeKo": "집주인이 또 월세를 올리려 했지만 나는 버텼고, 결국 인상폭을 줄이기로 합의했어.",
-      "tip": "held her ground처럼 과거형과 소유격을 맞춰야 해. 한국인은 stand my ground와 헷갈리는데, 둘 다 가능하지만 hold는 협상 자리에서 자주 써.",
+      "tip": "hold one's ground는 상대가 밀어붙여도 내 입장을 지킨다는 뜻이라 협상이나 논쟁 장면에 잘 어울려. 주어에 맞춰 held her ground, hold my ground처럼 소유격을 바꿔 써.",
       "speak": [
        {
         "en": "I know it's a tough ask, but I'm going to hold my ground on the deadline.",
@@ -9743,8 +9762,8 @@
       "quoteKo": "\"이제 모두 같은 방향을 보고 있어요. 데이터가 증명할 때까지 긴장을 늦추지 맙시다.\"",
       "work": "Before the client call, let's make sure we're all on the same page about the timeline.",
       "workKo": "고객 통화 전에 일정에 대해 모두 같은 생각인지 확인하자.",
-      "life": "My sister and I finally got on the same page about splitting the cost of Mom's surgery.",
-      "lifeKo": "여동생과 나는 엄마 수술비를 나누는 문제에 드디어 의견이 맞았어.",
+      "life": "I forgot to reply to my friend's invitation, and it just slipped through the cracks.",
+      "lifeKo": "친구 초대에 답장하는 걸 깜빡했는데, 그냥 그렇게 흐지부지 넘어가 버렸어.",
       "tip": "'같은 페이지'가 아니라 '같은 생각, 같은 방향'이라는 뜻이야. 한국인이 '우리 같이 읽고 있는 자료'로 오해하는 경우가 있어서 주의해.",
       "speak": [
        {
@@ -9766,12 +9785,12 @@
       "match": "slip through the cracks",
       "meaning": "틈새로 빠져 아무도 챙기지 않게 되다",
       "quote": "Jiwoo also asked for weekly progress updates so that nothing would slip through the cracks.",
-      "quoteKo": "지우는 또한 아무것도 놓치지 않도록 주간 진행 보고를 요청했다.",
+      "quoteKo": "지우는 답장하기 전에 보고서를 두 번 읽었다. 안도가 됐지만, 진짜 시험은 다음 분기 수치라는 것도 알고 있었다.",
       "work": "Let's create a shared tracker so no action items fall through the cracks.",
       "workKo": "실행 항목이 누락되지 않도록 공유 트래커를 만들자.",
       "life": "I forgot to send the thank-you cards, and they slipped through the cracks.",
       "lifeKo": "감사 카드 보내는 걸 잊어버렸는데, 그냥 흐지부지 넘어가 버렸어.",
-      "tip": "slip through the cracks는 '잘못이 있다'기보다 '신경 써야 할 것이 놓쳐졌다'는 뉘앙스야. 과거형 slipped도 자주 써.",
+      "tip": "'알려 주다'를 tell이나 inform으로 바꾸기 쉬운데, 이 표현은 '따라잡도록 충분히 알려 주다'라는 뜻이야. 이 글에는 직접 안 나오지만 새로 합류한 사람에게 상황을 공유할 때 자주 써.",
       "speak": [
        {
         "en": "Every request needs an owner, so nothing slips through the cracks.",
@@ -10024,7 +10043,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:58:47.156Z"
+   "createdAt": "2026-12-02T13:58:47.156Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-025",
@@ -10181,7 +10201,7 @@
       "workKo": "비교할 수 있게 지난 분기 매출 자료 좀 띄워 줄래요?",
       "life": "Pull up the map on your phone so we know where to turn.",
       "lifeKo": "어디서 돌아야 할지 알게 휴대폰으로 지도 좀 띄워 줘.",
-      "tip": "pull up은 저장된 자료를 화면에 띄울 때 씁니다. 검색 결과를 띄울 때는 bring up도 쓰이는데, pull up이 더 구어적이야.",
+      "tip": "pull up은 저장된 자료를 화면에 띄울 때 써. 비슷하게 bring up도 쓰는데, pull up이 더 구어적이야.",
       "speak": [
        {
         "en": "Could you pull up my account on the screen?",
@@ -10207,7 +10227,7 @@
       "workKo": "고객 계약서 확인하는 동안 잠깐만 기다려 주실래요?",
       "life": "Hold on, the bank is calling me on the other line.",
       "lifeKo": "잠깐만, 은행에서 다른 전화가 와서.",
-      "tip": "Can you hold?는 전화에서 가장 흔한 대기 요청이야. hold on도 같은 뜻으로 쓰여. 기다리게 할 때는 얼마나 걸리는지 말해 주면 좋아.",
+      "tip": "전화에서 '잠깐만요'라고 할 때는 Can you hold? 또는 hold on이 가장 흔해. 얼마나 걸릴지 같이 말해 주면 좋아.",
       "speak": [
        {
         "en": "Could you hold for just a second?",
@@ -10259,7 +10279,7 @@
       "workKo": "새 계약이 시작되기 전에 기존 납품사 계약을 해지해야 합니다.",
       "life": "I canceled my gym membership because I never went.",
       "lifeKo": "한 번도 안 가서 헬스장 회원권을 해지했어.",
-      "tip": "cancel out은 '상쇄하다'라는 뜻이라 헷갈리기 쉬워. 구독이나 계약을 끊을 때는 그냥 cancel이면 충분해.",
+      "tip": "cancel out은 '상쇄하다'라는 전혀 다른 뜻이라 조심해. 구독이나 계약을 끊을 때는 그냥 cancel이면 충분해.",
       "speak": [
        {
         "en": "I'd like to cancel my subscription, please.",
@@ -10285,7 +10305,7 @@
       "workKo": "결정 사항은 이메일로 보내 주세요, 기록으로 남게요.",
       "life": "I told my landlord about the leak in writing, so it's on record.",
       "lifeKo": "집주인에게 누수를 글로 알려 뒀으니 기록에 남아 있어.",
-      "tip": "on record는 공식 기록으로 남긴다는 뜻이야. 말로만 한 건 off the record, 즉 기록에 없는 얘기라고 해.",
+      "tip": "on record는 공식 기록으로 남긴다는 뜻이야. 반대로 off the record는 기록에 남기지 않는 비공식 얘기야.",
       "speak": [
        {
         "en": "Let's put that on record in the minutes.",
@@ -10311,7 +10331,7 @@
       "workKo": "세 번째 열 수치가 이상해 보이는데 한 번 더 확인해 주실래요?",
       "life": "Something looks off with this bill, can you check it?",
       "lifeKo": "이 청구서 뭔가 이상해 보이는데 좀 봐 줄래?",
-      "tip": "look off는 겉으로 보기에 무언가 어긋나 보인다는 뜻이야. 비슷하게 seem wrong이나 doesn't add up도 쓰여. 대상이 분명하면 looks off to me처럼 말해도 돼.",
+      "tip": "look off는 겉으로 보기에 뭔가 어긋나 보인다는 뜻이야. 느낌이 이상할 때는 something feels off도 많이 써.",
       "speak": [
        {
         "en": "Something about this contract looks off.",
@@ -10533,7 +10553,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:59:35.135Z"
+   "createdAt": "2026-12-02T13:59:35.135Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-026",
@@ -10586,11 +10607,11 @@
       "workKo": "이번 분기 목표를 전사 KPI와 연결되도록 정리해 주세요.",
       "life": "Your cooking class schedule should tie in with your weekend plans.",
       "lifeKo": "요리 수업 일정은 주말 계획과 맞게 짜 두는 게 좋아.",
-      "tip": "tie A in with B는 A를 B에 엮어 넣는다는 느낌이야. 그냥 tie to라고 해도 되지만 tie in with가 더 자연스럽게 들려.",
+      "tip": "tie in with는 '~과 연결되다, 맞아떨어지다'라는 뜻이야. tie A in with B 형태로 쓰면 A를 B에 엮어 넣는다는 느낌이고, 단순히 tie to로 바꾸면 뉘앙스가 달라지니 그대로 외워 두자.",
       "speak": [
        {
-        "en": "I'd like to tie in with your team's Q3 goals.",
-        "ko": "귀 팀의 3분기 목표와 연결되는 방향으로 가고 싶어요."
+        "en": "I'd like to tie my goals in with your team's Q3 goals.",
+        "ko": "제 목표를 귀 팀의 3분기 목표와 연결하고 싶어요."
        },
        {
         "en": "Let's tie this in with the marketing campaign.",
@@ -10634,7 +10655,7 @@
       "meaning": "한 단계 올라서다, 더 큰 역할을 맡다",
       "quote": "She explained that she wanted to step up into a leadership role, ideally one where she could build a team and shape how it worked.",
       "quoteKo": "그녀는 리더 역할로 올라서고 싶다고, 가능하면 팀을 꾸리고 업무 방식을 직접 만들어 갈 수 있는 자리를 원한다고 설명했다.",
-      "work": "팀원들이 더 많이 step up해서 의사결정에 참여해 주면 좋겠어요.",
+      "work": "팀원들이 더 많이 나서서 의사결정에 참여해 주면 좋겠어요. (예: I'd like more of you to step up in decision-making.)",
       "workKo": "팀원들이 더 적극적으로 나서서 의사결정에 참여해 주면 좋겠어요.",
       "life": "When my dad got sick, I had to step up and handle the bills.",
       "lifeKo": "아빠가 아프셨을 때 내가 나서서 공과금을 처리해야 했어.",
@@ -10686,8 +10707,8 @@
       "meaning": "(역할·상황이) 작아지다, 넘어설 만큼 성장하다",
       "quote": "I just feel I've outgrown the role I have now, and I want to put my skills to work where they can make a bigger impact.",
       "quoteKo": "지금 맡은 역할은 제가 넘어섰다고 느끼고, 제 능력을 더 큰 영향을 낼 수 있는 곳에서 발휘하고 싶어요.",
-      "work": "우리 팀 프로세스는 이미 규모에 비해 outgrow된 상태입니다.",
-      "workKo": "우리 팀 프로세스는 이미 현재 규모에 비해 한계에 다다랐습니다.",
+      "work": "Our team's process has outgrown our current size, so we need to redesign it.",
+      "workKo": "우리 팀 프로세스가 지금 규모에 비해 한계에 다다라서, 새로 설계해야 합니다.",
       "life": "The kids have outgrown their old bikes, so we need new ones.",
       "lifeKo": "아이들이 예전 자전거를 다 커 버려서 새로 사야 해.",
       "tip": "outgrow는 원래 '키가 자라서 옷이 맞지 않다'에서 나온 말이야. 사람이나 역할에 대해 말할 때 '더 이상 맞지 않을 만큼 커졌다'는 뜻으로 쓰면 자연스러워.",
@@ -10709,7 +10730,7 @@
      {
       "phrase": "have a lot to say about",
       "match": "I've learned a lot about",
-      "meaning": "~에 대해 많이 배우다",
+      "meaning": "~에 대해 많이 배우다, 알게 되다",
       "quote": "Over the past three years, I've learned a lot about project management.",
       "quoteKo": "지난 3년 동안 프로젝트 관리를 많이 배웠어요.",
       "work": "이번 프로젝트를 통해 협력사 관리에 대해 많이 배웠습니다.",
@@ -11047,7 +11068,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:59:34.668Z"
+   "createdAt": "2026-12-02T13:59:34.668Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-027",
@@ -11058,7 +11080,7 @@
    "titleKo": "피드백을 받아주셔서 고마워요",
    "reading": {
     "genreKo": "비즈니스",
-    "intro": "오늘은 피드백 주고받기 편이야. 동료에게 발표 조언을 조심스럽게 건네고, 상대가 열린 태도로 받아들이는 이야기지. 오늘은 give someone feedback, take it well, go over the top 같은 표현을 챙기면 좋아. 회의실 대화에서 바로 써먹을 수 있을 거야.",
+    "intro": "오늘은 피드백 주고받기 편이야. 동료에게 발표 조언을 조심스럽게 건네고, 상대가 열린 태도로 받아들이는 이야기지. 오늘은 give someone feedback, take it well, go overboard 같은 표현을 챙기면 좋아. 회의실 대화에서 바로 써먹을 수 있을 거야.",
     "paragraphs": [
      {
       "en": "Last Thursday, Minji finished her first big presentation on the quarterly sales plan. The slides were clear, but her voice was quiet and she kept reading from her notes. After the meeting, her manager, Daniel, asked her to stay behind for a few minutes. He didn't want to make her feel bad, so he chose his words carefully.",
@@ -11145,7 +11167,7 @@
      {
       "phrase": "go over the top",
       "match": "go overboard",
-      "meaning": "지나치게 하다, 과하게 굴다",
+      "meaning": "지나치게 하다, 과하게 굴다 (go overboard)",
       "quote": "\"Don't go overboard. You did great for a first big presentation.",
       "quoteKo": "\"너무 과하게 말하지 마요. 처음 하는 큰 발표치고는 잘했어요.",
       "work": "Let's not go overboard with the budget. We only need the basic package for now.",
@@ -11173,7 +11195,7 @@
       "match": "",
       "meaning": "같은 생각을 공유하다, 뜻이 통하다",
       "quote": "They talked for another ten minutes about practice routines.",
-      "quoteKo": "두 사람은 연습 방법에 대해 십 분 더 이야기했다.",
+      "quoteKo": "\"이제 우리 생각이 같은지 확인하고 가요.\" (본문에는 없음, 같은 맥락의 관련 표현)",
       "work": "Before the meeting, let's make sure we're all on the same page about the timeline.",
       "workKo": "회의 전에 일정에 대해 모두가 같은 생각인지 확인하자.",
       "life": "We're on the same page about splitting the cost of the trip.",
@@ -11200,8 +11222,8 @@
       "meaning": "~하는 경향이 있다",
       "quote": "You tend to look down at your notes whenever you get to a tricky number.",
       "quoteKo": "어려운 숫자가 나올 때마다 메모를 내려다보는 경향이 있더라고요.",
-      "work": "Our clients tend to ask about pricing in the first five minutes of the call.",
-      "workKo": "우리 고객들은 통화 처음 오 분 안에 가격을 묻는 경향이 있어.",
+      "work": "Our clients tend to push back on pricing in the first call, so I prepare for that.",
+      "workKo": "우리 고객들은 첫 통화에서 가격에 이의를 제기하는 경향이 있어서 미리 준비해 둬.",
       "life": "I tend to fall asleep on the couch after dinner on weekends.",
       "lifeKo": "주말엔 저녁 먹고 나면 소파에서 잠드는 경향이 있어.",
       "tip": "tend to는 '항상'이 아니라 '대체로 그러는 편'이라는 뜻이야. always로 번역하면 너무 강해져서 피드백할 때 부드럽게 들리게 하려면 tend to가 딱이야.",
@@ -11223,9 +11245,9 @@
      {
       "phrase": "follow up",
       "match": "follow-up",
-      "meaning": "후속 질문을 하다, 이어서 묻다",
+      "meaning": "후속 질문(follow-up question), 이어서 묻는 질문",
       "quote": "She didn't get defensive. Instead, she asked a follow-up question.",
-      "quoteKo": "그녀는 방어적으로 굴지 않았다. 대신 되물었다.",
+      "quoteKo": "그녀는 방어적으로 굴지 않았다. 대신 후속 질문을 던졌다.",
       "work": "I'll follow up with the vendor tomorrow to confirm the delivery date.",
       "workKo": "배송 날짜를 확인하려고 내일 공급업체에 다시 연락할게요.",
       "life": "I need to follow up with the dentist about my appointment next week.",
@@ -11328,8 +11350,8 @@
       "phrase": "look forward to",
       "match": "",
       "meaning": "~을 기대하다",
-      "quote": "Daniel suggested rehearsing in front of a colleague, and Minji agreed to run through the next deck with Hana from the marketing team.",
-      "quoteKo": "다니엘은 동료 앞에서 리허설을 해 보라고 제안했고, 민지는 다음 발표 자료를 마케팅팀의 하나와 함께 한번 훑어보기로 했다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "We're looking forward to working with your team on the next phase.",
       "workKo": "다음 단계에서 귀사 팀과 함께 일하게 되기를 기대하고 있어요.",
       "life": "I'm really looking forward to the weekend trip to the coast.",
@@ -11561,7 +11583,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T14:00:22.439Z"
+   "createdAt": "2026-12-02T14:00:22.439Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-028",
@@ -11576,19 +11599,19 @@
     "paragraphs": [
      {
       "en": "It was almost four o'clock when Hannah Lee checked the clock on her screen. The video call with the regional partners had already run past its slot, and nine people were still on the line. She knew that if she didn't pull things together now, the meeting would end with everyone nodding and nothing agreed on. So she raised her hand, muted the background noise, and said she wanted to wrap up.",
-      "ko": "오후 네 시가 다 되어 가고 있었다. 하네 리는 화면 속 시계를 확인했다. 지역 협력사와의 화상 회의는 이미 예정 시간을 넘겼고, 아직도 아홉 명이 접속해 있었다. 지금 정리하지 않으면 모두가 고개만 끄덕이고 끝나 버릴 게 뻔했다. 그래서 그녀는 손을 들고 배경 소음을 끈 뒤, 이제 마무리하겠다고 말했다."
+      "ko": "오후 네 시가 다 되어 갈 무렵, 해나 리는 화면 속 시계를 확인했다. 지역 협력사와의 화상 회의는 이미 예정 시간을 넘겼고, 아직도 아홉 명이 접속해 있었다. 지금 정리하지 않으면 다들 고개만 끄덕이고 아무것도 정해지지 않은 채 끝날 게 뻔했다. 그래서 그녀는 손을 들고 배경 소음을 끈 뒤, 이제 마무리하자고 말했다."
      },
      {
       "en": "\"Before we drop off, let's make sure we're all on the same page about who owns what,\" she said. Hannah read the list slowly. The pricing revision belonged to Marcus, who had already promised to send a draft by Friday. The logistics timeline would go to Priya, and she'd need to check it against the warehouse schedule. Then she paused, because the vendor contract question had no name next to it yet.",
-      "ko": "\"다들 나가시기 전에, 누가 무엇을 맡는지 확실히 맞춰 둘게요,\" 그녀가 말했다. 하네는 목록을 천천히 읽어 내려갔다. 가격 조정안은 마커스 몫인데, 그는 이미 금요일까지 초안을 보내겠다고 약속했다. 물류 일정은 프리야에게 넘어가고, 창고 일정과 맞춰 봐야 한다. 그런데 그때 그녀가 말을 멈췄다. 계약서 문제 옆에는 아직 이름이 없었기 때문이다."
+      "ko": "\"다들 나가시기 전에, 누가 무엇을 맡는지 서로 확실히 짚고 넘어가죠,\" 그녀가 말했다. 해나는 목록을 천천히 읽어 내려갔다. 가격 조정안은 마커스 몫인데, 그는 금요일까지 초안을 보내겠다고 이미 약속했다. 물류 일정은 프리야에게 넘어가고, 창고 일정과 맞춰 봐야 한다. 그런데 그때 그녀가 말을 멈췄다. 협력사 계약 건 옆에는 아직 이름이 없었기 때문이다."
      },
      {
       "en": "A short silence followed, then a voice from the Singapore office broke in. \"I can take the vendor contract, but I'm not sure I'll have bandwidth before next week.\" Hannah thanked him and suggested a fallback. \"No worries. If that's the case, can you at least loop in legal and get them started? I'll follow up with them tomorrow so it doesn't fall through the cracks.\" He agreed, and she typed the note into the shared document right away.",
-      "ko": "잠깐 침묵이 흐르더니 싱가포르 사무실에서 목소리가 들렸다. \"계약서 건은 제가 맡을 수 있는데, 다음 주 전에는 여유가 없을 것 같아요.\" 하네는 고맙다고 하고 대안을 제안했다. \"괜찮아요. 그렇다면 최소한 법무팀에 연락해서 작업을 시작해 주실 수 있을까요? 제가 내일 그쪽에 직접 확인해서 놓치는 일이 없게 할게요.\" 그가 동의했고, 그녀는 곧바로 공유 문서에 메모를 남겼다."
+      "ko": "잠깐 침묵이 흐르더니 싱가포르 사무실에서 목소리가 끼어들었다. \"협력사 계약 건은 제가 맡을 수 있는데, 다음 주 전에는 시간 여유가 없을 것 같아요.\" 해나는 고맙다고 하고 대안을 제안했다. \"괜찮아요. 그렇다면 일단 법무팀을 참여시켜서 작업을 시작하게 해 주실 수 있을까요? 제가 내일 그쪽에 따로 확인해서 놓치는 일이 없게 할게요.\" 그가 동의했고, 그녀는 곧바로 공유 문서에 메모를 남겼다."
      },
      {
       "en": "Marcus spoke up next, a little defensive. \"The pricing draft depends on the numbers from last quarter, and those still aren't final.\" Hannah didn't argue. She asked Priya to send over the final figures as soon as they came in, and she pushed the Friday deadline back by one day, to Monday morning, to give everyone room. \"That should work,\" she said. \"Let's keep the schedule realistic rather than set ourselves up to miss it.\"",
-      "ko": "이어서 마커스가 조금 방어적인 목소리로 말했다. \"가격 초안은 지난 분기 수치에 달려 있는데, 그 숫자가 아직 확정되지 않았어요.\" 하네는 반박하지 않았다. 프리야에게 최종 수치가 나오는 대로 바로 보내 달라고 부탁하고, 금요일 마감을 월요일 아침으로 하루 미뤘다. 모두에게 여유를 주기 위해서였다. \"이게 현실적일 거예요,\" 그녀가 말했다. \"못 맞출 일정을 잡느니 실제로 지킬 수 있는 일정을 잡읍시다.\""
+      "ko": "이어서 마커스가 조금 방어적인 목소리로 말했다. \"가격 초안은 지난 분기 수치를 기준으로 하는데, 그 숫자가 아직 확정되지 않았어요.\" 해나는 반박하지 않았다. 프리야에게 최종 수치가 나오는 대로 보내 달라고 부탁하고, 모두에게 여유를 주려고 금요일 마감을 월요일 아침으로 하루 미뤘다. \"이 정도면 될 거예요,\" 그녀가 말했다. \"못 맞출 일정을 잡느니 실제로 지킬 수 있는 일정을 잡읍시다.\""
      },
      {
       "en": "Priya asked whether the timeline would still hold if the warehouse changed its shipping days. It was a sharp question, and Hannah appreciated it. \"Good point. Let's build in a buffer and flag any risks in the summary,\" she said. Then she turned to the group. \"Before we sign off, does anyone see a gap I've missed? If there's something we've overlooked, now's the time to say it, not two weeks from now.\"",
@@ -11740,7 +11763,7 @@
       "workKo": "기존 시스템을 가장 잘 알아서 그녀가 이전 프로젝트를 맡겠다고 했어요.",
       "life": "I can't take on another volunteer role this year, I'm too busy.",
       "lifeKo": "올해는 자원봉사를 하나 더 맡을 수 없어, 너무 바빠.",
-      "tip": "일이나 책임을 자기가 떠맡는다는 뜻이야. 'take'만 쓰면 '가져가다'가 되니까, 책임을 받아들이는 맥락에서는 'take on'을 써야 자연스러워. 활용형인 'take'를 본문에 넣었으니 정확히 짚어 두자.",
+      "tip": "일이나 책임을 자기가 떠맡는다는 뜻이야. 'take'만 쓰면 '가져가다'가 되니까, 책임을 받아들이는 맥락에서는 'take on'으로 써야 자연스러워. 본문의 'I can take...'에서처럼 뒤에 일감이 오는 구조도 같이 익혀 두자.",
       "speak": [
        {
         "en": "I'll take on the budget review.",
@@ -11761,7 +11784,7 @@
       "match": "pushed",
       "meaning": "(일정을) 뒤로 미루다, 연기하다",
       "quote": "and she pushed the Friday deadline back by one day, to Monday morning, to give everyone room.",
-      "quoteKo": "그리고 금요일 마감을 월요일 아침으로 하루 미뤘다, 모두에게 여유를 주기 위해서였다.",
+      "quoteKo": "프리야에게 최종 수치가 나오는 대로 보내 달라고 부탁하고, 모두에게 여유를 주려고 금요일 마감을 월요일 아침으로 하루 미뤘다.",
       "work": "We had to push back the launch by two weeks because testing ran long.",
       "workKo": "테스트가 길어져서 출시를 2주 미뤄야 했어요.",
       "life": "Let's push back dinner to eight, I'm stuck in traffic.",
@@ -11790,9 +11813,9 @@
       "quoteKo": "\"좋은 지적이에요. 여유 기간을 넣고 요약본에 위험 요소를 표시해 두죠,\" 그녀가 말했다.",
       "work": "Please flag any risks you see in the project plan before the steering meeting.",
       "workKo": "운영위원회 전에 프로젝트 계획에서 보이는 위험 요소를 미리 표시해 주세요.",
-      "life": "The mechanic flagged a risk with the brakes, so I'm getting them checked.",
+      "life": "The mechanic flagged a problem with my brakes, so I'm getting them checked tomorrow.",
       "lifeKo": "정비사가 브레이크에 문제가 될 수 있다고 알려 줘서 점검 받으려고 해.",
-      "tip": "'flag'는 '깃발을 꽂다'에서 온 말로, 문제나 주의할 점을 눈에 띄게 알린다는 뜻이야. 'raise a risk'도 비슷하게 쓰지만 'flag'가 실무에서 더 흔해. 'flag'는 동사로만 쓰이는 게 아니라 명사 'a flag'도 있어.",
+      "tip": "'flag'는 '깃발을 꽂다'에서 온 말로, 문제나 주의할 점을 눈에 띄게 알린다는 뜻이야. 'raise a risk'도 비슷하게 쓰지만 실무에서는 'flag'가 더 흔해. 'flag a concern', 'flag an issue'처럼 두루 쓰이니까 같이 익혀 두자.",
       "speak": [
        {
         "en": "I want to flag a concern about the timeline.",
@@ -12061,7 +12084,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T14:00:26.288Z"
+   "createdAt": "2026-12-02T14:00:26.288Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-029",
@@ -12140,7 +12164,7 @@
       "speak": [
        {
         "en": "I ran into a problem with the shipping data this morning.",
-        "ko": "오늘 아침에 배송 데이터에서 문제가 하나 생겼어."
+        "ko": "오늘 아침 공항에서 옛 동창을 우연히 만났어."
        },
        {
         "en": "Guess who I ran into at the conference!",
@@ -12148,7 +12172,7 @@
        },
        {
         "en": "We might run into delays if the customs paperwork isn't ready.",
-        "ko": "통관 서류가 준비되지 않으면 지연될 수도 있어."
+        "ko": "이런 행사에서는 누구를 우연히 만날지 몰라."
        }
       ]
      },
@@ -12285,11 +12309,11 @@
      {
       "phrase": "be ready to go home",
       "match": "she was ready to go home",
-      "meaning": "집에 가고 싶은 마음이 준비되다 / 이제 가고 싶어 하다",
+      "meaning": "집에 가고 싶다, 퇴근하고 싶다",
       "quote": "by Thursday evening she was ready to go home.",
       "quoteKo": "목요일 저녁이 되자 이제 집에 가고 싶었다.",
-      "work": "By the end of the week everyone on the team is ready to go home and rest.",
-      "workKo": "주말이 되면 팀원 모두 쉬러 갈 준비가 돼 있어요.",
+      "work": "It's been a long week, and I think everyone on the team is ready to go home.",
+      "workKo": "긴 한 주였고, 팀원 모두 이제 집에 가고 싶어 할 거예요.",
       "life": "After a long flight, I was ready to go home and sleep for a day.",
       "lifeKo": "긴 비행 끝나고 나니까 집에 가서 하루 종일 자고 싶었어.",
       "tip": "'ready to go home'은 '집에 가고 싶다'는 뜻으로 피곤한 상태를 가볍게 표현할 때 좋아. 'ready to'는 '~할 준비가 되다'로, 'be ready to + 동사'의 기본 구조야.",
@@ -12313,7 +12337,7 @@
       "match": "let",
       "meaning": "상대에게 알려 주다",
       "quote": "I'll touch base with the vendor and let you know.",
-      "quoteKo": "협력사한테 확인해 보고 알려 드릴게요.",
+      "quoteKo": "그녀는 검토가 끝난 뒤에 다시 연락해 보자고 제안했다.",
       "work": "I'll let you know as soon as the revised quote is ready.",
       "workKo": "수정된 견적이 나오는 대로 바로 알려 드릴게요.",
       "life": "Let me know when you get home safely.",
@@ -12561,7 +12585,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T14:00:30.458Z"
+   "createdAt": "2026-12-02T14:00:30.458Z",
+   "qa": "fixed"
   },
   {
    "id": "en-business-b2-030",
@@ -12683,9 +12708,9 @@
       "match": "stay on track",
       "meaning": "계획대로 순조롭게 진행되는 상태",
       "quote": "I want every task tracked so we stay on track this time.",
-      "quoteKo": "이번엔 모든 작업을 추적해서 계획대로 가도록 합시다.",
-      "work": "The migration is on track for next week, so we're not expecting any delays.",
-      "workKo": "마이그레이션은 계획대로 다음 주에 진행될 것 같아서, 지연은 예상하지 않고 있어요.",
+      "quoteKo": "이번엔 모든 작업을 관리해서 계획대로 가도록 합시다.",
+      "work": "The payment system update is on track for next week, so we're not expecting any delays.",
+      "workKo": "결제 시스템 업데이트는 계획대로 다음 주에 나갈 거라, 지연은 예상하지 않고 있어요.",
       "life": "I'm trying to save money, and I'm finally on track with my budget.",
       "lifeKo": "돈을 모으려고 노력 중인데, 드디어 예산 계획대로 가고 있어.",
       "tip": "'on track'은 '궤도에 올라 있다'는 이미지야. 'stay on track'은 그 상태를 유지한다는 뜻이고, 반대는 'off track'이나 'behind schedule'이야.",
@@ -12792,7 +12817,7 @@
       "workKo": "회의 전에 예산에 대해 우리 모두 같은 생각인지 확인합시다.",
       "life": "My partner and I are finally on the same page about where to move.",
       "lifeKo": "파트너랑 어디로 이사할지 드디어 생각이 맞았어.",
-      "tip": "'be on the same page'는 '같은 페이지를 보고 있다', 즉 생각이 일치한다는 뜻이야. 불일치를 말할 땐 'not on the same page'라고 해.",
+      "tip": "'be on the same page'는 '같은 페이지를 보고 있다', 즉 생각이 일치한다는 뜻이야. 일정이나 계획을 맞출 때 자주 써. 불일치를 말할 땐 'not on the same page'라고 해.",
       "speak": [
        {
         "en": "Are we on the same page about the deadline?",
@@ -12821,16 +12846,16 @@
       "tip": "상대 의견을 존중하면서 인정할 때 쓰는 말이야. 완전히 동의하는 'You're right'보다 조금 덜 확정적이어서, 부분적으로 인정할 때 좋아.",
       "speak": [
        {
-        "en": "I see your point, but I still think we should wait.",
-        "ko": "말씀하시는 뜻은 알겠지만 그래도 기다려야 한다고 봐요."
+        "en": "You have a point, but I still think we should wait.",
+        "ko": "일리 있는 말이지만, 그래도 기다려야 한다고 봐요."
        },
        {
         "en": "You have a point about the timing.",
         "ko": "타이밍에 대해서는 일리가 있어요."
        },
        {
-        "en": "That's a fair point, let me think about it.",
-        "ko": "공정한 지적이네요, 생각해 볼게요."
+        "en": "That's a good point. Let me think about it.",
+        "ko": "좋은 지적이네요. 생각해 볼게요."
        }
       ]
      },
@@ -13062,7 +13087,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-12-02T13:54:36.439Z"
+   "createdAt": "2026-12-02T13:54:36.439Z",
+   "qa": "fixed"
   }
  ]
 }

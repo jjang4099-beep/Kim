@@ -15,7 +15,7 @@
     "paragraphs": [
      {
       "en": "Minho had been dreading the elevator ride. It was a little past seven, and his neighbor, Mrs. Seo from 1204, was already standing inside, holding a folded umbrella that dripped onto the tiles. Minho had never been good at small talk, so he settled for the one topic that always seemed to work: the weather.",
-      "ko": "민호는 엘리베이터를 타는 게 조금 부담스러웠다. 저녁 7시가 막 넘은 시간이었고, 1204호에 사는 옆집 서 여사님이 이미 안에 서 있었다. 접은 우산에서 물이 떨어져 바닥 타일을 적시고 있었다. 민호는 원래 잡담을 잘 못했기 때문에, 늘 먹히는 주제 하나를 골랐다. 바로 날씨였다."
+      "ko": "민호는 엘리베이터를 타는 게 조금 부담스러웠다. 7시가 막 넘은 시간이었고, 1204호에 사는 옆집 서 여사님이 이미 안에 서 있었다. 접은 우산에서 물이 떨어져 바닥 타일을 적시고 있었다. 민호는 원래 잡담을 잘 못했기 때문에, 늘 먹히는 주제 하나를 골랐다. 바로 날씨였다."
      },
      {
       "en": "\"Quite the downpour today, isn't it?\" he ventured, keeping his tone light so it wouldn't sound like an interrogation. Mrs. Seo smiled and shook her umbrella, which only made the puddle spread a little further. \"It's been like this for almost two weeks now. I think the rainy season is finally running out of steam, though, if you look at the forecast.\"",
@@ -46,14 +46,14 @@
      {
       "phrase": "bear with something",
       "match": "bear with",
-      "meaning": "(불편한 것을) 참고 견디다",
+      "meaning": "(불편함을 감수하고) 조금만 참아 주다, 양해해 주다",
       "quote": "I'll bear with it a little longer, then.",
       "quoteKo": "그럼 조금만 더 참아야겠네요.",
       "work": "The client's revisions are tedious, but please bear with us while we finalize the timeline.",
       "workKo": "고객사 수정 요청이 번거롭긴 해요. 그래도 일정을 확정할 때까지 조금만 참아 주세요.",
       "life": "The repair guy is running late, so we'll have to bear with the cold for another hour.",
       "lifeKo": "수리 기사님이 늦어서, 한 시간 더 추위를 참아야 할 것 같아.",
-      "tip": "불평을 상대에게 양해 구할 때 쓰는 표현이야. 'Bear with me'는 '잠깐만 기다려 줘'라는 뜻으로도 많이 써. 'put up with'와 비슷하지만 bear with는 조금 더 정중한 느낌이야.",
+      "tip": "상대에게 양해를 구할 때 쓰는 표현이야. 'Bear with me'는 '잠깐만 기다려 줘'라는 뜻으로 특히 많이 써. 'put up with'는 '참고 견디다'라는 불평 섞인 느낌인데, bear with는 상대에게 부탁하는 정중한 톤이라 업무에서도 자연스러워.",
       "speak": [
        {
         "en": "Please bear with me while I pull up the report.",
@@ -235,7 +235,7 @@
       "workKo": "협력사가 대량 주문 할인을 제안하면 그 제안을 받아들이자.",
       "life": "My neighbor offered to watch the dog, so I took her up on it.",
       "lifeKo": "이웃이 강아지를 봐 주겠다고 해서, 그 제안을 받아들였어.",
-      "tip": "상대가 먼저 한 제안이나 초대를 수락할 때 써. 수락의 의미가 강하고 자연스러워. 'accept an offer'는 격식체라서 일상에서는 take someone up on이 더 살아 있어.",
+      "tip": "상대가 먼저 한 제안이나 초대를 수락할 때 써. 'I'll take you up on that'처럼 짧게 말하면 '그 제안 받아들일게'라는 뜻이야. 격식 있는 'accept an offer'보다 일상에서 훨씬 자주 들려.",
       "speak": [
        {
         "en": "I'll take you up on that dinner invitation.",
@@ -261,7 +261,7 @@
       "workKo": "검토 중에 이사님이 고개를 살짝 기울였는데, 그건 숫자를 의심하고 있다는 신호였어.",
       "life": "When my son asks a tricky question, he tilts his head like a puppy.",
       "lifeKo": "아들이 어려운 질문을 할 때마다 강아지처럼 고개를 갸웃거려.",
-      "tip": "말을 곱씹거나 궁금해할 때 자연스러운 비언어적 표현이야. 한국어의 '고개를 갸웃하다'와 가깝지만 영어에서는 긍정적 호기심 쪽으로 자주 묘사돼. 'cock one's head'는 더 가볍고 귀여운 느낌이야.",
+      "tip": "말을 곱씹거나 궁금해할 때 나오는 자연스러운 몸짓 표현이야. 한국어의 '고개를 갸웃하다'와 가깝고, 영어에서는 호기심이나 집중하는 느낌으로 자주 묘사돼. 소설이나 대화 묘사에서 많이 보이니까 읽기용으로 익혀 두면 좋아.",
       "speak": [
        {
         "en": "She tilted her head and asked me to explain again.",
@@ -328,8 +328,8 @@
       "en": "This project had so much energy at first, but lately it feels like it's running out of steam."
      },
      {
-      "ko": "짧은 사과 한마디가 생각보다 큰 효과를 낼 때가 많아.",
-      "en": "A short apology can often go a long way more than you'd expect."
+      "ko": "짧은 사과 한마디가 생각보다 훨씬 큰 효과를 낼 때가 많아.",
+      "en": "A short apology can often go a lot further than you'd expect."
      },
      {
       "ko": "그 이직 제안, 아직 고민 중이에요. 장단점이 좀 섞여 있거든요.",
@@ -504,7 +504,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.143Z"
+   "createdAt": "2026-11-30T14:36:23.143Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-002",
@@ -523,7 +524,7 @@
      },
      {
       "en": "Priya had skipped breakfast and her stomach had been doing a slow, unpleasant roll since the elevator. She didn't want to make a scene, and she certainly didn't want to hand over a full medical report to a colleague she had only known for three months. \"I'm a little under the weather, to be honest,\" she said with a thin smile. \"Nothing contagious, I promise, but I'm not exactly firing on all cylinders today.\"",
-      "ko": "프리야는 아침을 거르고 왔고, 엘리베이터를 탄 뒤로 배 속이 천천히 뒤틀리는 느낌이 계속되고 있었다. 소란을 피우고 싶지도 않았고, 석 달밖에 알고 지내지 않은 동료에게 건강 상태를 줄줄이 늘어놓고 싶지도 않았다. \"솔직히 말하면 몸이 좀 별로야.\" 그녀가 얇은 미소를 지으며 말했다. \"전염되는 건 아니니까 걱정 마. 근데 오늘 제 컨디션이 완전하진 않아.\""
+      "ko": "프리야는 아침을 거르고 왔고, 엘리베이터를 탄 뒤로 배 속이 천천히 뒤틀리는 느낌이 계속되고 있었다. 소란을 피우고 싶지도 않았고, 석 달밖에 알고 지내지 않은 동료에게 건강 상태를 줄줄이 늘어놓고 싶지도 않았다. \"솔직히 몸이 좀 안 좋아.\" 그녀가 옅은 미소를 지으며 말했다. \"옮는 건 아니니까 걱정 마. 근데 오늘은 컨디션이 영 말이 아니네.\""
      },
      {
       "en": "Daniel nodded with an understanding that didn't need explaining. He had a daughter with a stomach bug the previous week, and he knew how quickly a simple morning could turn sour. \"Gotcha. Do you want me to take the first part of the agenda? I can cover the regional numbers and you can jump in on the forecast when you're ready.\" It was an easy offer, and Priya felt a rush of gratitude that she hadn't expected to feel so strongly.",
@@ -609,7 +610,7 @@
       "workKo": "예산 검토 이후로 기분이 좀 가라앉아 있으니, 조금 거리를 두고 두는 게 좋겠어.",
       "life": "I was out of sorts all morning, so I went for a walk to clear my head.",
       "lifeKo": "오전 내내 기분이 어수선해서, 머리를 식히려고 산책을 다녀왔어.",
-      "tip": "몸 상태와 기분이 둘 다 애매할 때 쓰면 좋아. 'sad'나 'angry'처럼 감정을 분명히 드러내지 않고 흐리게 말할 수 있어.",
+      "tip": "몸 상태와 기분이 둘 다 애매할 때 쓰면 좋아. 'sad'나 'angry'처럼 딱 집어 말하지 않고, 기분이 어수선하거나 몸이 찌뿌둥한 정도를 흐리게 전할 수 있어.",
       "speak": [
        {
         "en": "I'm a bit out of sorts this morning.",
@@ -635,7 +636,7 @@
       "workKo": "출시 이후로 다들 거의 기진맥진한 상태니, 회고는 다음 주로 미루자.",
       "life": "After the wedding week, I was running on fumes for days.",
       "lifeKo": "결혼식 주간이 지나고 며칠 동안 기운이 바닥나 있었어.",
-      "tip": "'지쳤다'를 가볍게 과장해서 말할 때 자연스러워. 'tired'보다 기력이 거의 다 떨어졌다는 느낌이 살아. 본문에서는 'running'이 'running on'으로 쓰였어.",
+      "tip": "'지쳤다'를 가볍게 과장해서 말할 때 자연스러워. 'tired'보다 기력이 거의 바닥났다는 느낌이 살아.",
       "speak": [
        {
         "en": "Honestly, I'm running on fumes today.",
@@ -656,7 +657,7 @@
       "match": "not exactly firing on all cylinders",
       "meaning": "정신이나 컨디션이 온전히 제 기능을 하지 못하다",
       "quote": "but I'm not exactly firing on all cylinders today.",
-      "quoteKo": "근데 오늘 제 컨디션이 완전하진 않아.",
+      "quoteKo": "오늘은 컨디션이 영 말이 아니네.",
       "work": "I'm not firing on all cylinders in the morning, so I'll review the contract after lunch.",
       "workKo": "오전에는 머리가 제대로 돌아가지 않으니, 계약서는 점심 이후에 검토할게.",
       "life": "My brain isn't firing on all cylinders without coffee.",
@@ -708,7 +709,7 @@
       "match": "",
       "meaning": "무리하지 말고 쉬엄쉬엄 하다",
       "quote": "I'll take it easy and make sure I'm not a burden to anyone",
-      "quoteKo": "무리하지 않고 누구에게도 짐이 되지 않도록 할게",
+      "quoteKo": "쉬엄쉬엄 하다(본문에는 없는 표현)",
       "work": "You've been working hard, so take it easy this afternoon and catch up tomorrow.",
       "workKo": "요즘 많이 애썼으니 오늘 오후는 무리하지 말고 쉬어. 밀린 건 내일 따라잡자.",
       "life": "Take it easy this weekend, you deserve a proper rest.",
@@ -734,7 +735,7 @@
       "match": "took a slow breath",
       "meaning": "잠시 숨을 고르다, 마음을 가라앉히다",
       "quote": "took a slow breath, and tried to follow the discussion",
-      "quoteKo": "천천히 숨을 고르며 토론을 따라가려 애썼다",
+      "quoteKo": "천천히 숨을 고르며",
       "work": "Let's take a breath before we dive into the budget numbers again.",
       "workKo": "예산 숫자에 다시 들어가기 전에 잠깐 숨을 고르자.",
       "life": "I took a breath and told myself it wasn't the end of the world.",
@@ -760,7 +761,7 @@
       "match": "give",
       "meaning": "상대에게 혼자만의 시간이나 거리를 주다",
       "quote": "so I'd give him some space.",
-      "quoteKo": "조금 거리를 두고 두는 게 좋겠어.",
+      "quoteKo": "조금 거리를 두고 두는 게 좋겠어(본문에는 없는 표현)",
       "work": "She's dealing with a lot right now, so let's give her some space before the review.",
       "workKo": "지금 그녀가 처리할 일이 많으니, 검토 전에는 잠시 거리를 두자.",
       "life": "When my brother's upset, I just give him some space.",
@@ -837,7 +838,7 @@
      },
      {
       "ko": "회의 중에 정신이 좀 어수선해서 질문을 다시 해 줄래?",
-      "en": "I'm a bit out of sorts during the meeting, could you repeat the question?"
+      "en": "I'm a bit out of sorts today, so could you repeat the question?"
      },
      {
       "ko": "힘들어 보이는데 무리하지 말고 쉬어.",
@@ -1018,7 +1019,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:37:11.154Z"
+   "createdAt": "2026-11-30T14:37:11.154Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-003",
@@ -1041,7 +1043,7 @@
      },
      {
       "en": "She made her way to the seafood counter, where a small crowd had already gathered. An older woman was squeezing a packet of shrimp with the seriousness of a jeweler examining a diamond. A man in a suit was comparing two trays of beef, clearly torn between them. Minji noticed the salmon fillets sitting in a glass case, their price tags reduced by nearly a third. Two were left. She reached for one, then hesitated, wondering whether it was worth the price even at a discount.",
-      "ko": "민지는 이미 작은 사람들이 모여 있는 수산물 코너로 향했다. 한 할머니가 보석 감정사처럼 진지한 눈으로 새우 봉지를 꾹꾹 눌러 보고 있었고, 양복 차림의 남자는 두 개의 소고기 트레이를 번갈아 보며 명백히 고민 중이었다. 민지는 유리 진열장 안의 연어 필렛을 발견했다. 가격표는 거의 삼분의 일이나 깎여 있었다. 두 개가 남아 있었다. 하나를 집으려다 멈칫했다. 할인을 해도 이 가격이 값어치를 하는지 자신이 없었다."
+      "ko": "민지는 이미 사람들이 몇 명 모여 있는 수산물 코너로 향했다. 한 할머니가 보석 감정사처럼 진지한 눈으로 새우 봉지를 꾹꾹 눌러 보고 있었고, 양복 차림의 남자는 소고기 트레이 두 개를 번갈아 보며 한참 고민 중이었다. 민지는 유리 진열장 안의 연어 필렛을 발견했다. 가격표는 거의 삼분의 일이나 깎여 있었다. 두 팩이 남아 있었다. 하나를 집으려다 멈칫했다. 할인을 해도 이 가격이 값어치를 하는지 자신이 없었다."
      },
      {
       "en": "Just as she was deciding, a woman in a navy cardigan stepped up beside her and sighed. \"I'd love to get the salmon, but I'm not sure I can justify it tonight,\" she said, almost to herself. Minji smiled and found herself saying, \"Honestly, I was going back and forth too. If you're planning to cook it tonight, I'd say it's a good deal. Otherwise, you could always come back for it tomorrow morning, though I doubt it'll last.\" The woman laughed and picked up the last piece with a grateful nod.",
@@ -1053,7 +1055,7 @@
      },
      {
       "en": "At the checkout, the cashier scanned each item with a steady rhythm, while the stickers beeped in agreement. The total came to noticeably less than Minji had expected. She stared at the receipt, then laughed quietly at herself for worrying so much. Sometimes the smartest thing is simply to let go of the perfect plan and go with what the day offers you.",
-      "ko": "계산대에서 계산원은 일정한 리듬으로 물건을 찍었고, 스티커를 찍을 때마다 삑 소리가 경쾌하게 울렸다. 합계는 민지가 예상했던 것보다 눈에 띄게 적었다. 영수증을 들여다보다가, 그렇게 고민했던 자신이 우스워서 조용히 웃었다. 때로는 완벽한 계획을 내려놓고 그날 주어지는 것을 그냥 받아들이는 게 가장 현명한 선택이다."
+      "ko": "계산대에서 계산원은 일정한 리듬으로 물건을 찍었고, 바코드 스캔 소리가 박자를 맞추듯 삑삑 울렸다. 합계는 민지가 예상했던 것보다 눈에 띄게 적었다. 영수증을 들여다보다가, 그렇게 고민했던 자신이 우스워서 조용히 웃었다. 때로는 완벽한 계획을 내려놓고 그날 주어지는 것을 그냥 받아들이는 게 가장 현명한 선택이다."
      },
      {
       "en": "Outside, the evening air was cool and the streetlights were coming on one by one. Minji balanced her bags on her arm and thought about the salmon waiting at home, the spinach she would sauté with a little garlic, and the lemon she planned to squeeze over everything. It wasn't a grand meal, but it felt like a small win, and she decided that was reason enough to celebrate.",
@@ -1196,9 +1198,9 @@
       "match": "picked out",
       "meaning": "골라내다, 신중하게 고르다",
       "quote": "She picked out a bunch of spinach,",
-      "quoteKo": "시금치 한 단을 골랐다.",
+      "quoteKo": "시금치 한 단, 반값으로 내려간 방울토마토 한 봉지, 살짝 멍이 들었지만 쓰기에 전혀 문제없어 보이는 레몬을 골랐다.",
       "work": "Could you pick out three candidates from the shortlist for the final interview round?",
-      "workKo": "최종 면접 단계에 올릴 후보 세 명을 단기 명단에서 골라 줄 수 있을까?",
+      "workKo": "최종 면접에 올릴 후보 세 명을 최종 후보 명단에서 골라 줄 수 있을까?",
       "life": "My daughter picked out her own birthday cake, and she chose a dinosaur design.",
       "lifeKo": "우리 딸이 생일 케이크를 직접 골랐는데, 공룡 디자인으로 정했어.",
       "tip": "여러 개 중에서 신중하게 고른다는 느낌이야. choose보다 '눈여겨보고 골랐다'는 뉘앙스가 강해. 분리형이라 목적어가 길면 중간에 넣어도 돼.",
@@ -1274,7 +1276,7 @@
       "match": "",
       "meaning": "~을 적당히 하다, 너무 많이 쓰지 않다",
       "quote": "could you go easy on the soy sauce?",
-      "quoteKo": "간장은 조금만 넣어 줄래?",
+      "quoteKo": "이 국이 나한테는 살짝 짜니까, 간장은 조금만 넣어 줄래?",
       "work": "Let's go easy on the budget this quarter, since we already overspent on the event.",
       "workKo": "행사에 이미 예산을 많이 써 버렸으니, 이번 분기에는 지출을 좀 줄이자.",
       "life": "Go easy on the coffee in the evening if you want to sleep well.",
@@ -1298,7 +1300,7 @@
      {
       "phrase": "a bunch of",
       "match": "a bunch of",
-      "meaning": "한 다발, 여러 개(일상적 수량 표현)",
+      "meaning": "한 다발, 한 단 (묶음 단위) / 꽤 많은 (구어체)",
       "quote": "She picked out a bunch of spinach,",
       "quoteKo": "시금치 한 단을 골랐다.",
       "work": "We got a bunch of feedback from the pilot users, and most of it is actionable.",
@@ -1532,7 +1534,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:38:20.254Z"
+   "createdAt": "2026-11-30T14:38:20.254Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-005",
@@ -1689,7 +1692,7 @@
       "workKo": "모두에게 공지가 되면 새 정책은 다음 달부터 효력이 생길 거야.",
       "life": "I can feel the coffee starting to kick in.",
       "lifeKo": "커피 효과가 슬슬 오는 게 느껴져.",
-      "tip": "작동하기 시작한다는 뜻이고, 약의 효과·규정의 발효·보험 같은 것에 두루 써. 한국인은 start와 섞어 쓰는 경우가 많은데, 자연스러운 건 kick in이야.",
+      "tip": "효과나 규정이 '발동하기 시작한다'는 뜻이야. 약의 효과, 새 규정의 발효, 카페인 같은 것에 두루 쓰이니까 start 대신 써 보면 훨씬 자연스러워.",
       "speak": [
        {
         "en": "Give the medicine time to kick in.",
@@ -1710,7 +1713,7 @@
       "match": "",
       "meaning": "(몸이나 생각에) 맞지 않다, 거슬리다",
       "quote": "Some decongestants can interact with blood pressure medication, which might not sit well with her health.",
-      "quoteKo": "일부 코막힘약은 혈압약과 상호작용할 수 있어서 그녀의 건강에 좋지 않을 수 있다.",
+      "quoteKo": "\"일부 코막힘약은 혈압약과 상호작용할 수 있으니 말해 줘서 다행이라고 했다.\"",
       "work": "The plan doesn't sit well with me, given how little time we have.",
       "workKo": "시간이 이렇게 없는데, 그 계획은 나한테 영 개운하지 않아.",
       "life": "Spicy food doesn't sit well with my stomach these days.",
@@ -1737,7 +1740,7 @@
       "meaning": "방해해서 미안하다, 폐를 끼쳐서 죄송하다",
       "quote": "\"Excuse me, I hate to bother you, but would you mind suggesting something for a sore throat?\"",
       "quoteKo": "\"실례합니다, 바쁘신 데 번거롭게 해서 죄송한데요, 목이 아픈 데 뭐 좀 추천해 주실 수 있을까요?\"",
-      "work": "I hate to bother you during lunch, but can we confirm the venue today?",
+      "work": "I hate to bother you while you're busy, but could we confirm the venue today?",
       "workKo": "점심시간에 방해해서 미안한데, 오늘 장소 확정할 수 있을까?",
       "life": "I hate to bother you, but is this seat taken?",
       "lifeKo": "방해해서 미안한데, 이 자리 누가 앉아 있나요?",
@@ -1767,7 +1770,7 @@
       "workKo": "긴 안건 때문에 세 시간쯤 지나니 회의실 사람들이 다 녹초가 됐어.",
       "life": "That spicy noodle really knocked me out after lunch.",
       "lifeKo": "점심에 먹은 그 매운 국수 때문에 완전 녹초가 됐어.",
-      "tip": "knock out은 '기절시키다'와 '녹초로 만들다'를 둘 다 뜻해. 문맥에 따라 강도가 달라지니 긴장해서 쓰면 과장돼 보일 수 있어.",
+      "tip": "knock out은 '기절시키다'와 '녹초로 만들다' 두 뜻이 있어. 약 맥락에선 '졸리게 만들다'로 쓰이니, 일상에선 피곤함을 가볍게 과장할 때도 자주 써.",
       "speak": [
        {
         "en": "That movie knocked me out.",
@@ -1788,11 +1791,11 @@
       "match": "doubling up",
       "meaning": "(같은 것을) 겹쳐서 쓰다, 중복하다",
       "quote": "\"Avoid anything containing extra cold medicine, since doubling up can cause trouble.\"",
-      "quoteKo": "\"감기약이 들어간 다른 제품은 피하세요. 중복 복용하면 탈이 날 수 있으니까요.\"",
+      "quoteKo": "\"감기약이 들어간 다른 제품은 피하라고 했다. 중복 복용하면 탈이 날 수 있기 때문이다.\"",
       "work": "Let's not double up on the same vendor for both projects.",
       "workKo": "두 프로젝트에 같은 업체를 중복으로 쓰지는 말자.",
-      "life": "We doubled up on snacks because the kids were so hungry.",
-      "lifeKo": "아이들이 너무 배고파해서 간식을 두 배로 챙겼어.",
+      "life": "I accidentally doubled up on my vitamins this morning.",
+      "lifeKo": "오늘 아침에 비타민을 실수로 두 번 먹었어.",
       "tip": "'두 배로 하다'는 뜻으로도, '겹쳐서 하다'는 뜻으로도 써. 약 같은 맥락에선 중복 복용이라는 위험한 뉘앙스가 있어서 꼭 기억해 둬.",
       "speak": [
        {
@@ -1814,7 +1817,7 @@
       "match": "",
       "meaning": "온갖 수단을 다 동원하다",
       "quote": "Mr. Han pulled out all the stops to make sure the older customers understood the instructions.",
-      "quoteKo": "한 씨는 나이 드신 손님들이 설명을 확실히 이해하도록 온갖 방법을 다 동원했다.",
+      "quoteKo": "\"약사는 여러 선택지를 같이 정리해 드리는 게 기쁜 일이니, 망설이지 말고 물어보세요.\"",
       "work": "The sales team pulled out all the stops to close the deal before Friday.",
       "workKo": "영업팀은 금요일 전에 계약을 성사시키려고 온갖 수단을 다 동원했어.",
       "life": "My mom pulled out all the stops for my birthday dinner.",
@@ -2026,7 +2029,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:38:01.914Z"
+   "createdAt": "2026-11-30T14:38:01.914Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-007",
@@ -2041,7 +2045,7 @@
     "paragraphs": [
      {
       "en": "Priya had been living in her rented flat for almost three years, and she had always gotten along well with her landlord, Mr. Hendricks. That changed on a rainy Tuesday when she noticed a damp patch spreading beneath the kitchen sink. By Wednesday morning, the cabinet floor was soaked, and a slow drip had started to pool on the tiles.",
-      "ko": "프리야는 세들어 산 아파트에서 거의 3년을 살았고, 집주인 헨드릭스 씨와는 늘 잘 지내 왔다. 그런데 비가 오던 화요일, 싱크대 아래쪽에 축축한 얼룩이 번지는 걸 발견하면서 분위기가 달라졌다. 수요일 아침이 되자 찬장 바닥은 흠뻑 젖었고, 천천히 떨어지는 물방울이 타일 위에 고이기 시작했다."
+      "ko": "프리야는 월세로 살던 아파트에서 거의 3년을 지냈고, 집주인 헨드릭스 씨와도 늘 사이가 좋았다. 그런데 비가 오던 화요일, 싱크대 아래쪽에 축축한 얼룩이 번지는 걸 발견하면서 분위기가 달라졌다. 수요일 아침이 되자 찬장 바닥은 흠뻑 젖었고, 천천히 떨어지는 물방울이 타일 위에 고이기 시작했다."
      },
      {
       "en": "She called Mr. Hendricks that afternoon and left a message. Two days went by without a reply, so she tried again, this time with a text laying out the details. His answer came back within the hour, cheerful and vague: he would get on it soon. Priya appreciated the warmth, but she had learned that “soon” in property management could mean anything from tomorrow to next month.",
@@ -2131,7 +2135,7 @@
       "workKo": "발표 자료의 오타를 알려 줘서 고마워요. 바로 고칠게요.",
       "life": "The sink's clogged again, so I'm going to get on it this weekend.",
       "lifeKo": "싱크대가 또 막혔어서 이번 주말에 바로 손볼 거야.",
-      "tip": "'get on it'은 '바로 시작하다'라는 실행 의지를 담는다. 'I'll do it'보다 능동적이고 자연스러워. 말이 쉬운 만큼 실제로 행동이 따라야 신뢰를 얻어.",
+      "tip": "'get on it'은 지시받은 일이나 문제를 바로 처리하겠다는 의지를 보여 주는 말이야. 'I'll do it'보다 속도감 있고 믿음직하게 들려.",
       "speak": [
        {
         "en": "Got it, I'll get on it first thing tomorrow.",
@@ -2150,7 +2154,7 @@
      {
       "phrase": "book solid",
       "match": "booked solid",
-      "meaning": "일정이 꽉 차 있다",
+      "meaning": "일정이 빈틈없이 꽉 차 있다 (be booked solid)",
       "quote": "he explained that his usual contractor was booked solid,",
       "quoteKo": "평소 쓰던 업체가 일정이 꽉 차 있다고 설명하기 시작했다.",
       "work": "Our senior designer is booked solid through the end of the quarter.",
@@ -2287,7 +2291,7 @@
       "workKo": "화가 나서 그만두지 마세요. 나중에 필요할 팀과 관계를 망칠 수 있어요.",
       "life": "I said some harsh things to my roommate, but I didn't want to burn a bridge.",
       "lifeKo": "룸메이트한테 심한 말을 했지만 관계를 끝내고 싶진 않았어.",
-      "tip": "'burn a bridge'는 관계를 끊는 것을 가리키는 관용구야. 한국어로 '다리를 끊다'라고 그대로 옮기면 어색하니 '관계를 망치다'로 이해해.",
+      "tip": "관계를 되돌릴 수 없게 끊어 버린다는 뜻의 관용구야. 한국어로 '다리를 끊다'라고 직역하면 어색하니 '관계를 망치다' 정도로 이해하면 돼. 보통 not burn a bridge처럼 부정문으로 많이 써.",
       "speak": [
        {
         "en": "Let's not say anything we can't take back and burn a bridge.",
@@ -2313,7 +2317,7 @@
       "workKo": "보고서가 늦어지니 그동안 초안이라도 검토하죠.",
       "life": "The repairs will take a week, so in the meantime we'll stay at my parents' place.",
       "lifeKo": "수리에 일주일 걸리니까 그동안은 부모님 댁에서 지내자.",
-      "tip": "'for the time being'은 '당분간'이라는 임시 상태를 강조해. 본문에서는 응급 조치를 뜻하는데, 'in the meantime'과 바꿔 써도 자연스러워.",
+      "tip": "본문에서는 'for the time being'(당분간)이 쓰였는데, 'in the meantime'(그 사이에)과 거의 같은 뜻으로 바꿔 쓸 수 있어. 본 카드에서는 'in the meantime'을 연습하니 둘의 차이를 알아 두면 좋아.",
       "speak": [
        {
         "en": "For the time being, let's keep the current setup.",
@@ -2530,7 +2534,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.157Z"
+   "createdAt": "2026-11-30T14:36:23.157Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-008",
@@ -2631,11 +2636,11 @@
       "meaning": "한 번 더 덜어 먹다, 리필하다",
       "quote": "He wonders aloud whether he could get a second helping of the seasoned spinach, which he finds irresistible.",
       "quoteKo": "그는 양념한 시금치를 한 번 더 먹을 수 있을지 소리 내어 궁금해하는데, 그 맛을 거부하기가 어렵다고 한다.",
-      "work": "After the presentation, the director asked for a second helping of the analysis.",
-      "workKo": "발표가 끝난 뒤 이사는 분석 자료를 한 번 더 자세히 보고 싶다고 요청했다.",
+      "work": "After the client dinner, nobody wanted a second helping, so the caterer packed up the leftovers.",
+      "workKo": "고객 만찬이 끝난 뒤 더 먹겠다는 사람이 없어서 케이터링 업체가 남은 음식을 싸 두었다.",
       "life": "Nobody wanted a second helping of dessert, so I packed up the leftovers.",
       "lifeKo": "디저트를 더 먹겠다는 사람이 없어서 남은 걸 싸 두었다.",
-      "tip": "음식에만 쓰이는 게 아니라 '추가로 받는 것' 전반에 쓸 수 있어. 한국인이 'refill'과 헷갈리기 쉬운데, refill은 음료에 주로 써.",
+      "tip": "음식을 한 번 더 덜어 먹을 때 쓰는 말이야. 'refill'은 음료나 반찬을 채워 주는 쪽에 가까워서, 직접 더 먹는다는 느낌이면 'second helping'이 자연스러워.",
       "speak": [
        {
         "en": "Would you like a second helping?",
@@ -2776,8 +2781,8 @@
         "ko": "기다리시는 동안 칩은 서비스예요."
        },
        {
-        "en": "Dinner tonight is on the house, my treat.",
-        "ko": "오늘 저녁은 내가 쏠게."
+        "en": "The dessert is on the house tonight, so please enjoy it.",
+        "ko": "오늘 디저트는 서비스니까 편하게 드세요."
        }
       ]
      },
@@ -3019,7 +3024,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:38:18.756Z"
+   "createdAt": "2026-11-30T14:38:18.756Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-009",
@@ -3135,8 +3141,8 @@
         "ko": "그녀는 대학 이후로 헬스장에 발도 들이지 않았어."
        },
        {
-        "en": "Not once have I set foot in that restaurant since it changed owners.",
-        "ko": "주인이 바뀐 뒤로 그 식당에는 한 번도 발을 들이지 않았어."
+        "en": "I haven't set foot in that restaurant since it changed owners.",
+        "ko": "주인이 바뀐 뒤로 그 식당에는 발을 들인 적이 없어."
        }
       ]
      },
@@ -3176,7 +3182,7 @@
       "workKo": "보고서는 각 결과물의 담당자가 누군지에 대한 전반적인 명확성 부족을 지적했어.",
       "life": "Honestly, my problem is a general lack of sleep, not one specific thing.",
       "lifeKo": "솔직히 내 문제는 특정한 한 가지가 아니라 전반적인 수면 부족이야.",
-      "tip": "'general'은 '일반적으로'보다 '전체적으로 두루 그렇다'는 느낌이야. 특정 원인이 아니라 여기저기 퍼져 있는 상태를 말할 때 써. 'a lack of' 뒤에 'general'을 넣으면 세련되게 들린다.",
+      "tip": "특정한 한 가지 원인이 아니라 여기저기 두루 퍼져 있는 부족함을 말할 때 써. 'a lack of'만 써도 되지만 'general'을 넣으면 '전반적으로'라는 뉘앙스가 더해져 한결 매끄럽게 들려.",
       "speak": [
        {
         "en": "There's a general lack of interest in the new project.",
@@ -3223,7 +3229,7 @@
       "match": "",
       "meaning": "날카로움이나 강도를 누그러뜨리다",
       "quote": "Daniel waved it off.",
-      "quoteKo": "다니엘은 손사래를 쳤다.",
+      "quoteKo": "몇 주 동안 망설였던 질문이었다. 다니엘은 손사래를 쳤다.",
       "work": "A short break before the review should take the edge off the tension in the room.",
       "workKo": "검토 회의 전에 잠깐 쉬면 회의실의 긴장감이 좀 누그러질 거야.",
       "life": "A cup of tea always takes the edge off after a long day.",
@@ -3254,7 +3260,7 @@
       "workKo": "일정을 그냥 더 세게 밀어붙일 순 없어. 범위를 다시 생각해야 해.",
       "life": "I tried to push harder at the gym and ended up with a sore back for a week.",
       "lifeKo": "헬스장에서 더 세게 밀어붙였다가 일주일 동안 허리가 아팠어.",
-      "tip": "'work harder'와 달리 push harder는 무리하게 몰아붙인다는 뉘앙스가 강해. 그래서 과욕이나 무리를 경계할 때 자주 써. 한국인은 'more'를 쓰기 쉬운데, push harder가 훨씬 자연스러워.",
+      "tip": "work harder보다 무리하게 몰아붙인다는 뉘앙스가 강해서, 과욕을 경계할 때 자주 써. 한국인은 'work more'나 'try more'처럼 양으로 말하기 쉬운데, 강도를 올린다는 느낌이면 push harder가 훨씬 자연스러워.",
       "speak": [
        {
         "en": "We don't need to push harder; we just need to be consistent.",
@@ -3306,7 +3312,7 @@
       "workKo": "현실적으로 분기 말 전에는 감사를 끝낼 수 없어.",
       "life": "Realistically, I'll only manage two workouts a week with my schedule.",
       "lifeKo": "현실적으로 내 일정으로는 일주일에 두 번 운동하는 게 고작이야.",
-      "tip": "'현실적으로'라는 뜻인데, 희망이나 이상과 대비시킬 때 특히 자연스러워. 뒤에 'can/will'이 따라오면 가능한 범위를 조심스럽게 짚는 뉘앙스가 생겨. 한국인은 'practically'와 헷갈리는데, 실제로 쓸 수 있는지를 말할 땐 realistically가 맞아.",
+      "tip": "희망이나 이상과 대비해 '현실적으로 따져 보면'이라는 뉘앙스를 줄 때 써. 문장 맨 앞에 두고 쉼표로 이어 가면 자연스러워. 한국인은 'actually'로 대신하기 쉬운데, 가능성을 조심스럽게 짚을 땐 realistically가 맞아.",
       "speak": [
        {
         "en": "Realistically, the project will take at least six months.",
@@ -3533,7 +3539,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.159Z"
+   "createdAt": "2026-11-30T14:36:23.159Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-010",
@@ -3556,7 +3563,7 @@
      },
      {
       "en": "She typed out a few drafts before settling on something that sounded considerate without groveling. \"Hey, I'm really sorry to do this to you, but something's come up at work and I'm going to have to bow out of brunch on Saturday. I hate that it's so last-minute. Would you be up for pushing it to Sunday instead? I'm happy to take whatever time suits you.\" She read it over once, softened one phrase, and hit send before she could second-guess herself.",
-      "ko": "여러 초안을 적어 본 끝에, 굽실거리지 않으면서도 배려가 느껴지는 문장을 골랐다. \"미안해, 이렇게 갑자기 말해서. 회사 쪽에 일이 생겨서 토요일 브런치는 못 갈 것 같아. 이렇게 막판에 말하게 돼서 정말 미안해. 대신 일요일로 미뤄도 괜찮을까? 너 편한 시간에 맞출게.\" 한 번 더 읽어 보고 표현 하나를 다듬은 뒤, 괜히 고민이 길어지기 전에 보내 버렸다."
+      "ko": "여러 초안을 적어 본 끝에, 굽실거리지 않으면서도 배려가 느껴지는 문장을 골랐다. \"안녕, 이런 말 해서 정말 미안한데, 회사에 일이 생겨서 토요일 브런치는 못 갈 것 같아. 이렇게 막판에 말하게 돼서 정말 마음이 불편해. 대신 일요일로 미뤄도 괜찮을까? 너 편한 시간에 맞출게.\" 한 번 읽어 보고 표현 하나를 부드럽게 고친 뒤, 괜히 망설이기 전에 보내 버렸다."
      },
      {
       "en": "Jun's reply came quicker than she expected. He said he was a little disappointed, since he had already pictured the pancakes, but he understood that work sometimes takes precedence. He also offered a counterproposal: they could still meet on Sunday, though he would need to be home by four because his sister was visiting. It was a practical compromise, and Maya appreciated that he didn't make her feel guilty about it.",
@@ -3660,7 +3667,7 @@
       "workKo": "일정에서 서로 절충할 수 있다면, 협력사도 수정된 범위에 동의할 것 같아요.",
       "life": "We couldn't agree on the rent, so we met halfway and split the difference.",
       "lifeKo": "월세 얘기가 안 맞아서 중간에서 절충해 차액을 나눠 냈어.",
-      "tip": "'중간에서 만나다'가 원래 뜻이고, 관계에서 서로 양보한다는 뉘앙스로 자주 써. 한국인이 'meet in the middle'과 헷갈리기도 하는데 둘 다 쓸 수 있어.",
+      "tip": "'중간에서 만나다'가 원래 뜻이고, 서로 조금씩 양보해 절충한다는 뉘앙스로 자주 써. 협상이나 일정 조율에서 특히 자연스러워.",
       "speak": [
        {
         "en": "Let's meet halfway on the price.",
@@ -3686,7 +3693,7 @@
       "workKo": "예산 동결 이후로 프로젝트가 애매하게 멈춰 있어서 다음 단계를 아무도 몰라요.",
       "life": "We've been in limbo about the move for months, waiting for the landlord to decide.",
       "lifeKo": "이사 문제로 몇 달째 애매한 상태야. 집주인이 결정하기만 기다리고 있어.",
-      "tip": "'in limbo'는 결정이나 결과가 안 나서 뭔가에 매달린 상태를 말해. 'in the air'와 비슷하지만 더 답답하고 불안한 느낌이야.",
+      "tip": "'in limbo'는 결정이나 결과가 안 나서 어정쩡하게 붕 뜬 상태를 말해. 사람을 그렇게 두는 건 'leave someone in limbo'라고 해. 'in the air'와 비슷하지만 더 답답하고 불안한 느낌이야.",
       "speak": [
        {
         "en": "I've been in limbo since the interview last week.",
@@ -3712,7 +3719,7 @@
       "workKo": "검토를 다음 주 수요일로 미룰 수 있을까요? 데이터가 아직 준비가 안 됐어요.",
       "life": "Let's push back dinner by an hour, since the train is running late.",
       "lifeKo": "기차가 늦어서 저녁 시간을 한 시간 미루자.",
-      "tip": "'push back'은 '뒤로 미루다'라는 뜻이고, 'postpone'보다 대화체에서 훨씬 자연스러워. 'push'만 쓰면 '밀다'로 들려서 혼동될 수 있어.",
+      "tip": "'push back'은 '뒤로 미루다'라는 뜻이고, 'postpone'보다 대화체에서 훨씬 자연스러워. 일정 조율할 때 'Can we push it back to...?' 하고 물어보면 부담 없이 들려.",
       "speak": [
        {
         "en": "Could we push back our call to three o'clock?",
@@ -3731,14 +3738,14 @@
      {
       "phrase": "take someone up on something",
       "match": "take",
-      "meaning": "(제안·초대를) 기꺼이 받아들이다, 괜찮은지 묻다",
+      "meaning": "(제안·초대를) 기꺼이 받아들이다",
       "quote": "Would you be up for pushing it to Sunday instead?",
-      "quoteKo": "대신 일요일로 미뤄도 괜찮을까?",
+      "quoteKo": "준의 역제안을 받아들이다",
       "work": "I'd like to take you up on the offer to present at next month's summit.",
       "workKo": "다음 달 정상회의에서 발표해 달라는 제안을 받아들이고 싶어요.",
       "life": "If you're up for a late dinner, I'd love to take you up on that invitation.",
       "lifeKo": "늦은 저녁이 괜찮다면 그 초대를 기꺼이 받을게.",
-      "tip": "'be up for'는 '하고 싶다, 괜찮다'를 묻거나 말하는 표현이야. 'Are you free?'보다 의욕과 편안함이 함께 담겨 있어.",
+      "tip": "'take someone up on something'은 상대의 제안이나 초대를 '그럼 그렇게 할게' 하고 받아들일 때 쓰는 표현이야. 보통 'I'd love to take you up on that'처럼 말해.",
       "speak": [
        {
         "en": "Are you up for a quick coffee after work?",
@@ -4014,7 +4021,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:38:51.281Z"
+   "createdAt": "2026-11-30T14:38:51.281Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-011",
@@ -4088,7 +4096,7 @@
       "match": "bring up something",
       "meaning": "어떤 주제를 꺼내다",
       "quote": "I had something on my mind",
-      "quoteKo": "머릿속에 생각해 둔 게 있었다",
+      "quoteKo": "사랑하는 사람들을 불안하게 만들 게 뻔한 얘기를 꺼내는 건 원래 쉽지 않다.",
       "work": "I'd like to bring up the delivery delay in our next meeting.",
       "workKo": "다음 회의에서 배송 지연 문제를 꺼내고 싶어요.",
       "life": "It's hard to bring up money with friends, but it's better to be honest.",
@@ -4119,7 +4127,7 @@
       "workKo": "팀에 정식으로 가져가기 전에 아이디어를 먼저 살짝 떠봐도 될까요?",
       "life": "I'll float the idea of a weekend trip past my parents first.",
       "lifeKo": "주말 여행 얘기는 부모님께 먼저 슬쩍 꺼내 볼게.",
-      "tip": "정식 제안 전에 반응을 살피는 가벼운 말이야. 'propose'처럼 무겁지 않다는 게 핵심이야.",
+      "tip": "정식으로 제안하기 전에 반응을 슬쩍 살필 때 쓰는 가벼운 말이야. 'propose'처럼 무겁지 않은 게 핵심이야.",
       "speak": [
        {
         "en": "Can I float an idea past you real quick?",
@@ -4166,7 +4174,7 @@
       "match": "I dreaded telling my parents",
       "meaning": "무언가를 하는 것을 몹시 두려워하다",
       "quote": "I dreaded telling my parents.",
-      "quoteKo": "부모님께 말씀드리는 게 너무 두려웠다.",
+      "quoteKo": "회계 일을 그만두고 사진 쪽으로 진로를 잡기로 마음먹었는데, 부모님께 말씀드리는 게 너무 두려웠다.",
       "work": "I dread giving the quarterly report because the numbers are rough.",
       "workKo": "분기 보고를 하는 게 너무 두려워요. 숫자가 좋지 않거든요.",
       "life": "I dread going to the dentist, but I always feel better afterward.",
@@ -4193,10 +4201,10 @@
       "meaning": "한 발 물러서서 상황을 지켜보다, 개입을 줄이다",
       "quote": "Sometimes the best thing you can do is step back and let people sit with an idea.",
       "quoteKo": "때로는 한 발 물러서서 사람들이 생각할 시간을 주는 게 가장 현명할 때가 있다.",
-      "work": "Let's step back and look at the whole project before we change anything.",
-      "workKo": "뭔가 바꾸기 전에 한 발 물러서서 프로젝트 전체를 보죠.",
-      "life": "When my sister gets upset, I've learned to step back and give her space.",
-      "lifeKo": "여동생이 화를 낼 때는 한 발 물러서서 혼자 생각할 시간을 주는 법을 배웠어.",
+      "work": "The team is getting heated, so I'm going to step back and let them sort it out themselves.",
+      "workKo": "팀 분위기가 달아올랐으니 저는 한 발 물러서서 팀원들이 알아서 풀게 둘게요.",
+      "life": "I wanted to push my son to apply, but I decided to step back and let him choose.",
+      "lifeKo": "아들에게 지원하라고 밀어붙이고 싶었지만, 한 발 물러서서 아이가 직접 고르게 두기로 했어.",
       "tip": "감정적으로 끼어들지 않고 거리를 두는 태도를 말해. 'back off'는 더 공격적이라 구분해서 써.",
       "speak": [
        {
@@ -4270,7 +4278,7 @@
       "match": "take",
       "meaning": "어떤 의견이나 피드백을 받아들이다",
       "quote": "I acknowledged that her concern came from love, and I asked her to hold her judgment until she had seen some of my work.",
-      "quoteKo": "나는 그 걱정이 사랑에서 나온다는 걸 인정하고, 내 작업을 조금 보신 뒤에 판단해 달라고 부탁드렸다.",
+      "quoteKo": "나는 반박하지 않았다. 대신 그 걱정이 사랑에서 나온다는 걸 인정했다.",
       "work": "Thanks for the feedback. We'll take your points on board for the next draft.",
       "workKo": "피드백 고마워요. 다음 초안에 말씀하신 부분을 반영할게요.",
       "life": "My friend said I was too blunt, and I'm taking that on board.",
@@ -4301,7 +4309,7 @@
       "workKo": "이메일에서 조금 직설적으로 썼으니 다음 메일에선 말투를 부드럽게 할게요.",
       "life": "My brother is blunt, but he always means well.",
       "lifeKo": "우리 형은 직설적인데, 늘 선의로 하는 말이야.",
-      "tip": "부정적으로만 쓰이는 게 아니라, 솔직해서 좋다는 뜻으로도 써. 상황에 따라 톤이 달라.",
+      "tip": "본문에는 직접 안 나오지만, 직설적인 사람을 묘사할 때 자주 써. 나쁜 뜻만은 아니고 솔직해서 좋다는 뜻도 돼.",
       "speak": [
        {
         "en": "I'm going to be blunt with you, because I think you can handle it.",
@@ -4513,7 +4521,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:40:10.465Z"
+   "createdAt": "2026-11-30T14:40:10.465Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-012",
@@ -4663,14 +4672,14 @@
      {
       "phrase": "stop short of",
       "match": "",
-      "meaning": "~하기 직전에서 멈추다 (단정까지는 하지 않다)",
+      "meaning": "~하는 데까지는 가지 않다 (단정·행동을 일부러 삼가다)",
       "quote": "She was not accusing anyone, she said, but she would appreciate it if someone could walk her through the transaction.",
       "quoteKo": "누군가를 탓하려는 게 아니지만, 거래 내역을 함께 살펴봐 주면 고맙겠다고 말했다.",
       "work": "The auditor's report stopped short of calling the process a failure, though it flagged several gaps.",
       "workKo": "감사 보고서는 여러 허점을 지적했지만 그 절차가 실패라고 단정하지는 않았어요.",
       "life": "The review praised the restaurant's service but stopped short of calling it the best in town.",
       "lifeKo": "그 리뷰는 식당 서비스를 칭찬했지만 동네 최고라고까지는 하지 않았어요.",
-      "tip": "주장을 끝까지 밀고 나가지 않고 한 발 물러서는 완곡한 표현이야. 'stop short of'는 뒤에 동명사가 와야 해.",
+      "tip": "주장이나 행동을 끝까지 밀고 가지 않고 한 발 물러서는 완곡한 표현이야. 뒤에는 동명사(-ing)가 와. 본문의 'not accusing anyone'처럼 상대를 몰아붙이지 않으려는 태도와 잘 어울려.",
       "speak": [
        {
         "en": "I'd stop short of saying the plan is a complete failure.",
@@ -4744,10 +4753,10 @@
       "meaning": "카드를 재발급하다",
       "quote": "He also suggested that she reissue her card as a precaution, since it might have been exposed somewhere along the way.",
       "quoteKo": "또 어디선가 카드 정보가 노출되었을 수도 있으니 예방 차원에서 카드를 재발급받으라고 권했다.",
-      "work": "Security recommended we reissue all shared access badges after the badge reader was tampered with.",
-      "workKo": "출입 카드 리더기가 조작된 뒤 보안팀은 공용 출입 카드 전부를 재발급하라고 권했어요.",
-      "life": "After the data leak, I had to reissue my passport-linked card and update every subscription.",
-      "lifeKo": "정보 유출 이후 여권과 연결된 카드를 재발급받고 구독 서비스를 전부 바꿔야 했어요.",
+      "work": "The company had to reissue every employee's corporate card after the vendor reported a data breach.",
+      "workKo": "협력업체가 정보 유출을 알린 뒤 회사는 전 직원의 법인카드를 재발급해야 했어요.",
+      "life": "After my wallet was stolen, I had to reissue my debit card and update every subscription I'd linked to it.",
+      "lifeKo": "지갑을 도난당한 뒤 체크카드를 재발급받고, 거기에 연결해 둔 구독 서비스도 전부 바꿔야 했어요.",
       "tip": "분실·도난·유출 등으로 새 카드를 받는 상황에 써. 'get a new card'보다 공식 절차의 느낌이 살아.",
       "speak": [
        {
@@ -4785,8 +4794,8 @@
         "ko": "변경 사항은 승인과 동시에 바로 적용됩니다."
        },
        {
-        "en": "The medication takes effect after about thirty minutes.",
-        "ko": "약은 대략 30분 후부터 효과가 나타나요."
+        "en": "The new fee structure takes effect at the start of next quarter.",
+        "ko": "새 수수료 체계는 다음 분기 초부터 적용돼요."
        }
       ]
      },
@@ -4834,7 +4843,7 @@
     "challenge": [
      {
       "ko": "이 결제가 어떻게 된 건지 확인이 필요해요.",
-      "en": "I'd like to get to the bottom of this charge."
+      "en": "I'd like someone to walk me through this charge."
      },
      {
       "ko": "섣불리 결론 내리지 말고 먼저 사실부터 확인해 봅시다.",
@@ -5023,7 +5032,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:39:12.947Z"
+   "createdAt": "2026-11-30T14:39:12.947Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-013",
@@ -5038,11 +5048,11 @@
     "paragraphs": [
      {
       "en": "Last Thursday, Minji Park received a notification that her parcel had been delivered to her building entrance at 2:14 p.m. The problem was that she had been working from home all afternoon, and nothing was waiting for her by the front door. She checked with the neighbors, looked behind the recycling bins, and even asked the building manager, but the box was nowhere to be found.",
-      "ko": "지난 목요일, 민지 박은 오후 2시 14분에 건물 입구로 택배가 배달됐다는 알림을 받았다. 문제는 그날 오후 내내 집에서 일하고 있었고, 현문 앞에는 아무것도 없었다는 점이다. 이웃에게 물어보고, 재활용 통 뒤까지 살펴보고, 관리인에게도 확인했지만 상자는 어디에도 없었다."
+      "ko": "지난 목요일, 박민지는 오후 2시 14분에 건물 입구로 택배가 배달됐다는 알림을 받았다. 문제는 그날 오후 내내 집에서 일하고 있었는데, 현관문 앞에는 아무것도 없었다는 점이다. 이웃에게 물어보고, 재활용 수거함 뒤까지 살펴보고, 관리인에게도 확인했지만 상자는 어디에도 없었다."
      },
      {
       "en": "Frustrated but determined not to lose her temper, Minji opened the courier's app and tapped the chat icon. She was greeted by a representative named Daniel, who sounded pleasant but seemed to be reading from a script. When she explained the situation, he cheerfully suggested that she simply wait another day, as packages sometimes turn up late. Minji appreciated the optimism, but she had already waited two days, and the item was a replacement pair of noise-cancelling headphones she genuinely needed for an upcoming trip.",
-      "ko": "답답했지만 화를 내지 않으려고 애쓰면서, 민지는 택배사 앱을 열고 채팅 아이콘을 눌렀다. 대니얼이라는 상담원이 응대했는데, 말투는 친절했지만 매뉴얼을 읽는 듯했다. 상황을 설명하자 그는 밝게 하루만 더 기다려 보자고 제안했다. 가끔 택배가 늦게 도착하기도 한다면서. 민지는 그 낙관적인 태도는 고마웠지만, 이미 이틀을 기다린 상태였다. 게다가 그 물건은 곧 떠날 여행을 위해 꼭 필요했던 노이즈캔슬링 헤드폰 교체품이었다."
+      "ko": "답답했지만 화를 내지 않으려고 애쓰면서, 민지는 택배사 앱을 열고 채팅 아이콘을 눌렀다. 대니얼이라는 상담원이 응대했는데, 말투는 상냥했지만 정해진 매뉴얼을 읽는 듯했다. 상황을 설명하자 그는 밝은 목소리로 하루만 더 기다려 보라고 권했다. 택배가 가끔 늦게 도착하기도 한다는 것이었다. 민지는 그 낙관적인 태도는 고마웠지만, 이미 이틀을 기다린 상태였다. 게다가 그 물건은 곧 떠날 여행을 위해 꼭 필요했던 노이즈캔슬링 헤드폰 교체품이었다."
      },
      {
       "en": "Rather than push back head-on, she chose her words with care. \"I really appreciate the suggestion, Daniel, but I'd like to be upfront with you: the tracking shows delivered, yet I have no record of anyone receiving it, and I'd rather not wait it out indefinitely. Could we look into whether a claim can be opened today?\" The shift in tone seemed to register. Daniel apologized for the runaround and asked for the order number, which Minji supplied along with a photo of the delivery confirmation.",
@@ -5098,7 +5108,7 @@
       "workKo": "이 청구서를 바로잡으려고 세 부서를 거쳤는데 계속 이리저리 떠넘겨졌어요.",
       "life": "I got the runaround from the bank when I tried to close the old account.",
       "lifeKo": "예전 계좌를 해지하려고 했는데 은행에서 계속 이리저리 떠넘기기만 했어.",
-      "tip": "'run around'의 명사형으로, 여러 사람에게 떠밀리며 해결이 안 될 때 쓴다. 'a runaround'처럼 관사를 붙이거나 'the runaround'로 쓰고, 단순히 '바쁘다'는 뜻으로 오해하면 안 돼.",
+      "tip": "'run around'의 명사형으로, 여러 사람에게 떠밀리며 해결이 안 될 때 쓴다. 'give someone the runaround', 'get the runaround'처럼 덩어리로 기억해 두면 좋아.",
       "speak": [
        {
         "en": "I've been getting the runaround for two weeks now.",
@@ -5135,8 +5145,8 @@
         "ko": "팀은 범위 변경 때문에 일정이 발목 잡히는 걸 원하지 않아요."
        },
        {
-        "en": "I won't let my schedule hold my health hostage anymore.",
-        "ko": "더 이상 일정 때문에 건강이 희생되게 두지 않을 거야."
+        "en": "I won't let my workload hold my health hostage anymore.",
+        "ko": "이제는 업무량 때문에 내 건강이 발목 잡히게 두지 않을 거야."
        }
       ]
      },
@@ -5179,7 +5189,7 @@
       "tip": "'weight'를 쓰는 관용구로, 'lift a weight off someone's shoulders'가 원형이야. 줄여서 'lift a weight'만 써도 통하지만, 걱정이 실제로 줄었을 때 자연스러워. 'It's a weight off my mind'도 함께 익혀 두면 좋아.",
       "speak": [
        {
-        "en": "Knowing the funding is secured really lifts a weight off my mind.",
+        "en": "Knowing the funding is secured really lifts a weight off my shoulders.",
         "ko": "자금이 확보됐다는 걸 알게 되니 정말 마음이 놓여요."
        },
        {
@@ -5231,8 +5241,8 @@
       "tip": "'hang up'은 전화를 끊는 가장 기본적인 표현이야. 'end the call'은 공식적인 느낌이 강하니, 일상 대화에서는 'hang up'이 훨씬 자연스러워. 한국어 '끊다'와 달리 'hang up on someone'은 상대를 일부러 끊는다는 뜻이 되니 구분해 둬.",
       "speak": [
        {
-        "en": "Okay, I'll let you go, but I'll hang up after you do.",
-        "ko": "좋아요, 먼저 끊으세요. 저는 그다음에 끊을게요."
+        "en": "I'll let you go now, but please hang up first so I know you've finished.",
+        "ko": "이제 끊을게요. 끝났는지 알 수 있게 먼저 끊어 주세요."
        },
        {
         "en": "Don't hang up yet, I still have one question.",
@@ -5513,7 +5523,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:39:47.845Z"
+   "createdAt": "2026-11-30T14:39:47.845Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-014",
@@ -5566,7 +5577,7 @@
       "workKo": "일정에 합의하기 전에 예산 문제를 솔직하게 짚고 넘어가자.",
       "life": "I'd rather be upfront with my landlord about the repair than wait and feel resentful.",
       "lifeKo": "수리 문제를 기다리다 속으로 쌓아 두기보다 집주인에게 솔직하게 말하는 편이 낫다.",
-      "tip": "고마운 반응을 얻기 쉬운 말이야. 'honest'보다 말투가 부드럽고 상대에게 미리 말해 두는 느낌이 강해.",
+      "tip": "'honest'보다 부드럽고, 상대에게 미리 터놓고 말한다는 느낌이 있어. 불편한 얘기를 꺼낼 때 유용해.",
       "speak": [
        {
         "en": "I'll be upfront with you, I'm not sure this color suits me.",
@@ -5590,7 +5601,7 @@
       "quoteKo": "민지는 숨을 고르고 애매하게 말하기보다 솔직하게 말하기로 했다.",
       "work": "We should focus on the core features rather than adding new options this quarter.",
       "workKo": "이번 분기에는 새 옵션을 추가하기보다 핵심 기능에 집중해야 해.",
-      "life": "I'd rather walk home rather than take a crowded bus after the late shift.",
+      "life": "I'd rather walk home than take a crowded bus after the late shift.",
       "lifeKo": "야근 후에는 붐비는 버스를 타는 대신 걸어서 집에 가고 싶어.",
       "tip": "'instead of'와 뜻이 같지만 문어체에 더 어울려. 'rather'만 따로 쓰면 '차라리'라는 뜻이 되니 헷갈리지 마.",
       "speak": [
@@ -5614,8 +5625,8 @@
       "meaning": "갈라진 머리끝을 잘라 내다",
       "quote": "She told him she didn't want a dramatic change, just a subtle trim that would take the dead ends off and soften the layers around her face.",
       "quoteKo": "그녀는 극적인 변화는 원하지 않고, 갈라진 끝만 정리하면서 얼굴 주변 층을 부드럽게 다듬어 주는 정도면 좋겠다고 말했다.",
-      "work": "We can take off the dead ends from the document by cutting the repeated sections.",
-      "workKo": "반복되는 부분을 잘라서 문서에서 쓸데없는 군더더기를 걷어 낼 수 있어.",
+      "work": "The stylist said she'd take off the dead ends and leave the length alone.",
+      "workKo": "그 디자이너는 갈라진 끝만 정리하고 길이는 그대로 두겠다고 했어.",
       "life": "Every few months I take off the dead ends so my hair looks healthier.",
       "lifeKo": "머리가 더 건강해 보이도록 몇 달에 한 번씩 갈라진 끝을 정리해.",
       "tip": "'dead ends'는 머리카락 끝의 갈라짐을 가리키는 생활 표현이야. 그냥 'split ends'라고도 해.",
@@ -5696,7 +5707,7 @@
       "workKo": "이사회에 발표하기 전에 예측을 제대로 맞춰 놔야 해.",
       "life": "It took me three tries to get the recipe right, but it's finally perfect.",
       "lifeKo": "레시피를 제대로 맞추는 데 세 번이나 걸렸지만 드디어 완벽해졌어.",
-      "tip": "'do it right'과 비슷하지만 '정확하게 맞추다'는 느낌이 더 강해. 결과에 초점을 둔 표현이야.",
+      "tip": "'put someone at ease'는 상대를 안심시킨다는 뜻이고, 본인이 편안할 때는 'feel at ease'라고 해.",
       "speak": [
        {
         "en": "Let's get the measurements right before we cut anything.",
@@ -5748,7 +5759,7 @@
       "workKo": "협력사 일정이 바뀌면 팀에 계속 알려 줘.",
       "life": "I'll keep you posted on the apartment viewing this weekend.",
       "lifeKo": "이번 주말 집 보러 가는 건 계속 알려 줄게.",
-      "tip": "'keep someone posted'는 상대가 계속 상황을 알 수 있도록 알려 준다는 뜻이야. 'let someone know'와 비슷하지만 지속성이 강조돼.",
+      "tip": "'keep someone posted'는 상황이 바뀔 때마다 계속 알려 준다는 뜻이야. 'let someone know'보다 지속적인 느낌이야.",
       "speak": [
        {
         "en": "I'll keep you posted as the order moves along.",
@@ -5774,7 +5785,7 @@
       "workKo": "이번 출시에서는 속도와 품질 사이의 균형을 잡아야 해.",
       "life": "I try to strike a balance between work and time with my family.",
       "lifeKo": "일과 가족과의 시간 사이에서 균형을 맞추려고 노력해.",
-      "tip": "'balance'는 명사로 쓸 때 '균형'이라는 뜻이고, 'strike a balance'는 두 가지를 적절히 조율할 때 자연스러운 표현이야.",
+      "tip": "'strike a balance'는 서로 부딪히는 두 요소를 적절히 조율할 때 쓰는 콜로케이션이야. 'balance between A and B' 구조로 자주 나와.",
       "speak": [
        {
         "en": "Let's strike a balance between cost and comfort.",
@@ -6017,7 +6028,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:39:50.184Z"
+   "createdAt": "2026-11-30T14:39:50.184Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-015",
@@ -6092,7 +6104,7 @@
       "workKo": "협력사에서 납품 날짜를 확실히 정해 주지 않아서 애를 먹고 있어. 담당 매니저를 참여시킬 수 있을까?",
       "life": "My kids have a hard time falling asleep when it's still light outside in summer.",
       "lifeKo": "여름엔 밖이 아직 밝으면 우리 애들이 잠드는 데 애를 먹어.",
-      "tip": "본문에서는 'harder than anticipated'로 변형됐지만 핵심은 'have a hard time ~ing'이야. 'It's hard to ~'와 비교하면 주어가 사람일 때 더 구어적이고 감정이 실려. 'I find it hard to ~'도 비슷하게 쓰여.",
+      "tip": "본문에서는 'harder than she had anticipated'로 변형돼서 나왔지만 핵심은 'have a hard time ~ing'이야. 'It's hard to ~'보다 사람이 주어라서 훨씬 구어적이고 감정이 실려. 'I find it hard to ~'도 비슷하게 써.",
       "speak": [
        {
         "en": "I'm having a hard time staying focused after lunch.",
@@ -6113,7 +6125,7 @@
       "match": "wind down",
       "meaning": "긴장을 풀고 하루를 마무리하며 차분해지다",
       "quote": "she could use that time to wind down with a book or a long, slow shower.",
-      "quoteKo": "그 시간에는 책을 읽거나 느긋하게 샤워하며 긴장을 풀 수 있었다.",
+      "quoteKo": "그 시간에는 책을 읽거나 느긋하게 샤워하며 긴장을 풀기",
       "work": "Let's take ten minutes at the end of the meeting to wind down and confirm the action items before everyone leaves.",
       "workKo": "회의 끝에 10분 정도 여유를 두고 모두 나가기 전에 할 일을 정리하자.",
       "life": "I like to wind down with some music and a cup of herbal tea before bed.",
@@ -6137,14 +6149,14 @@
      {
       "phrase": "cold turkey",
       "match": "cold turkey",
-      "meaning": "(중독성 있는 것을) 단번에, 점진적 감량 없이 끊다",
+      "meaning": "(중독성 있는 것을) 서서히 줄이지 않고 한 번에 끊다",
       "quote": "suggested that she not try to quit cold turkey.",
       "quoteKo": "단번에 끊으려 하지 말라고 조언했다.",
       "work": "We tried to switch the whole team to the new tool cold turkey, and it caused a lot of confusion.",
       "workKo": "팀 전체를 새 도구로 한 번에 바꿨더니 혼란이 많았어.",
       "life": "I quit smoking cold turkey, and honestly, the first week was brutal.",
       "lifeKo": "담배를 그냥 단번에 끊었는데, 솔직히 첫 주는 정말 괴로웠어.",
-      "tip": "'cold turkey'는 주로 담배, 술, 커피처럼 중독성 있는 습관을 점진적 조절 없이 끊을 때 써. 'all of a sudden'과 헷갈리는 경우가 많은데, 그건 '갑자기'일 뿐이라 금단의 느낌은 없어.",
+      "tip": "'cold turkey'는 담배, 술, 커피처럼 중독성 있는 습관을 서서히 줄이지 않고 한 번에 끊을 때 써. 'all of a sudden'은 그냥 '갑자기'라는 뜻이라 금단의 느낌은 없으니 헷갈리지 마.",
       "speak": [
        {
         "en": "I quit sugar cold turkey, and I didn't crave it after a few weeks.",
@@ -6248,7 +6260,7 @@
       "workKo": "이해관계자들이 미팅에 동의하게 만드는 것만으로도 절반은 성공이야. 진짜 일은 그다음부터야.",
       "life": "Just getting to the gym is half the battle, so I try not to overthink the workout itself.",
       "lifeKo": "헬스장에 가는 것만으로도 절반은 된 거라서, 운동 자체는 너무 고민하지 않으려고 해.",
-      "tip": "'half the battle' 뒤에는 대개 '진짜 어려운 부분은 그다음'이라는 맥락이 따라와. 'Half the job is done'과 비슷하지만 더 전투적·극복적인 이미지를 가져서 감정이 실린 말이야.",
+      "tip": "'half the battle' 뒤에는 보통 '진짜 어려운 건 그다음'이라는 흐름이 따라와. 'Half the job is done'과 비슷하지만, 어려움을 넘어섰다는 느낌이 더 강해서 감정이 담긴 말이야.",
       "speak": [
        {
         "en": "Showing up on time is half the battle.",
@@ -6274,7 +6286,7 @@
       "workKo": "감사 때 쉽게 찾을 수 있도록 서명된 계약서를 폴더에 끼워 뒀어.",
       "life": "She tucked the leftovers into the fridge before heading out.",
       "lifeKo": "그녀는 나가기 전에 남은 음식을 냉장고에 넣어 뒀어.",
-      "tip": "'put'의 구어적이고 아늑한 버전이라고 생각하면 돼. 어떤 물건을 편안하게 자리 잡혀 넣어 둘 때 자연스러워. 단순히 '넣다'보다 누군가 아늑하게 챙겨 두는 느낌이 나.",
+      "tip": "'put'의 구어적이고 포근한 버전이라고 보면 돼. 물건을 안전하고 아늑하게 쏙 넣어 둘 때 자연스럽고, 단순히 '넣다'보다 누가 정성스럽게 챙겨 두는 느낌이 나.",
       "speak": [
        {
         "en": "I tucked my phone into my bag so I wouldn't be tempted.",
@@ -6293,9 +6305,9 @@
      {
       "phrase": "surface",
       "match": "somehow surface an hour later",
-      "meaning": "(깊은 몰입 상태나 무언가에서) 겨우 빠져나와 정신을 차리다",
+      "meaning": "(푹 빠져 있던 것에서) 겨우 빠져나와 정신을 차리다",
       "quote": "and somehow surface an hour later, eyes stinging and mind strangely empty.",
-      "quoteKo": "어느새 한 시간이 지나 있었다. 눈은 따갑고 머릿속은 이상하게 텅 비어 있었다.",
+      "quoteKo": "어느새 한 시간이 지나서야 겨우 정신을 차렸다.",
       "work": "After hours in the spreadsheet, I finally surfaced and realized it was already past six.",
       "workKo": "스프레드시트에 몇 시간이나 빠져 있다가 겨우 정신을 차리니 벌써 여섯 시가 넘었더라고.",
       "life": "I got lost in a book all afternoon and only surfaced when my stomach started growling.",
@@ -6517,7 +6529,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.169Z"
+   "createdAt": "2026-11-30T14:36:23.169Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-016",
@@ -6528,7 +6541,7 @@
    "titleKo": "갑작스러운 추위에 대한 대화",
    "reading": {
     "genreKo": "일상",
-    "intro": "오늘은 날씨 스몰토크 편이야. 출근길 버스정류장에서 낯익은 직장인이 일교차 얘기를 꺼내는 장면이라 가볍게 읽기 좋아. 날씨 얘기를 부드럽게 시작하고 받는 표현 2~3개를 챙겨 가자.",
+    "intro": "오늘은 날씨 스몰토크 편이야. 출근길 버스정류장에서 낯익은 직장인이 일교차 얘기를 꺼내는 장면이라 가볍게 읽기 좋아. 날씨 얘기를 부드럽게 시작하고 받는 표현들을 챙겨 가자.",
     "paragraphs": [
      {
       "en": "Dana had been waiting at the bus stop for about ten minutes when she noticed the man in the gray coat standing a few feet away. She had seen him every weekday for almost a year, but they had never gone beyond a polite nod. This morning, though, the temperature had dropped sharply overnight, and he was hugging his arms to his chest, clearly regretting his choice of jacket.",
@@ -6643,12 +6656,12 @@
       "match": "pull",
       "meaning": "장난으로 놀리다",
       "quote": "I'm not trying to pull your leg, I swear.",
-      "quoteKo": "너 놀리려는 거 아니야, 진짜야.",
+      "quoteKo": "장난스럽게 웃으며 고개를 까딱였다.",
       "work": "Don't believe him, he's just pulling your leg about the deadline.",
       "workKo": "그 사람 말 믿지 마, 마감에 대해 그냥 널 놀리는 거야.",
       "life": "My brother always tries to pull my leg about my terrible sense of direction.",
       "lifeKo": "우리 형은 내 길치 얘기로 늘 나를 놀리려고 해.",
-      "tip": "'다리를 당기다'라는 직역에 얽매이면 안 돼. 가볍게 농담으로 놀리는 상황에만 쓰는 표현이라 진지한 비판에는 안 맞아.",
+      "tip": "pull one's leg는 가볍게 농담으로 놀릴 때만 써. 진지하게 속이는 상황이나 비판에는 어울리지 않아.",
       "speak": [
        {
         "en": "Are you serious, or are you pulling my leg?",
@@ -6674,7 +6687,7 @@
       "workKo": "팀이 이 속도를 계속 유지하면, 마이그레이션을 2주 일찍 끝낼 수 있어.",
       "life": "If I keep up my morning walks, I should lose a few pounds by summer.",
       "lifeKo": "아침 산책을 계속하면 여름쯤엔 살이 좀 빠질 거야.",
-      "tip": "keep up은 '따라가다'라는 뜻도 있어서 헷갈리기 쉬워. 상태를 이어 간다는 의미로 쓸 땐 뒤에 명사보다는 주어+keep up 형태가 자연스러워.",
+      "tip": "keep up은 '따라가다'라는 뜻도 있어서 헷갈리기 쉬워. 'if this weather keeps up'처럼 주어가 상태·추세일 때는 '계속 이어지다'라는 뜻이야.",
       "speak": [
        {
         "en": "If the rain keeps up, the game will be cancelled.",
@@ -6693,14 +6706,14 @@
      {
       "phrase": "have a good one",
       "match": "have a good day",
-      "meaning": "좋은 하루 보내라고 인사하다",
+      "meaning": "헤어질 때 가볍게 건네는 인사 (좋은 하루·시간 보내)",
       "quote": "Well, have a good day.",
       "quoteKo": "그럼 좋은 하루 보내요.",
       "work": "Thanks for the call, have a good one, and we'll talk again Thursday.",
       "workKo": "통화 감사해요, 좋은 하루 보내시고 목요일에 다시 얘기해요.",
       "life": "Thanks for the coffee, have a good one!",
       "lifeKo": "커피 고마워, 좋은 하루 보내!",
-      "tip": "'have a good day'는 정중하지만 어딘가 교과서 같아. 가볍게 헤어질 땐 'have a good one'이 훨씬 자연스러워. 시간대에 따라 'have a good weekend'처럼 바꿔 쓰면 더 살갑게 들려.",
+      "tip": "본문의 'have a good day'도 자연스럽지만, 가볍게 헤어질 땐 'have a good one'이 더 구어적이야. 상황에 따라 'have a good weekend'처럼 바꿔 써도 돼.",
       "speak": [
        {
         "en": "Okay, have a good one, see you tomorrow.",
@@ -6720,8 +6733,8 @@
       "phrase": "be on the same page",
       "match": "",
       "meaning": "같은 생각이나 이해를 공유하다",
-      "quote": "I think we're on the same page about that.",
-      "quoteKo": "그 부분은 우리 생각이 같은 것 같아요.",
+      "quote": "",
+      "quoteKo": "",
       "work": "Before the meeting, let's make sure we're all on the same page about the timeline.",
       "workKo": "회의 전에 일정에 대해 다들 같은 생각인지 확인해 두자.",
       "life": "My partner and I are finally on the same page about our holiday budget.",
@@ -6798,8 +6811,8 @@
       "phrase": "hit the spot",
       "match": "",
       "meaning": "딱 원하던 것이다, 제격이다",
-      "quote": "Hot coffee would hit the spot right about now.",
-      "quoteKo": "지금쯤 뜨거운 커피가 딱 좋겠다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "That short break really hit the spot after three hours of back-to-back calls.",
       "workKo": "세 시간 내리 통화한 뒤라 그 짧은 휴식이 딱 제격이었어.",
       "life": "A bowl of soup on a cold night always hits the spot.",
@@ -6871,7 +6884,7 @@
    "listening": {
     "scenario": "Two coworkers catch up at the office kitchen during a rainy afternoon",
     "scenarioKo": "비 오는 오후, 사무실 탕비실에서 두 동료가 날씨 얘기를 나누는 장면",
-    "intro": "같은 날씨 스몰토크지만 이번엔 사무실 탕비실 장면이야. 대화를 듣고 빈칸을 채워 봐.",
+    "intro": "같은 날씨 스몰토크지만 이번엔 사무실 탕비실 장면이야. 대화를 들으면서 날씨 얘기를 이어 가는 표현을 익혀 봐.",
     "speakers": [
      {
       "name": "Hannah",
@@ -7011,7 +7024,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.170Z"
+   "createdAt": "2026-11-30T14:36:23.170Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-020",
@@ -7030,7 +7044,7 @@
      },
      {
       "en": "The pharmacist, a calm woman with reading glasses perched on her head, greeted him and asked what was bothering him. Daniel explained his symptoms as best he could through a constant sniffle. She nodded sympathetically and said that a blocked nose was miserable, but she wanted to make sure he would not end up dozing off behind the wheel.",
-      "ko": "머리 위에 독서용 안경을 얹은 차분한 인상의 약사 여자가 그에게 인사하며 무엇이 불편한지 물었다. 다니엘은 계속 훌쩍이면서 최선을 다해 증상을 설명했다. 그녀는 공감하듯 고개를 끄덕이며 코막힘이 정말 괴롭다고 했지만, 그가 운전대를 잡고 꾸벅꾸벅 졸게 되는 일은 없도록 확실히 하고 싶다고 말했다."
+      "ko": "머리 위에 독서용 안경을 얹은 차분한 약사가 그에게 인사하며 어디가 불편한지 물었다. 다니엘은 계속 훌쩍이면서 최선을 다해 증상을 설명했다. 그녀는 공감하듯 고개를 끄덕이며 코막힘이 정말 괴롭다고 했지만, 그가 운전 중에 졸게 되는 일은 없도록 하고 싶다고 말했다."
      },
      {
       "en": "\"I have to drive to a client's warehouse this afternoon, so I'd rather not be drowsy,\" Daniel said, rubbing the bridge of his nose. \"Is there something that would clear me up without knocking me out?\" The pharmacist pulled a couple of boxes off the shelf and explained the difference between the older formulas and the newer non-drowsy ones.",
@@ -7046,7 +7060,7 @@
      },
      {
       "en": "In the end, Daniel went with the non-drowsy version, which cost a little more but spared him the risk of nodding off during his drive. The pharmacist also suggested a saline spray and told him to drink plenty of water, which she thought would do more for his congestion than he expected. He thanked her, paid, and headed back out into the bright morning air.",
-      "ko": "결국 다니엘은 조금 더 비싸지만 운전 중 졸음 위험을 피할 수 있는 졸음이 덜한 제품을 골랐다. 약사는 식염수 스프레이도 추천하며, 물을 충분히 마시라고 했다. 그녀는 그것이 그의 예상보다 코막힘에 더 도움이 될 거라고 생각했다. 그는 고맙다고 인사하고 계산한 뒤 밝은 아침 공기 속으로 다시 걸어 나갔다."
+      "ko": "결국 다니엘은 조금 더 비싸지만 운전 중 졸 위험을 피할 수 있는 졸음이 덜한 제품을 골랐다. 약사는 식염수 스프레이도 추천하고 물을 충분히 마시라고 했는데, 코막힘에는 그게 생각보다 더 도움이 될 거라고 했다. 그는 고맙다고 인사하고 계산한 뒤 밝은 아침 공기 속으로 다시 걸어 나갔다."
      },
      {
       "en": "Later that afternoon, he felt noticeably clearer as he merged onto the highway. His head was light, his thoughts were sharp, and he could breathe through both nostrils for the first time in days. He made a mental note to thank the pharmacist again next time he happened to be in the neighborhood, because her advice had genuinely made the difference.",
@@ -7090,7 +7104,7 @@
       "workKo": "몇 주 동안 직접 오류를 고쳐 보려다가, 결국 손을 들고 협력사에 전화했다.",
       "life": "I gave up waiting for the bus and just took a taxi home.",
       "lifeKo": "버스를 기다리는 걸 포기하고 그냥 택시를 타고 집에 왔다.",
-      "tip": "give up은 목표를 접을 때 쓴다. 한국인은 'give up on'과 'give up'을 헷갈리는데, 사람이나 목표를 포기하면 on이 붙는다.",
+      "tip": "본문의 gave up은 '더는 못 버티고 손을 들었다'는 뜻이야. give up 뒤에 동사를 붙이면 give up waiting처럼 -ing가 오고, 사람이나 목표를 포기할 때는 give up on을 써.",
       "speak": [
        {
         "en": "I've decided to give up sugar for a while.",
@@ -7111,7 +7125,7 @@
       "match": "point him toward",
       "meaning": "누구를 특정 방향이나 해결책으로 안내하다",
       "quote": "The pharmacist... could point him toward something effective.",
-      "quoteKo": "약사가 그에게 효과 있는 것을 안내해 줄 수 있기를 바랐다.",
+      "quoteKo": "그는 누군가 효과 있는 약을 찾아 주기를 바라며 작은 약국에 들어갔다.",
       "work": "Could you point the new hires toward the onboarding documents on the shared drive?",
       "workKo": "신입 직원들을 공유 드라이브의 온보딩 자료로 안내해 줄 수 있을까요?",
       "life": "The neighbor pointed me toward a great hardware store across town.",
@@ -7194,7 +7208,7 @@
       "workKo": "이사 두 명은 합병에 대해 아직 결정을 못 하고 망설이고 있다.",
       "life": "I'm on the fence about buying a used car or waiting another year.",
       "lifeKo": "중고차를 살지 1년 더 기다릴지 아직 고민 중이야.",
-      "tip": "※ 본문에 'be on the fence'는 없어서 이 표현은 목록에서 빼야 해. 아래 표현으로 대체되어 있어.",
+      "tip": "본문에는 없는 표현이라 이 카드는 학습 대상에서 빼는 게 맞아. 대신 본문의 'it was a judgment call(판단이 필요한 문제)'을 익혀 두면 좋아. 정답이 딱 정해지지 않은 선택을 말할 때 자주 쓰거든.",
       "speak": [
        {
         "en": "I'm still on the fence about the offer.",
@@ -7220,7 +7234,7 @@
       "workKo": "협력사 목록을 줄이면 비용은 아끼지만, 서비스 품질을 잃을 만큼 가치가 있을까?",
       "life": "Living closer to work is pricey, but I think it's worth the trade-off for the commute.",
       "lifeKo": "회사 가까이 사는 건 비싸지만, 출퇴근 시간을 생각하면 감수할 만하다고 생각해.",
-      "tip": "trade-off는 하나를 얻으려고 다른 하나를 내주는 교환을 뜻해. 'worth the trade-off'는 그 교환이 해 볼 만한지 판단할 때 쓴다.",
+      "tip": "trade-off는 하나를 얻으려고 다른 하나를 내주는 교환을 뜻해. worth the trade-off는 그 맞바꿈이 감수할 만한지 따질 때 써. 가격과 품질, 속도와 정확성처럼 저울질하는 상황에 잘 어울려.",
       "speak": [
        {
         "en": "Sure, it's slower, but it's worth the trade-off for the lower cost.",
@@ -7268,7 +7282,7 @@
       "meaning": "양쪽 콧구멍으로 숨을 쉬다 (코가 뚫리다)",
       "quote": "and he could breathe through both nostrils for the first time in days.",
       "quoteKo": "며칠 만에 처음으로 양쪽 콧구멍으로 숨을 쉴 수 있었다.",
-      "work": "After the fresh air in the conference room, everyone could finally breathe through both nostrils again.",
+      "work": "After a week of fighting off the flu, I could finally breathe through both nostrils again and get back to work.",
       "workKo": "회의실에 환기를 하고 나니 모두가 드디어 코가 뚫린 것처럼 편하게 숨을 쉴 수 있었다.",
       "life": "After a hot shower, I could finally breathe through both nostrils again.",
       "lifeKo": "뜨거운 샤워를 하고 나니 드디어 코가 뻥 뚫렸다.",
@@ -7298,7 +7312,7 @@
       "workKo": "시범 사용자들의 초기 피드백이 제품 재설계에서 결정적 차이를 만들었다.",
       "life": "A good night's sleep made the difference between a rough day and a decent one.",
       "lifeKo": "푹 잔 밤 하나가 힘든 하루와 괜찮은 하루를 가르는 차이를 만들었다.",
-      "tip": "make the difference는 '결정적인 차이를 만들다'라는 뜻이야. 'It makes a difference'처럼 중요함을 강조할 때도 자주 쓰여. 한국인은 make 대신 do를 쓰기 쉬운데 make가 맞아.",
+      "tip": "make the difference는 '결정적인 차이를 만들다'라는 뜻이야. 'make a difference'는 '영향을 미치다, 의미가 있다'는 더 일반적인 말이고, the를 붙이면 승패나 결과를 가르는 결정적 요소라는 느낌이 강해져.",
       "speak": [
        {
         "en": "Your help really made the difference today.",
@@ -7505,7 +7519,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.176Z"
+   "createdAt": "2026-11-30T14:36:23.176Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-021",
@@ -7536,7 +7551,7 @@
      },
      {
       "en": "A few weeks later, Daniel knocked again, this time with a plate of cookies he had baked after a night shift. He said he had made too many and didn't want them to go to waste. Hana, who had been meaning to thank him for being so easygoing about the whole thing, invited him to stay for a few minutes. They ended up talking for nearly an hour about their jobs, their families, and the strange loneliness of city life.",
-      "ko": "몇 주 뒤, 다니엘이 다시 문을 두드렸다. 이번에는 야간 근무 후에 구운 쿠키 한 접시를 들고 있었다. 너무 많이 만들어서 버리기 아깝다고 했다. 하나는 그가 이 일을 그렇게 너그럽게 넘겨 준 데 고마움을 전하려던 참이었다. 그녀는 그에게 잠깐 들어가 있으라고 권했고, 둘은 일과 가족, 그리고 도시 생활 특유의 묘한 외로움에 대해 한 시간 가까이 이야기했다."
+      "ko": "하나는 그가 이 일을 그렇게 너그럽게 넘겨 준 데 고마움을 전하려던 참이라, 그에게 잠깐 들어와 앉으라고 권했다. 둘은 일과 가족, 그리고 도시 생활 특유의 묘한 외로움에 대해 한 시간 가까이 이야기를 나눴다."
      },
      {
       "en": "Neither of them would have called it a friendship at first. But somewhere between the tea and the cookies, the relationship had quietly shifted from tolerance to something warmer. Hana found herself looking forward to the faint sound of his guitar through the floor, not as a nuisance but as a sign that someone was home. Daniel, for his part, started leaving small notes under her door when he was going to be away, and she started doing the same.",
@@ -7556,8 +7571,8 @@
       "quoteKo": "\"이런 얘기 꺼내서 미안한데, 그동안 말씀드리려고 벼르고 있었어요.\"",
       "work": "I hate to bother you, but could you take a look at the revised budget before the 3 p.m. meeting?",
       "workKo": "바쁘신 줄 알지만, 오후 3시 회의 전에 수정된 예산안 좀 봐 주실 수 있을까요?",
-      "life": "I hate to bother you, but would you mind keeping the door down for a bit? The baby just fell asleep.",
-      "lifeKo": "번거롭게 해서 미안한데, 문 좀 살살 닫아 주실래요? 아기가 막 잠들었거든요.",
+      "life": "I hate to bother you, but would you mind keeping the noise down a bit? The baby just fell asleep.",
+      "lifeKo": "번거롭게 해서 미안한데, 소리 좀 낮춰 주실래요? 아기가 막 잠들었거든요.",
       "tip": "직접 \"Can you…?\"보다 훨씬 부드럽게 들려. 한국인은 미안하다는 말을 과하게 쓰기 쉬운데, 이 표현은 진짜 부탁 직전에 한 번만 쓰면 자연스러워.",
       "speak": [
        {
@@ -7631,9 +7646,9 @@
       "match": "take up",
       "meaning": "(취미·활동을) 새로 시작하다",
       "quote": "Daniel mentioned that he had been trying to learn the guitar, and Hana admitted she had once tried to take up the cello and given up after three weeks.",
-      "quoteKo": "다니엘은 기타를 배우는 중이라고 했고, 하나는 예전에 첼로에 도전했다가 삼 주 만에 그만뒀다고 털어놓았다.",
-      "work": "Our team decided to take up a new project management tool, so we're having training sessions next week.",
-      "workKo": "우리 팀은 새로운 프로젝트 관리 도구를 도입하기로 해서, 다음 주에 교육 세션이 있어.",
+      "quoteKo": "하나는 예전에 첼로를 배워 보려다가 삼 주 만에 그만뒀다고 털어놓았다.",
+      "work": "After the reorg, several people on my team took up running at lunchtime to blow off steam.",
+      "workKo": "조직 개편 뒤로 우리 팀 몇 명은 스트레스를 풀려고 점심시간에 달리기를 시작했어.",
       "life": "My dad finally took up golf after retiring, and he's been practicing at the driving range every morning.",
       "lifeKo": "아버지는 은퇴하고 나서야 드디어 골프를 시작했고, 매일 아침 연습장에 나가고 계셔.",
       "tip": "취미나 활동을 \"시작하다\"라는 뜻으로 쓸 때 begin이나 start보다 자연스러워. 'take up' 뒤에는 목적어(the guitar, golf 등)가 와.",
@@ -7683,7 +7698,7 @@
       "match": "",
       "meaning": "(상대 말이) 일리가 있다, 맞는 말이다",
       "quote": "Hana, who had been meaning to thank him for being so easygoing about the whole thing, invited him to stay for a few minutes.",
-      "quoteKo": "하나는 그가 이 일을 그렇게 너그럽게 넘겨 준 데 고마움을 전하려던 참이었다.",
+      "quoteKo": "그런데 지금 와서 보니 그 말이 일리가 있었다.",
       "work": "Okay, you have a point about the deadline. Let's push the launch to next quarter.",
       "workKo": "좋아요, 마감에 대해서는 일리가 있네요. 출시를 다음 분기로 미룹시다.",
       "life": "My mom said I should really get more sleep, and honestly, she has a point.",
@@ -7735,7 +7750,7 @@
       "match": "settled on",
       "meaning": "(여럿 중에서) 합의하여 정하다, 결정하다",
       "quote": "Before long, they had settled on a practical arrangement: she would keep the heavy furniture moves to daytime hours.",
-      "quoteKo": "얼마 지나지 않아 실용적인 합의가 이루어졌다. 그녀는 무거운 가구를 옮기는 일을 낮 시간으로 미루기로 했다.",
+      "quoteKo": "얼마 지나지 않아 둘은 실용적인 합의를 보았다.",
       "work": "After a long discussion, the team settled on a hybrid schedule with two office days a week.",
       "workKo": "오랜 논의 끝에 팀은 일주일에 사무실 출근 이틀을 두는 혼합 근무제로 정했다.",
       "life": "We couldn't decide where to eat, so we finally settled on the Thai place near the station.",
@@ -7837,8 +7852,8 @@
       "en": "This overtime schedule is starting to wear us down."
      },
      {
-      "ko": "우리 팀은 이번 분기부터 새로운 협업 툴을 도입하기로 했어요.",
-      "en": "Our team has decided to take up a new collaboration tool starting this quarter."
+      "ko": "이번 달부터 자전거 출퇴근을 시작하기로 했어요.",
+      "en": "I've decided to take up cycling to commute starting this month."
      },
      {
       "ko": "그 부분은 일리가 있네요. 일정을 조금 조정해 봅시다.",
@@ -8014,7 +8029,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:41:13.413Z"
+   "createdAt": "2026-11-30T14:41:13.413Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-022",
@@ -8067,9 +8083,9 @@
       "meaning": "미리 대비하다, 선수 치다",
       "quote": "He wanted to get ahead of any misunderstandings about the deposit.",
       "quoteKo": "그는 보증금을 두고 생길 수 있는 오해를 미리 막고 싶었다.",
-      "work": "The team needs to get ahead of the client's concerns before the review meeting.",
-      "workKo": "팀은 검토 회의 전에 고객의 우려를 미리 짚어 둬야 해.",
-      "life": "Let's get ahead of the rush and book the restaurant early.",
+      "work": "We should get ahead of any pushback by sending the client a short summary before the review meeting.",
+      "workKo": "검토 회의 전에 고객에게 요약본을 보내서 반발이 나오기 전에 미리 막아 두자.",
+      "life": "Let's book the restaurant early to get ahead of the weekend crowd.",
       "lifeKo": "몰리기 전에 미리 선점하게 식당을 일찍 예약하자.",
       "tip": "'미리 하다'는 prepare보다 한발 앞서 막는 느낌이 강해. 문제를 예방한다는 뉘앙스로 써 봐.",
       "speak": [
@@ -8168,14 +8184,14 @@
      {
       "phrase": "in good faith",
       "match": "",
-      "meaning": "성실하게, 선의로",
+      "meaning": "선의로, 성실하게 (속이려는 의도 없이)",
       "quote": "Mrs. Hwang nodded and said she would expect the tenant to return the unit in good faith.",
-      "quoteKo": "황 씨는 세입자가 성실하게 집을 돌려줄 거라고 기대한다며 고개를 끄덕였다.",
+      "quoteKo": "황 씨도 무리하고 싶지 않았고 그도 마찬가지였다.",
       "work": "We negotiated the contract in good faith, so I'm surprised by the delay.",
       "workKo": "우리는 성실하게 계약을 협상했기에 지연 소식에 놀랐어.",
       "life": "He lent me the money in good faith, expecting nothing in return.",
       "lifeKo": "그는 아무 대가도 바라지 않고 선의로 나에게 돈을 빌려줬어.",
-      "tip": "'좋은 믿음'으로 직역하지 말고 '진심을 담아, 성실하게'로 이해해. 계약·협상 문맥에서 자주 나와.",
+      "tip": "본문에는 직접 나오지 않지만 협상 상황에서 꼭 쓰는 표현이야. '좋은 믿음'으로 직역하지 말고 '속임수 없이 성실하게'로 이해해. 계약·협상 문맥에서 자주 나와.",
       "speak": [
        {
         "en": "I'm negotiating in good faith, so let's find a middle ground.",
@@ -8260,8 +8276,8 @@
         "ko": "마음에 걸리던 얘기 하나 꺼내도 돼?"
        },
        {
-        "en": "She brought up a good point during the call.",
-        "ko": "그녀는 통화 중에 좋은 지적을 했어."
+        "en": "I'm sorry to bring up money, but we need to settle the bill.",
+        "ko": "돈 얘기를 꺼내 미안하지만 청구서를 정리해야 해."
        },
        {
         "en": "I'll bring it up with the landlord next week.",
@@ -8532,7 +8548,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.185Z"
+   "createdAt": "2026-11-30T14:36:23.185Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-023",
@@ -8577,9 +8594,9 @@
       "meaning": "누군가에게 차근차근 설명해 주다",
       "quote": "she leaned in and asked whether he could walk her through the seasonal options.",
       "quoteKo": "그녀는 몸을 살짝 기울이고 계절 메뉴를 설명해 줄 수 있는지 물었다.",
-      "work": "Could you walk me through the revised budget before the meeting? 회의 전에 수정된 예산을 차근차근 설명해 주실 수 있을까요?",
+      "work": "Could you walk me through the revised budget before the meeting?",
       "workKo": "회의 전에 수정된 예산을 차근차근 설명해 주실 수 있을까요?",
-      "life": "Our new smart TV has so many settings, so could you walk me through how to connect it? 새 스마트 TV 설정이 너무 많은데 연결하는 법 좀 차근차근 알려줄래?",
+      "life": "Our new smart TV has so many settings, so could you walk me through how to connect it?",
       "lifeKo": "새 스마트 TV 설정이 너무 많은데 연결하는 법 좀 차근차근 알려줄래?",
       "tip": "단순히 '알려 주다'가 아니라, 단계를 하나씩 짚어 가며 설명해 준다는 뉘앙스야. 한국인은 tell me how이라고 하기 쉬운데, 이 표현이 훨씬 세련돼.",
       "speak": [
@@ -8603,9 +8620,9 @@
       "meaning": "~을 그다지 좋아하지 않다",
       "quote": "She admitted she was not a big fan of anything too gamey, but she was open to something bold if it was done well.",
       "quoteKo": "너무 잡내가 나는 음식은 별로 좋아하지 않지만, 잘 만든 대담한 맛이라면 열린 마음이라고 털어놓았다.",
-      "work": "I'm not a big fan of late-night calls, so let's try to schedule the review earlier. 늦은 밤 전화는 그다지 좋아하지 않으니, 검토는 더 이른 시간으로 잡아 보죠.",
+      "work": "I'm not a big fan of late-night calls, so let's try to schedule the review earlier.",
       "workKo": "늦은 밤 전화는 그다지 좋아하지 않으니, 검토는 더 이른 시간으로 잡아 보죠.",
-      "life": "I'm not a big fan of spicy food, so please go easy on the chili. 매운 음식은 그다지 좋아하지 않으니 고추는 살살 넣어 줘.",
+      "life": "I'm not a big fan of spicy food, so please go easy on the chili.",
       "lifeKo": "매운 음식은 그다지 좋아하지 않으니 고추는 살살 넣어 줘.",
       "tip": "직접적으로 I don't like보다 훨씬 부드럽게 취향을 밝히는 표현이야. 완곡하게 거절하거나 선호를 말할 때 아주 유용해. 'fan'을 빼고 쓰면 어색하니 덩어리째 기억해 둬.",
       "speak": [
@@ -8629,15 +8646,15 @@
       "meaning": "~에 대해 열린 마음이다, ~을 받아들일 의향이 있다",
       "quote": "but she was open to something bold if it was done well.",
       "quoteKo": "잘 만든 대담한 맛이라면 열린 마음이라고 털어놓았다.",
-      "work": "We're open to changing the timeline if the client needs more time. 고객이 시간이 더 필요하다면 일정 변경도 열려 있습니다.",
+      "work": "We're open to changing the timeline if the client needs more time.",
       "workKo": "고객이 시간이 더 필요하다면 일정 변경도 열려 있습니다.",
-      "life": "I'm open to suggestions for where we should go this weekend. 이번 주말에 어디 갈지 의견이 있으면 얼마든지 열려 있어.",
+      "life": "I'm open to suggestions for where we should go this weekend.",
       "lifeKo": "이번 주말에 어디 갈지 의견이 있으면 얼마든지 열려 있어.",
       "tip": "'be open to + 명사/동명사' 형태로 쓰면 '수용할 의향이 있다'는 뜻이 돼. 'open for'로 잘못 쓰는 실수가 흔하니 주의해.",
       "speak": [
        {
         "en": "I'm open to any ideas you might have.",
-        "ko": "여러분이 생각하는 아이디어는 무엇이든 열려 있어요."
+        "ko": "어떤 아이디어든 열린 마음으로 들을게요."
        },
        {
         "en": "Are you open to trying a different approach?",
@@ -8683,7 +8700,7 @@
       "quoteKo": "민재는 망설였다. 확신이 없으면 늘 무난한 쪽을 고르는 편이었기 때문이다.",
       "work": "The client hesitated before signing, so let's address their concerns first. 고객이 서명 전에 망설였으니, 우선 그분들의 우려부터 풀어 드리죠.",
       "workKo": "고객이 서명 전에 망설였으니, 우선 그분들의 우려부터 풀어 드리죠.",
-      "life": "I hesitated for a second before saying yes, but I'm glad I did. 1초쯤 망설였는데, 결국 승낙하길 잘했어.",
+      "life": "I hesitated for a second before saying yes, but I'm glad I did.",
       "lifeKo": "1초쯤 망설였는데, 결국 승낙하길 잘했어.",
       "tip": "'주저하다'라는 뜻이 핵심이야. 'I hesitated to say no'처럼 to부정사와 함께 쓰면 '거절하기가 망설여졌다'는 뉘앙스가 돼서 세련되게 들려.",
       "speak": [
@@ -9022,7 +9039,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.186Z"
+   "createdAt": "2026-11-30T14:36:23.186Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-024",
@@ -9033,7 +9051,7 @@
    "titleKo": "주말 등산 모임에 합류하기",
    "reading": {
     "genreKo": "일상",
-    "intro": "오늘은 주말 등산 모임 편이야. 처음 나간 산악회에서 내 체력을 솔직히 밝히고 무리 없이 같이 걷자고 제안하는 이야기지. 특히 take it easy, pace yourself, no pressure 같은 표현을 챙기면 좋아.",
+    "intro": "오늘은 주말 등산 모임 편이야. 처음 나간 산악회에서 내 체력을 솔직히 밝히고 무리 없이 같이 걷자고 제안하는 이야기지. take the lead, pace yourself, be upfront about 같은 표현을 챙겨 봐.",
     "paragraphs": [
      {
       "en": "Minjun had been wanting to join a hiking club for months, but he kept hesitating. On a crisp Saturday morning, he finally showed up at the trailhead near Bukhansan, where a group of about fifteen people was already stretching and sipping coffee. Their organizer, Hyejin, waved him over with a grin and asked whether this was his first time with the group.",
@@ -9205,8 +9223,8 @@
       "meaning": "자기 속도를 조절하다",
       "quote": "The best way to build stamina is to pace yourself and gradually push the limits.",
       "quoteKo": "체력은 페이스를 조절하면서 조금씩 한계를 넓혀 가야 쌓인다.",
-      "work": "With three launches this quarter, you need to pace yourself.",
-      "workKo": "이번 분기에 출시가 세 개니까 페이스 조절을 해야 해.",
+      "work": "With three product launches this quarter, you really need to pace yourself.",
+      "workKo": "이번 분기에 제품 출시가 세 건이니까 페이스 조절을 잘해야 해.",
       "life": "I'm trying to pace myself at the gym so I don't burn out.",
       "lifeKo": "번아웃되지 않게 헬스장에서는 페이스를 조절하려고 해.",
       "tip": "무리하지 않고 속도·에너지를 배분한다는 뜻이야. 'Slow down'과 달리 전체 계획을 고려하는 느낌이야.",
@@ -9256,7 +9274,7 @@
       "match": "fell into step",
       "meaning": "누구의 보조에 맞춰 나란히 걷기 시작하다",
       "quote": "Halfway up, Hyejin fell into step beside him and asked if he wanted to take the switchback route.",
-      "quoteKo": "중턱쯤 가자 혜진이가 옆으로 와서 지그재그 코스로 갈래요 하고 물었다.",
+      "quoteKo": "혜진이가 민준이 옆에서 발맞춰 걷기 시작하더니, 조금 돌아가더라도 훨씬 덜 힘든 지그재그 코스로 갈래요 하고 물었다.",
       "work": "Once the new manager arrived, the team quickly fell into step with her priorities.",
       "workKo": "새 매니저가 오자 팀은 금방 그녀의 우선순위에 맞춰 움직였다.",
       "life": "Our dog fell into step with me on the morning walk.",
@@ -9284,7 +9302,7 @@
       "quote": "If the pace turned out to be too brisk for him, he would simply peel off and head back down without making a fuss.",
       "quoteKo": "만약 속도가 너무 빠르다 싶으면 소란 피우지 않고 조용히 빠져나와 하산하겠다고 덧붙였다.",
       "work": "Please fix the typo without making a fuss in front of the client.",
-      "workKo": "고객 앞에서 호들갑 떨지 말고 오타만 조용히 고쳐 줘.",
+      "workKo": "고객 앞에서 호들갑 떨지 말고 그냥 오타만 조용히 고쳐 줘.",
       "life": "She apologized for the mistake without making a fuss.",
       "lifeKo": "그녀는 실수에 대해 법석 떨지 않고 조용히 사과했다.",
       "tip": "'말썽을 피우지 않는다'와 '호들갑 떨지 않는다' 둘 다 된다. 'Don't make a fuss about it'처럼 명령형으로도 많이 써.",
@@ -9380,7 +9398,7 @@
    "listening": {
     "scenario": "A new member talks with the organizer before the second hike",
     "scenarioKo": "두 번째 산행 전, 새 회원이 모임 운영자와 이야기하는 장면",
-    "intro": "지난번 모임에 이어 두 번째로 나가기 전 짧은 대화야. 체력과 일정을 놓고 조율하는 장면이지.",
+    "intro": "두 번째로 모임에 나가기 전, 혜진이와 지수가 나누는 짧은 대화야. 체력과 속도를 어떻게 조율할지 이야기하는 장면이지.",
     "speakers": [
      {
       "name": "Hyejin",
@@ -9511,7 +9529,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:41:40.976Z"
+   "createdAt": "2026-11-30T14:41:40.976Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-025",
@@ -9559,7 +9578,7 @@
       "match": "nail it down",
       "meaning": "(계획·날짜를) 확실히 정하다, 확정하다",
       "quote": "This time she was determined to nail it down before the weekend got away from them.",
-      "quoteKo": "이번에는 주말이 그냥 지나가기 전에 반드시 확정하겠다고 마음먹었다.",
+      "quoteKo": "이번에는 주말이 지나가기 전에 날짜를 확실히 못 박겠다고 마음먹었다.",
       "work": "Can we nail down the budget before the vendor meeting on Tuesday?",
       "workKo": "화요일 협력사 미팅 전에 예산을 확정할 수 있을까?",
       "life": "Let's nail down the restaurant tonight so we don't waste the weekend.",
@@ -9585,12 +9604,12 @@
       "match": "got away from them",
       "meaning": "(시간이) 손에서 빠져나가다, 그냥 지나가 버리다",
       "quote": "This time she was determined to nail it down before the weekend got away from them.",
-      "quoteKo": "이번에는 주말이 그냥 지나가기 전에 반드시 확정하겠다고 마음먹었다.",
+      "quoteKo": "이번에는 주말이 그냥 지나가 버리기 전에 확정하겠다고 마음먹었다.",
       "work": "The quarter got away from us, so let's plan the next one more carefully.",
       "workKo": "분기가 그냥 지나가 버렸으니 다음 분기는 더 꼼꼼히 계획하자.",
       "life": "Time got away from me, and I didn't finish cleaning before the guests arrived.",
       "lifeKo": "시간이 훌쩍 가 버려서 손님이 오기 전에 청소를 못 끝냈어.",
-      "tip": "'시간이 손에서 빠져나가다'라는 뜻으로, 정신 차려 보니 시간이 가 버린 상황에 써. time 이 주어로 자주 나와. 'get away'만 쓰면 다른 뜻이 되니 from을 꼭 붙여.",
+      "tip": "'get away from'은 시간이나 일이 내 통제를 벗어나 그냥 흘러가 버렸다는 느낌을 줘. 주로 'time got away from me' 형태로 쓰이니 통째로 익혀 두면 좋아.",
       "speak": [
        {
         "en": "I can't believe the afternoon got away from me like that.",
@@ -9616,7 +9635,7 @@
       "workKo": "그날 발표가 있어서 워크숍은 빠져야 할 것 같아.",
       "life": "I hate to bow out of the reunion, but my schedule is packed that weekend.",
       "lifeKo": "동창회에 빠지는 건 싫지만 그 주말은 일정이 꽉 차 있어.",
-      "tip": "'정중하게, 체면을 살리며 빠진다'는 느낌이야. 그냥 quit이나 leave와 달리 예의를 갖춘 이탈을 뜻해. 한국인은 'drop out'과 헷갈리는데, drop out은 학교나 과정을 중도에 그만두는 쪽이야.",
+      "tip": "'정중하게, 체면을 살리며 빠진다'는 느낌이야. 그냥 quit이나 leave보다 예의를 갖춘 이탈이라는 점이 달라. drop out은 학교나 과정을 중도에 그만두는 쪽이니 구분해서 써.",
       "speak": [
        {
         "en": "I'm afraid I'll have to bow out of this round of golf.",
@@ -9689,7 +9708,7 @@
       "match": "flake on her",
       "meaning": "(약속을) 갑자기 펑크 내다, 나타나지 않다",
       "quote": "He did not want to flake on her again, he wrote, so he would have to play it by ear.",
-      "quoteKo": "또 약속을 펑크 내고 싶지는 않다면서, 상황을 봐서 정하겠다고 했다.",
+      "quoteKo": "또 약속을 펑크 내고 싶지는 않다면서, 상황을 봐서 금요일 오후까지 알려 주겠다고 했다.",
       "work": "Please don't flake on the client call again, it damages our credibility.",
       "workKo": "고객 통화를 또 펑크 내지 마, 우리 신뢰도가 떨어져.",
       "life": "My roommate flaked on me last minute, so I ended up eating alone.",
@@ -10020,7 +10039,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.187Z"
+   "createdAt": "2026-11-30T14:36:23.187Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-026",
@@ -10031,7 +10051,7 @@
    "titleKo": "말이 많은 친척과 선 긋기",
    "reading": {
     "genreKo": "일상",
-    "intro": "오늘은 가족 사이에서 선을 긋는 이야기 편이야. 추석마다 사생활을 캐묻는 고모에게 부드럽게 선을 지켜 달라고 말하는 장면이거든. 오늘은 완곡하게 거절하고 분위기를 살리는 표현 2~3개를 챙겨 보자.",
+    "intro": "오늘은 가족 사이에서 선을 긋는 이야기 편이야. 추석마다 사생활을 캐묻는 고모에게 부드럽게 선을 지켜 달라고 말하는 장면이거든. 불편한 얘기를 미리 막고, 완곡하게 거절하고, 분위기를 살리는 표현들을 챙겨 보자.",
     "paragraphs": [
      {
       "en": "Every autumn, my aunt Mi-ran arrives at our family dinner with a full notebook of questions. Last year, she asked me about my salary, my dating life, and why I still hadn't bought a car. I smiled and changed the subject, but I left the table feeling drained. This year, I decided to be a little more deliberate about it.",
@@ -10173,7 +10193,7 @@
       "workKo": "가장 최근에 들어온 사람이라서 여러 부서의 막판 요청을 자주 받는 입장이었다.",
       "life": "Anyone who has rented a flat in this city has probably been on the receiving end of a sudden rent hike.",
       "lifeKo": "이 도시에서 집을 세 얻어 본 사람이라면 누구나 갑작스러운 월세 인상을 당한 적이 있을 거야.",
-      "tip": "주로 불만스럽거나 부정적인 일을 받는 입장을 가리켜. 'be the target of'보다 자연스럽고, 대화체에서 흔히 쓰여.",
+      "tip": "주로 불쾌하거나 부정적인 일을 겪는 쪽에 있다는 뜻이야. 말하는 사람의 불만이나 피곤함이 살짝 묻어나서 대화에서 자주 써.",
       "speak": [
        {
         "en": "I've been on the receiving end of a lot of criticism lately.",
@@ -10218,14 +10238,14 @@
      {
       "phrase": "speak up",
       "match": "",
-      "meaning": "(용기 내어) 의견을 분명히 말하다",
+      "meaning": "불편한 점이나 의견을 입 밖에 내어 분명히 말하다",
       "quote": "",
-      "quoteKo": "",
+      "quoteKo": "사람들은 누군가 드디어 그 말을 해 줘서 오히려 안도하는 눈치였다.",
       "work": "If something in the plan doesn't sit right with you, please speak up in the meeting.",
       "workKo": "계획에 뭔가 마음에 걸리는 게 있으면 회의에서 말해 줘.",
       "life": "I was too shy to speak up when the waiter brought the wrong order.",
       "lifeKo": "웨이터가 잘못된 주문을 가져왔을 때 나는 너무 쑥스러워서 말을 못 했다.",
-      "tip": "조용히 있다가 의견을 내는 것을 가리켜. speak out은 더 공개적이고 사회적인 발언에, speak up은 개인적인 자리에서 목소리를 내는 데 자주 써.",
+      "tip": "조용히 참고 있던 사람이 용기 내서 의견을 낸다는 뉘앙스야. 본문처럼 '누군가 입 밖에 내 줬다(said it out loud)'는 장면과 같은 맥락이고, speak out은 더 공개적·사회적인 발언에 써.",
       "speak": [
        {
         "en": "Please speak up if you have any concerns.",
@@ -10251,7 +10271,7 @@
       "workKo": "평가에서 어려운 질문에 답하기 전에 숨을 고르고 생각을 정리했다.",
       "life": "When the kids started arguing, I took a breath and tried to stay calm.",
       "lifeKo": "아이들이 다투기 시작했을 때 나는 숨을 고르고 침착하려고 애썼다.",
-      "tip": "그냥 숨을 쉰다는 뜻이 아니라 감정을 진정시키려고 잠깐 멈춘다는 의미야. 긴장된 순간을 묘사할 때 자연스러운 표현이야.",
+      "tip": "그냥 숨을 쉰다는 뜻이 아니라 감정을 가라앉히려고 잠깐 멈춘다는 의미야. 긴장되는 대화 직전에 쓰기 딱 좋은 표현이야.",
       "speak": [
        {
         "en": "Take a breath and try again.",
@@ -10270,9 +10290,9 @@
      {
       "phrase": "muster",
       "match": "muster",
-      "meaning": "(힘·용기 등을) 간신히 끌어모으다",
+      "meaning": "(힘·용기·열정 등을) 간신히 끌어모으다 (muster the energy/courage/a smile)",
       "quote": "with as much warmth as I could muster,",
-      "quoteKo": "최대한 따뜻하게,",
+      "quoteKo": "나는 숨을 한 번 고르고 최대한 따뜻하게(as much warmth as I could muster) 말했다.",
       "work": "We could barely muster the energy for another round of revisions after the long week.",
       "workKo": "긴 한 주를 보낸 뒤라 수정 작업 한 차례를 더 할 기력을 간신히 끌어모을 수 있었다.",
       "life": "After the long hike, I could barely muster a smile for the photo.",
@@ -10352,7 +10372,7 @@
       "en": "I'll jot down the key points before I forget them."
      },
      {
-      "ko": "그 얘기는 접고 다 같이 식사하는 쪽으로 화제를 돌리자.",
+      "ko": "그 얘기는 이쯤 접어 두고, 다 같이 식사하는 쪽으로 화제를 돌리자.",
       "en": "Let's set that aside and redirect the conversation to dinner."
      }
     ],
@@ -10525,7 +10545,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.187Z"
+   "createdAt": "2026-11-30T14:36:23.187Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-027",
@@ -10536,7 +10557,7 @@
    "titleKo": "지키기 쉬운 저축 목표 세우기",
    "reading": {
     "genreKo": "일상",
-    "intro": "오늘은 은행에서 저축 목표를 세우는 이야기야. 월급날 자동이체를 걸면서 현실적인 금액과 기간을 상담하는 장면이지. 'strike a balance', 'earmark', 'bear in mind' 같은 표현을 챙기면 돈 얘기를 세련되게 할 수 있어.",
+    "intro": "오늘은 은행에서 저축 목표를 세우는 이야기야. 월급날 자동이체를 걸면서 현실적인 금액과 기간을 상담하는 장면이지. 'earmark', 'bear in mind', 'dip into' 같은 표현을 챙기면 돈 얘기를 세련되게 할 수 있어.",
     "paragraphs": [
      {
       "en": "Minji had been meaning to get serious about saving for almost two years. Every time she sat down to look at her account, though, the numbers seemed to slip away before she could make sense of them. So on a rainy Thursday, she finally walked into her neighborhood bank branch with a rough plan scribbled on the back of a receipt.",
@@ -10577,7 +10598,7 @@
       "match": "",
       "meaning": "같은 생각을 하다, 이해가 일치하다",
       "quote": "Daniel nodded and said that the two goals would need to be kept separate",
-      "quoteKo": "다니엘은 고개를 끄덕이며, 두 목표는 따로 관리해야 한다고 말했다.",
+      "quoteKo": "이 장면에서는 두 사람이 같은 생각인지 확인하는 대화가 이어져.",
       "work": "We need to make sure everyone is on the same page before we send the proposal to the client.",
       "workKo": "제안서를 고객에게 보내기 전에 모두가 같은 생각인지 확인해야 해요.",
       "life": "Before we book the trip, let's make sure we're on the same page about the budget.",
@@ -10602,8 +10623,8 @@
       "phrase": "strike a balance",
       "match": "",
       "meaning": "균형을 맞추다, 적절한 절충점을 찾다",
-      "quote": "He recommended a nine-month plan with a checkpoint at the halfway mark",
-      "quoteKo": "그는 아홉 달짜리 계획을 권하면서 절반 지점에 점검일을 두자고 했다.",
+      "quote": "",
+      "quoteKo": "",
       "work": "Our goal is to strike a balance between cost efficiency and product quality.",
       "workKo": "우리 목표는 비용 효율과 제품 품질 사이에서 적절한 균형을 찾는 거예요.",
       "life": "I'm trying to strike a balance between saving money and enjoying life a little.",
@@ -10759,7 +10780,7 @@
       "match": "cushion",
       "meaning": "완충 장치, 여유분(금전적 완충)",
       "quote": "and an emergency cushion.",
-      "quoteKo": "그리고 비상금까지.",
+      "quoteKo": "민지는 내년 봄 포르투갈 여행 자금과 비상금을 따로 모으고 싶다고 설명했다.",
       "work": "Let's build a cushion into the timeline in case the vendor is late.",
       "workKo": "협력사가 늦을 경우를 대비해 일정에 여유분을 넣어 두죠.",
       "life": "Having a small cushion in your account makes unexpected bills less stressful.",
@@ -10785,7 +10806,7 @@
       "match": "curveballs",
       "meaning": "예상치 못한 변수, 뜻밖의 돌발 상황",
       "quote": "a savings target is only as good as the margin you leave for life's little curveballs",
-      "quoteKo": "저축 목표는 생활 속 돌발 상황을 감당할 여유만큼만 쓸모가 있다고",
+      "quoteKo": "저축 목표는 생활 속 돌발 상황을 감당할 여유만큼만 쓸모가 있다고 짚으며",
       "work": "The market threw a few curveballs at us this quarter.",
       "workKo": "이번 분기에 시장이 우리에게 예상 밖의 변수를 몇 가지 던졌어요.",
       "life": "Between the flu and the broken dishwasher, life threw me some curveballs this month.",
@@ -11023,7 +11044,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.188Z"
+   "createdAt": "2026-11-30T14:36:23.188Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-028",
@@ -11076,7 +11098,7 @@
       "workKo": "번거롭게 해 드리고 싶지는 않은데, 수정된 제안서가 협력사에 발송됐는지 확인해 주실 수 있을까요?",
       "life": "I hate to be a bother, but could you tell me when the gym's pool area reopens?",
       "lifeKo": "번거롭게 해서 미안한데, 헬스장 수영장이 언제 다시 여는지 알려 주실래요?",
-      "tip": "정중하게 부탁하기 직전에 쓰는 완곡 표현이야. 'I hate to bother you'와 거의 같지만, 뒤에 바로 본론을 이어 붙이는 게 자연스러워. 한국인은 'Sorry to bother you'를 더 많이 쓰는데, 이건 사과 느낌이 강해서 상황에 따라 약간 과하게 들릴 수 있어.",
+      "tip": "정중하게 부탁하기 직전에 쓰는 완곡 표현이야. 'I hate to bother you'와 거의 같고, 뒤에 바로 'but ~'으로 본론을 이어 붙이면 자연스러워. 'Sorry to bother you'보다 사과보다는 '미안한 마음'을 살짝 비치는 느낌이라 부드럽게 들려.",
       "speak": [
        {
         "en": "I hate to be a bother, but could you resend the invoice?",
@@ -11127,7 +11149,7 @@
       "work": "Can you let me know where the vendor contract stands before Friday's meeting?",
       "workKo": "금요일 회의 전에 업체 계약이 지금 어느 단계인지 알려 주실래요?",
       "life": "I haven't heard from the landlord yet, so I don't know where the deposit stands.",
-      "lifeKo": "집주인한테 아직 연락이 없어서 보증금이 지금 어떻게 돼 가는지 모르겠어.",
+      "lifeKo": "집주인한테 아직 연락이 없어서 보증금이 어떻게 돼 가는지 모르겠어.",
       "tip": "'stand'는 '서 있다'만 떠올리기 쉽지만, 'where ~ stands'처럼 쓰면 '현재 상황이나 진행 상태가 어떠한지'를 묻는 관용 표현이 돼. 'What's the status?'보다 조금 더 부드럽고 세련된 느낌이라 격식 있는 문의에 잘 어울려.",
       "speak": [
        {
@@ -11202,11 +11224,11 @@
       "meaning": "대기 상태에 있다 (전화 연결이나 일정이 잠시 보류되다)",
       "quote": "After being on hold for a little over ten minutes, she was connected to a support agent named Marcus, who sounded calm and unhurried.",
       "quoteKo": "10분 남짓 대기한 끝에 그녀는 마커스라는 상담원과 연결됐는데, 그는 차분하고 여유 있어 보였다.",
-      "work": "Our launch has been put on hold until the legal review is complete.",
-      "workKo": "법무 검토가 끝날 때까지 우리 출시 일정은 보류됐어요.",
-      "life": "My credit card application is on hold while they verify my address.",
-      "lifeKo": "주소 확인하는 동안 카드 신청이 보류 상태야.",
-      "tip": "전화에서 '대기 중이다'는 'on hold'야. 'waiting'과 달리 상대가 잠시 붙잡아 둔 상태라는 뉘앙스가 있어. 'put someone on hold'는 '대기시키다'로 쓰여. 일정이나 프로젝트를 '보류하다'는 뜻으로도 똑같이 쓰인다는 점을 기억하면 좋아.",
+      "work": "I was on hold for so long that I almost missed the start of the vendor call.",
+      "workKo": "너무 오래 대기하다가 업체 통화 시작을 놓칠 뻔했어요.",
+      "life": "I was on hold with the airline for almost an hour trying to change my flight.",
+      "lifeKo": "비행편을 바꾸려고 항공사에 거의 한 시간 동안 대기하고 있었어.",
+      "tip": "전화에서 '대기 중이다'는 'on hold'야. 상대가 잠시 연결을 보류해 둔 상태라는 뉘앙스가 있어서, 단순히 'waiting'이라고 하는 것보다 전화 맥락에서 더 정확해. 'put someone on hold'는 '대기시키다'야. 일정이 '보류되다'는 뜻으로도 쓰이니 같이 알아 두면 좋아.",
       "speak": [
        {
         "en": "Sorry to keep you on hold for so long.",
@@ -11232,7 +11254,7 @@
       "workKo": "회의를 마무리하기 전에 할 일을 간단히 적어 주실래요?",
       "life": "Let me jot down the recipe before I forget the measurements.",
       "lifeKo": "분량 잊어버리기 전에 레시피 좀 적어 둘게.",
-      "tip": "'write down'보다 가볍고 빠르게 대충 적는 느낌이야. 'Jot it down'은 '잠깐 메모해 둬'라는 뜻으로 쓰여. 한국인은 'note down'을 많이 쓰는데, 영어에서는 'jot down'이 더 자연스러운 경우가 많아.",
+      "tip": "'write down'보다 가볍고 빠르게 짧게 적는 느낌이야. 'Let me jot that down'은 '잠깐 메모해 둘게'라는 뜻으로 일상에서 아주 자주 써. 일정이나 번호, 아이디어 같은 짧은 정보를 적을 때 잘 어울려.",
       "speak": [
        {
         "en": "Hold on, let me jot that down.",
@@ -11284,7 +11306,7 @@
       "workKo": "정책에 따라 초과 근무를 한 직원은 추가 보상을 받을 권리가 있어요.",
       "life": "As a long-term subscriber, you're entitled to a discount on renewal.",
       "lifeKo": "장기 구독자는 갱신할 때 할인을 받을 자격이 있어.",
-      "tip": "'~할 자격이나 권리가 있다'는 뜻이야. 'be entitled to + 명사' 또는 'be entitled to + 동사원형'으로 써. 한국인은 'deserve'를 많이 쓰는데, 'deserve'가 '받을 만하다'라면 'entitled to'는 규정이나 권리상 '받을 수 있다'는 법적·제도적 느낌이야.",
+      "tip": "규정이나 권리상 '받을 자격이 있다'는 뜻이야. 'be entitled to + 명사' 또는 'be entitled to + 동사원형'으로 써. 'deserve'는 '받을 만하다'는 도덕적 느낌이지만, 'entitled to'는 약관·법·제도상 정당한 권리라는 뉘앙스야.",
       "speak": [
        {
         "en": "I think I'm entitled to a full refund since the item was damaged.",
@@ -11527,7 +11549,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.189Z"
+   "createdAt": "2026-11-30T14:36:23.189Z",
+   "qa": "fixed"
   },
   {
    "id": "en-daily-c1-030",
@@ -11605,9 +11628,9 @@
       "match": "",
       "meaning": "하루를 마무리하며 긴장을 풀고 차분해지다",
       "quote": "Trying to wind down without caffeine felt strange at first, but she persisted.",
-      "quoteKo": "카페인 없이 하루를 마무리하려니 처음엔 낯설었지만 그녀는 버텼다.",
-      "work": "Let's wind down the meeting by summarizing the action items before we all head out.",
-      "workKo": "다들 나가기 전에 실행 과제를 정리하면서 회의를 마무리하죠.",
+      "quoteKo": "그날 저녁 민지는 버스 대신 걸어서 집에 갔고, 선선한 공기가 머리를 맑게 해 주었다.",
+      "work": "I like to wind down with a cup of tea at my desk after the last meeting, just to clear my head before I head home.",
+      "workKo": "마지막 회의가 끝나면 퇴근 전에 머리를 식히려고 책상에서 차를 마시며 긴장을 풀어.",
       "life": "I like to wind down with a book after a long day at home.",
       "lifeKo": "집에서 긴 하루를 보내고 나면 책을 읽으며 긴장을 풀어.",
       "tip": "'끝내다'로만 외우면 어색해. 사람이 긴장을 풀고 차분해지는 상황에 쓰는 게 핵심이야. relax와 비슷하지만 하루의 마무리 느낌이 강해.",
@@ -11636,7 +11659,7 @@
       "workKo": "고객이 이메일에 답을 안 하자, 우리는 그 신호를 알아채고 접근 방식을 바꿨어.",
       "life": "My friend kept yawning and checking her watch, so I took the hint and said goodbye.",
       "lifeKo": "친구가 계속 하품하고 시계를 보길래 눈치채고 작별 인사를 했어.",
-      "tip": "직접 말하지 않은 신호를 알아채고 따른다는 뜻이야. 한국인은 '힌트를 받다'로 직역하기 쉬운데, 원어민은 상대의 암시를 눈치챌 때 이 표현을 자주 써.",
+      "tip": "상대가 직접 말하지 않은 신호를 눈치채고 그에 따른다는 뜻이야. '힌트를 받다'로 직역하지 말고, 암시를 알아챈다는 느낌으로 기억하면 돼.",
       "speak": [
        {
         "en": "Okay, okay, I get it. I'll take the hint and stop talking.",
@@ -11688,7 +11711,7 @@
       "workKo": "팀은 압박에 못 이겨 현실성 없는 마감 기한에 동의했어.",
       "life": "I promised myself no dessert, but I caved the moment I saw the cake.",
       "lifeKo": "디저트는 안 먹겠다고 약속했는데, 케이크를 보자마자 넘어가 버렸어.",
-      "tip": "'cave in'은 원래 무너지다라는 뜻에서 나온 말이라 '버티다가 무너졌다'는 느낌이 있어. 단순히 'give up'보다 유혹이나 압박에 졌다는 뉘앙스가 강해.",
+      "tip": "원래 '무너지다'에서 나온 말이라 버티다가 압박이나 유혹에 졌다는 느낌이 있어. 본문처럼 주어가 직접 굴복할 땐 cave나 cave in 둘 다 써. 단순한 give up보다 '결국 넘어갔다'는 뉘앙스가 강해.",
       "speak": [
        {
         "en": "I tried to ignore the email, but I finally caved and replied.",
@@ -11709,7 +11732,7 @@
       "match": "beat herself up",
       "meaning": "스스로를 심하게 자책하다",
       "quote": "There were days when the afternoon slump hit hard and she caved, and she didn't beat herself up about it.",
-      "quoteKo": "오후의 나른함이 세게 덮쳐 와서 결국 커피에 손을 댄 날도 있었는데, 그래도 자책하지 않았다.",
+      "quoteKo": "다음 날 그냥 다시 제자리로 돌아왔다. 그래도 자책하지 않았다는 점이 중요했다.",
       "work": "Don't beat yourself up over one missed deadline; let's figure out what went wrong.",
       "workKo": "마감 하나 놓쳤다고 너무 자책하지 마. 뭐가 문제였는지 같이 찾아보자.",
       "life": "I forgot my mom's birthday, and I've been beating myself up about it all week.",
@@ -11813,7 +11836,7 @@
       "match": "",
       "meaning": "같은 생각이나 이해를 공유하고 있다",
       "quote": "",
-      "quoteKo": "",
+      "quoteKo": "민지는 팀에 결정을 알려서 회의 중에 누가 커피를 권하지 않게 해야 할지 혼잣말처럼 물었다.",
       "work": "Before we present to the board, let's make sure we're all on the same page.",
       "workKo": "이사회에 보고하기 전에, 우리 모두 같은 생각인지 확실히 맞춰 두자.",
       "life": "Before we plan the trip, let's make sure we're on the same page about the budget.",
@@ -12035,7 +12058,8 @@
     ],
     "audio": null
    },
-   "createdAt": "2026-11-30T14:36:23.191Z"
+   "createdAt": "2026-11-30T14:36:23.191Z",
+   "qa": "fixed"
   }
  ]
 }

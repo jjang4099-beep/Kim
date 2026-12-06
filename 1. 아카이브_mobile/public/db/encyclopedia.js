@@ -7,7 +7,9 @@ const { readJSON, writeJSON } = require('../lib/jsonStore');
 
 const _DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 const FILE = path.join(_DATA_DIR, 'encyclopedia.json');
-const ID_RE = /^[\w:.-]{1,80}$/;
+/* 항목 id — 원본 id(HI_…)·과정(course:…)·영어(en:<표현>). 영어 표현은 여러 단어라 공백·따옴표가 든다(Gemini 12-06 검수:
+   'en:miss the last train' 되새김이 400이었다). 줄바꿈 같은 제어 문자만 막고, 앞뒤가 공백이면 거절. JSON 키로만 쓰인다 */
+const ID_RE = /^(?=\S)(?=.*\S$)[^\u0000-\u001f\u007f]{1,120}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const blank = () => ({ recalls: {}, answers: {}, public: {}, featured: [], share: null });

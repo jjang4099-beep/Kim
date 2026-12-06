@@ -71,3 +71,12 @@ test('링크: 새로 만들면 옛 토큰은 끊기고, 끄면 없어진다', ()
   assert.equal(S.getState('p3').share, null);
   assert.equal(S.findShareOwner(''), null);
 });
+
+/* Gemini 12-06 검수: 여러 단어 영어 표현(en:miss the last train)은 slug에 공백·따옴표가 있어 되새김이 400이었다 */
+test('공백·따옴표가 든 영어 표현 항목도 되새김·공개 기록', () => {
+  assert.equal(S.markRecall('u9', 'en:miss the last train', '2026-12-06').count, 1);
+  assert.equal(S.markRecall('u9', "en:it's on me", '2026-12-06').count, 1);
+  assert.equal(S.setPublic('u9', 'en:miss the last train', true), true);
+  assert.equal(S.markRecall('u9', ' ', '2026-12-06'), null);
+  assert.equal(S.markRecall('u9', 'a\nb', '2026-12-06'), null);
+});

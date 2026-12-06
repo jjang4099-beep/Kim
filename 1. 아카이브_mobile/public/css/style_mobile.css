@@ -7380,3 +7380,90 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #26231F; }
 /* 장서표 표지 아래 줄 — 지식권·여행권 탭과 [공유] (12-06 합치기) */
 .ency-cover__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .ency-cover__bar .ency-share-btn { margin-bottom: 6px; }
+
+/* ══ 홈 '오늘의 일기' 카드 & '남기기' 2탭(오늘의 일기 | 읽은 책) (12-06) ══ */
+.hm-diary { margin: 16px 0 4px; }
+.hm-diary.is-empty .hm-diary__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; min-height: 72px; padding: 14px 16px;
+  border: 1px dashed var(--border); border-radius: 12px;
+  background: transparent; color: var(--text-1); text-align: left; cursor: pointer;
+}
+.hm-diary.is-empty .hm-diary__btn:active { border-color: var(--text-2); background: var(--surface); }
+.hm-diary__ask { margin: 4px 0 0; font: 600 14.5px/1.5 var(--font-book); color: var(--text-2); word-break: keep-all; }
+.hm-diary__cta {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; min-width: 56px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-1); font: 700 13px var(--font-ui);
+}
+.hm-diary.is-filled {
+  padding: 12px 14px 14px 16px;
+  border: 1px solid var(--border); border-left: 2.5px solid var(--brass, var(--accent));
+  border-radius: 0 12px 12px 0; background: var(--surface);
+}
+.hm-diary__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.hm-diary__head .hm-kicker.is-brass { color: var(--brass, var(--accent)); margin: 0; }
+.hm-diary__more {
+  min-height: 44px; min-width: 44px; padding: 0 4px; margin: -10px 0 -10px;
+  border: 0; background: none; color: var(--text-2); font: 600 12.5px var(--font-ui); cursor: pointer;
+}
+.hm-diary__body {
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%; min-height: 44px; padding: 4px 0 0;
+  border: 0; background: none; color: var(--text-1); text-align: left; cursor: pointer;
+}
+.hm-diary__ph {
+  width: 64px; height: 64px; flex: none; object-fit: cover;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
+}
+.hm-diary__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hm-diary__text > span {
+  font: 600 15px/1.6 var(--font-book); color: var(--text-1); word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hm-diary__extra { font: 500 12px var(--font-ui); color: var(--text-3); }
+
+/* 남기기 2탭(오늘의 일기 | 읽은 책) & 간결한 입력 폼 */
+#mobAddModal .mob-add-mode-btn[hidden] { display: none !important; }
+#mobAddModal .mob-add-mode-bar {
+  display: flex; gap: 6px; padding: 0 18px 12px;
+  border-bottom: 1px solid var(--border); background: transparent;
+}
+#mobAddModal .mob-add-mode-btn {
+  flex: 1; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-2); font: 700 14.5px var(--font-book);
+}
+#mobAddModal .mob-add-mode-btn.active {
+  border-color: var(--text-1); background: var(--text-1); color: var(--bg);
+}
+.add-photo-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+  padding: 0 14px; margin-bottom: 10px;
+  border: 1px dashed var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text-1); font: 600 14px var(--font-ui); cursor: pointer;
+}
+.add-photo-btn i { font-size: 18px; color: var(--brass, var(--text-2)); }
+.add-photo-btn small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.add-opt-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0 4px; margin: 2px 0 8px;
+  border: 0; background: none; color: var(--text-2); font: 600 13px var(--font-ui); cursor: pointer;
+}
+.add-opt-toggle i { transition: transform .2s ease; }
+.add-opt-toggle.is-open i { transform: rotate(180deg); }
+.add-opt-drawer { padding: 4px 0 8px; border-top: 1px dashed var(--border); }
+.add-book-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.add-book-input {
+  width: 100%; min-height: 44px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text-1); font: 15px var(--font-ui);
+}
+.add-book-input.is-title { font-family: var(--font-book); font-weight: 700; font-size: 16px; }
+.add-book-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#mobAddModal .mob-add-submit {
+  width: 100%; min-height: 46px; border-radius: 12px;
+  background: var(--text-1); color: var(--bg); font: 700 15px var(--font-ui);
+}
+#mobAddModal .mob-add-submit:disabled { opacity: .6; }

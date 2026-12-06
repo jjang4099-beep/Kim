@@ -666,7 +666,10 @@ Object.assign(Mob, {
     const done = state.record?.done || {};
     const tasks = this._hmTasks();
     const todayKey = toLocalDateStr(new Date());
-    const savedToday = (items || []).filter(i => i.type !== 'daily_delivery' && toLocalDateStr(new Date(i.createdAt)) === todayKey);
+    const diariesToday = (items || [])
+      .filter(i => i && i.contentType === 'life' && (String(i.date || '').slice(0, 10) === todayKey || toLocalDateStr(new Date(i.createdAt)) === todayKey))
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const savedToday = (items || []).filter(i => i && i.type !== 'daily_delivery' && i.contentType !== 'life' && toLocalDateStr(new Date(i.createdAt)) === todayKey);
     const rows = tasks.map(t => `<li>
         <button type="button" class="hm-task${done[t.part] ? ' is-done' : ''}" onclick="Mob.hmOpen('${t.part}','${t.group}')">
           <span class="hm-kicker">${e(t.kicker)}</span>
@@ -674,9 +677,56 @@ Object.assign(Mob, {
           ${t.sub ? `<span class="hm-sub">${e(t.sub.length > 70 ? t.sub.slice(0, 68) + '…' : t.sub)}</span>` : ''}
         </button></li>`).join('');
     const empty = !tasks.length ? `<p class="hm-quiet">오늘 받을 것을 준비하고 있어요. 잠시 뒤에 다시 열어 주세요.</p>` : '';
-    const saved = savedToday.length ? `<div class="hm-block"><p class="hm-label">오늘 남긴 것</p><ul class="hm-mini">${savedToday.slice(0, 4).map(i =>
+    /* 12-06 오늘의 일기 — 홈 메인 장의 4번째 자리(안 썼으면 조용한 빈 칸, 쓰면 사진+일기가 채워짐) */
+    const diary = this._hmDiaryHTML(diariesToday);
+    const saved = savedToday.length ? `<div class="hm-block"><p class="hm-label">오늘 담은 것</p><ul class="hm-mini">${savedToday.slice(0, 4).map(i =>
         `<li>${e(this._hmItemLabel(i))}</li>`).join('')}</ul></div>` : '';
-    return `<ul class="hm-list">${rows}</ul>${empty}<p class="hm-note" id="hmNote"></p>${saved}${this._onThisDayHTML()}`;
+    return `<ul class="hm-list">${rows}</ul>${empty}${diary}<p class="hm-note" id="hmNote"></p>${saved}${this._onThisDayHTML()}`;
+  },
+
+  _hmDiaryHTML(diaries) {
+    const e = s => this._hmEsc(s);
+    if (!diaries || !diaries.length) {
+      return `<div class="hm-diary is-empty">
+        <button type="button" class="hm-diary__btn" onclick="Mob.openAdd('diary')">
+          <div>
+            <span class="hm-kicker">오늘의 일기</span>
+            <p class="hm-diary__ask">오늘 하루, 사진 한 장과 짧은 일기를 남겨 볼까요?</p>
+          </div>
+          <span class="hm-diary__cta">쓰기</span>
+        </button>
+      </div>`;
+    }
+    const d = diaries[0];
+    const ph = (d.life?.photos || [])[0] || '';
+    const txt = String(d.text || '').trim();
+    const more = diaries.length - 1;
+    return `<div class="hm-diary is-filled">
+      <div class="hm-diary__head">
+        <span class="hm-kicker is-brass">오늘의 일기 · 남겼어요</span>
+        <button type="button" class="hm-diary__more" onclick="Mob.openAdd('diary')">+ 더 남기기</button>
+      </div>
+      <button type="button" class="hm-diary__body" data-life="${e(d.id)}" onclick="Mob.hmOpenDiary(this.dataset.life)">
+        ${ph ? `<img class="hm-diary__ph" src="${e(ph)}" alt="" loading="lazy"/>` : ''}
+        <span class="hm-diary__text">
+          <span>${e(txt || '오늘의 사진을 남겼어요.')}</span>
+          ${more > 0 ? `<small class="hm-diary__extra">외 ${more}개의 기록</small>` : ''}
+        </span>
+      </button>
+    </div>`;
+  },
+
+  async hmOpenDiary(id) {
+    if (!id) return;
+    if (!(state.lifeItems || []).find(i => i.id === id)) {
+      const local = (state.items || []).find(i => i.id === id);
+      if (local) state.lifeItems = [local, ...(state.lifeItems || [])];
+      else {
+        try { const d = await fetchJSON('/api/items/life', {}, 15000); state.lifeItems = d.items || []; }
+        catch { toast('일기를 불러오지 못했어요', 'err'); return; }
+      }
+    }
+    this.openLifeDetail?.(id);
   },
 
   /* 오늘 할 것을 열면 끝낸 것으로 적고(형광펜) 그 배달 화면으로 */

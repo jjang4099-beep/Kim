@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=139"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=140"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -735,24 +735,28 @@
       </button>
     </div>
 
-    <!-- 탭 모드 선택 -->
+    <!-- 탭 모드 선택 (12-06: 오늘의 일기 | 읽은 책 2탭으로 단순화) -->
     <div class="mob-add-mode-bar">
-      <button type="button" class="mob-add-mode-btn active" id="mobAddTabText"
-        onclick="Mob.setAddType('knowledge',this)">
-        <i class="ti ti-pencil"></i> 지식
+      <button type="button" class="mob-add-mode-btn active" id="mobAddTabLife"
+        onclick="Mob.setAddType('diary',this)">
+        오늘의 일기
+      </button>
+      <button type="button" class="mob-add-mode-btn" id="mobAddTabBook"
+        onclick="Mob.setAddType('book',this)">
+        읽은 책
+      </button>
+      <button type="button" class="mob-add-mode-btn" id="mobAddTabText"
+        onclick="Mob.setAddType('knowledge',this)" hidden>
+        지식
       </button>
       <button type="button" class="mob-add-mode-btn" id="mobAddTabImage"
-        onclick="Mob.setAddType('image',this)">
-        <i class="ti ti-camera"></i> 사진 분석
-      </button>
-      <button type="button" class="mob-add-mode-btn" id="mobAddTabLife"
-        onclick="Mob.setAddType('life',this)">
-        <i class="ti ti-notebook"></i> 일상
+        onclick="Mob.setAddType('image',this)" hidden>
+        사진 분석
       </button>
     </div>
 
-    <!-- 텍스트 패널 -->
-    <div class="mob-modal-body" id="mobAddTextPane">
+    <!-- 텍스트 패널 (레거시 숨김) -->
+    <div class="mob-modal-body" id="mobAddTextPane" hidden>
       <textarea id="mobAddInput" class="mob-add-input"
         placeholder="유튜브 주소, 기사 링크, 또는 메모를 붙여 넣어 주세요" rows="4"></textarea>
       <button type="button" class="mob-add-submit" onclick="Mob.submitAdd()">
@@ -820,59 +824,86 @@
       <div class="mob-add-status" id="mobImgStatus" hidden></div>
     </div>
 
-    <!-- 라이프 패널 -->
-    <div class="mob-modal-body" id="mobAddLifePane" hidden>
-      <!-- 사진 업로드 -->
-      <div class="mob-life-photo-upload" onclick="el('lifePhotoInput').click()">
-        <i class="ti ti-camera"></i>
-        <span>사진 추가 (최대 10장)</span>
-      </div>
+    <!-- 오늘의 일기 패널 (기본 탭) -->
+    <div class="mob-modal-body" id="mobAddLifePane">
+      <!-- 사진 추가 -->
+      <button type="button" class="add-photo-btn" onclick="el('lifePhotoInput').click()">
+        <i class="ti ti-camera-plus" aria-hidden="true"></i>
+        <span>사진 한 장 더하기</span>
+        <small>선택 · 최대 10장</small>
+      </button>
       <input type="file" id="lifePhotoInput" accept="image/*" multiple hidden
              onchange="Mob._previewLifePhotos(this)"/>
       <div class="mob-life-photo-preview" id="lifePhotoPreview"></div>
 
-      <!-- 텍스트 메모 -->
-      <textarea id="lifeTextInput" class="mob-life-text"
-                placeholder="오늘 어떤 하루였나요?"></textarea>
+      <!-- 작은 일기 -->
+      <textarea id="lifeTextInput" class="mob-life-text" rows="4"
+                placeholder="오늘 기억해 두고 싶은 순간을 짧게 적어 보세요"></textarea>
 
-      <!-- 감정 선택 (이모지 대신 수첩 텍스트 칩 3×2) -->
-      <div class="mob-life-meta-row mob-life-mood-row">
-        <span class="mob-life-meta-label">기분</span>
-        <div class="mob-life-mood-select">
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('기분 좋음',this)">기분 좋음</button>
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('뿌듯함',this)">뿌듯함</button>
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('평온함',this)">평온함</button>
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('생각 많음',this)">생각 많음</button>
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('열정',this)">열정</button>
-          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('아쉬움',this)">아쉬움</button>
+      <!-- 날짜 · 장소 · 기분은 평소 접어 두어 입력 부담 0 -->
+      <button type="button" class="add-opt-toggle" id="lifeOptToggle" aria-expanded="false" onclick="Mob._toggleLifeOpts()">
+        <span id="lifeOptSummary">오늘 · 장소 · 기분 더하기</span>
+        <i class="ti ti-chevron-down" aria-hidden="true"></i>
+      </button>
+
+      <div class="add-opt-drawer" id="lifeOptDrawer" hidden>
+        <div class="mob-life-meta-row mob-life-mood-row">
+          <span class="mob-life-meta-label">기분</span>
+          <div class="mob-life-mood-select">
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('기분 좋음',this)">기분 좋음</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('뿌듯함',this)">뿌듯함</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('평온함',this)">평온함</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('생각 많음',this)">생각 많음</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('열정',this)">열정</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('아쉬움',this)">아쉬움</button>
+          </div>
         </div>
-      </div>
 
-      <!-- 장소 -->
-      <div class="mob-life-meta-row">
-        <span class="mob-life-meta-label"><i class="ti ti-map-pin"></i></span>
-        <input type="text" id="lifeLocationInput"
-               placeholder="장소 (선택)" class="mob-life-meta-input"/>
-      </div>
+        <div class="mob-life-meta-row">
+          <span class="mob-life-meta-label"><i class="ti ti-map-pin" aria-hidden="true"></i></span>
+          <input type="text" id="lifeLocationInput" oninput="Mob._updateLifeOptSummary()"
+                 placeholder="장소 (예: 도쿄, 일본 — 여행권에 쌓여요)" class="mob-life-meta-input"/>
+        </div>
 
-      <!-- 날짜 -->
-      <div class="mob-life-meta-row">
-        <span class="mob-life-meta-label"><i class="ti ti-calendar"></i></span>
-        <input type="date" id="lifeDateInput" class="mob-life-meta-input"/>
-      </div>
+        <div class="mob-life-meta-row">
+          <span class="mob-life-meta-label"><i class="ti ti-calendar" aria-hidden="true"></i></span>
+          <input type="date" id="lifeDateInput" onchange="Mob._updateLifeOptSummary()" class="mob-life-meta-input"/>
+        </div>
 
-      <!-- 공개 범위 -->
-      <div class="mob-life-meta-row">
-        <span class="mob-life-meta-label"><i class="ti ti-lock"></i></span>
-        <select id="lifePrivacySelect" class="mob-life-meta-input">
-          <option value="private">나만 보기</option>
-          <option value="friends">친구 공개</option>
-          <option value="group">지식방 공개</option>
+        <select id="lifePrivacySelect" hidden>
+          <option value="private" selected>나만 보기</option>
         </select>
       </div>
 
       <button type="button" class="mob-add-submit" onclick="Mob._submitLife()">
-        기록 저장
+        오늘의 일기 남기기
+      </button>
+    </div>
+
+    <!-- 읽은 책 패널 (12-06) -->
+    <div class="mob-modal-body" id="mobAddBookPane" hidden>
+      <div class="add-book-fields">
+        <label class="sr-only" for="bookTitleInput">책 제목</label>
+        <input type="text" id="bookTitleInput" class="add-book-input is-title"
+               placeholder="책 제목" maxlength="120"/>
+        <label class="sr-only" for="bookAuthorInput">저자</label>
+        <input type="text" id="bookAuthorInput" class="add-book-input"
+               placeholder="저자 (선택)" maxlength="80"/>
+        <label class="sr-only" for="bookThoughtInput">인상 깊은 문장이나 내 생각</label>
+        <textarea id="bookThoughtInput" class="mob-life-text" rows="4"
+                  placeholder="기억해 두고 싶은 문장이나 읽고 난 생각을 남겨 보세요"></textarea>
+        <button type="button" class="add-photo-btn" onclick="el('bookPhotoInput').click()">
+          <i class="ti ti-book-2" aria-hidden="true"></i>
+          <span>책 표지 · 밑줄 사진</span>
+          <small>선택 · 최대 3장</small>
+        </button>
+        <input type="file" id="bookPhotoInput" accept="image/*" multiple hidden
+               onchange="Mob._previewBookPhotos(this)"/>
+        <div class="mob-life-photo-preview" id="bookPhotoPreview"></div>
+      </div>
+
+      <button type="button" class="mob-add-submit" id="bookSubmitBtn" onclick="Mob._submitBook()">
+        내 서재에 남기기
       </button>
     </div>
 
@@ -909,16 +940,16 @@
 <!-- 토스트 -->
 <div class="mob-toast" id="mobToast" hidden></div>
 
-<script src="js/core.js?v=27"></script>
+<script src="js/core.js?v=28"></script>
 <script src="js/auth.js?v=3"></script>
-<script src="js/home.js?v=60"></script>
+<script src="js/home.js?v=62"></script>
 <script src="js/feed.js?v=37"></script>
-<script src="js/library.js?v=13"></script>
+<script src="js/library.js?v=14"></script>
 <script src="js/manage.js?v=17"></script>
 <script src="js/english.js?v=5"></script>
 <script src="js/days.js?v=4"></script>
-<script src="js/ency.js?v=5"></script>
-<script src="js/add.js?v=8"></script>
+<script src="js/ency.js?v=6"></script>
+<script src="js/add.js?v=9"></script>
 <script src="js/app_exam.js?v=11"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=4"></script>

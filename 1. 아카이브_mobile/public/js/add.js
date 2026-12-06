@@ -9,30 +9,37 @@
 
 Object.assign(Mob, {
 
-  openAdd() {
+  openAdd(initialTab = 'diary') {
     const modal = el('mobAddModal');
     if (!modal) return;
+    const tab = initialTab === 'book' ? 'book' : 'diary';
+    this.setAddType(tab, tab === 'book' ? el('mobAddTabBook') : el('mobAddTabLife'));
     modal.hidden = false;
-    el('mobAddInput')?.focus();
+    setTimeout(() => (tab === 'book' ? el('bookTitleInput') : el('lifeTextInput'))?.focus(), 60);
   },
 
   closeAdd() {
     el('mobAddModal').hidden    = true;
-    el('mobAddInput').value     = '';
-    el('mobAddStatus').hidden   = true;
-    this.setAddType('knowledge', el('mobAddTabText'));
+    if (el('mobAddInput')) el('mobAddInput').value = '';
+    if (el('mobAddStatus')) el('mobAddStatus').hidden = true;
+    this.setAddType('diary', el('mobAddTabLife'));
     this.resetImageInput();
     this._resetLifeForm();
+    this._resetBookForm();
   },
 
-  /* 탭 전환 (지식 | 사진 분석 | 라이프) */
+  /* 탭 전환 (오늘의 일기 | 읽은 책 — 레거시 knowledge/image 호환) */
   setAddType(type, btn) {
-    state.addType = type;
+    const norm = type === 'life' ? 'diary' : type;
+    state.addType = norm;
     document.querySelectorAll('.mob-add-mode-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    el('mobAddTextPane').hidden  = (type !== 'knowledge');
-    el('mobAddImagePane').hidden = (type !== 'image');
-    el('mobAddLifePane').hidden  = (type !== 'life');
+    else if (norm === 'diary') el('mobAddTabLife')?.classList.add('active');
+    else if (norm === 'book') el('mobAddTabBook')?.classList.add('active');
+    if (el('mobAddTextPane'))  el('mobAddTextPane').hidden  = (norm !== 'knowledge');
+    if (el('mobAddImagePane')) el('mobAddImagePane').hidden = (norm !== 'image');
+    if (el('mobAddLifePane'))  el('mobAddLifePane').hidden  = (norm !== 'diary');
+    if (el('mobAddBookPane'))  el('mobAddBookPane').hidden  = (norm !== 'book');
   },
 
   /* 하위 호환: 기존 인라인 onclick="Mob.switchAddTab(...)" → setAddType 로 위임 */
@@ -228,16 +235,35 @@ Object.assign(Mob, {
       const res = await fetch('/api/items/life', { method: 'POST', body: formData });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || '저장 실패');
-      toast('일상 기록을 저장했어요', 'ok');
+      toast('오늘의 일기를 남겼어요', 'ok');
       this.closeAdd();
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);
+      if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy?.();
       if (!el('lifeLibrary')?.hidden) this._loadLifeLibrary();
     } catch (e) {
       toast('저장하지 못했어요 — ' + (e.message || '잠시 뒤 다시 시도해 주세요'), 'err');
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '기록 저장'; }
+      if (btn) { btn.disabled = false; btn.textContent = '오늘의 일기 남기기'; }
     }
+  },
+
+  _toggleLifeOpts() {
+    const dr = el('lifeOptDrawer'), btn = el('lifeOptToggle');
+    if (!dr || !btn) return;
+    const open = dr.hidden;
+    dr.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.classList.toggle('is-open', open);
+  },
+
+  _updateLifeOptSummary() {
+    const out = el('lifeOptSummary'); if (!out) return;
+    const d = el('lifeDateInput')?.value || '';
+    const loc = el('lifeLocationInput')?.value?.trim() || '';
+    const mood = state.selectedMood || '';
+    const parts = [d || '오늘', loc, mood].filter(Boolean);
+    out.textContent = parts.length > 1 ? parts.join(' · ') : '오늘 · 장소 · 기분 더하기';
   },
 
   _resetLifeForm() {
@@ -245,15 +271,122 @@ Object.assign(Mob, {
     if (el('lifeLocationInput')) el('lifeLocationInput').value = '';
     if (el('lifeDateInput'))     el('lifeDateInput').value     = '';
     if (el('lifePhotoPreview'))  el('lifePhotoPreview').innerHTML = '';
+    if (el('lifeOptDrawer'))     el('lifeOptDrawer').hidden = true;
+    if (el('lifeOptToggle')) {
+      el('lifeOptToggle').setAttribute('aria-expanded', 'false');
+      el('lifeOptToggle').classList.remove('is-open');
+    }
     state.lifePhotos   = [];
     state.selectedMood = '';
     document.querySelectorAll('.mob-mood-opt').forEach(b => b.classList.remove('active'));
+    this._updateLifeOptSummary();
   },
 
   _selectMood(mood, btn) {
     state.selectedMood = (state.selectedMood === mood) ? '' : mood;
     document.querySelectorAll('.mob-mood-opt').forEach(b => b.classList.remove('active'));
     if (state.selectedMood && btn) btn.classList.add('active');
+    this._updateLifeOptSummary();
+  },
+
+  /* ── 읽은 책 폼 (12-06) ──
+     서버에 POST /api/items/book 이 열리면 바로 쓰고, 그 전에는 POST /api/items + 제목 보정으로 매끄럽게 폴백 */
+  _previewBookPhotos(input) {
+    const files = Array.from(input.files || []).slice(0, 3);
+    state.bookPhotos = files;
+    const preview = el('bookPhotoPreview');
+    if (!preview) return;
+    preview.innerHTML = files.map((f, i) => `
+      <div class="mob-life-preview-thumb">
+        <img src="${URL.createObjectURL(f)}" alt=""/>
+        <button type="button" onclick="Mob._removeBookPhoto(${i})" class="mob-life-thumb-remove" aria-label="사진 지우기">✕</button>
+      </div>`).join('');
+  },
+
+  _removeBookPhoto(idx) {
+    state.bookPhotos = (state.bookPhotos || []).filter((_, i) => i !== idx);
+    const input = el('bookPhotoInput'); if (input) input.value = '';
+    const preview = el('bookPhotoPreview'); if (!preview) return;
+    preview.innerHTML = state.bookPhotos.map((f, i) => `
+      <div class="mob-life-preview-thumb">
+        <img src="${URL.createObjectURL(f)}" alt=""/>
+        <button type="button" onclick="Mob._removeBookPhoto(${i})" class="mob-life-thumb-remove" aria-label="사진 지우기">✕</button>
+      </div>`).join('');
+  },
+
+  _resetBookForm() {
+    if (el('bookTitleInput'))   el('bookTitleInput').value   = '';
+    if (el('bookAuthorInput'))  el('bookAuthorInput').value  = '';
+    if (el('bookThoughtInput')) el('bookThoughtInput').value = '';
+    if (el('bookPhotoPreview')) el('bookPhotoPreview').innerHTML = '';
+    if (el('bookPhotoInput'))   el('bookPhotoInput').value   = '';
+    state.bookPhotos = [];
+  },
+
+  async _submitBook() {
+    const title   = el('bookTitleInput')?.value?.trim() || '';
+    const author  = el('bookAuthorInput')?.value?.trim() || '';
+    const thought = el('bookThoughtInput')?.value?.trim() || '';
+    if (!title) { toast('책 제목을 적어 주세요', 'err'); el('bookTitleInput')?.focus(); return; }
+    if (!thought) { toast('인상 깊은 문장이나 내 생각을 한 줄 적어 주세요', 'err'); el('bookThoughtInput')?.focus(); return; }
+
+    const btn = el('bookSubmitBtn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="mob-spin"></span> 남기는 중…'; }
+
+    try {
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('author', author);
+      formData.append('thought', thought);
+      formData.append('mode', this._modeEnum());
+      (state.bookPhotos || []).forEach(f => formData.append('photos', f));
+
+      let saved = false;
+      const res = await fetch('/api/items/book', { method: 'POST', body: formData });
+      if (res.ok) {
+        const d = await res.json();
+        if (!d.success) throw new Error(d.error || '저장 실패');
+        saved = true;
+      } else if (res.status !== 404) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `HTTP ${res.status}`);
+      }
+
+      /* 서버 /api/items/book 미구현 단계 폴백 — 기존 /api/items로 저장해 백과사전 '내 서재'에 즉시 등재 */
+      if (!saved) {
+        const bodyText = [title, author ? `저자: ${author}` : '', thought].filter(Boolean).join('\n\n');
+        const fallback = await fetchJSON('/api/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: bodyText,
+            myInsight: thought,
+            category: 'book',
+            tags: ['읽은 책', author].filter(Boolean),
+            createdAt: new Date().toISOString(),
+            mode: this._modeEnum(),
+          }),
+        }, 30000);
+        if (!fallback?.success) throw new Error(fallback?.error || '저장 실패');
+        if (fallback.item?.id && fallback.item.title !== title) {
+          await fetchJSON(`/api/items/${fallback.item.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, summary: author ? `${author} 지음` : thought.slice(0, 120) }),
+          }, 10000).catch(() => {});
+        }
+      }
+
+      toast('내 서재에 남겼어요', 'ok');
+      this.closeAdd();
+      this._hmLoadRecord?.();
+      this._loadHomeItems?.(state.currentCat, true);
+      if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy?.();
+    } catch (e) {
+      toast('남기지 못했어요 — ' + (e.message || '잠시 뒤 다시 시도해 주세요'), 'err');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '내 서재에 남기기'; }
+    }
   },
 
   _previewLifePhotos(input) {

@@ -7690,3 +7690,49 @@ html[data-theme="dark"] .dy-mem__ph {
   border: 1px solid var(--border); background: var(--surface);
   color: var(--text-2); font: 600 14px var(--font-ui);
 }
+
+/* ══ 나의 작은 서재(12-06 프로토타입) — 홈 > 나의 기록 ══ */
+.hm-study { margin: 0 0 22px; }
+.hm-study__card {
+  display: block; width: 100%; padding: 14px 16px 16px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); color: var(--text-1); text-align: left; cursor: pointer;
+}
+.hm-study__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.hm-study__hint { font: 600 12px var(--font-ui); color: var(--text-3); }
+.hm-study__art {
+  margin: 4px 0 12px; padding: 8px 4px 4px;
+  border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+}
+.hm-study__art.is-sheet { margin: 12px 0 16px; }
+.hm-study__title { margin: 0 0 4px; font: 800 18px/1.35 var(--font-book); color: var(--text-1); word-break: keep-all; }
+.hm-study__sub { margin: 0; font: 500 13.5px/1.6 var(--font-ui); color: var(--text-2); word-break: keep-all; }
+.hm-study__chips { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--border); font: 600 12px var(--font-ui); color: var(--brass, var(--text-3)); }
+
+/* 서재 모노라인 SVG 토큰 (라이트: 낮 창가 / 다크: 밤의 램프 서재) */
+.st-svg { display: block; width: 100%; height: auto; }
+.st-svg path, .st-svg line, .st-svg rect, .st-svg circle { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-ink { stroke: var(--text-1); }
+.st-muted { stroke: var(--text-3); }
+.st-brass { stroke: var(--brass, var(--accent)); }
+.st-fill { fill: var(--surface) !important; }
+.st-pic { fill: var(--bg) !important; stroke: var(--border); stroke-width: 1 !important; }
+.st-ghost { stroke: var(--border); stroke-dasharray: 2.5 3; }
+.st-ink-fill { fill: var(--text-1) !important; stroke: none !important; }
+.st-brass-fill { fill: var(--brass, var(--accent)) !important; stroke: none !important; }
+.st-glow { fill: var(--hl) !important; stroke: none !important; opacity: .55; }
+.st-bulb { fill: var(--hl) !important; stroke: var(--brass, var(--accent)) !important; }
+.st-win-night { display: none; }
+html[data-theme="dark"] .st-win-day { display: none; }
+html[data-theme="dark"] .st-win-night { display: inline; }
+html[data-theme="dark"] .st-glow { opacity: .45; }
+
+/* 서재 들여다보기 시트 목록 */
+.st-list { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--border); }
+.st-list li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.st-list b { font: 700 14px var(--font-book); color: var(--text-1); }
+.st-list span { font: 500 13.5px/1.6 var(--font-ui); color: var(--text-2); word-break: keep-all; }
+.st-pick { margin: 0 0 14px; }
+.st-pick .work-kinds { margin: 6px 0 6px; }
+.st-pick__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.en-card-actions .hm-link { min-width: 44px; min-height: 44px; padding: 0 10px; }

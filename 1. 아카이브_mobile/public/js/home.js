@@ -662,6 +662,7 @@ Object.assign(Mob, {
       const box = el('hmRecord');
       if (box) box.innerHTML = this._hmRecordHTML(r);
       this._hmMarkToday(r);
+      this._studyHydrate?.();
     } catch {
       const box = el('hmRecord');
       if (box) box.innerHTML = '<p class="hm-quiet">기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
@@ -697,6 +698,7 @@ Object.assign(Mob, {
     const s = r.sentence;
     const m = r.milestone;
     return `
+      ${this._studyCardHTML ? this._studyCardHTML() : ''}
       <div class="hm-block">
         <p class="hm-label">이정표</p>
         ${m ? `<button type="button" class="hm-milestone" onclick="Mob.switchView('summary', el('bnSummary'))"><span class="hm-milestone-date">${Number(m.date.slice(5, 7))}월 ${Number(m.date.slice(8, 10))}일</span><span>${e(m.text)}</span></button>`

@@ -1,9 +1,11 @@
 /**
- * study.js — 나의 작은 서재(12-06 프로토타입)
- * ────────────────────────────────────────────
- * 홈 > 나의 기록 맨 위에 놓이는 모노라인 SVG 서재 선반과 '지금의 나' 한 줄.
- * 내가 실제로 읽고, 남기고, 걸어온 기록에 따라 책장의 책·벽의 엽서·선반의 보물·램프 불빛이 조용히 채워진다.
- * 수치(Lv/XP) 없이 수첩과 형광펜 톤을 유지하며, 기존 API(/api/encyclopedia, /api/courses, state.items)만 사용한다.
+ * study.js — 나의 작은 서재 + 서재 동반자 펫 & 꾸미기(12-06 프로토타입)
+ * ────────────────────────────────────────────────────────────────────
+ * 홈 > 나의 기록 맨 위에 놓이는 '나의 작은 서재' 카드와 '서재 들여다보기' 시트.
+ *  - 내가 실제로 읽고, 남기고, 걸어온 기록에 따라 책·엽서·보물·램프 불빛이 조용히 채워진다.
+ *  - 동화책 일러스트 톤의 살아 숨 쉬는 서재 동반자(치즈 고양이 · 까만 고양이 · 시바 강아지 · 올빼미)와
+ *    종이 인형 레이어 꾸미기(머리 · 안경 · 목) + 톡 눌러 쓰다듬기 교감을 제공한다.
+ *  - 수치(Lv/XP) 없이 수첩과 형광펜 톤을 유지하며, 기존 API(/api/encyclopedia, /api/courses, state.items)만 사용한다.
  */
 'use strict';
 
@@ -95,12 +97,98 @@ Object.assign(Mob, {
     };
   },
 
+  /* ── 서재 동반자(펫) 목록 & 쓰다듬기 반응 대사 ── */
   _COMPANIONS: [
-    { id: 'cat',   label: '고양이', note: '책상 끝에서 조용히 몸을 말고 함께 밤을 지켜요.' },
-    { id: 'owl',   label: '올빼미', note: '지혜의 상징처럼 고요히 서재를 내려다봐요.' },
-    { id: 'fox',   label: '여우',   note: '호기심 어린 눈으로 새로운 기록을 기다려요.' },
-    { id: 'plant', label: '화분',   note: '기록이 쌓일수록 작은 잎과 꽃이 천천히 피어나요.' },
+    {
+      id: 'cat',
+      label: '치즈 고양이',
+      note: '따뜻한 창가와 책상 끝을 좋아하는 서재의 단골 치즈냥이에요.',
+      dayLines: [
+        '그르렁… 오늘도 잘 챙겨 읽었어요.',
+        '따뜻한 손길이 제일 좋아요.',
+        '책장 옆에 딱 붙어 함께 공부할게요.',
+      ],
+      nightLines: [
+        '밤이 깊었네요. 오늘 하루도 수고 많았어요.',
+        '그르렁… 램프 불빛 아래에서 나란히 쉬어요.',
+      ],
+    },
+    {
+      id: 'bcat',
+      label: '까만 고양이',
+      note: '하얀 양말을 신고 조용한 밤 서재를 지켜 주는 까만 고양이예요.',
+      dayLines: [
+        '골골… 조용한 서재 냄새가 참 좋아요.',
+        '쓰다듬어 주니 까만 털이 반짝반짝해졌어요.',
+        '내일도 한 페이지 같이 펼쳐 봐요.',
+      ],
+      nightLines: [
+        '램프 불빛 아래에서 줄곧 기다리고 있었어요.',
+        '골골… 밤의 서재는 우리 둘만의 비밀 공간이에요.',
+      ],
+    },
+    {
+      id: 'shiba',
+      label: '시바 강아지',
+      note: '꼬리를 살랑이며 매일의 기록을 반겨 주는 다정한 시바예요.',
+      dayLines: [
+        '살랑살랑! 오늘의 기록도 정말 멋져요.',
+        '쓰다듬어 주니까 힘이 불끈 나요!',
+        '오늘의 한 페이지, 같이 보러 갈까요?',
+      ],
+      nightLines: [
+        '오늘 하루도 정말 고생 많았어요!',
+        '꼬리 살랑살랑… 내일 아침에도 여기서 기다릴게요.',
+      ],
+    },
+    {
+      id: 'owl',
+      label: '올빼미',
+      note: '황금빛 눈으로 책장의 지혜를 고요히 지켜보는 서재 올빼미예요.',
+      dayLines: [
+        '호오… 지혜가 차곡차곡 쌓이고 있어요.',
+        '반짝이는 눈으로 오늘의 기록을 지켜보고 있답니다.',
+        '조용히 날개를 접고 곁에 앉아 있어요.',
+      ],
+      nightLines: [
+        '밤의 서재는 올빼미가 제일 좋아하는 시간이에요.',
+        '호오… 고요한 밤에 남긴 한 줄은 오래 빛난답니다.',
+      ],
+    },
   ],
+
+  /* ── 꾸미기 소품 슬롯 (머리 · 안경 · 목) ── */
+  _PET_GEAR_SLOTS: [
+    {
+      slot: 'head',
+      label: '머리',
+      items: [
+        { id: 'none',   label: '없음' },
+        { id: 'laurel', label: '올리브관' },
+        { id: 'beret',  label: '베레모' },
+      ],
+    },
+    {
+      slot: 'eyes',
+      label: '안경',
+      items: [
+        { id: 'none',    label: '없음' },
+        { id: 'glasses', label: '둥근 안경' },
+      ],
+    },
+    {
+      slot: 'neck',
+      label: '목',
+      items: [
+        { id: 'none',  label: '없음' },
+        { id: 'scarf', label: '목도리' },
+        { id: 'bow',   label: '나비넥타이' },
+      ],
+    },
+  ],
+
+  _petTapIdx: 0,
+  _petTapTimer: null,
 
   _studyCompanion() {
     try {
@@ -109,54 +197,368 @@ Object.assign(Mob, {
     } catch { return 'cat'; }
   },
 
+  _studyGear() {
+    const def = { head: 'none', eyes: 'none', neck: 'none' };
+    try {
+      const raw = localStorage.getItem('study-pet-gear');
+      if (!raw) return def;
+      const obj = JSON.parse(raw);
+      const valid = (slot, val) => {
+        const grp = this._PET_GEAR_SLOTS.find(s => s.slot === slot);
+        return grp && grp.items.some(i => i.id === val) ? val : 'none';
+      };
+      return {
+        head: valid('head', obj.head),
+        eyes: valid('eyes', obj.eyes),
+        neck: valid('neck', obj.neck),
+      };
+    } catch { return def; }
+  },
+
+  _studySaveGear(gear) {
+    try { localStorage.setItem('study-pet-gear', JSON.stringify(gear)); } catch {}
+  },
+
+  /* 동반자/소품 변경 시 홈 카드 + 열린 시트의 펫 무대를 깜빡임 없이 즉시 갱신 */
+  _studySyncLive() {
+    const slot = el('hmStudySlot');
+    if (slot) slot.outerHTML = this._studyCardHTML();
+
+    const kind = this._studyCompanion();
+    const gear = this._studyGear();
+    const meta = this._COMPANIONS.find(c => c.id === kind) || this._COMPANIONS[0];
+
+    const stageSvg = el('stStageSvg');
+    if (stageSvg) stageSvg.innerHTML = this._studyPetStageInner(kind, gear);
+
+    const miniDesk = el('stSheetDesk');
+    if (miniDesk) miniDesk.innerHTML = this._studySVG(this._studyStats());
+
+    const noteEl = el('stPetNote');
+    if (noteEl) noteEl.textContent = meta.note;
+
+    const sayEl = el('stPetSay');
+    if (sayEl) {
+      sayEl.textContent = '톡 눌러 쓰다듬어 보세요';
+      sayEl.classList.remove('is-warm');
+    }
+
+    document.querySelectorAll('[data-pet-kind]').forEach(btn => {
+      const on = btn.getAttribute('data-pet-kind') === kind;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll('[data-pet-slot]').forEach(btn => {
+      const s = btn.getAttribute('data-pet-slot');
+      const v = btn.getAttribute('data-pet-val');
+      const on = gear[s] === v;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  },
+
   studySetCompanion(id) {
     if (!this._COMPANIONS.some(c => c.id === id)) return;
     try { localStorage.setItem('study-companion', id); } catch {}
-    const slot = el('hmStudySlot');
-    if (slot) slot.outerHTML = this._studyCardHTML();
-    if (!el('dySheet')?.hidden) this.studyInspect();
+    this._studySyncLive();
   },
 
-  _studyCompanionSVG(kind, st) {
-    /* 책상 왼쪽(x=28..54, y=120..146)에 조용히 자리 잡는 모노라인 동반자 */
-    if (kind === 'owl') {
-      return `<g class="st-comp" aria-label="올빼미">
-        <path class="st-fill st-ink" d="M33 145 Q31 132 35 125 L34 121 L38 124 Q41 123 44 124 L48 121 L47 125 Q51 132 49 145 Z"/>
-        <circle class="st-brass" cx="38.5" cy="129.5" r="2.2"/>
-        <circle class="st-brass" cx="43.5" cy="129.5" r="2.2"/>
-        <path class="st-brass" d="M41 131.5 l-1 1.6 l1 .8 l1-.8 z"/>
-        <path class="st-muted" d="M35 137 Q41 135 47 137 M37 141 Q41 140 45 141"/>
+  studySetGear(slot, val) {
+    const grp = this._PET_GEAR_SLOTS.find(s => s.slot === slot);
+    if (!grp || !grp.items.some(i => i.id === val)) return;
+    const gear = this._studyGear();
+    gear[slot] = val;
+    this._studySaveGear(gear);
+    this._studySyncLive();
+  },
+
+  /* 펫 톡 눌러 쓰다듬기 — 행복한 표정 + 떠오르는 하트 + 다정한 반응 한 줄 */
+  studyPetTap(btn) {
+    const stage = btn || el('stPetStageBtn');
+    if (!stage) return;
+    const kind = this._studyCompanion();
+    const meta = this._COMPANIONS.find(c => c.id === kind) || this._COMPANIONS[0];
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const pool = isDark ? meta.nightLines.concat(meta.dayLines) : meta.dayLines;
+    const line = pool[this._petTapIdx % pool.length];
+    this._petTapIdx += 1;
+
+    stage.classList.remove('is-petted');
+    void stage.offsetWidth;
+    stage.classList.add('is-petted');
+
+    const sayEl = el('stPetSay');
+    if (sayEl) {
+      sayEl.textContent = line;
+      sayEl.classList.add('is-warm');
+    }
+
+    clearTimeout(this._petTapTimer);
+    this._petTapTimer = setTimeout(() => {
+      stage.classList.remove('is-petted');
+    }, 1900);
+  },
+
+  /* ── 공통 100×100 동화책 펫 일러스트 레이어 (종이 인형 구조) ──
+     접지선 y=88, 머리 중심 (50,42), 눈 (41,43)&(59,43), 목 y=59, 정수리 y=24 */
+  _studyPetAccessoryNeckSVG(neck) {
+    if (neck === 'scarf') {
+      return `<g class="pt-acc pt-acc-neck" aria-label="겨울 목도리">
+        <path class="pt-scarf pt-stroke" d="M35 58 Q50 64 65 58 Q66 64 63 66 Q50 71 37 66 Q34 64 35 58 Z"/>
+        <path class="pt-scarf pt-stroke" d="M53 64 L61 63 L64 78 Q58 80 54 78 Z"/>
+        <path class="pt-scarf-stripe" d="M55 72 L62.5 71.5 M55.2 75 L63.2 74.5"/>
+        <path class="pt-scarf-stripe" d="M41 62.5 Q50 65.5 59 62.5"/>
       </g>`;
     }
-    if (kind === 'fox') {
-      return `<g class="st-comp" aria-label="여우">
-        <path class="st-fill st-ink" d="M34 146 L35 132 L33 123 L38 127 L42 127 L46 123 L45 132 Q48 138 46 146 Z"/>
-        <path class="st-brass" d="M46 144 Q55 142 54 134 Q53 130 49 132 Q51 137 46 140"/>
-        <circle class="st-ink-fill" cx="38" cy="131" r="1"/>
-        <circle class="st-ink-fill" cx="42.5" cy="131" r="1"/>
-        <circle class="st-brass-fill" cx="40.2" cy="133.6" r="1"/>
+    if (neck === 'bow') {
+      return `<g class="pt-acc pt-acc-neck" aria-label="나비넥타이">
+        <path class="pt-bow pt-stroke" d="M50 62 L39 57 Q37 62 39 67 Z"/>
+        <path class="pt-bow pt-stroke" d="M50 62 L61 57 Q63 62 61 67 Z"/>
+        <circle class="pt-brass-fill pt-stroke" cx="50" cy="62" r="3"/>
       </g>`;
     }
-    if (kind === 'plant') {
-      const bloom = (st.entries + st.mine + st.diaries) >= 3;
-      return `<g class="st-comp" aria-label="작은 화분">
-        <path class="st-fill st-ink" d="M35 135 h12 l-1.5 11 h-9 z"/>
-        <line class="st-ink" x1="34" y1="135" x2="48" y2="135"/>
-        <path class="st-ink" d="M41 135 Q41 128 41 124"/>
-        <path class="st-ink" d="M41 131 Q35 129 35 125 Q39 126 41 130"/>
-        <path class="st-ink" d="M41 129 Q47 127 47 123 Q43 124 41 128"/>
-        ${bloom ? '<circle class="st-brass-fill" cx="41" cy="122" r="2.2"/>' : ''}
-      </g>`;
-    }
-    /* 기본: 서재 고양이 */
-    return `<g class="st-comp" aria-label="고양이">
-      <path class="st-fill st-ink" d="M33 146 Q32 136 36 131 L36 125 L39.5 128 Q42 127.5 44.5 128 L48 125 L48 131 Q51 137 49 146 Z"/>
-      <path class="st-brass" d="M49 145 Q55 144 54 138 Q53.5 135 50.5 136"/>
-      <path class="st-brass" d="M38.5 132.2 Q39.5 131.2 40.5 132.2 M43.5 132.2 Q44.5 131.2 45.5 132.2"/>
+    return '';
+  },
+
+  _studyPetAccessoryEyesSVG(eyes) {
+    if (eyes !== 'glasses') return '';
+    return `<g class="pt-acc pt-acc-eyes" aria-label="둥근 황동 안경">
+      <circle class="pt-glass-lens" cx="41" cy="43" r="6.6"/>
+      <circle class="pt-glass-lens" cx="59" cy="43" r="6.6"/>
+      <circle class="pt-glass-rim" cx="41" cy="43" r="6.6"/>
+      <circle class="pt-glass-rim" cx="59" cy="43" r="6.6"/>
+      <path class="pt-glass-rim" d="M47.6 43 Q50 41.2 52.4 43"/>
+      <path class="pt-glass-rim" d="M34.4 42 L30.5 40.5 M65.6 42 L69.5 40.5"/>
+      <path class="pt-glass-glint" d="M37.5 39.8 Q39 38.6 40.8 39.2 M55.5 39.8 Q57 38.6 58.8 39.2"/>
     </g>`;
   },
 
-  /* 모노라인 SVG — 나의 작은 서재 (라이트: 낮의 창가 서재 / 다크: 밤의 램프 서재) */
+  _studyPetAccessoryHeadSVG(head) {
+    if (head === 'laurel') {
+      return `<g class="pt-acc pt-acc-head" aria-label="황동 올리브관">
+        <path class="pt-laurel-stem" d="M32 28 Q50 20 68 28"/>
+        <ellipse class="pt-laurel-leaf" cx="37" cy="24.5" rx="4.2" ry="2.1" transform="rotate(-24 37 24.5)"/>
+        <ellipse class="pt-laurel-leaf" cx="43.5" cy="22.4" rx="4.2" ry="2.1" transform="rotate(-12 43.5 22.4)"/>
+        <ellipse class="pt-laurel-leaf" cx="56.5" cy="22.4" rx="4.2" ry="2.1" transform="rotate(12 56.5 22.4)"/>
+        <ellipse class="pt-laurel-leaf" cx="63" cy="24.5" rx="4.2" ry="2.1" transform="rotate(24 63 24.5)"/>
+        <circle class="pt-brass-bright" cx="50" cy="22" r="2.7"/>
+      </g>`;
+    }
+    if (head === 'beret') {
+      return `<g class="pt-acc pt-acc-head" transform="rotate(-7 50 23)" aria-label="화가 베레모">
+        <path class="pt-beret-stem" d="M50 13.5 Q51.5 10.5 53.5 11.2"/>
+        <path class="pt-beret pt-stroke" d="M33 24.5 C31 16 40 12.5 50.5 13 C61 13.5 69.5 17 67 24.5 Q50 28 33 24.5 Z"/>
+        <path class="pt-beret-rim" d="M35.5 24.2 Q50 27.2 64.5 24.2"/>
+      </g>`;
+    }
+    return '';
+  },
+
+  _studyPetSVG(kind, gear, showHearts) {
+    const g = gear || { head: 'none', eyes: 'none', neck: 'none' };
+    const hearts = showHearts ? `
+      <g class="pt-hearts" aria-hidden="true">
+        <path class="pt-heart pt-heart-1" d="M25 22 C25 19.5 22 18.5 21 20.8 C20 18.5 17 19.5 17 22 C17 24.8 21 27.5 21 27.5 C21 27.5 25 24.8 25 22 Z"/>
+        <path class="pt-heart pt-heart-2" d="M81 18 C81 16 78.6 15.2 77.8 17 C77 15.2 74.6 16 74.6 18 C74.6 20.2 77.8 22.4 77.8 22.4 C77.8 22.4 81 20.2 81 18 Z"/>
+        <path class="pt-spark" d="M74 30 L75.2 27.2 L76.4 30 L79.2 31.2 L76.4 32.4 L75.2 35.2 L74 32.4 L71.2 31.2 Z"/>
+      </g>` : '';
+
+    let body = '';
+
+    if (kind === 'bcat') {
+      /* 까만 고양이 — 하얀 양말 + 호박색 눈 + 살랑이는 꼬리 */
+      body = `
+        <g class="pt-tail">
+          <path class="pt-bcat-fur pt-stroke-dark" d="M68 82 C84 82 89 70 84 61 C81 56 75 59 77 64 C79 68 75 74 68 75 Z"/>
+        </g>
+        <g class="pt-body">
+          <path class="pt-bcat-fur pt-stroke-dark" d="M31 85 C29 70 34 59 50 59 C66 59 71 70 69 85 Q68 88 62 88 H38 Q32 88 31 85 Z"/>
+          <ellipse class="pt-bcat-belly" cx="50" cy="76" rx="9.5" ry="9.5"/>
+          <ellipse class="pt-cream pt-stroke-dark" cx="41" cy="86.2" rx="5.5" ry="3.4"/>
+          <ellipse class="pt-cream pt-stroke-dark" cx="59" cy="86.2" rx="5.5" ry="3.4"/>
+          <!-- 귀 -->
+          <path class="pt-bcat-fur pt-stroke-dark" d="M31 37 L28 21 L42 29 Z"/>
+          <path class="pt-bcat-fur pt-stroke-dark" d="M69 37 L72 21 L58 29 Z"/>
+          <path class="pt-ear-pink-soft" d="M32.8 34 L31.2 25 L39 29.5 Z"/>
+          <path class="pt-ear-pink-soft" d="M67.2 34 L68.8 25 L61 29.5 Z"/>
+          <!-- 머리 -->
+          <ellipse class="pt-bcat-fur pt-stroke-dark" cx="50" cy="43" rx="22" ry="18.2"/>
+          <!-- 볼터치 -->
+          <ellipse class="pt-blush" cx="34.5" cy="48.5" rx="3.8" ry="2.2"/>
+          <ellipse class="pt-blush" cx="65.5" cy="48.5" rx="3.8" ry="2.2"/>
+          <!-- 수염 -->
+          <path class="pt-whisker-light" d="M24 46 L31 47 M24 50 L31 50 M76 46 L69 47 M76 50 L69 50"/>
+          <!-- 눈 (평소: 호박색 반짝임 / 쓰다듬기: 행복한 ◠ ◠) -->
+          <g class="pt-eye-open">
+            <circle class="pt-amber" cx="41" cy="43" r="3.6"/>
+            <circle class="pt-amber" cx="59" cy="43" r="3.6"/>
+            <circle class="pt-pupil" cx="41.2" cy="43" r="1.9"/>
+            <circle class="pt-pupil" cx="59.2" cy="43" r="1.9"/>
+            <circle class="pt-glint" cx="39.9" cy="41.6" r="1.15"/>
+            <circle class="pt-glint" cx="57.9" cy="41.6" r="1.15"/>
+          </g>
+          <g class="pt-eye-happy">
+            <path class="pt-happy-arc-gold" d="M37 44 Q41 39.2 45 44"/>
+            <path class="pt-happy-arc-gold" d="M55 44 Q59 39.2 63 44"/>
+          </g>
+          <!-- 코와 입 -->
+          <path class="pt-nose-pink" d="M48.2 46.5 L51.8 46.5 L50 48.6 Z"/>
+          <path class="pt-mouth-light" d="M46.8 50 Q48.4 51.8 50 49.6 Q51.6 51.8 53.2 50"/>
+          ${this._studyPetAccessoryNeckSVG(g.neck)}
+          ${this._studyPetAccessoryEyesSVG(g.eyes)}
+          ${this._studyPetAccessoryHeadSVG(g.head)}
+        </g>`;
+    } else if (kind === 'shiba') {
+      /* 시바 강아지 — 비스킷 털 + 크림 눈썹·볼 + 동그랗게 말린 꼬리 */
+      body = `
+        <g class="pt-tail">
+          <path class="pt-shiba-fur pt-stroke" d="M68 82 C82 82 88 71 84 62 C80 54 70 57 71 65 C72 70 77 69 78 65"/>
+          <circle class="pt-cream" cx="76" cy="64" r="3.2"/>
+        </g>
+        <g class="pt-body">
+          <path class="pt-shiba-fur pt-stroke" d="M31 85 C29 70 35 59 50 59 C65 59 71 70 69 85 Q68 88 62 88 H38 Q32 88 31 85 Z"/>
+          <path class="pt-cream" d="M39 62 Q50 66 61 62 C63 72 62 84 58 87 H42 C38 84 37 72 39 62 Z"/>
+          <ellipse class="pt-cream pt-stroke" cx="41" cy="86.2" rx="5.5" ry="3.4"/>
+          <ellipse class="pt-cream pt-stroke" cx="59" cy="86.2" rx="5.5" ry="3.4"/>
+          <!-- 쫑긋 시바 귀 -->
+          <path class="pt-shiba-fur pt-stroke" d="M30 37 L29 21 L43 28.5 Z"/>
+          <path class="pt-shiba-fur pt-stroke" d="M70 37 L71 21 L57 28.5 Z"/>
+          <path class="pt-cream" d="M32.8 34 L32 25.2 L40 29.4 Z"/>
+          <path class="pt-cream" d="M67.2 34 L68 25.2 L60 29.4 Z"/>
+          <!-- 머리 + 시바 크림 하관(우라지로) -->
+          <ellipse class="pt-shiba-fur pt-stroke" cx="50" cy="43" rx="22.5" ry="18.2"/>
+          <path class="pt-cream" d="M30.5 47 C32 42 40 43 44 45.5 Q50 43.5 56 45.5 C60 43 68 42 69.5 47 C68 56.5 60 60.5 50 60.5 C40 60.5 32 56.5 30.5 47 Z"/>
+          <!-- 시바 마로 눈썹 점 -->
+          <ellipse class="pt-cream" cx="41" cy="35.6" rx="2.7" ry="1.8"/>
+          <ellipse class="pt-cream" cx="59" cy="35.6" rx="2.7" ry="1.8"/>
+          <!-- 볼터치 -->
+          <ellipse class="pt-blush" cx="34.5" cy="49.2" rx="3.8" ry="2.2"/>
+          <ellipse class="pt-blush" cx="65.5" cy="49.2" rx="3.8" ry="2.2"/>
+          <!-- 눈 -->
+          <g class="pt-eye-open">
+            <circle class="pt-pupil" cx="41" cy="43" r="3.1"/>
+            <circle class="pt-pupil" cx="59" cy="43" r="3.1"/>
+            <circle class="pt-glint" cx="39.8" cy="41.7" r="1.15"/>
+            <circle class="pt-glint" cx="57.8" cy="41.7" r="1.15"/>
+          </g>
+          <g class="pt-eye-happy">
+            <path class="pt-happy-arc" d="M37 44 Q41 39.2 45 44"/>
+            <path class="pt-happy-arc" d="M55 44 Q59 39.2 63 44"/>
+          </g>
+          <!-- 동그란 코 + 웃는 입 (+ 쓰다듬을 때 혀 빼꼼) -->
+          <ellipse class="pt-pupil" cx="50" cy="47.2" rx="2.7" ry="2.1"/>
+          <path class="pt-mouth" d="M46 50.8 Q48 53 50 50.2 Q52 53 54 50.8"/>
+          <path class="pt-tongue" d="M48.2 51.6 Q50 55.8 51.8 51.6 Z"/>
+          ${this._studyPetAccessoryNeckSVG(g.neck)}
+          ${this._studyPetAccessoryEyesSVG(g.eyes)}
+          ${this._studyPetAccessoryHeadSVG(g.head)}
+        </g>`;
+    } else if (kind === 'owl') {
+      /* 서재 올빼미 — 동글동글 오트밀 깃털 + 큰 황금 눈 + 작은 날개 */
+      body = `
+        <g class="pt-body">
+          <!-- 작은 발 -->
+          <path class="pt-beak-stroke" d="M41 85 v3.2 M38.5 88 h5 M59 85 v3.2 M56.5 88 h5"/>
+          <!-- 둥근 몸 + 접은 날개 -->
+          <ellipse class="pt-owl-fur pt-stroke" cx="50" cy="65" rx="22" ry="22.5"/>
+          <path class="pt-owl-wing pt-stroke pt-tail" d="M29 56 C23 64 25 78 33 81 C32 72 33 63 36 58 Z"/>
+          <path class="pt-owl-wing pt-stroke" d="M71 56 C77 64 75 78 67 81 C68 72 67 63 64 58 Z"/>
+          <!-- 크림빛 배와 깃털 무늬 -->
+          <ellipse class="pt-cream" cx="50" cy="70" rx="14.5" ry="15"/>
+          <path class="pt-owl-mark" d="M42 67 Q44 69.5 46 67 M50 67 Q52 69.5 54 67 M46 73 Q48 75.5 50 73 M54 73 Q56 75.5 58 73 M42 78 Q44 80.5 46 78 M50 78 Q52 80.5 54 78"/>
+          <!-- 귀 깃털 + 머리 -->
+          <path class="pt-owl-fur pt-stroke" d="M31 35 L29 22 L41 28 Z"/>
+          <path class="pt-owl-fur pt-stroke" d="M69 35 L71 22 L59 28 Z"/>
+          <ellipse class="pt-owl-fur pt-stroke" cx="50" cy="43" rx="22" ry="18.2"/>
+          <!-- 하트 모양 얼굴 깃털 -->
+          <path class="pt-cream" d="M50 34 C44 29 33 34 34 44 C35 52 44 56 50 54 C56 56 65 52 66 44 C67 34 56 29 50 34 Z"/>
+          <!-- 볼터치 -->
+          <ellipse class="pt-blush" cx="34.5" cy="48.5" rx="3.4" ry="2"/>
+          <ellipse class="pt-blush" cx="65.5" cy="48.5" rx="3.4" ry="2"/>
+          <!-- 큰 황금 눈 -->
+          <g class="pt-eye-open">
+            <circle class="pt-amber pt-stroke-thin" cx="41" cy="43" r="4.6"/>
+            <circle class="pt-amber pt-stroke-thin" cx="59" cy="43" r="4.6"/>
+            <circle class="pt-pupil" cx="41.2" cy="43" r="2.3"/>
+            <circle class="pt-pupil" cx="59.2" cy="43" r="2.3"/>
+            <circle class="pt-glint" cx="39.8" cy="41.5" r="1.2"/>
+            <circle class="pt-glint" cx="57.8" cy="41.5" r="1.2"/>
+          </g>
+          <g class="pt-eye-happy">
+            <path class="pt-happy-arc" d="M36.8 44 Q41 39 45.2 44"/>
+            <path class="pt-happy-arc" d="M54.8 44 Q59 39 63.2 44"/>
+          </g>
+          <!-- 작은 황동 부리 -->
+          <path class="pt-beak pt-stroke-thin" d="M47.5 46.5 L52.5 46.5 L50 51.2 Z"/>
+          ${this._studyPetAccessoryNeckSVG(g.neck)}
+          ${this._studyPetAccessoryEyesSVG(g.eyes)}
+          ${this._studyPetAccessoryHeadSVG(g.head)}
+        </g>`;
+    } else {
+      /* 기본: 치즈 고양이 — 따뜻한 크림·치즈 줄무늬 + 분홍 귀 + 살랑 꼬리 */
+      body = `
+        <g class="pt-tail">
+          <path class="pt-cat-fur pt-stroke" d="M68 82 C84 82 89 70 84 61 C81 56 75 59 77 64 C79 68 75 74 68 75 Z"/>
+          <circle class="pt-cream" cx="80.5" cy="60.5" r="2.6"/>
+        </g>
+        <g class="pt-body">
+          <path class="pt-cat-fur pt-stroke" d="M31 85 C29 70 34 59 50 59 C66 59 71 70 69 85 Q68 88 62 88 H38 Q32 88 31 85 Z"/>
+          <ellipse class="pt-cream" cx="50" cy="76.5" rx="10.5" ry="10"/>
+          <ellipse class="pt-cream pt-stroke" cx="41" cy="86.2" rx="5.5" ry="3.4"/>
+          <ellipse class="pt-cream pt-stroke" cx="59" cy="86.2" rx="5.5" ry="3.4"/>
+          <!-- 귀 -->
+          <path class="pt-cat-fur pt-stroke" d="M31 37 L28 21 L42 29 Z"/>
+          <path class="pt-cat-fur pt-stroke" d="M69 37 L72 21 L58 29 Z"/>
+          <path class="pt-ear-pink" d="M32.8 34 L31.2 25 L39 29.5 Z"/>
+          <path class="pt-ear-pink" d="M67.2 34 L68.8 25 L61 29.5 Z"/>
+          <!-- 머리 -->
+          <ellipse class="pt-cat-fur pt-stroke" cx="50" cy="43" rx="22" ry="18.2"/>
+          <!-- 크림 입 주변 -->
+          <ellipse class="pt-cream" cx="50" cy="51.2" rx="10" ry="6.2"/>
+          <!-- 이마·볼 치즈 줄무늬 -->
+          <path class="pt-cat-stripe" d="M46 27 L46.6 31.5 M50 25.8 L50 31.2 M54 27 L53.4 31.5"/>
+          <path class="pt-cat-stripe" d="M29.5 42.5 L34 43.2 M70.5 42.5 L66 43.2"/>
+          <!-- 볼터치 -->
+          <ellipse class="pt-blush" cx="34.5" cy="48.5" rx="3.8" ry="2.2"/>
+          <ellipse class="pt-blush" cx="65.5" cy="48.5" rx="3.8" ry="2.2"/>
+          <!-- 수염 -->
+          <path class="pt-whisker" d="M24 46 L31 47 M24 50 L31 50 M76 46 L69 47 M76 50 L69 50"/>
+          <!-- 눈 -->
+          <g class="pt-eye-open">
+            <circle class="pt-pupil" cx="41" cy="43" r="3.2"/>
+            <circle class="pt-pupil" cx="59" cy="43" r="3.2"/>
+            <circle class="pt-glint" cx="39.8" cy="41.7" r="1.2"/>
+            <circle class="pt-glint" cx="57.8" cy="41.7" r="1.2"/>
+          </g>
+          <g class="pt-eye-happy">
+            <path class="pt-happy-arc" d="M37 44 Q41 39.2 45 44"/>
+            <path class="pt-happy-arc" d="M55 44 Q59 39.2 63 44"/>
+          </g>
+          <!-- 분홍 코 + 귀여운 ω 입 -->
+          <path class="pt-nose-pink" d="M48.2 46.5 L51.8 46.5 L50 48.6 Z"/>
+          <path class="pt-mouth" d="M46.6 50.2 Q48.3 52 50 49.8 Q51.7 52 53.4 50.2"/>
+          ${this._studyPetAccessoryNeckSVG(g.neck)}
+          ${this._studyPetAccessoryEyesSVG(g.eyes)}
+          ${this._studyPetAccessoryHeadSVG(g.head)}
+        </g>`;
+    }
+
+    return `<g class="st-pet">${body}${hearts}</g>`;
+  },
+
+  /* 시트 상단 클로즈업 펫 무대 내부 SVG (viewBox 0 0 180 138) */
+  _studyPetStageInner(kind, gear) {
+    return `
+      <ellipse class="pt-stage-halo" cx="90" cy="76" rx="54" ry="44"/>
+      <ellipse class="pt-cushion-shadow" cx="90" cy="119" rx="48" ry="8"/>
+      <path class="pt-cushion pt-stroke" d="M44 114 Q90 105 136 114 Q140 122 130 125 Q90 131 50 125 Q40 122 44 114 Z"/>
+      <path class="pt-cushion-seam" d="M52 117 Q90 111 128 117"/>
+      <g transform="translate(30, 8) scale(1.2)">
+        ${this._studyPetSVG(kind, gear, true)}
+      </g>`;
+  },
+
+  /* 모노라인 서재 + 동화책 펫이 함께 있는 SVG (라이트: 낮 창가 / 다크: 밤 램프 서재) */
   _studySVG(st) {
     /* 책장 위의 책 (최대 8권 — 비어 있으면 점선 실루엣 2권) */
     const bookSpecs = [
@@ -219,67 +621,77 @@ Object.assign(Mob, {
     /* 책상 위 백과사전 두께(1~3겹) + 램프 불빛 */
     const stackLayers = st.entries >= 10 ? 2 : st.entries >= 3 ? 1 : 0;
     const bookDesk = `
-      ${stackLayers >= 2 ? '<rect class="st-fill st-ink" x="118" y="138" width="64" height="7" rx="1.5"/>' : ''}
-      ${stackLayers >= 1 ? '<rect class="st-fill st-ink" x="122" y="132" width="58" height="6" rx="1.5"/>' : ''}
-      <path class="st-fill st-ink" d="M114 145 Q134 141 150 144 Q166 141 186 145 L182 126 Q165 123 150 127 Q135 123 118 126 Z"/>
-      <line class="st-muted" x1="150" y1="127" x2="150" y2="144"/>
-      <line class="st-muted" x1="124" y1="132" x2="144" y2="132"/>
-      <line class="st-muted" x1="124" y1="137" x2="142" y2="137"/>
-      <line class="st-muted" x1="156" y1="132" x2="175" y2="132"/>
-      ${st.mine > 0 ? '<path class="st-brass" d="M150 144 v9 l3-2.5 l3 2.5 v-9"/>' : ''}`;
+      ${stackLayers >= 2 ? '<rect class="st-fill st-ink" x="122" y="138" width="64" height="7" rx="1.5"/>' : ''}
+      ${stackLayers >= 1 ? '<rect class="st-fill st-ink" x="126" y="132" width="58" height="6" rx="1.5"/>' : ''}
+      <path class="st-fill st-ink" d="M118 145 Q138 141 154 144 Q170 141 190 145 L186 126 Q169 123 154 127 Q139 123 122 126 Z"/>
+      <line class="st-muted" x1="154" y1="127" x2="154" y2="144"/>
+      <line class="st-muted" x1="128" y1="132" x2="148" y2="132"/>
+      <line class="st-muted" x1="128" y1="137" x2="146" y2="137"/>
+      <line class="st-muted" x1="160" y1="132" x2="179" y2="132"/>
+      ${st.mine > 0 ? '<path class="st-brass" d="M154 144 v9 l3-2.5 l3 2.5 v-9"/>' : ''}`;
 
     const lampGlow = st.lampOn
-      ? `<polygon class="st-glow" points="236,105 262,105 282,146 190,146"/>
+      ? `<polygon class="st-glow" points="236,105 262,105 282,146 194,146"/>
          <circle class="st-bulb" cx="249" cy="107" r="4"/>`
       : '';
 
-    return `<svg class="st-svg" viewBox="0 0 340 164" role="img" aria-label="나의 작은 서재 선반과 책상">
-      <!-- 왼쪽 창문 (라이트: 햇살 / 다크: 초승달과 별) -->
-      <g class="st-win">
-        <path class="st-fill st-muted" d="M26 98 V40 A26 26 0 0 1 78 40 V98 Z"/>
-        <line class="st-muted" x1="52" y1="14" x2="52" y2="98"/>
-        <line class="st-muted" x1="26" y1="58" x2="78" y2="58"/>
-        <g class="st-win-day">
-          <line class="st-brass" x1="36" y1="32" x2="46" y2="44" opacity=".55"/>
-          <line class="st-brass" x1="44" y1="26" x2="50" y2="34" opacity=".45"/>
+    const kind = this._studyCompanion();
+    const gear = this._studyGear();
+
+    return `<svg class="st-svg" viewBox="0 0 340 164" role="img" aria-label="나의 작은 서재 선반과 동반자">
+      <g class="st-scene">
+        <!-- 왼쪽 창문 (라이트: 햇살 / 다크: 초승달과 별) -->
+        <g class="st-win">
+          <path class="st-fill st-muted" d="M26 88 V36 A26 26 0 0 1 78 36 V88 Z"/>
+          <line class="st-muted" x1="52" y1="10" x2="52" y2="88"/>
+          <line class="st-muted" x1="26" y1="52" x2="78" y2="52"/>
+          <g class="st-win-day">
+            <line class="st-brass" x1="36" y1="28" x2="46" y2="40" opacity=".55"/>
+            <line class="st-brass" x1="44" y1="22" x2="50" y2="30" opacity=".45"/>
+          </g>
+          <g class="st-win-night">
+            <path class="st-brass" d="M44 29 A7 7 0 1 0 49 40 A5.5 5.5 0 1 1 44 29 Z"/>
+            <circle class="st-brass-fill" cx="64" cy="30" r="1.2"/>
+            <circle class="st-brass-fill" cx="68" cy="42" r="1"/>
+          </g>
         </g>
-        <g class="st-win-night">
-          <path class="st-brass" d="M44 33 A7 7 0 1 0 49 44 A5.5 5.5 0 1 1 44 33 Z"/>
-          <circle class="st-brass-fill" cx="64" cy="34" r="1.2"/>
-          <circle class="st-brass-fill" cx="68" cy="46" r="1"/>
+
+        <!-- 가운데 벽 선반 -->
+        <line class="st-ink" x1="104" y1="76" x2="262" y2="76"/>
+        <path class="st-muted" d="M116 76 v9 M250 76 v9"/>
+        ${booksSVG}
+        ${relicsSVG}
+
+        <!-- 오른쪽 엽서 걸이 -->
+        <line class="st-muted" x1="272" y1="22" x2="322" y2="22" stroke-dasharray="2 3"/>
+        ${cardsSVG}
+
+        <!-- 램프 불빛 (내 언어/일기가 있으면 켜짐) -->
+        ${lampGlow}
+
+        <!-- 책상 위: 찻잔 · 수첩(백과사전) · 황동 스탠드 -->
+        <g class="st-cup">
+          <path class="st-fill st-ink" d="M88 133 h13 v10 a4 4 0 0 1 -4 4 h-5 a4 4 0 0 1 -4 -4 z"/>
+          <path class="st-ink" d="M101 136 h3 a3 3 0 0 1 0 5.5 h-3"/>
+          ${st.lampOn ? '<path class="st-muted" d="M93 128 q-2 -3 0 -6 M97 128 q2 -3 0 -6"/>' : ''}
         </g>
+        ${bookDesk}
+        <g class="st-lamp">
+          <path class="st-ink" d="M242 146 h28 M256 146 v-28 l-7 -13"/>
+          <path class="st-fill ${st.lampOn ? 'st-brass' : 'st-ink'}" d="M236 105 L244 93 H255 L262 105 Z"/>
+        </g>
+
+        <!-- 책상 상판 괘선 -->
+        <line class="st-ink" x1="18" y1="146" x2="322" y2="146"/>
+        <line class="st-muted" x1="34" y1="146" x2="34" y2="160"/>
+        <line class="st-muted" x1="306" y1="146" x2="306" y2="160"/>
       </g>
 
-      <!-- 가운데 벽 선반 -->
-      <line class="st-ink" x1="104" y1="76" x2="262" y2="76"/>
-      <path class="st-muted" d="M116 76 v9 M250 76 v9"/>
-      ${booksSVG}
-      ${relicsSVG}
-
-      <!-- 오른쪽 엽서 걸이 -->
-      <line class="st-muted" x1="272" y1="22" x2="322" y2="22" stroke-dasharray="2 3"/>
-      ${cardsSVG}
-
-      <!-- 램프 불빛 (내 언어/일기가 있으면 켜짐) -->
-      ${lampGlow}
-
-      <!-- 책상 위: 동반자 · 찻잔 · 수첩(백과사전) · 황동 스탠드 -->
-      ${this._studyCompanionSVG(this._studyCompanion(), st)}
-      <g class="st-cup">
-        <path class="st-fill st-ink" d="M62 132 h14 v11 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 z"/>
-        <path class="st-ink" d="M76 135 h3 a3 3 0 0 1 0 6 h-3"/>
-        ${st.lampOn ? '<path class="st-muted" d="M67 127 q-2 -3 0 -6 M72 127 q2 -3 0 -6"/>' : ''}
+      <!-- 책상 왼쪽 방석 위의 살아 숨 쉬는 서재 동반자 펫 -->
+      <ellipse class="pt-cushion-mini" cx="50" cy="145.5" rx="22" ry="3.2"/>
+      <g transform="translate(21, 94) scale(0.58)">
+        ${this._studyPetSVG(kind, gear, false)}
       </g>
-      ${bookDesk}
-      <g class="st-lamp">
-        <path class="st-ink" d="M242 146 h28 M256 146 v-28 l-7 -13"/>
-        <path class="st-fill ${st.lampOn ? 'st-brass' : 'st-ink'}" d="M236 105 L244 93 H255 L262 105 Z"/>
-      </g>
-
-      <!-- 책상 상판 괘선 -->
-      <line class="st-ink" x1="18" y1="146" x2="322" y2="146"/>
-      <line class="st-muted" x1="34" y1="146" x2="34" y2="160"/>
-      <line class="st-muted" x1="306" y1="146" x2="306" y2="160"/>
     </svg>`;
   },
 
@@ -326,32 +738,67 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* 서재 들여다보기 시트 — 동반자 고르기 + 각 오브제가 무엇으로 채워졌는지 조용히 안내 */
+  /* 서재 들여다보기 시트 — 인터랙티브 펫 무대 + 친구 고르기 + 꾸미기 + 서재 오브제 안내 */
   studyInspect() {
     const e = s => this._hmEsc(s);
     const st = this._studyStats();
     const p = this._studyPersona(st);
     const cur = this._studyCompanion();
+    const gear = this._studyGear();
     const curMeta = this._COMPANIONS.find(c => c.id === cur) || this._COMPANIONS[0];
+
     const picks = this._COMPANIONS.map(c =>
-      `<button type="button" class="work-kind${c.id === cur ? ' is-on' : ''}" aria-pressed="${c.id === cur}" onclick="Mob.studySetCompanion('${c.id}')">${e(c.label)}</button>`
+      `<button type="button" class="work-kind${c.id === cur ? ' is-on' : ''}" data-pet-kind="${c.id}" aria-pressed="${c.id === cur}" onclick="Mob.studySetCompanion('${c.id}')">${e(c.label)}</button>`
     ).join('');
+
+    const gearRows = this._PET_GEAR_SLOTS.map(grp => {
+      const btns = grp.items.map(it => {
+        const on = gear[grp.slot] === it.id;
+        return `<button type="button" class="st-gear-chip${on ? ' is-on' : ''}" data-pet-slot="${grp.slot}" data-pet-val="${it.id}" aria-pressed="${on}" onclick="Mob.studySetGear('${grp.slot}','${it.id}')">${e(it.label)}</button>`;
+      }).join('');
+      return `<div class="st-gear-row">
+        <span class="st-gear-lbl">${e(grp.label)}</span>
+        <div class="st-gear-chips" role="radiogroup" aria-label="${e(grp.label)} 꾸미기">${btns}</div>
+      </div>`;
+    }).join('');
+
     const rows = [
       { name: '선반의 책', desc: st.bookCount ? `읽은 작품 ${st.books}편과 백과사전 ${st.entries}개 항목으로 ${st.bookCount}권이 꽂혀 있어요.` : '지식을 읽거나 작품 감상을 남기면 책이 한 권씩 꽂혀요.' },
       { name: '책상 위 램프', desc: st.lampOn ? `내 문장 ${st.mine}줄과 기록 덕분에 서재에 따뜻한 불이 켜져 있어요.` : '오늘의 일기나 내 생각을 한 줄 남기면 램프에 불이 켜져요.' },
       { name: '벽면 엽서', desc: st.diaries ? `일기 ${st.diaries}장${st.countries ? ` · 다녀온 나라 ${st.countries}곳` : ''}이 벽에 걸려 있어요.` : '오늘의 한 페이지를 남기면 벽에 엽서가 하나씩 걸려요.' },
       { name: '선반의 보물', desc: st.relics.length ? st.relics.map(r => r.name).join(', ') + '이 놓여 있어요.' : '지식 지도에서 길 하나를 끝까지 걸으면 첫 보물이 올라와요.' },
     ];
+
     this._dySheet(`
       <p class="ency-cover__kicker">나의 작은 서재</p>
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
-      <div class="hm-study__art is-sheet">${this._studySVG(st)}</div>
-      <div class="st-pick">
-        <p class="en-card-lbl">서재의 동반자</p>
-        <div class="work-kinds" role="radiogroup" aria-label="서재 동반자">${picks}</div>
-        <p class="st-pick__note">${e(curMeta.note)}</p>
+
+      <!-- 인터랙티브 서재 펫 무대 (톡 눌러 쓰다듬기) -->
+      <div class="st-stage">
+        <button type="button" class="st-stage__pet" id="stPetStageBtn" onclick="Mob.studyPetTap(this)" aria-label="서재 동반자 쓰다듬기">
+          <svg class="st-stage__svg" id="stStageSvg" viewBox="0 0 180 138" role="img" aria-label="서재 동반자 일러스트">
+            ${this._studyPetStageInner(cur, gear)}
+          </svg>
+        </button>
+        <p class="st-stage__say" id="stPetSay" aria-live="polite">톡 눌러 쓰다듬어 보세요</p>
       </div>
+
+      <!-- 친구 고르기 -->
+      <div class="st-pick">
+        <p class="en-card-lbl">친구 고르기</p>
+        <div class="work-kinds" role="radiogroup" aria-label="서재 동반자 고르기">${picks}</div>
+        <p class="st-pick__note" id="stPetNote">${e(curMeta.note)}</p>
+      </div>
+
+      <!-- 꾸미기 (머리 · 안경 · 목) -->
+      <div class="st-gear">
+        <p class="en-card-lbl">작은 꾸미기</p>
+        ${gearRows}
+      </div>
+
+      <!-- 서재 풍경 미리보기 + 오브제 안내 -->
+      <div class="hm-study__art is-sheet" id="stSheetDesk">${this._studySVG(st)}</div>
       <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       <div class="en-card-actions">
         <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('all')">백과사전 펼치기</button>

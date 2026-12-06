@@ -7711,7 +7711,7 @@ html[data-theme="dark"] .dy-mem__ph {
 
 /* 서재 모노라인 SVG 토큰 (라이트: 낮 창가 / 다크: 밤의 램프 서재) */
 .st-svg { display: block; width: 100%; height: auto; }
-.st-svg path, .st-svg line, .st-svg rect, .st-svg circle { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-scene path, .st-scene line, .st-scene rect, .st-scene circle { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .st-ink { stroke: var(--text-1); }
 .st-muted { stroke: var(--text-3); }
 .st-brass { stroke: var(--brass, var(--accent)); }
@@ -7727,12 +7727,158 @@ html[data-theme="dark"] .st-win-day { display: none; }
 html[data-theme="dark"] .st-win-night { display: inline; }
 html[data-theme="dark"] .st-glow { opacity: .45; }
 
-/* 서재 들여다보기 시트 목록 */
+/* ══ 동화책 서재 펫 & 꾸미기 (12-06) ══ */
+.st-stage {
+  margin: 12px 0 16px; padding: 12px 12px 14px;
+  border-radius: 14px; background: var(--bg); border: 1px solid var(--border);
+  text-align: center;
+}
+.st-stage__pet {
+  display: block; width: 100%; max-width: 220px; min-height: 140px;
+  margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-stage__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st-stage__say {
+  display: inline-block; margin: 6px auto 0; padding: 6px 14px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  font: 600 13px/1.45 var(--font-ui); color: var(--text-2); word-break: keep-all;
+  transition: border-color .22s ease, color .22s ease, background-color .22s ease;
+}
+.st-stage__say.is-warm {
+  border-color: var(--brass, var(--accent));
+  color: var(--text-1);
+}
+
+/* 펫 동화책 수채/잉크 컬러 토큰 */
+.pt-stroke { stroke: #3E332B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.pt-stroke-thin { stroke: #3E332B; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pt-stroke-dark { stroke: #25201D; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="dark"] .pt-stroke-dark { stroke: #635B53; }
+
+.pt-cat-fur { fill: #E7AF6E; }
+.pt-cat-stripe { fill: none; stroke: #BD7637; stroke-width: 1.9; stroke-linecap: round; }
+.pt-bcat-fur { fill: #3A3533; }
+.pt-bcat-belly { fill: #4E4743; }
+.pt-shiba-fur { fill: #DFA05B; }
+.pt-owl-fur { fill: #C5A888; }
+.pt-owl-wing { fill: #B39370; }
+.pt-owl-mark { fill: none; stroke: #A98967; stroke-width: 1.4; stroke-linecap: round; }
+.pt-cream { fill: #FAF0DF; }
+.pt-ear-pink { fill: #EAA3A0; }
+.pt-ear-pink-soft { fill: #8E6969; }
+.pt-blush { fill: #EA9895; opacity: .55; transition: opacity .25s ease; }
+.pt-pupil { fill: #2B231E; }
+.pt-amber { fill: #E7BA68; }
+.pt-glint { fill: #FFFFFF; }
+.pt-nose-pink { fill: #E28E93; }
+.pt-beak { fill: #DDA04E; }
+.pt-beak-stroke { fill: none; stroke: #C98B3E; stroke-width: 2; stroke-linecap: round; }
+.pt-mouth { fill: none; stroke: #3E332B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pt-mouth-light { fill: none; stroke: #B8ABA2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pt-whisker { fill: none; stroke: #5E4E42; stroke-width: 1.1; stroke-linecap: round; opacity: .7; }
+.pt-whisker-light { fill: none; stroke: #A89E96; stroke-width: 1.1; stroke-linecap: round; opacity: .65; }
+.pt-tongue { fill: #EA8F93; stroke: #3E332B; stroke-width: 1.2; opacity: 0; transition: opacity .2s ease; }
+
+/* 무대 방석 & 은은한 후광 */
+.pt-stage-halo { fill: var(--hl); opacity: .28; }
+html[data-theme="dark"] .pt-stage-halo { opacity: .18; }
+.pt-cushion-shadow { fill: var(--text-1); opacity: .08; }
+.pt-cushion { fill: #D9C9B2; }
+html[data-theme="dark"] .pt-cushion { fill: #463E36; }
+.pt-cushion-seam { fill: none; stroke: #B8A386; stroke-width: 1.2; stroke-dasharray: 3 3; stroke-linecap: round; }
+html[data-theme="dark"] .pt-cushion-seam { stroke: #6C6055; }
+.pt-cushion-mini { fill: #D9C9B2; stroke: var(--border); stroke-width: 1; }
+html[data-theme="dark"] .pt-cushion-mini { fill: #3E3730; }
+
+/* 꾸미기 소품 컬러 */
+.pt-scarf { fill: #6D8A73; }
+.pt-scarf-stripe { fill: none; stroke: #F5EAD6; stroke-width: 1.6; stroke-linecap: round; }
+.pt-bow { fill: #C25A4E; }
+.pt-brass-fill { fill: #E2B36B; }
+.pt-brass-bright { fill: #EBC37C; stroke: #8F6832; stroke-width: 1.1; }
+.pt-glass-lens { fill: rgba(255, 250, 240, .24); }
+.pt-glass-rim { fill: none; stroke: #B98A44; stroke-width: 1.7; stroke-linecap: round; }
+html[data-theme="dark"] .pt-glass-rim { stroke: #E6B97A; }
+.pt-glass-glint { fill: none; stroke: #FFFFFF; stroke-width: 1.1; stroke-linecap: round; opacity: .65; }
+.pt-laurel-stem { fill: none; stroke: #9E773B; stroke-width: 1.6; stroke-linecap: round; }
+.pt-laurel-leaf { fill: #DFB164; stroke: #8F6832; stroke-width: 1; }
+.pt-beret { fill: #B75A50; }
+.pt-beret-rim { fill: none; stroke: #7C352E; stroke-width: 1.7; stroke-linecap: round; }
+.pt-beret-stem { fill: none; stroke: #7C352E; stroke-width: 2.2; stroke-linecap: round; }
+
+/* 살아 숨 쉬는 모션 (호흡 · 눈 깜빡임 · 꼬리 살랑임 · 쓰다듬기 반응) */
+.st-pet .pt-body { transform-box: fill-box; transform-origin: 50% 100%; animation: pt-breathe 4.2s ease-in-out infinite; }
+.st-pet .pt-tail { transform-box: fill-box; transform-origin: 18% 85%; animation: pt-wag 3.4s ease-in-out infinite; }
+.st-pet .pt-eye-open { transform-box: fill-box; transform-origin: 50% 50%; animation: pt-blink 4.8s ease-in-out infinite; }
+.st-pet .pt-eye-happy { opacity: 0; }
+.pt-happy-arc { fill: none; stroke: #3E332B; stroke-width: 2.1; stroke-linecap: round; }
+.pt-happy-arc-gold { fill: none; stroke: #E7BA68; stroke-width: 2.1; stroke-linecap: round; }
+.pt-hearts { opacity: 0; pointer-events: none; }
+.pt-heart { fill: #E07A74; }
+.pt-spark { fill: #E6B97A; }
+
+.st-stage__pet.is-petted .pt-body { animation: pt-hop .62s ease-out 1; }
+.st-stage__pet.is-petted .pt-eye-open { opacity: 0; animation: none; }
+.st-stage__pet.is-petted .pt-eye-happy { opacity: 1; }
+.st-stage__pet.is-petted .pt-blush { opacity: .88; }
+.st-stage__pet.is-petted .pt-tongue { opacity: 1; }
+.st-stage__pet.is-petted .pt-hearts { animation: pt-float 1.65s ease-out forwards; }
+
+@keyframes pt-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.022); }
+}
+@keyframes pt-wag {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes pt-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+@keyframes pt-hop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  25%  { transform: translateY(1.5px) scale(1.05, .94); }
+  55%  { transform: translateY(-6px) scale(.97, 1.04); }
+  80%  { transform: translateY(1px) scale(1.02, .98); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes pt-float {
+  0%   { opacity: 0; transform: translateY(4px) scale(.85); }
+  18%  { opacity: 1; transform: translateY(-3px) scale(1); }
+  75%  { opacity: .95; transform: translateY(-10px) scale(1.04); }
+  100% { opacity: 0; transform: translateY(-16px) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-pet .pt-body, .st-pet .pt-tail, .st-pet .pt-eye-open,
+  .st-stage__pet.is-petted .pt-body, .st-stage__pet.is-petted .pt-hearts {
+    animation: none !important;
+  }
+  .st-stage__pet.is-petted .pt-hearts { opacity: 1; }
+}
+
+/* 서재 들여다보기 시트 목록 · 친구 고르기 · 꾸미기 */
 .st-list { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--border); }
 .st-list li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .st-list b { font: 700 14px var(--font-book); color: var(--text-1); }
 .st-list span { font: 500 13.5px/1.6 var(--font-ui); color: var(--text-2); word-break: keep-all; }
-.st-pick { margin: 0 0 14px; }
-.st-pick .work-kinds { margin: 6px 0 6px; }
-.st-pick__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.st-pick { margin: 0 0 16px; }
+.st-pick .work-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 8px; }
+.st-pick .work-kind { min-height: 44px; min-width: 44px; justify-content: center; text-align: center; }
+.st-pick__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); word-break: keep-all; }
+.st-gear { margin: 0 0 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.st-gear-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.st-gear-lbl { flex: 0 0 38px; font: 700 13px var(--font-ui); color: var(--text-2); }
+.st-gear-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.st-gear-chip {
+  min-height: 44px; min-width: 44px; padding: 0 13px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2);
+  font: 600 13px var(--font-ui); cursor: pointer;
+}
+.st-gear-chip.is-on {
+  border-color: var(--brass, var(--text-1));
+  background: var(--hl); color: var(--text-1); font-weight: 700;
+}
 .en-card-actions .hm-link { min-width: 44px; min-height: 44px; padding: 0 10px; }

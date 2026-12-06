@@ -1639,8 +1639,8 @@ Object.assign(Mob, {
     let enRow;
     if (en.needProfile || !en.profile) {
       enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
-          <p class="ms-title">아직 정하지 않았어요</p><p class="ms-sub">수준과 주제를 고르면 매일 한 편씩 홈에 와요.</p>
-          <details class="en-set ms-set" open><summary><span class="en-set-now">고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
+          <p class="ms-title">아직 정하지 않았어요</p>
+          <details class="en-set ms-set" open><summary><span class="en-set-now">수준·주제 고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
     } else {
       const p = en.profile, ko = k => (en.topics.find(t => t.key === k) || {}).ko || k;
       const lv = (en.levels.find(l => l.key === p.level) || {}).ko || '';
@@ -1671,10 +1671,16 @@ Object.assign(Mob, {
           ${c.again ? '<span class="ms-again-now">다시 읽는 중</span>' : `<button type="button" class="ms-again" onclick="Mob._selectCourse('${c.id}', this, { reread: true })">다시 읽기</button>`}</li>`).join('')}</ul>`
       : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 쌓여요.</p>`;
 
-    /* 더 배울 수 있는 것 — 분야별로 몇 개 중 몇 개 */
-    const fields = d.fields.filter(f => !f.soon && f.coursesTotal);
-    const moreHTML = `<ul class="ms-more">${fields.map(f => `<li><b>${e(f.label)}</b><span>${f.coursesTotal}개 과정${f.coursesDone ? ` 중 ${f.coursesDone}개를 마쳤어요` : ''}</span></li>`).join('')}</ul>
-      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 고르기</button>`;
+    /* 더 배울 수 있는 것 — 땅별 진행 현황, 누르면 바로 땅 시트(Mob.kmOpenLand 재사용) */
+    const lands = (this._kmLands?.(d) || []).filter(l => !l.soon && l.courses.length);
+    const moreHTML = `<ul class="ms-more">${lands.map(l => {
+      const doneCnt = l.courses.filter(c => c.total && c.done === c.total).length;
+      const gotParts = l.courses.reduce((n, c) => n + c.done, 0);
+      const totalParts = l.courses.reduce((n, c) => n + c.total, 0);
+      const meta = doneCnt ? `${l.courses.length}개 길 중 ${doneCnt}개 마침` : gotParts ? `${gotParts} / ${totalParts}편 읽는 중` : `${l.courses.length}개 길`;
+      return `<li><button type="button" class="ms-more-btn" onclick="Mob.kmOpenLand('${l.key}')"><b>${e(l.label)}${l.sub ? `<small>${e(l.sub)}</small>` : ''}</b><span>${meta}</span></button></li>`;
+    }).join('')}</ul>
+      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 보기</button>`;
 
     wrap.innerHTML = `<div class="ms">
       <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${curRow}</section>

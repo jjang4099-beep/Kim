@@ -6588,7 +6588,7 @@ html[data-theme="light"] .mob-otd-card { background: var(--surface); border-colo
 .mvw-eng-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mvw-eng-opt, .mvw-eng-tier { position: relative; display: block; cursor: pointer; }
 .mvw-eng-opt input, .mvw-eng-tier input { position: absolute; opacity: 0; pointer-events: none; }
-.mvw-eng-opt span { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 700; }
+.mvw-eng-opt span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .mvw-eng-tiers { display: grid; gap: 8px; }
 .mvw-eng-tier span { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .mvw-eng-tier b { font-size: 14.5px; color: var(--text-1); }
@@ -6720,7 +6720,7 @@ html[data-theme="dark"] .mob-card, html[data-theme="dark"] .mob-card-v { backgro
 
 /* ── 배우기·발자취 안 보기(11-29 재구성 3·4단계) — 지식 지도·연대기를 앱 속 보기로 ── */
 .sub-tabs { display: flex; gap: 20px; padding: 6px 20px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
-.sub-tabs button { min-height: 44px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 600; color: var(--text-3); }
+.sub-tabs button { min-width: 44px; min-height: 44px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 600; color: var(--text-3); }
 .sub-tabs button[aria-selected="true"] { color: var(--text-1); font-weight: 800; border-bottom-color: var(--text-1); }
 .sub-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .embed-pane { height: calc(100dvh - var(--topbar-h) - var(--bottom-h) - var(--safe-b) - 51px); }
@@ -6988,7 +6988,7 @@ html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dar
 .ms-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-family: var(--font-book); font-size: 17.5px; font-weight: 800; line-height: 1.45; color: var(--text-1); word-break: keep-all; }
 .ms-count { flex: none; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--text-2); }
 .ms-sub { margin: 6px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--text-2); word-break: keep-all; }
-.ms-set summary { min-height: 0; padding: 0; }
+.ms-set summary { min-height: 44px; padding: 6px 0; }
 .ms-set[open] > summary { margin-bottom: 10px; }
 .ms-ticks { list-style: none; display: flex; gap: 4px; margin: 10px 0 0; padding: 0; }
 .ms-ticks li { flex: 1; max-width: 28px; height: 6px; border-radius: 3px; background: var(--border); }
@@ -7001,9 +7001,13 @@ html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dar
 .ms-done li small { font-size: 12.5px; color: var(--text-2); }
 .ms-empty { margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: var(--text-3); }
 .ms-more { list-style: none; margin: 8px 0 0; padding: 0; }
-.ms-more li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); font-size: 14.5px; }
-.ms-more b { font-weight: 800; color: var(--text-1); }
-.ms-more span { font-size: 13px; color: var(--text-2); text-align: right; }
+.ms-more li { border-top: 1px solid var(--border); }
+.ms-more li:last-child { border-bottom: 1px solid var(--border); }
+.ms-more-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; background: transparent; text-align: left; font-size: 14.5px; cursor: pointer; }
+.ms-more-btn:active { opacity: .7; }
+.ms-more-btn b { display: flex; align-items: baseline; gap: 6px; font-weight: 800; color: var(--text-1); }
+.ms-more-btn b small { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.ms-more-btn span { flex: none; font-size: 13px; color: var(--text-2); text-align: right; }
 .ms-map { margin-top: 16px; }
 #viewCourses .mvw-crs-wrap { padding: 0 !important; }
 
@@ -7151,4 +7155,49 @@ html[data-theme="dark"] .km-moment { border-left-color: #C99573; }
 .ms-again:disabled { opacity: .5; }
 .ms-done li .ms-again-now { flex: none; align-self: center; font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; color: #9A5B34; }
 html[data-theme="dark"] .ms-done li .ms-again-now { color: #C99573; }
+/* ── 지식의 대륙 UX 개선(12-06): 항해 현황·지명 힌트·보물 도감·컴팩트 섬 지도 + 수첩 목록 ── */
+.km-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 2px 12px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.km-stats div { text-align: center; }
+.km-stats dd { margin: 0; font-family: var(--font-book); font-size: 18px; font-weight: 800; color: var(--text-1); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.km-stats dd small { font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; color: var(--text-3); margin-left: 1px; }
+.km-stats dt { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--text-2); word-break: keep-all; }
+.km-wc-hint { font-size: 10px; font-weight: 600; fill: var(--text-2); }
+.km-wc.is-horizon .km-wc-shape { fill: transparent; stroke-dasharray: 3 4; opacity: .7; }
+.km-harbor-name { font-family: var(--font-ui); font-size: 9.5px; font-weight: 600; fill: var(--text-3); pointer-events: none; }
+.km-harbor-name.is-lit { font-weight: 800; fill: var(--text-1); }
+.km-sea-stat { font-size: 10px; font-weight: 600; fill: var(--text-2); }
+.km-next-kicker { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.km-next-q { margin: 6px 0 0; font-family: var(--font-book); font-size: 16.5px; font-weight: 800; line-height: 1.55; color: var(--text-1); word-break: keep-all; }
+.km-relic-head { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 4px 8px; }
+.km-relic-head .km-sec { margin: 0; }
+.km-relic-cnt { font-size: 12.5px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.km-relic-strip { display: flex; gap: 10px; overflow-x: auto; list-style: none; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+.km-relic-strip::-webkit-scrollbar { display: none; }
+.km-relic-strip li { flex: none; }
+.km-relic-card { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 88px; min-height: 98px; padding: 10px 6px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-align: center; cursor: pointer; }
+.km-relic-card.is-got { border-color: #9A5B34; }
+html[data-theme="dark"] .km-relic-card.is-got { border-color: #C99573; }
+.km-relic-card.is-locked { border-style: dashed; background: transparent; opacity: .62; }
+.km-relic-card.is-locked .km-relic { color: var(--text-3); stroke-dasharray: 2 2; }
+.km-relic-card b { font-family: var(--font-book); font-size: 12px; font-weight: 700; color: var(--text-1); line-height: 1.3; word-break: keep-all; }
+.km-relic-card small { font-size: 10.5px; color: var(--text-3); line-height: 1.25; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.km-island-name { font-family: var(--font-book); font-size: 14px; font-weight: 800; fill: var(--text-1); }
+.km-land:not(.is-explored) .km-island-name { fill: var(--text-2); }
+.km-island-sub { font-size: 10.5px; font-weight: 600; fill: var(--text-2); }
+.km-land.is-selected .km-shape { stroke: var(--accent) !important; stroke-width: 2.2 !important; stroke-dasharray: none !important; }
+.km-land-detail { margin-top: 18px; padding: 0 2px; }
+.km-land-detail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.km-land-detail-title { margin: 2px 0 0; font-family: var(--font-book); font-size: 20px; font-weight: 800; color: var(--text-1); }
+.km-land-detail-title span { margin-left: 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--text-2); }
+.km-guard-btn { flex: none; min-height: 44px; padding: 0 4px; }
+.km-row.is-cur { border-left: 3px solid #9A5B34; padding-left: 12px; }
+html[data-theme="dark"] .km-row.is-cur { border-left-color: #C99573; }
+.km-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.km-row-cta { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.km-row-cta .rd-save { margin-top: 0; }
+.km-row-cta .km-now { margin: 0; }
+.km-relic-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border: 1px dashed var(--border); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.km-relic-pill.is-got { border-style: solid; border-color: #9A5B34; color: #9A5B34; }
+html[data-theme="dark"] .km-relic-pill.is-got { border-color: #C99573; color: #C99573; }
+.km-relic-sm { width: 18px; height: 18px; flex: none; }
 .en-sheet__panel { overscroll-behavior: contain; }

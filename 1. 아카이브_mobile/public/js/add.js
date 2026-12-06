@@ -289,8 +289,7 @@ Object.assign(Mob, {
     this._updateLifeOptSummary();
   },
 
-  /* ── 읽은 책 폼 (12-06) ──
-     서버에 POST /api/items/book 이 열리면 바로 쓰고, 그 전에는 POST /api/items + 제목 보정으로 매끄럽게 폴백 */
+  /* ── 읽은 책 폼 (12-06) — POST /api/items/book(AI 분석 없이 바로 저장) ── */
   _previewBookPhotos(input) {
     const files = Array.from(input.files || []).slice(0, 3);
     state.bookPhotos = files;
@@ -341,41 +340,8 @@ Object.assign(Mob, {
       formData.append('mode', this._modeEnum());
       (state.bookPhotos || []).forEach(f => formData.append('photos', f));
 
-      let saved = false;
-      const res = await fetch('/api/items/book', { method: 'POST', body: formData });
-      if (res.ok) {
-        const d = await res.json();
-        if (!d.success) throw new Error(d.error || '저장 실패');
-        saved = true;
-      } else if (res.status !== 404) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || `HTTP ${res.status}`);
-      }
-
-      /* 서버 /api/items/book 미구현 단계 폴백 — 기존 /api/items로 저장해 백과사전 '내 서재'에 즉시 등재 */
-      if (!saved) {
-        const bodyText = [title, author ? `저자: ${author}` : '', thought].filter(Boolean).join('\n\n');
-        const fallback = await fetchJSON('/api/items', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: bodyText,
-            myInsight: thought,
-            category: 'book',
-            tags: ['읽은 책', author].filter(Boolean),
-            createdAt: new Date().toISOString(),
-            mode: this._modeEnum(),
-          }),
-        }, 30000);
-        if (!fallback?.success) throw new Error(fallback?.error || '저장 실패');
-        if (fallback.item?.id && fallback.item.title !== title) {
-          await fetchJSON(`/api/items/${fallback.item.id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, summary: author ? `${author} 지음` : thought.slice(0, 120) }),
-          }, 10000).catch(() => {});
-        }
-      }
+      const d = await fetchJSON('/api/items/book', { method: 'POST', body: formData }, 30000);
+      if (!d?.success) throw new Error(d?.error || '저장 실패');
 
       toast('내 서재에 남겼어요', 'ok');
       this.closeAdd();

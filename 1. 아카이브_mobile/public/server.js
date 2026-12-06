@@ -4727,6 +4727,41 @@ app.post('/api/items/life', upload.array('photos', 10), (req, res) => {
   }
 });
 
+/* ── 읽은 책(12-06) — AI 분석 없이 바로 저장. 백과사전 내 서재 › 읽은 책, 내 생각 = 내 언어.
+   설계: docs/gemini/일기와_책_UX_설계안.md §4 ── */
+app.post('/api/items/book', upload.array('photos', 3), (req, res) => {
+  const files = req.files || [];
+  const drop = () => files.forEach(f => fs.unlink(f.path, () => {}));   // 거절할 때 올라온 사진은 지운다
+  try {
+    const s = v => (typeof v === 'string' ? v.trim() : '');
+    const title = s(req.body.title), author = s(req.body.author), thought = s(req.body.thought);
+    if (!title)   { drop(); return res.status(400).json({ success: false, error: '책 제목을 적어 주세요.' }); }
+    if (!thought) { drop(); return res.status(400).json({ success: false, error: '인상 깊은 문장이나 내 생각을 한 줄 적어 주세요.' }); }
+    if (title.length > 120 || author.length > 80 || thought.length > 4000) {
+      drop(); return res.status(400).json({ success: false, error: '글이 너무 길어요. 제목은 120자, 저자는 80자, 생각은 4000자까지예요.' });
+    }
+    const item = {
+      id:          uuidv4(),
+      title,
+      text:        thought,
+      summary:     author ? `${author} 지음` : '',
+      myInsight:   thought,
+      category:    'book',
+      contentType: 'book',
+      domain:      'arts',
+      mode:        MODE_PRO,
+      createdAt:   new Date().toISOString(),
+      date:        toDateStr(new Date()),
+      book: { author, photos: files.map(f => `/uploads/${f.filename}`) },
+    };
+    ItemsDB.insertItem(req.userId, item);
+    res.status(201).json({ success: true, item });
+  } catch (e) {
+    drop();
+    res.status(500).json({ success: false, error: '읽은 책을 남기지 못했어요: ' + e.message });
+  }
+});
+
 app.get('/api/items/:id', (req, res) => {
   const item = ItemsDB.getItemByIdForUser(req.userId, req.params.id);
   if (!item) return res.status(404).json({ success: false, error: '항목을 찾을 수 없습니다.' });

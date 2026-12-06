@@ -667,7 +667,7 @@ Object.assign(Mob, {
     const tasks = this._hmTasks();
     const todayKey = toLocalDateStr(new Date());
     const diariesToday = (items || [])
-      .filter(i => i && i.contentType === 'life' && (String(i.date || '').slice(0, 10) === todayKey || toLocalDateStr(new Date(i.createdAt)) === todayKey))
+      .filter(i => i && i.contentType === 'life' && (i.date ? String(i.date).slice(0, 10) : toLocalDateStr(new Date(i.createdAt))) === todayKey)
       .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
     const savedToday = (items || []).filter(i => i && i.type !== 'daily_delivery' && i.contentType !== 'life' && toLocalDateStr(new Date(i.createdAt)) === todayKey);
     const rows = tasks.map(t => `<li>
@@ -1731,7 +1731,16 @@ Object.assign(Mob, {
     /* ── 타입별 본문 섹션 ── */
     let body = '';
 
-    if (type === 'daily_delivery') {
+    if (item.contentType === 'book') {
+      /* 읽은 책(12-06) — 저자 · 남긴 문장과 생각 · 표지·밑줄 사진. 사용자가 쓴 글이라 이스케이프 */
+      const e = s => this._hmEsc(s);
+      const au = item.book?.author || '';
+      const photos = item.book?.photos || [];
+      if (au) body += `<div class="mob-detail-section"><div class="mob-detail-sec-label">저자</div><div class="mob-detail-full-text">${e(au)}</div></div>`;
+      if (item.text) body += `<div class="mob-detail-section"><div class="mob-detail-sec-label">남긴 문장과 생각</div><div class="mob-detail-full-text" style="white-space:pre-wrap">${e(item.text)}</div></div>`;
+      if (photos.length) body += `<div class="mob-detail-section mob-life-photo-preview">${photos.map(u => `<div class="mob-life-preview-thumb"><img src="${e(u)}" alt="" loading="lazy"/></div>`).join('')}</div>`;
+
+    } else if (type === 'daily_delivery') {
       /* 오늘의 지식 배달 카드 */
       const s3 = (item.summary3 || item.text || '').replace(/\\n/g, '\n')
         .split('\n').map(l => l.trim().replace(/^[•\-·]\s*/, '')).filter(Boolean);

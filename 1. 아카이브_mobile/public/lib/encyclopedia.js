@@ -81,7 +81,12 @@ function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = 
     const sid = it.feedData?.item_id ? main(it.feedData.item_id) : undefined;
     let e;
     if (sid && sources[sid]) e = fromSource(sid, d);
-    else {
+    else if (it.contentType === 'book') {
+      /* 읽은 책(12-06) — 내 서재 › 읽은 책(담은 글보다 위), 핵심 한 줄 = 저자, 내 생각은 아래 (4)에서 내 언어로 */
+      const au = String(it.book?.author || '').trim();
+      e = ensure(it.id, { word: String(it.title || '').trim() || '제목 없는 책', field: 'library', branch: '읽은 책', branchOrder: -1, order: 0, kind: 'book', first: d,
+        core: au ? `${au} 지음` : '' });
+    } else {
       const word = String(it.title || '').trim() || String(it.text || '').trim().slice(0, 30);
       e = ensure(it.id, { word, field: 'library', branch: '담은 글', branchOrder: 0, order: 0, kind: 'library', first: d,
         core: coreLine({ summary: it.summary || it.analysis?.summary || it.text }) });

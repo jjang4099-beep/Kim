@@ -58,6 +58,19 @@ test('원천 없는 id를 담은 기록은 내 서재로, 일상 기록·자동 
     { id: 'd', date: '2026-11-04', type: 'daily_delivery', title: '자동' } ] });
   assert.deepEqual(r.map(e => [e.id, e.field, e.branch]).sort(), [['n', 'library', '담은 글'], ['p', 'library', '담은 글']]);
 });
+test('읽은 책: 내 서재 › 읽은 책, 표제어=책 제목, 핵심 한 줄=저자, 내 생각=내 언어(깊이 3)', () => {
+  const r = E.collectEntries({ ...base, items: [
+    { id: 'b1', date: '2026-11-10', contentType: 'book', title: '사피엔스', summary: '유발 하라리 지음', myInsight: '허구를 믿는 힘이 협력을 만든다', book: { author: '유발 하라리', photos: [] } },
+    { id: 'b2', date: '2026-11-12', contentType: 'book', title: '노인과 바다', myInsight: '져도 지지 않는 사람', book: { author: '' } } ] });
+  const byId = Object.fromEntries(r.map(e => [e.id, e]));
+  assert.deepEqual([byId.b1.field, byId.b1.branch, byId.b1.word, byId.b1.core, byId.b1.kind], ['library', '읽은 책', '사피엔스', '유발 하라리 지음', 'book']);
+  assert.equal(byId.b1.mine.text, '허구를 믿는 힘이 협력을 만든다'); assert.equal(byId.b1.depth, 3);
+  assert.equal(byId.b1.savedItemId, 'b1'); assert.equal(byId.b1.first, '2026-11-10');
+  assert.equal(byId.b2.core, ''); assert.equal(byId.b2.branch, '읽은 책');
+  // 담은 글과 다른 갈래로 묶인다
+  const g = E.groupKnowledge(r).find(f => f.id === 'library');
+  assert.deepEqual(g.branches.map(b => b.label), ['읽은 책']);
+});
 test('영어: 익힌 표현만', () => {
   const r = E.collectEntries({ ...base, bank: [{ slug: 'get-ahead', phrase: 'get ahead of', meaning: '앞서 대처하다', status: 'mastered', date: '2026-11-20' }, { slug: 'x', phrase: 'x', meaning: '', status: 'new', date: '2026-11-21' }] });
   assert.deepEqual(r.map(e => [e.id, e.field, e.word, e.core]), [['en:get-ahead', 'english', 'get ahead of', '앞서 대처하다']]);

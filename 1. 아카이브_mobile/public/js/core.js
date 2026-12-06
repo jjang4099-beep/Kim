@@ -196,8 +196,9 @@ const state = {
   lifeFilter     : 'all',
   lifeYear       : 'all',
   selectedMood   : '',
-  addType        : 'knowledge',   /* 추가 모달 탭: 'knowledge' | 'image' | 'life' */
+  addType        : 'diary',       /* 추가 모달 탭: 'diary'(오늘의 일기) | 'book'(읽은 책) — 12-06 */
   lifePhotos     : [],
+  bookPhotos     : [],            /* 읽은 책 사진(최대 3장) */
   lifeNoteId     : null,          /* 공유 사진 저장 후 '한 줄' 붙일 대상 item id */
   /* 카테고리 */
   userCategories : [],

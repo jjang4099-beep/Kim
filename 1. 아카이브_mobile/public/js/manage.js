@@ -484,7 +484,7 @@ Object.assign(Mob, {
         ${d.cover ? `<img class="mob-letter__photo" src="${esc(d.cover)}" alt="">` : ''}
         <p class="mob-letter__kicker">나의 역사 · ${String(d.period || '').includes('Q') ? '분기' : '월간'} 편지</p>
         <h2 class="mob-letter__month">${esc(d.label)}의 당신</h2>
-        ${d.title ? `<p class="mob-letter__title">${esc(d.title)}</p>` : ''}
+        ${d.title && d.title.trim() !== `${d.label}의 당신` ? `<p class="mob-letter__title">${esc(d.title)}</p>` : ''}
       </header>
       ${d.quotes.length ? `<h3>내가 남긴 문장</h3>${d.quotes.map(q => `<blockquote class="mob-letter__quote"><p>${esc(q.text)}</p><cite>${md(q.date)}${q.title ? ` · ${esc(q.title)}` : ''}</cite></blockquote>`).join('')}` : ''}
       <section class="mob-letter__letter"><p>${esc(d.letter)}</p></section>

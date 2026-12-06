@@ -1747,6 +1747,7 @@ Object.assign(Mob, {
   closeReader() {
     const view = el('readerView'); if (view) view.hidden = true;
     document.body.style.overflow = '';
+    if (state.record) this._hmMarkToday?.(state.record);
   },
   _rdSaveBtn(f) {
     return f.saved
@@ -1762,6 +1763,8 @@ Object.assign(Mob, {
       btn.textContent = '담았어요'; btn.classList.add('saved');
       const f = (state.feedItems || []).find(x => x.subId === subId); if (f) f.saved = true;
       toast('발자취에 담았어요', 'ok');
+      this._hmLoadRecord?.();
+      this._loadHomeItems?.(state.currentCat, true);
     } catch (e) { btn.disabled = false; btn.textContent = '담기'; toast(e.message || '담지 못했어요', 'err'); }
   },
   /* 긴 글을 2~3문장씩 끊는다(줄바꿈이 있으면 그대로) */

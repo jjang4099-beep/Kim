@@ -546,7 +546,7 @@ Object.assign(Mob, {
     return `
     <div class="mob-card mob-hum-card">
       <div class="mob-hum-badge-row">
-        <span class="mob-hum-badge">${item.icon || '💡'} ${item.label || '인사이트'}</span>
+        <span class="mob-hum-badge">${item.label || '인사이트'}</span>
         <div class="mob-hum-badge-row-r">${saveBtn}</div>
       </div>
       <div class="mob-hum-content">
@@ -721,7 +721,7 @@ Object.assign(Mob, {
         item.title || '오늘의 지식',
         item.summary3 || '',
         ...(item.concepts || []).map(c => `▸ ${c.term}: ${c.desc}`),
-        item.reminder ? `✨ ${item.reminder}` : ''
+        item.reminder ? `${item.reminder}` : ''
       ].filter(Boolean).join('\n');
 
       await fetchJSON('/api/items', {
@@ -1010,7 +1010,7 @@ Object.assign(Mob, {
           <button onclick="Mob._loadFeedView(true)"
             style="margin-top:4px;padding:8px 20px;border-radius:8px;border:none;
                    background:#6366f1;color:#fff;font-size:13px;font-weight:600;cursor:pointer">
-            🔄 다시 시도
+            다시 시도
           </button>
           <button onclick="Mob.switchView('manage',el('bnManage'))"
             style="padding:6px 16px;border-radius:8px;border:1.5px solid var(--border);
@@ -1489,7 +1489,7 @@ Object.assign(Mob, {
         }
       }
       state.feedLoaded = false;  /* 다음 배달탭 진입 시 최신 설정으로 강제 재생성 */
-      toast('✅ 설정 저장! 배달탭에서 새 피드를 확인하세요.', 'ok', 4000);
+      toast('상세 옵션을 저장했어요', 'ok', 4000);
     } catch {
       toast('설정 저장 실패', 'err');
     } finally {
@@ -1565,7 +1565,7 @@ Object.assign(Mob, {
       });
       const chip = el('dpStatusChip');
       if (chip) chip.textContent = `배달: ${delivTime}`;
-      toast('✅ 배달 설정이 저장됐습니다!', 'ok');
+      toast('배달 설정을 저장했어요', 'ok');
     } catch {
       toast('설정 저장 실패', 'err');
     } finally {
@@ -1586,7 +1586,7 @@ Object.assign(Mob, {
       }, 180000); /* Gemini + Claude 백업 최대 3분 */
 
       state.feedLoaded = false; /* 배달탭 진입 시 서버에서 새 데이터 로드 */
-      toast(`✅ ${data.count || 0}개 피드 생성 완료! 배달탭으로 이동합니다 🚀`, 'ok', 3000);
+      toast(`${data.count || 0}개 배달을 준비했어요`, 'ok', 3000);
 
       /* 1초 후 배달탭으로 자동 이동 */
       setTimeout(() => this.switchView('feed', el('bnFeed')), 1000);

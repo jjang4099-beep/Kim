@@ -344,7 +344,7 @@ Object.assign(Mob, {
         headers: { 'Content-Type': 'application/json' },
         body   : JSON.stringify({ text }),
       }, 15000);
-      toast('✍️ 오늘의 한 줄이 남았어요', 'ok');
+      toast('오늘의 한 줄이 남았어요', 'ok');
       this._closeLifeNote();
       if (typeof this._loadItems === 'function') this._loadItems();
     } catch (e) {

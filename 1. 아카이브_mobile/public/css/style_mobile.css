@@ -7729,4 +7729,7 @@ html[data-theme="dark"] .st-glow { opacity: .45; }
 .st-list li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .st-list b { font: 700 14px var(--font-book); color: var(--text-1); }
 .st-list span { font: 500 13.5px/1.6 var(--font-ui); color: var(--text-2); word-break: keep-all; }
+.st-pick { margin: 0 0 14px; }
+.st-pick .work-kinds { margin: 6px 0 6px; }
+.st-pick__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
 .en-card-actions .hm-link { min-width: 44px; min-height: 44px; padding: 0 10px; }

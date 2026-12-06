@@ -95,6 +95,67 @@ Object.assign(Mob, {
     };
   },
 
+  _COMPANIONS: [
+    { id: 'cat',   label: '고양이', note: '책상 끝에서 조용히 몸을 말고 함께 밤을 지켜요.' },
+    { id: 'owl',   label: '올빼미', note: '지혜의 상징처럼 고요히 서재를 내려다봐요.' },
+    { id: 'fox',   label: '여우',   note: '호기심 어린 눈으로 새로운 기록을 기다려요.' },
+    { id: 'plant', label: '화분',   note: '기록이 쌓일수록 작은 잎과 꽃이 천천히 피어나요.' },
+  ],
+
+  _studyCompanion() {
+    try {
+      const v = localStorage.getItem('study-companion');
+      return this._COMPANIONS.some(c => c.id === v) ? v : 'cat';
+    } catch { return 'cat'; }
+  },
+
+  studySetCompanion(id) {
+    if (!this._COMPANIONS.some(c => c.id === id)) return;
+    try { localStorage.setItem('study-companion', id); } catch {}
+    const slot = el('hmStudySlot');
+    if (slot) slot.outerHTML = this._studyCardHTML();
+    if (!el('dySheet')?.hidden) this.studyInspect();
+  },
+
+  _studyCompanionSVG(kind, st) {
+    /* 책상 왼쪽(x=28..54, y=120..146)에 조용히 자리 잡는 모노라인 동반자 */
+    if (kind === 'owl') {
+      return `<g class="st-comp" aria-label="올빼미">
+        <path class="st-fill st-ink" d="M33 145 Q31 132 35 125 L34 121 L38 124 Q41 123 44 124 L48 121 L47 125 Q51 132 49 145 Z"/>
+        <circle class="st-brass" cx="38.5" cy="129.5" r="2.2"/>
+        <circle class="st-brass" cx="43.5" cy="129.5" r="2.2"/>
+        <path class="st-brass" d="M41 131.5 l-1 1.6 l1 .8 l1-.8 z"/>
+        <path class="st-muted" d="M35 137 Q41 135 47 137 M37 141 Q41 140 45 141"/>
+      </g>`;
+    }
+    if (kind === 'fox') {
+      return `<g class="st-comp" aria-label="여우">
+        <path class="st-fill st-ink" d="M34 146 L35 132 L33 123 L38 127 L42 127 L46 123 L45 132 Q48 138 46 146 Z"/>
+        <path class="st-brass" d="M46 144 Q55 142 54 134 Q53 130 49 132 Q51 137 46 140"/>
+        <circle class="st-ink-fill" cx="38" cy="131" r="1"/>
+        <circle class="st-ink-fill" cx="42.5" cy="131" r="1"/>
+        <circle class="st-brass-fill" cx="40.2" cy="133.6" r="1"/>
+      </g>`;
+    }
+    if (kind === 'plant') {
+      const bloom = (st.entries + st.mine + st.diaries) >= 3;
+      return `<g class="st-comp" aria-label="작은 화분">
+        <path class="st-fill st-ink" d="M35 135 h12 l-1.5 11 h-9 z"/>
+        <line class="st-ink" x1="34" y1="135" x2="48" y2="135"/>
+        <path class="st-ink" d="M41 135 Q41 128 41 124"/>
+        <path class="st-ink" d="M41 131 Q35 129 35 125 Q39 126 41 130"/>
+        <path class="st-ink" d="M41 129 Q47 127 47 123 Q43 124 41 128"/>
+        ${bloom ? '<circle class="st-brass-fill" cx="41" cy="122" r="2.2"/>' : ''}
+      </g>`;
+    }
+    /* 기본: 서재 고양이 */
+    return `<g class="st-comp" aria-label="고양이">
+      <path class="st-fill st-ink" d="M33 146 Q32 136 36 131 L36 125 L39.5 128 Q42 127.5 44.5 128 L48 125 L48 131 Q51 137 49 146 Z"/>
+      <path class="st-brass" d="M49 145 Q55 144 54 138 Q53.5 135 50.5 136"/>
+      <path class="st-brass" d="M38.5 132.2 Q39.5 131.2 40.5 132.2 M43.5 132.2 Q44.5 131.2 45.5 132.2"/>
+    </g>`;
+  },
+
   /* 모노라인 SVG — 나의 작은 서재 (라이트: 낮의 창가 서재 / 다크: 밤의 램프 서재) */
   _studySVG(st) {
     /* 책장 위의 책 (최대 8권 — 비어 있으면 점선 실루엣 2권) */
@@ -202,7 +263,8 @@ Object.assign(Mob, {
       <!-- 램프 불빛 (내 언어/일기가 있으면 켜짐) -->
       ${lampGlow}
 
-      <!-- 책상 위: 찻잔 · 수첩(백과사전) · 황동 스탠드 -->
+      <!-- 책상 위: 동반자 · 찻잔 · 수첩(백과사전) · 황동 스탠드 -->
+      ${this._studyCompanionSVG(this._studyCompanion(), st)}
       <g class="st-cup">
         <path class="st-fill st-ink" d="M62 132 h14 v11 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 z"/>
         <path class="st-ink" d="M76 135 h3 a3 3 0 0 1 0 6 h-3"/>
@@ -264,11 +326,16 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* 서재 들여다보기 시트 — 각 오브제가 무엇으로 채워졌는지 조용히 안내 */
+  /* 서재 들여다보기 시트 — 동반자 고르기 + 각 오브제가 무엇으로 채워졌는지 조용히 안내 */
   studyInspect() {
     const e = s => this._hmEsc(s);
     const st = this._studyStats();
     const p = this._studyPersona(st);
+    const cur = this._studyCompanion();
+    const curMeta = this._COMPANIONS.find(c => c.id === cur) || this._COMPANIONS[0];
+    const picks = this._COMPANIONS.map(c =>
+      `<button type="button" class="work-kind${c.id === cur ? ' is-on' : ''}" aria-pressed="${c.id === cur}" onclick="Mob.studySetCompanion('${c.id}')">${e(c.label)}</button>`
+    ).join('');
     const rows = [
       { name: '선반의 책', desc: st.bookCount ? `읽은 작품 ${st.books}편과 백과사전 ${st.entries}개 항목으로 ${st.bookCount}권이 꽂혀 있어요.` : '지식을 읽거나 작품 감상을 남기면 책이 한 권씩 꽂혀요.' },
       { name: '책상 위 램프', desc: st.lampOn ? `내 문장 ${st.mine}줄과 기록 덕분에 서재에 따뜻한 불이 켜져 있어요.` : '오늘의 일기나 내 생각을 한 줄 남기면 램프에 불이 켜져요.' },
@@ -280,6 +347,11 @@ Object.assign(Mob, {
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
       <div class="hm-study__art is-sheet">${this._studySVG(st)}</div>
+      <div class="st-pick">
+        <p class="en-card-lbl">서재의 동반자</p>
+        <div class="work-kinds" role="radiogroup" aria-label="서재 동반자">${picks}</div>
+        <p class="st-pick__note">${e(curMeta.note)}</p>
+      </div>
       <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       <div class="en-card-actions">
         <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('all')">백과사전 펼치기</button>

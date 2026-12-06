@@ -1226,7 +1226,6 @@ Object.assign(Mob, {
       <div class="mvw-dp-sub-item mvw-dp-sub-item--cfg" id="${sub.id}Row">
         <div class="mvw-dp-sub-info" style="cursor:pointer"
              onclick="Mob._toggleFeedDetail('${sub.id}')">
-          <span class="mvw-dp-sub-icon">${sub.icon || '📌'}</span>
           <div class="mvw-dp-sub-text">
             <div class="mvw-dp-sub-name">${sub.label}
               <span class="mvw-en-cfg-badge" id="${sub.id}Badge">${badgeTxt}</span>
@@ -1358,18 +1357,18 @@ Object.assign(Mob, {
     const histPanelBody = (fid) => {
       const era = cfg[fid]?.era || '상관없음';
       const opts = [
-        { val: '한국사',  label: '🐯 한국사' },
-        { val: '세계사',  label: '🌍 세계사'  },
-        { val: '상관없음', label: '🔀 상관없음' }
+        { val: '한국사',  label: '한국사' },
+        { val: '세계사',  label: '세계사' },
+        { val: '상관없음', label: '상관없음' }
       ];
       return `
         <div class="mvw-en-section">
-          <div class="mvw-en-section-title">🎓 받을 과정</div>
-          <button class="mvw-crs-open" onclick="Mob.switchView('courses')">
+          <div class="mvw-en-section-title">받을 과정</div>
+          <button type="button" class="mvw-crs-open" onclick="Mob.switchView('courses')">
             <span>역사·경제… 분야와 과정 고르기</span><i class="ti ti-chevron-right"></i></button>
         </div>
         <div class="mvw-en-section">
-          <div class="mvw-en-section-title">🗓️ 역사 시대 선호 <small style="font-weight:500;color:var(--text-3)">(과정을 고르지 않았을 때)</small></div>
+          <div class="mvw-en-section-title">역사 시대 선호 <small style="font-weight:500;color:var(--text-3)">(과정을 고르지 않았을 때)</small></div>
           <div class="mvw-level-group">
             ${opts.map(o => `
             <label class="mvw-level-item${era === o.val ? ' active' : ''}">
@@ -1407,10 +1406,12 @@ Object.assign(Mob, {
       const zh   = langFeeds.find(f => f.id === 'zh_expr');
       const know = humanitiesFeeds.find(f => f.id === 'daily_knowledge');
 
+      /* 결정 3-A: 중국어(zh_expr)는 화면에서만 숨기고 체크박스는 DOM에 유지해 저장 호환성 보존 */
       subsList.innerHTML = `
-        <div class="mvw-dp-group-label">언어 학습</div>
-        ${en ? wrapPanel(en, langBadge('en_expr', 7),  langPanelBody('en_expr', EN_THEMES, 7)) : ''}
-        ${zh ? wrapPanel(zh, langBadge('zh_expr', 5),  langPanelBody('zh_expr', ZH_THEMES, 5)) : ''}
+        <div hidden>
+          ${en ? wrapPanel(en, langBadge('en_expr', 7), langPanelBody('en_expr', EN_THEMES, 7)) : ''}
+          ${zh ? wrapPanel(zh, langBadge('zh_expr', 5), langPanelBody('zh_expr', ZH_THEMES, 5)) : ''}
+        </div>
         <div class="mvw-dp-group-label">지식 한줌</div>
         ${know ? wrapPanel(know, histBadge('daily_knowledge'), histPanelBody('daily_knowledge')) : ''}`;
     } else {

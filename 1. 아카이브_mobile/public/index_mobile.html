@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=131"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=132"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -397,18 +397,18 @@
           <span class="mvw-dp-status-chip" id="dpStatusChip">로딩 중…</span>
         </div>
 
-        <!-- 메인 생성 버튼 (항상 노출) -->
-        <div class="mvw-dp-gen-wrap">
-          <button class="mvw-dp-gen-btn" id="dpGenBtn"
+        <!-- 메인 생성 버튼 (결정 3-A: 화면에서만 숨김, 기능·코드는 보존) -->
+        <div class="mvw-dp-gen-wrap" hidden>
+          <button type="button" class="mvw-dp-gen-btn" id="dpGenBtn"
                   onclick="Mob._generateFeedNow()">
-            <i class="ti ti-rocket"></i> 지금 배달 생성
+            오늘 배달 받기
           </button>
         </div>
 
         <!-- 옵션 설정 슬라이드 토글 -->
-        <button class="mvw-dp-options-toggle" onclick="Mob._toggleDeliveryOptions()">
+        <button type="button" class="mvw-dp-options-toggle" onclick="Mob._toggleDeliveryOptions()">
           <i class="ti ti-settings"></i>
-          <span class="mvw-dp-options-toggle-text">받을 것과 난이도 바꾸기</span>
+          <span class="mvw-dp-options-toggle-text">받을 것과 배달 시간 바꾸기</span>
           <i class="ti ti-chevron-down" id="dpOptionsChevron"></i>
         </button>
 
@@ -459,17 +459,17 @@
         </div>
       </div>
 
-      <!-- ══ 라이프 기록 설정 ══ -->
+      <!-- ══ 일상 기록 설정 ══ -->
       <div class="mvw-section-block mvw-life-setting-section">
         <div class="mvw-block-title">
-          라이프 기록
+          일상 기록
         </div>
         <div class="mvw-life-home-row">
           <div class="mvw-life-home-info">
-            <span class="mvw-life-home-label">홈에 라이프 기록 표시</span>
-            <small class="mvw-life-home-sub">일상 기록을 홈 피드에서도 확인합니다</small>
+            <span class="mvw-life-home-label">홈에 일상 기록 보여 주기</span>
+            <small class="mvw-life-home-sub">일상 기록을 홈에서도 볼 수 있어요</small>
           </div>
-          <button class="mvw-life-toggle" id="lifeOnHomeToggle" onclick="Mob._toggleLifeOnHome(this)" aria-label="라이프 홈 표시 토글">
+          <button type="button" class="mvw-life-toggle" id="lifeOnHomeToggle" onclick="Mob._toggleLifeOnHome(this)" aria-label="홈에 일상 기록 보여 주기">
             <span class="mvw-life-toggle-thumb"></span>
           </button>
         </div>
@@ -822,11 +822,11 @@
 
 <!-- 카테고리 관리 모달 -->
 <div class="mob-modal" id="categoryManagerModal" hidden>
-  <div class="mob-modal-sheet mob-add-sheet">
+  <div class="mob-modal-sheet mob-add-sheet" role="dialog" aria-modal="true" aria-label="카테고리 관리">
     <div class="mob-modal-handle"></div>
     <div class="mob-modal-header">
-      <span class="mob-modal-title"><i class="ti ti-folder"></i> 카테고리 관리</span>
-      <button class="mob-modal-close" onclick="Mob._closeCategoryManager()">
+      <span class="mob-modal-title">카테고리 관리</span>
+      <button type="button" class="mob-modal-close" aria-label="닫기" onclick="Mob._closeCategoryManager()">
         <i class="ti ti-x"></i>
       </button>
     </div>
@@ -842,9 +842,9 @@
 <script src="js/core.js?v=25"></script>
 <script src="js/auth.js?v=3"></script>
 <script src="js/home.js?v=54"></script>
-<script src="js/feed.js?v=34"></script>
+<script src="js/feed.js?v=35"></script>
 <script src="js/library.js?v=13"></script>
-<script src="js/manage.js?v=16"></script>
+<script src="js/manage.js?v=17"></script>
 <script src="js/english.js?v=5"></script>
 <script src="js/days.js?v=4"></script>
 <script src="js/add.js?v=7"></script>

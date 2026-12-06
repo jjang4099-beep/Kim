@@ -354,11 +354,10 @@ Object.assign(Mob, {
     try {
       const cats = await fetchJSON('/api/categories', {}, 10000);
       state.userCategories = cats;
-      if (!cats.length) { wrap.innerHTML = '<div style="font-size:13px;color:var(--text-2)">카테고리 없음</div>'; return; }
-      wrap.innerHTML = cats.map(c =>
-        `<span class="mvw-cat-chip-sm" style="border-color:${c.color};color:${c.color}">
-           ${c.name}
-         </span>`
+      const visible = cats.filter(c => !c.is_default || (c.modes !== 'exam' && c.modes !== 'work'));
+      if (!visible.length) { wrap.innerHTML = '<div style="font-size:13px;color:var(--text-2)">아직 만든 카테고리가 없어요. 관리에서 추가해 보세요.</div>'; return; }
+      wrap.innerHTML = visible.map(c =>
+        `<span class="mvw-cat-chip-sm">${c.name}</span>`
       ).join('');
     } catch { wrap.innerHTML = '<div style="font-size:12px;color:var(--text-2)">불러오기 실패</div>'; }
   },
@@ -381,36 +380,34 @@ Object.assign(Mob, {
 
   _renderCategoryManager(cats) {
     const body = el('categoryManagerBody');
-    const customCats = cats.filter(c => !c.is_default);
+    /* 결정 3-A: 옛 수험생·직장인 분류는 화면에서만 숨기고 데이터·기능은 유지 */
+    const defaultCats = cats.filter(c => c.is_default && c.modes !== 'exam' && c.modes !== 'work');
+    const customCats  = cats.filter(c => !c.is_default);
     body.innerHTML = `
-      <div class="mvw-catmgr-section-title">기본 카테고리</div>
+      ${defaultCats.length ? `<div class="mvw-catmgr-section-title">기본 카테고리</div>
       <div class="mvw-catmgr-list">
-        ${cats.filter(c => c.is_default).map(c => `
+        ${defaultCats.map(c => `
           <div class="mvw-catmgr-item">
             <span class="mvw-catmgr-name">${c.name}</span>
-            <span class="mvw-catmgr-modes">${
-              c.modes === 'work' ? '<span class="mvw-catmgr-badge work">직장인</span>' :
-              c.modes === 'exam' ? '<span class="mvw-catmgr-badge exam">수험생</span>' :
-              '<span class="mvw-catmgr-badge both">공통</span>'
-            }</span>
+            <span class="mvw-catmgr-modes"><span class="mvw-catmgr-badge both">기본</span></span>
           </div>`).join('')}
-      </div>
+      </div>` : ''}
 
-      <div class="mvw-catmgr-section-title" style="margin-top:20px">내 카테고리</div>
+      <div class="mvw-catmgr-section-title" style="margin-top:${defaultCats.length ? 20 : 4}px">내 카테고리</div>
       <div class="mvw-catmgr-list" id="customCatList">
         ${customCats.length ? customCats.map(c => `
           <div class="mvw-catmgr-item">
             <span class="mvw-catmgr-name">${c.name}</span>
-            <button class="mvw-catmgr-del-btn" onclick="Mob._deleteCategory(${c.id},'${c.name}')">
+            <button type="button" class="mvw-catmgr-del-btn" aria-label="${c.name} 삭제" onclick="Mob._deleteCategory(${c.id},'${c.name}')">
               <i class="ti ti-trash"></i>
             </button>
           </div>`).join('')
-        : '<div style="font-size:13px;color:var(--text-2);padding:8px 0">아직 없어요</div>'}
+        : '<div style="font-size:13px;color:var(--text-2);padding:8px 0">아직 만든 카테고리가 없어요. 아래에서 추가해 보세요.</div>'}
       </div>
 
       <div class="mvw-catmgr-add-row">
         <input type="text" id="newCatName"    class="mvw-catmgr-input" placeholder="카테고리 이름"/>
-        <button class="mvw-catmgr-add-btn" onclick="Mob._saveNewCategory()">
+        <button type="button" class="mvw-catmgr-add-btn" onclick="Mob._saveNewCategory()">
           <i class="ti ti-plus"></i> 추가
         </button>
       </div>`;
@@ -625,7 +622,7 @@ Object.assign(Mob, {
     localStorage.setItem('showLifeOnHome', String(next));
     btn.classList.toggle('active', next);
     this.renderFeed(state.items);
-    toast(next ? '라이프 기록이 홈에 표시됩니다' : '라이프 기록을 홈에서 숨겼습니다', 'ok');
+    toast(next ? '홈에 일상 기록을 보여 줄게요' : '홈에서 일상 기록을 숨겼어요', 'ok');
   },
 
 });

@@ -60,7 +60,7 @@
 
 - 고치는 곳은 **화면 쪽만**: `public/css/style_mobile.css`, `public/index_mobile.html`, `public/js/*.js`, `public/chronicle.html`, `public/sw.js`(캐시 이름만).
   `public/server.js`, `public/db/`, `public/lib/`, `scripts/`는 수정하지 않는다(화면 때문에 꼭 필요하면 결과 파일에 제안만).
-- **새 전역 함수·전역 변수 금지.** 함수는 `Mob`(또는 `ExamMob`) 안에, 상태는 `core.js`의 `state` 안에.
+- **새 전역 함수·전역 변수 금지.** 함수는 `Mob` 안에(수험생 모드·`ExamMob`은 12-06에 걷어냄 — 수험생 화면을 다시 만들지 말 것), 상태는 `core.js`의 `state` 안에.
 - API 호출은 `fetchJSON()`만. 토스트는 한국어 `toast('저장했어요', 'ok')`.
 - **색 하드코딩 금지** — CSS 변수만. 다크는 `html[data-theme="dark"]`로 덮는다.
   ⚠️ `@media (prefers-color-scheme: dark)` 블록이 이미 있어서 "시스템은 다크 + 앱은 라이트"일 때 배경이 새는 일이 있다. 라이트 쪽에서 배경·테두리를 명시해 막는다.

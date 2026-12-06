@@ -11,7 +11,7 @@
 1. 아카이브_mobile/
 ├── public/
 │   ├── index_mobile.html       # 앱 진입점, SPA 뷰 구조 (CSS/JS는 ?v=N 캐시버스팅)
-│   ├── js/                     # 로드 순서: core → auth → home → feed/library/manage/add → app_exam → pwa
+│   ├── js/                     # 로드 순서: core → auth → home → feed/library/manage/add·english·ency 등 → pwa
 │   │   ├── core.js             # 전역 상수·유틸·state·const Mob={} 선언
 │   │   ├── auth.js             # 로그인/회원가입·세션 확인(checkAuth)·로그아웃 (Mob 확장)
 │   │   ├── home.js             # 앱 초기화·홈뷰·공통 카드·상세·검색 (Mob 확장)
@@ -19,7 +19,6 @@
 │   │   ├── library.js          # 내 서재 매거진 뷰 (Mob 확장)
 │   │   ├── manage.js           # 학습 관리·통계·복습 큐·AI 퀴즈 (Mob 확장)
 │   │   ├── add.js              # 추가 모달(텍스트·이미지 분석) (Mob 확장)
-│   │   ├── app_exam.js         # 수험생 모드 로직 (ExamMob 네임스페이스)
 │   │   └── pwa.js              # PWA / 서비스워커 등록
 │   ├── css/
 │   │   └── style_mobile.css    # 전체 스타일 (CSS 변수 + data-theme)
@@ -28,7 +27,6 @@
 │   │   ├── archive.json        # items 초기 시드 소스
 │   │   ├── dailyFeeds.json     # 직장인 배달 캐시
 │   │   ├── knowledge_db/       # 직장인 영어/중국어/명언/고사성어/역사 시드
-│   │   └── exam_db/            # 수험생 영어단어/한국사 시드
 │   ├── db/                     # DB 접근 계층 — server.js 라우트는 이 함수들만 호출(raw SQL 직접 작성 금지)
 │   │   ├── connection.js       # sql.js 커넥션 싱글턴(getSQLiteDB/_persistDB/_sqlQuery/_sqlGet)
 │   │   ├── items.js            # items CRUD — userId 인지 래퍼(getItemsByUser 등)가 기본 접근 경로
@@ -53,9 +51,8 @@
 ### 네임스페이스
 ```js
 Mob       // 직장인/일반 모드 전체 로직 — core.js에 선언, 나머지 5파일이 Object.assign으로 확장
-ExamMob   // 수험생 모드 전용 로직 (app_exam.js) — 이미 존재, Mob 유틸에 의존
 ```
-- **절대로 전역 함수 새로 만들지 말 것** — 반드시 Mob 또는 ExamMob 안에 넣을 것
+- **절대로 전역 함수 새로 만들지 말 것** — 반드시 Mob 안에 넣을 것 (수험생 ExamMob은 2026-12-06에 걷어냄)
 - **새 Mob 메서드 추가 위치**: 역할에 맞는 파일의 `Object.assign(Mob, { … })` 블록 안에 추가
   - 로그인/회원가입/세션 관련 → `auth.js`
   - 홈·카드·검색 관련 → `home.js`
@@ -66,10 +63,10 @@ ExamMob   // 수험생 모드 전용 로직 (app_exam.js) — 이미 존재, Mob
 - 전역 허용(core.js에 존재): `el`, `toast`, `fmt`, `fmtFull`, `dayLabel`, `fetchJSON`, `parseFeedsArray`, `toLocalDateStr`
 
 ### 모드 격리 + 유저 격리 (중요)
-- 직장인=`PROFESSIONAL`, 수험생=`EXAM_PREP`. 클라이언트는 `localStorage.userMode`('work'/'exam'),
-  서버 ENUM 변환은 `Mob._modeEnum()`.
-- `items` 테이블의 `mode` 컬럼으로 물리 격리. 모든 조회/저장에 `mode` 파라미터를 반드시 전달.
-- 직장인 콘텐츠(`knowledge_db`)와 수험생 콘텐츠(`exam_db`)는 폴더·테이블·시드 함수까지 완전 독립.
+- **모드는 하나(`PROFESSIONAL`)다.** 수험생 모드(`EXAM_PREP`)는 2026-12-06에 걷어냈다 — 정리 방향 `docs/superpowers/specs/2026-12-06-exam-mode-retire.md`.
+  `Mob._modeEnum()`은 늘 'PROFESSIONAL', `localStorage.userMode`는 늘 'work'. 수험생 화면·라우트·exam_db를 되살리지 말 것.
+- 그래도 `items` 테이블의 `mode` 컬럼·서버의 모드 격리는 남아 있다 — 조회/저장에 `mode` 파라미터를 계속 전달할 것.
+  예전 EXAM_PREP 행·exam 테이블은 지우지 않고 그대로 둔다(조회되지 않을 뿐). `lib/domain.js`의 MODE_EXAM·normalizeMode는 옛 행 읽기용.
 - **모든 `/api/*` 라우트는 `requireAuth` 전역 가드가 적용된다** (예외는 server.js의 `PUBLIC_API_PATHS` 화이트리스트 — 인증 라우트 자체 + 순수 공용 참조 데이터뿐). `req.userId` 없이 유저 데이터에 접근하는 새 라우트를 추가하면 안 된다 — 다른 유저 데이터가 새는 보안 사고다.
 - `items`/`user_categories`는 `user_id` 컬럼으로 물리 격리. 새 라우트는 `db/items.js`의 `getItemsByUser(userId, mode)` 등 userId 인지 래퍼만 사용할 것 — `readDB()`/`dbInsert()` 등 무필터 함수는 배치/마이그레이션 전용이다.
 
@@ -79,7 +76,6 @@ ExamMob   // 수험생 모드 전용 로직 (app_exam.js) — 이미 존재, Mob
 const state = {
   currentView, currentCat, items,
   feedItems,        // 직장인 배달 미리보기
-  examDaily,        // 수험생 오늘의 배달(영어단어+한국사)
   libraryItems, libraryFilter, libraryLoaded, libraryAIOpen,
   feedLoaded, searchDebounce, selectedImageFile,
   activeFeedFilter, pendingFeedFilter,
@@ -164,10 +160,9 @@ toLocalDateStr(d)       // "2026-06-13" — 한국 타임존 날짜 '키'
 
 ### 클래스 네이밍
 ```
-mob-          # 공통/홈 컴포넌트 (mob-card, mob-toast, mob-loading, mob-exam-card)
+mob-          # 공통/홈 컴포넌트 (mob-card, mob-toast, mob-loading)
 mvw-          # 뷰 전용 컴포넌트 (mvw-lib-card, mvw-wrong-card)
 km-           # 서재 매거진 뷰 (km-filter-tab, knowledge-magazine-card)
-exam-         # 수험생 모드 헤더 등 (exam-home-header)
 ```
 
 ### CSS 변수 — 하드코딩 금지
@@ -196,8 +191,7 @@ border     : 1px solid var(--border);   /* ✅ 변수명은 --border (--border-c
 ### 저장소: SQLite (sql.js WASM) — `data/archive.db`
 - MongoDB 아님. 단일 `items` 테이블에 아이템을 **JSON 문자열(`data` 컬럼)**로 저장하고,
   `id / category / mode / user_id / date / created_at`을 인덱스 컬럼으로 둔다.
-- 콘텐츠 시드 테이블: `english_themes`·`english_expressions`(직장인 영어),
-  `exam_vocab_themes`·`exam_vocab_words`·`exam_history_items`(수험생).
+- 콘텐츠 시드 테이블: `english_themes`·`english_expressions`(직장인 영어).
 - **라우트에서 raw SQL 직접 작성 금지** — `public/db/*.js`의 named 함수만 호출한다(향후 Postgres 전환 시 이 파일들만 교체하면 되도록).
   유저 데이터 접근은 반드시 userId 인지 함수 사용: `ItemsDB.getItemsByUser(userId, mode)` / `getItemByIdForUser` / `insertItem` / `updateItemForUser` / `deleteItemForUser`, `CategoriesDB.*`, `SummariesDB.*`, `UsersDB.*`.
   `userId`는 항상 함수의 첫 번째 파라미터로 명시 전달 — `req`에서 깊이 읽거나 전역에 두지 않는다.
@@ -228,8 +222,8 @@ DELETE /api/items/:id                        → 삭제
 GET    /api/daily-feed?mode=…                → 직장인 배달
 GET    /api/daily-feed/status                → 피드 생성 상태
 POST   /api/daily-feed/:date/:subId/save     → 배달 항목 저장
-GET    /api/exam/daily-knowledge             → 수험생 영어단어+한국사 배달
-POST   /api/exam/daily-knowledge/save        → 수험생 배달 저장
+POST   /api/items/life                       → 오늘의 일기(사진+글) 저장
+POST   /api/items/book                       → 읽은 책 바로 저장(AI 분석 없음, 백과사전 내 서재 › 읽은 책)
 ```
 
 ### 새 API 추가 시
@@ -241,7 +235,7 @@ POST   /api/exam/daily-knowledge/save        → 수험생 배달 저장
 
 ## ⚠️ 절대 하지 말아야 할 것
 ```
-1. 전역 함수 신규 생성        → Mob 또는 ExamMob 안에 넣기
+1. 전역 함수 신규 생성        → Mob 안에 넣기
 2. 전역 변수 신규 생성        → state 객체에 추가
 3. fetch() 직접 호출          → fetchJSON() 사용
 4. 날짜 키에 toISOString      → toLocalDateStr() / toDateStr()
@@ -256,11 +250,11 @@ POST   /api/exam/daily-knowledge/save        → 수험생 배달 저장
 
 ## ✅ 기능 추가 전 체크리스트
 ```
-□ 비슷한 기능/함수가 이미 core/home/feed/library/manage/add.js / app_exam.js에 있는가?
+□ 비슷한 기능/함수가 이미 core/home/feed/library/manage/add.js 등에 있는가?
 □ 기존 함수를 확장하면 되는가?
 □ state 객체에 새 상태 필드를 추가하고 초기값을 설정했는가?
 □ VIEW_CONFIG에 새 뷰를 등록했는가? (해당 시)
-□ mode 격리(PROFESSIONAL/EXAM_PREP)를 지켰는가?
+□ mode 파라미터(PROFESSIONAL)를 빠뜨리지 않았는가?
 □ userId 격리를 지켰는가? (raw SQL 대신 db/*.js의 userId 인지 함수 사용)
 □ CSS 변수를 사용했는가? (--border 등)
 □ fetchJSON 헬퍼를 사용했는가?
@@ -293,6 +287,6 @@ idiom_daily→ 📜 고사성어    #c2410c
 
 ---
 
-*SJ 지식 아카이브 | v69 8파일 분리 기준 (core / auth / home / feed / library / manage / add / app_exam) + 이메일 로그인·멀티유저 격리(db/lib 계층 분리) 적용*
+*SJ 지식 아카이브 | v69 8파일 분리 기준 (core / auth / home / feed / library / manage / add — 수험생 app_exam은 12-06 걷어냄) + 이메일 로그인·멀티유저 격리(db/lib 계층 분리) 적용*
 *이 파일이 업데이트되면 버전과 날짜를 하단에 기록할 것*
-**마지막 업데이트**: 2026-07-12
+**마지막 업데이트**: 2026-12-06 (수험생 모드 걷어냄, 읽은 책·오늘의 일기 API)

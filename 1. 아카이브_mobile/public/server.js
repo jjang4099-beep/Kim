@@ -55,6 +55,8 @@ const EnglishPlan = require('./lib/englishPlan');     // 오늘 주제·한 편 
 const EnglishLibraryDB = require('./db/englishLibrary');
 const EnglishUserDB    = require('./db/englishUser');
 const SpecialDays   = require('./lib/specialDays');   // 소중한 날(11-30) — 음력 포함 다음 날짜 계산
+const EncyLib = require('./lib/encyclopedia');      // 12-06 나의 백과사전 — 항목 엮기
+const EncyDB  = require('./db/encyclopedia');       // 12-06 되새김·수문장 답·공유(유저 격리)
 const SpecialDaysDB = require('./db/specialDays');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
 const PORT                   = process.env.PORT || 3000;
@@ -6653,6 +6655,108 @@ function _questMine(userId, mode) {
   });
   return { saved, thought };
 }
+
+/* ══════════════════════════════════════════════════════════════
+   나의 백과사전(12-06) — 설계 docs/superpowers/specs/2026-12-06-encyclopedia-design.md
+   원천(과정 편·시리즈 밖 역사·고사성어·인사이트·고전)을 한 번 정규화해 두고,
+   유저마다 받은 편(가입일 이후)·담은 기록·영어 bank·되새김을 얹어 lib/encyclopedia가 항목을 엮는다.
+══════════════════════════════════════════════════════════════ */
+let _encySrc = null;
+function _encySources() {
+  if (_encySrc) return _encySrc;
+  const src = {};
+  const raw = new Map([...loadKnowledgeDB().history_facts, ...loadCourseDB().lessons].map(i => [i.id, i]));
+  const coreOf = (id, extra) => EncyLib.coreLine({ deepLesson: _deepOf(id)?.lesson, ...extra });
+  // 과정 편 — 분야 › 과정(시리즈) 순서대로
+  for (const f of _courseTree()) {
+    let bo = 0;
+    for (const g of f.groups) for (const c of g.courses) {
+      (c.items || []).forEach((id, n) => {
+        const it = raw.get(id); if (!it || src[id]) return;
+        src[id] = { word: EncyLib.headword(it.title), field: f.id, branch: c.title, branchOrder: bo, order: n, core: coreOf(id, { lesson: it.lesson, summary: it.summary }), kind: 'history' };
+      });
+      bo++;
+    }
+  }
+  // 시리즈 밖 역사
+  for (const it of loadKnowledgeDB().history_facts) {
+    if (src[it.id]) continue;
+    src[it.id] = { word: EncyLib.headword(it.title), field: 'history', branch: '그 밖의 역사', branchOrder: 999, order: 0, core: coreOf(it.id, { lesson: it.lesson, summary: it.summary }), kind: 'history' };
+  }
+  // 지혜 — 고사성어(0)·인사이트(1, 이미 받은 retired도 남김)·고전(2)
+  const wdb = loadWorkDB();
+  wdb.idiom_cards.forEach(c => { src[c.id] = { word: `${c.idiom}${c.hanja ? ` ${c.hanja}` : ''}`, field: 'wisdom', branch: '고사성어', branchOrder: 0, order: 0, core: coreOf(c.id, { meaning: c.meaning }), kind: 'idiom' }; });
+  wdb.daily_insights.forEach(c => { src[c.id] = { word: EncyLib.headword(c.topic || c.headline), field: 'wisdom', branch: '인사이트', branchOrder: 1, order: 0, core: coreOf(c.id, { headline: c.headline }), kind: 'insight' }; });
+  wdb.classic_quotes.forEach(c => { src[c.id] = { word: `${c.book} — ${_kmapPlain(c.author)}`, field: 'wisdom', branch: '고전', branchOrder: 2, order: 0, core: coreOf(c.id, { quote: c.quote }), kind: 'classic' }; });
+  _encySrc = src;
+  return src;
+}
+
+function _encySince(userId, items) {
+  const u = UsersDB.findUserById(userId);
+  const at = u?.created_at ? new Date(u.created_at) : null;
+  if (at && !isNaN(at)) return toDateStr(at);
+  const ds = items.map(i => String(i.date || '').slice(0, 10)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  return ds[0] || '1970-01-01';
+}
+
+/** 그 유저의 전체 항목(연도 거르기 전)과 일상 기록 */
+function _encyEntries(userId, mode) {
+  const items = ItemsDB.getItemsByUser(userId, mode);
+  const bank = EnglishUserDB.listBank(userId).map(b => ({ slug: b.slug, phrase: b.phrase, meaning: b.meaning, status: b.status, date: b.updatedAt ? toDateStr(new Date(b.updatedAt)) : '' }));
+  const entries = EncyLib.collectEntries({
+    sources: _encySources(), got: _questGot().got, since: _encySince(userId, items), today: toDateStr(),
+    items, recalls: EncyDB.getState(userId).recalls, bank,
+  });
+  return { entries, life: items.filter(i => i.contentType === 'life') };
+}
+
+function buildEncyclopedia(userId, mode, year) {
+  const { entries, life } = _encyEntries(userId, mode);
+  const mineIds = new Set(entries.map(e => e.id));
+  const wordOf = Object.fromEntries(entries.map(e => [e.id, e.word]));
+  const linkMap = {};
+  for (const l of _kmapCatalog().links) {
+    if (!mineIds.has(l.a) || !mineIds.has(l.b)) continue;
+    (linkMap[l.a] ||= []).push(l.b); (linkMap[l.b] ||= []).push(l.a);
+  }
+  const shown = EncyLib.filterYear(entries, year).map(e => ({ ...e, links: (linkMap[e.id] || []).slice(0, 5).map(id => ({ id, word: wordOf[id] })) }));
+  const travel = EncyLib.groupTravel(life);
+  return {
+    year, years: EncyLib.yearsOf(entries), counts: EncyLib.countsOf(shown),
+    knowledge: EncyLib.groupKnowledge(shown),
+    travel: {
+      countries: travel.countries.map(c => ({ ...c, trips: EncyLib.filterYear(c.trips, year, 'from') })).filter(c => c.trips.length),
+      otherDays: EncyLib.filterYear(travel.otherDays, year, 'date'),
+    },
+  };
+}
+
+app.get('/api/encyclopedia', (req, res) => {
+  try {
+    const y = String(req.query.year || '');
+    const year = y === 'all' || /^\d{4}$/.test(y) ? y : toDateStr().slice(0, 4);
+    res.json({ success: true, ...buildEncyclopedia(req.userId, normalizeMode(req.query.mode), year) });
+  } catch (e) {
+    console.error('[백과사전] 조회 실패:', e.message);
+    res.status(500).json({ success: false, error: '백과사전을 불러오지 못했어요' });
+  }
+});
+
+app.post('/api/encyclopedia/recall/:entryId', (req, res) => {
+  try {
+    const id = String(req.params.entryId || '');
+    const { entries } = _encyEntries(req.userId, normalizeMode(req.query.mode || req.body?.mode));
+    const e = entries.find(x => x.id === id);
+    if (!e) return res.status(404).json({ success: false, error: '백과사전에 없는 항목이에요' });
+    const recall = EncyDB.markRecall(req.userId, id, toDateStr());
+    if (!recall) return res.status(400).json({ success: false, error: '기록하지 못했어요' });
+    res.json({ success: true, recall, depth: EncyLib.depthOf({ recalls: recall.count, mine: e.mine }) });
+  } catch (e) {
+    console.error('[백과사전] 되새김 기록 실패:', e.message);
+    res.status(500).json({ success: false, error: '기록하지 못했어요' });
+  }
+});
 
 /* 퀴즈·제목에 쓰는 원본 색인 */
 let _questIdx = null;

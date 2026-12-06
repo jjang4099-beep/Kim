@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>나의 백과사전</title>
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 나의 백과사전 공유 페이지(12-06) — 로그인 없이 보는 읽기 전용. 앱의 수첩·형광펜 토큰을 그대로 */
+  :root { --bg: #F3F5F2; --surface: #FAFBF9; --text-1: #1E2B3A; --text-2: #5E6B78; --text-3: #8A96A1; --border: #DCE1E3; --hl: #EDE36A; --brass: #9A5B34;
+          --font-ui: Pretendard, 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif; --font-book: Hahmlet, 'Noto Serif KR', serif; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141C26; --surface: #1B2532; --text-1: #E3E8ED; --text-2: #97A4B1; --text-3: #6E7B88; --border: #2B3644; --hl: rgba(237, 227, 106, .30); --brass: #C99573; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text-1); font: 15px/1.65 var(--font-ui); -webkit-font-smoothing: antialiased; }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
+  .cover { text-align: center; padding: 8px 0 28px; border-bottom: 1.5px solid var(--text-1); }
+  .cover img { width: 196px; height: auto; display: block; margin: 0 auto 14px; }
+  h1 { margin: 0 0 6px; font: 800 28px/1.3 var(--font-book); letter-spacing: -0.01em; }
+  .count { margin: 0; color: var(--text-2); font-size: 14px; }
+  h2 { margin: 28px 0 10px; font: 800 18px var(--font-book); }
+  .quotes { list-style: none; margin: 0; padding: 0; }
+  .quotes li { margin: 0 0 16px; }
+  .quotes .t { margin: 0 0 4px; font-size: 16px; line-height: 1.75; }
+  .hl-mark { background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); }
+  .quotes .w { margin: 0; font-size: 12px; color: var(--text-3); }
+  .field { margin: 22px 0 0; }
+  .field h3 { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font: 800 16px var(--font-book); }
+  .field h3 small, .branch small { margin-left: 4px; font: 600 12px var(--font-ui); color: var(--text-3); }
+  .branch { margin: 10px 0 2px; font: 700 13px var(--font-ui); color: var(--text-2); }
+  .words { list-style: none; margin: 0; padding: 0; }
+  .words li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--border); font: 700 15px var(--font-book); }
+  .depth { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .depth i { width: 9px; height: 9px; border: 1.3px solid var(--text-2); border-radius: 2px; }
+  .depth.d1 i:nth-child(-n+1), .depth.d2 i:nth-child(-n+2), .depth.d3 i { background: var(--text-1); border-color: var(--text-1); }
+  .legend { margin: 8px 0 0; font-size: 12px; color: var(--text-3); }
+  .empty { margin: 48px 0; text-align: center; color: var(--text-2); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-3); }
+  footer a { color: var(--text-2); }
+</style>
+</head>
+<body>
+<main id="app"><p class="empty">불러오는 중이에요</p></main>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var depthHTML = function (d) { var n = ['', '발견', '되새김', '내 언어'][d] || '발견'; return '<span class="depth d' + d + '" role="img" aria-label="깊이 ' + n + '까지"><i></i><i></i><i></i></span>'; };
+  var footer = '<footer><a href="/">아카이브</a> — 매일 한 편씩 받아 읽고, 나의 역사로 쌓아 가는 수첩</footer>';
+  var token = location.pathname.split('/').filter(Boolean).pop() || '';
+  var gone = function () { app.innerHTML = '<p class="empty">공유가 꺼졌거나 없는 링크예요.</p>' + footer; };
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return gone();
+  fetch('/api/share/' + encodeURIComponent(token), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.success) return gone();
+      var title = d.year === 'all' ? '나의 백과사전' : '나의 ' + d.year + '년 백과사전';
+      document.title = title;
+      var c = d.counts || { entries: 0, mine: 0, recalled: 0 };
+      var html = '<header class="cover"><img src="/icons/archive-hero.svg" alt=""><h1>' + esc(title) + '</h1>'
+        + '<p class="count">표제어 ' + c.entries + '개, 내 말로 남긴 것 ' + c.mine + '개, 다시 떠올린 것 ' + c.recalled + '개</p></header>';
+      if ((d.quotes || []).length) {
+        html += '<h2>내가 남긴 문장</h2><ul class="quotes">' + d.quotes.map(function (q) {
+          return '<li><p class="t"><span class="hl-mark">' + esc(q.text) + '</span></p><p class="w">' + esc(q.word) + ', ' + esc(q.field) + '</p></li>';
+        }).join('') + '</ul>';
+      }
+      // 분야 › 갈래 › 표제어
+      var fields = [];
+      (d.headwords || []).forEach(function (h) {
+        var f = fields.filter(function (x) { return x.label === h.field; })[0];
+        if (!f) { f = { label: h.field, branches: [] }; fields.push(f); }
+        var b = f.branches.filter(function (x) { return x.label === h.branch; })[0];
+        if (!b) { b = { label: h.branch, words: [] }; f.branches.push(b); }
+        b.words.push(h);
+      });
+      if (fields.length) {
+        html += '<h2>표제어</h2><p class="legend">칸 세 개는 읽음, 다시 떠올림, 내 말로 남김의 깊이예요.</p>';
+        html += fields.map(function (f) {
+          var n = f.branches.reduce(function (s, b) { return s + b.words.length; }, 0);
+          return '<section class="field"><h3>' + esc(f.label) + '<small>' + n + '</small></h3>' + f.branches.map(function (b) {
+            return '<p class="branch">' + esc(b.label) + '<small>' + b.words.length + '</small></p><ul class="words">'
+              + b.words.map(function (w) { return '<li><span>' + esc(w.word) + '</span>' + depthHTML(w.depth) + '</li>'; }).join('') + '</ul>';
+          }).join('') + '</section>';
+        }).join('');
+      } else {
+        html += '<p class="empty">아직 펼친 표제어가 없어요.</p>';
+      }
+      app.innerHTML = html + footer;
+    })
+    .catch(gone);
+})();
+</script>
+</body>
+</html>

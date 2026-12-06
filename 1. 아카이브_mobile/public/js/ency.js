@@ -31,9 +31,12 @@ Object.assign(Mob, {
     const know = state.encyVol !== 'travel';
     box.innerHTML = `
       <div class="ency-top">
-        <label class="ency-year"><span class="sr-only">연도</span>
-          <select onchange="Mob.encySetYear(this.value)">${years.map(y => opt(y, `${y}년`)).join('')}${opt('all', '모든 해')}</select>
-        </label>
+        <div class="ency-top__l">
+          <label class="ency-year"><span class="sr-only">연도</span>
+            <select onchange="Mob.encySetYear(this.value)">${years.map(y => opt(y, `${y}년`)).join('')}${opt('all', '모든 해')}</select>
+          </label>
+          <button type="button" class="ency-share-btn" onclick="Mob.encyShareOpen()">공유</button>
+        </div>
         <div class="ency-vols" role="tablist" aria-label="권">
           <button type="button" role="tab" aria-selected="${know}" onclick="Mob.encyVol('know')">지식권</button>
           <button type="button" role="tab" aria-selected="${!know}" onclick="Mob.encyVol('travel')">여행권</button>
@@ -136,7 +139,8 @@ Object.assign(Mob, {
         <h3 class="ency-sheet__w">${e(en.word)}</h3>
         <p class="ency-sheet__date">${en.first ? `${e(fmt(en.first))}에 ${isCourse ? '수문장 앞에 섰어요' : '처음 만났어요'}` : ''}</p>
         ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">${isCourse ? '수문장의 물음' : '핵심 한 줄'}</p><p class="ency-core__t">${isCourse ? e(en.core) : `<span class="hl-mark">${e(en.core)}</span>`}</p></div>` : ''}
-        ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">${isCourse ? '내 답' : '내가 쓴 말'}</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}</div>` : ''}
+        ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">${isCourse ? '내 답' : '내가 쓴 말'}</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}
+          <div class="ency-pub" id="encyPub">${this._encyPubHTML(en)}</div></div>` : ''}
         <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>
         ${en.core && !isCourse ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
         ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
@@ -295,5 +299,72 @@ Object.assign(Mob, {
       toast('남기지 못했어요. 다시 해 주세요', 'err');
       if (btn) btn.disabled = false;
     }
+  },
+
+  /* ══ 3단계 — 공유: 항목마다 공개·대표 토글, 백과사전 위 [공유] 시트 ══ */
+  _encyPubHTML(en) {
+    const e = s => this._hmEsc(s);
+    return `<button type="button" class="ency-toggle" aria-pressed="${!!en.public}" data-ency="${e(en.id)}" onclick="Mob.encyTogglePublic(this.dataset.ency)">공유할 때 보이기</button>
+      <button type="button" class="ency-toggle" aria-pressed="${!!en.featured}" data-ency="${e(en.id)}" onclick="Mob.encyToggleFeatured(this.dataset.ency)"${en.public ? '' : ' disabled'}>대표 문장으로</button>`;
+  },
+  async _encyPatch(id, body) {
+    const hit = this._encyFind(id); if (!hit || hit.scene) return;
+    try {
+      const r = await fetchJSON(`/api/encyclopedia/entry/${encodeURIComponent(id)}?mode=${this._modeEnum()}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      }, 15000);
+      hit.en.public = r.public; hit.en.featured = r.featured;
+      const box = el('encyPub'); if (box) box.innerHTML = this._encyPubHTML(hit.en);
+    } catch (err) { toast(err.message || '바꾸지 못했어요', 'err'); }
+  },
+  encyTogglePublic(id) { const h = this._encyFind(id); if (h) this._encyPatch(id, { public: !h.en.public }); },
+  encyToggleFeatured(id) { const h = this._encyFind(id); if (h) this._encyPatch(id, { featured: !h.en.featured }); },
+
+  _encyAll() { return (state.ency?.knowledge || []).flatMap(f => f.branches.flatMap(b => b.entries)); },
+  encyShareOpen() {
+    const d = state.ency; if (!d) return;
+    const e = s => this._hmEsc(s), all = this._encyAll();
+    const pub = all.filter(x => x.public).length, feat = all.filter(x => x.featured).length;
+    const yearName = y => (y === 'all' ? '모든 해' : `${y}년`);
+    const link = d.share ? `${location.origin}${d.share.url}` : '';
+    this._dySheet(`
+      <div class="ency-sheet">
+        <h3 class="ency-sheet__w">백과사전 공유</h3>
+        <p class="ency-share__lede">표제어 목록과 깊이, 내가 공개로 켠 문장 중 대표 문장만 보여요. 나머지 내 말은 보이지 않아요.</p>
+        <p class="ency-share__n">공개로 켠 문장 ${pub}개, 대표 문장 ${feat}개</p>
+        ${d.share ? `
+          <p class="ency-lbl">${e(yearName(d.share.year))} 공유 링크</p>
+          <input class="ency-share__url" id="encyShareUrl" type="text" readonly value="${e(link)}" onclick="this.select()"/>
+          <div class="ency-share__btns">
+            <button type="button" class="rd-save" onclick="Mob.encyShareCopy()">링크 복사</button>
+            <button type="button" class="hm-link" onclick="Mob.encyShareCreate(true)">새 링크로 바꾸기</button>
+            <button type="button" class="hm-link" onclick="Mob.encyShareOff()">공유 끄기</button>
+          </div>`
+        : `<button type="button" class="rd-save" onclick="Mob.encyShareCreate(false)">공유 링크 만들기</button>
+          <p class="ency-sec">지금 고른 ${e(yearName(state.encyYear || d.year))} 백과사전으로 만들어요.</p>`}
+      </div>`, '백과사전 공유');
+  },
+  async encyShareCreate(renew) {
+    try {
+      const r = await fetchJSON('/api/encyclopedia/share', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ year: state.encyYear || state.ency?.year }),
+      }, 15000);
+      state.ency.share = { url: r.url, year: r.year };
+      toast(renew ? '새 링크를 만들었어요. 예전 링크는 이제 열리지 않아요' : '공유 링크를 만들었어요', 'ok', renew ? 4000 : 3000);
+      this.encyShareOpen();
+    } catch (err) { toast(err.message || '공유 링크를 만들지 못했어요', 'err'); }
+  },
+  async encyShareCopy() {
+    const inp = el('encyShareUrl'); if (!inp) return;
+    try { await navigator.clipboard.writeText(inp.value); toast('링크를 복사했어요', 'ok'); }
+    catch { inp.select(); toast('주소를 길게 눌러 복사해 주세요', ''); }
+  },
+  async encyShareOff() {
+    try {
+      await fetchJSON('/api/encyclopedia/share', { method: 'DELETE' }, 15000);
+      state.ency.share = null;
+      toast('공유를 껐어요', 'ok');
+      this.encyShareOpen();
+    } catch (err) { toast(err.message || '공유를 끄지 못했어요', 'err'); }
   },
 });

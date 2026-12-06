@@ -7318,3 +7318,16 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #223041; }
 .km-guard-btn { min-height: 44px; display: inline-flex; align-items: center; }
 .km-row-guard { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
 .km-row-guard .km-guard-btn { padding: 0; font-weight: 700; color: var(--brass, var(--accent)); }
+
+/* ══ 백과사전 3단계 — 공유(12-06) ══ */
+.ency-top__l { display: flex; align-items: center; gap: 8px; }
+.ency-share-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-1); font: 600 14px var(--font-ui); cursor: pointer; }
+.ency-pub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ency-toggle { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-2); font: 600 13px var(--font-ui); cursor: pointer; }
+.ency-toggle[aria-pressed="true"] { border-color: var(--text-1); color: var(--text-1); background: var(--bg); box-shadow: inset 0 -6px 0 var(--hl); }
+.ency-toggle:disabled { opacity: .45; cursor: not-allowed; }
+.ency-share__lede { margin: 6px 0 8px; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+.ency-share__n { margin: 0 0 14px; font-size: 13px; color: var(--text-3); }
+.ency-share__url { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-1); font: 13px var(--font-ui); box-sizing: border-box; }
+.ency-share__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ency-share__btns .hm-link { min-height: 44px; }

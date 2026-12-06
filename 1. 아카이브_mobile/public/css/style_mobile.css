@@ -347,13 +347,12 @@ html[data-theme="dark"] .mob-login-input:focus {
 .mob-login-submit:active { opacity: .88; }
 .mob-login-error {
   margin     : 2px 0 0;
-  color      : #b91c1c;
+  color      : var(--err);
   font-size  : 13px;
   text-align : center;
   line-height: 1.55;
   word-break : keep-all;
 }
-html[data-theme="dark"] .mob-login-error { color: #f87171; }
 @media (prefers-reduced-motion: reduce) {
   .mob-login-wrap { animation: none; }
 }
@@ -6674,6 +6673,7 @@ html[data-theme="light"] {
   --text-1: #1E2B3A; --text-2: #5E6B78; --text-3: #8A96A1; --title-ink: #1E2B3A;
   --border: #DCE1E3;
   --accent: #2F5D8A; --accent2: #2F5D8A; --accent-g: #2F5D8A;
+  --brass: #9A5B34; --sage: #5E7D5A; --err: #b91c1c;
   --hl: #EDE36A;
   --shadow: none;
   --mob-gold: #2F5D8A; --mob-card: #FAFBF9; --mob-section: #EEF1EE; --mob-border: #DCE1E3;
@@ -6689,6 +6689,7 @@ html[data-theme="dark"] {
   --text-1: #E3E8ED; --text-2: #97A4B1; --text-3: #6E7B88; --title-ink: #E3E8ED;
   --border: #2B3644;
   --accent: #8FB4DA; --accent2: #8FB4DA; --accent-g: #8FB4DA;
+  --brass: #C99573; --sage: #9DBB97; --err: #f87171;
   --hl: rgba(237, 227, 106, .30);
   --shadow: none;
   --mob-gold: #8FB4DA; --mob-card: #1B2532; --mob-section: #18212D; --mob-border: #2B3644;
@@ -6991,10 +6992,8 @@ html[data-theme="dark"] .en-sheet__grip { background: var(--text-3); }
 /* ── 읽기 화면 가독성(12-01) — 핵심 한 줄 먼저, 짧은 문단, 깊이 읽기는 접기, 색 쉼표 ── */
 .rd-progress { position: sticky; top: 0; z-index: 3; height: 3px; margin: 0 -20px; background: transparent; }
 .rd-progress i { display: block; height: 100%; width: 0; background: var(--text-1); transition: width .1s linear; }
-.rd.is-history { --rd-tone: #9A5B34; }
-.rd.is-wisdom { --rd-tone: #5E7D5A; }
-html[data-theme="dark"] .rd.is-history { --rd-tone: #C99573; }
-html[data-theme="dark"] .rd.is-wisdom { --rd-tone: #9DBB97; }
+.rd.is-history { --rd-tone: var(--brass); }
+.rd.is-wisdom { --rd-tone: var(--sage); }
 .rd-kicker { color: var(--rd-tone, var(--text-2)) !important; }
 .rd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .rd-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--text-2); background: var(--surface); }
@@ -7032,8 +7031,7 @@ html[data-theme="dark"] .rd-body p, html[data-theme="dark"] .rd-sec p { color: #
 .ms-row { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--border); }
 .ms-row:last-child { border-bottom: 1px solid var(--border); }
 .ms-field { padding-top: 3px; font-size: 13px; font-weight: 800; color: var(--text-2); }
-.ms-field.is-en { color: #2F5D8A; } .ms-field.is-hist { color: #9A5B34; }
-html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dark"] .ms-field.is-hist { color: #C99573; }
+.ms-field.is-en { color: var(--accent); } .ms-field.is-hist { color: var(--brass); }
 .ms-main { min-width: 0; }
 .ms-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-family: var(--font-book); font-size: 17.5px; font-weight: 800; line-height: 1.45; color: var(--text-1); word-break: keep-all; }
 .ms-count { flex: none; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--text-2); }
@@ -7083,9 +7081,9 @@ html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dar
 .km-title.sea { fill: #2F5D8A; }
 .km-course { font-size: 8.6px; font-weight: 600; fill: #8A96A1; }
 .km-course.on { fill: var(--text-1); font-weight: 700; }
-.km-course.is-cur { fill: #9A5B34; font-weight: 800; }
+.km-course.is-cur { fill: var(--brass); font-weight: 800; }
 .km-link { fill: none; stroke: #C2CBCC; stroke-width: .9; }
-.km-link.is-cur { stroke: #9A5B34; stroke-width: 1.3; stroke-dasharray: 2 2.4; }
+.km-link.is-cur { stroke: var(--brass); stroke-width: 1.3; stroke-dasharray: 2 2.4; }
 .km-star { fill: none; stroke: #A9B4BF; stroke-width: .9; }
 .km-star.on { fill: var(--text-1); stroke: none; }
 .km-glow { fill: var(--hl); opacity: .85; }
@@ -7099,20 +7097,18 @@ html[data-theme="dark"] .ms-field.is-en { color: #8FB4DA; } html[data-theme="dar
 .km-row-top b { font-family: var(--font-book); font-size: 16px; font-weight: 800; color: var(--text-1); }
 .km-row-top span { flex: none; font-size: 13px; font-weight: 700; color: var(--text-2); }
 .km-row .rd-save { margin-top: 10px; }
-.km-now { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #9A5B34; }
+.km-now { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--brass); }
 html[data-theme="dark"] .km-sea { fill: #18222E; } html[data-theme="dark"] .km-grid { stroke: #24303D; }
 html[data-theme="dark"] .km-fog-bg { fill: #1C2633; } html[data-theme="dark"] .km-fog-dot { fill: #33404F; }
 html[data-theme="dark"] .km-land.is-explored .km-shape { fill: #223041; stroke: #C9D3DC; }
 html[data-theme="dark"] .km-star.on { fill: #F3F5F2; } html[data-theme="dark"] .km-glow { opacity: .55; }
-html[data-theme="dark"] .km-course.is-cur, html[data-theme="dark"] .km-now { fill: #C99573; color: #C99573; } html[data-theme="dark"] .km-link.is-cur { stroke: #C99573; }
 .km-cont { fill: #F0F3F1; stroke: #C9D1D4; stroke-width: 1; }
 .km-land.is-soon .km-shape { stroke-dasharray: 2 3; opacity: .85; }
 html[data-theme="dark"] .km-cont { fill: #1A2430; stroke: #2B3644; }
 .km-name { font-size: 15px !important; }
 .km-course { font-size: 11px !important; }
 .km-count { font-size: 11px; font-weight: 700; fill: var(--text-2); }
-.km-here { font-size: 9.5px; font-weight: 800; fill: #9A5B34; }
-html[data-theme="dark"] .km-here { fill: #C99573; }
+.km-here { font-size: 9.5px; font-weight: 800; fill: var(--brass); }
 .km-cont { fill: rgba(250,251,249,.55) !important; stroke: #B9C3C6 !important; stroke-dasharray: 1 3; }
 html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #3A4656 !important; }
 
@@ -7162,13 +7158,13 @@ html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #
 @keyframes kmFogOut { to { opacity: 0; } }
 .km-guard { color: #5B6570; opacity: .9; }
 .km-guard-hit { cursor: pointer; } .km-guard-hit:focus { outline: none; } .km-guard-hit:focus-visible .km-guard { color: var(--accent); }
-.km-route { fill: none; stroke: #9A5B34; stroke-width: 1.5; stroke-dasharray: 2 3; }
-.km-harbor { fill: #9A5B34; }
+.km-route { fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.km-harbor { fill: var(--brass); }
 .km-harbor-name { font-family: var(--font-book); font-size: 10px; font-weight: 700; fill: var(--text-1); pointer-events: none; }
 .km-ship path { fill: var(--text-1); }
 .km-ship .km-ship-sail { fill: #FAFBF9; stroke: var(--text-1); stroke-width: 1.2; }
 .km-compass circle { fill: none; stroke: #8A96A1; stroke-width: 1; } .km-compass path { fill: #8A96A1; }
-.km-moment { margin: 0 4px 12px; padding: 12px 14px; border-left: 3px solid #9A5B34; background: var(--surface); border-radius: 0 12px 12px 0; animation: kmMoment .5s ease-out; }
+.km-moment { margin: 0 4px 12px; padding: 12px 14px; border-left: 3px solid var(--brass); background: var(--surface); border-radius: 0 12px 12px 0; animation: kmMoment .5s ease-out; }
 .km-moment b { display: block; font-family: var(--font-book); font-size: 16px; font-weight: 800; color: var(--text-1); }
 .km-moment small { display: block; margin-bottom: 4px; font-size: 13px; color: var(--text-2); }
 @keyframes kmMoment { from { opacity: 0; transform: translateY(-6px); } }
@@ -7181,12 +7177,12 @@ html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #
 .km-sec { margin: 22px 4px 4px; font-size: 13px; font-weight: 800; color: var(--text-2); }
 .km-log { list-style: none; margin: 0; padding: 0 4px; }
 .km-log li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.55; color: var(--text-1); word-break: keep-all; }
-.km-log li b { font-size: 12.5px; font-weight: 700; color: #9A5B34; font-variant-numeric: tabular-nums; }
+.km-log li b { font-size: 12.5px; font-weight: 700; color: var(--brass); font-variant-numeric: tabular-nums; }
 .km-log-empty { margin: 6px 4px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
 .km-back-world { display: inline-block; min-height: 44px; margin: 0 4px 2px; }
 .km-relics { display: flex; flex-wrap: wrap; gap: 14px 18px; list-style: none; margin: 8px 4px 0; padding: 0; }
 .km-relics li { display: flex; flex-direction: column; align-items: center; width: 76px; text-align: center; }
-.km-relic { width: 40px; height: 40px; color: #9A5B34; }
+.km-relic { width: 40px; height: 40px; color: var(--brass); }
 .km-relics b { margin-top: 4px; font-family: var(--font-book); font-size: 13px; font-weight: 700; color: var(--text-1); line-height: 1.35; word-break: keep-all; }
 .km-relics small { font-size: 11px; color: var(--text-2); }
 .km-g-art { display: block; width: 150px; height: auto; margin: 10px 0 2px; color: var(--text-2); }
@@ -7195,10 +7191,7 @@ html[data-theme="dark"] .km-cont { fill: rgba(27,37,50,.5) !important; stroke: #
 #dySheet .km-next-btn { margin-top: 14px; }
 html[data-theme="dark"] .km-wc.is-found .km-wc-shape { fill: #223041; stroke: #C9D3DC; }
 html[data-theme="dark"] .km-guard { color: #A7B3BF; }
-html[data-theme="dark"] .km-route { stroke: #C99573; } html[data-theme="dark"] .km-harbor { fill: #C99573; }
 html[data-theme="dark"] .km-ship .km-ship-sail { fill: #223041; }
-html[data-theme="dark"] .km-log li b { color: #C99573; } html[data-theme="dark"] .km-relic { color: #C99573; }
-html[data-theme="dark"] .km-moment { border-left-color: #C99573; }
 @media (prefers-reduced-motion: reduce) { .km-wc-fogcover { animation: none; opacity: 0; } .km-moment { animation: none; } }
 
 /* ── 12-06 내 공부 '다시 읽기', 아래 창 끌어내려 닫기 ── */
@@ -7206,8 +7199,7 @@ html[data-theme="dark"] .km-moment { border-left-color: #C99573; }
 .ms-done-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ms-again { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--text-1); border-radius: 999px; background: transparent; color: var(--text-1); font-size: 13.5px; font-weight: 700; cursor: pointer; }
 .ms-again:disabled { opacity: .5; }
-.ms-done li .ms-again-now { flex: none; align-self: center; font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; color: #9A5B34; }
-html[data-theme="dark"] .ms-done li .ms-again-now { color: #C99573; }
+.ms-done li .ms-again-now { flex: none; align-self: center; font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; color: var(--brass); }
 /* ── 지식의 대륙 UX 개선(12-06): 항해 현황·지명 힌트·보물 도감·컴팩트 섬 지도 + 수첩 목록 ── */
 .km-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 2px 12px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .km-stats div { text-align: center; }
@@ -7228,8 +7220,7 @@ html[data-theme="dark"] .ms-done li .ms-again-now { color: #C99573; }
 .km-relic-strip::-webkit-scrollbar { display: none; }
 .km-relic-strip li { flex: none; }
 .km-relic-card { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 88px; min-height: 98px; padding: 10px 6px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-align: center; cursor: pointer; }
-.km-relic-card.is-got { border-color: #9A5B34; }
-html[data-theme="dark"] .km-relic-card.is-got { border-color: #C99573; }
+.km-relic-card.is-got { border-color: var(--brass); }
 .km-relic-card.is-locked { border-style: dashed; background: transparent; opacity: .62; }
 .km-relic-card.is-locked .km-relic { color: var(--text-3); stroke-dasharray: 2 2; }
 .km-relic-card b { font-family: var(--font-book); font-size: 12px; font-weight: 700; color: var(--text-1); line-height: 1.3; word-break: keep-all; }
@@ -7243,14 +7234,12 @@ html[data-theme="dark"] .km-relic-card.is-got { border-color: #C99573; }
 .km-land-detail-title { margin: 2px 0 0; font-family: var(--font-book); font-size: 20px; font-weight: 800; color: var(--text-1); }
 .km-land-detail-title span { margin-left: 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--text-2); }
 .km-guard-btn { flex: none; min-height: 44px; padding: 0 4px; }
-.km-row.is-cur { border-left: 3px solid #9A5B34; padding-left: 12px; }
-html[data-theme="dark"] .km-row.is-cur { border-left-color: #C99573; }
+.km-row.is-cur { border-left: 3px solid var(--brass); padding-left: 12px; }
 .km-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 .km-row-cta { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .km-row-cta .rd-save { margin-top: 0; }
 .km-row-cta .km-now { margin: 0; }
 .km-relic-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border: 1px dashed var(--border); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-3); }
-.km-relic-pill.is-got { border-style: solid; border-color: #9A5B34; color: #9A5B34; }
-html[data-theme="dark"] .km-relic-pill.is-got { border-color: #C99573; color: #C99573; }
+.km-relic-pill.is-got { border-style: solid; border-color: var(--brass); color: var(--brass); }
 .km-relic-sm { width: 18px; height: 18px; flex: none; }
 .en-sheet__panel { overscroll-behavior: contain; }

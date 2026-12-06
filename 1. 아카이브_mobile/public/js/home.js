@@ -136,14 +136,14 @@ Object.assign(Mob, {
       banner.className = 'mob-travel-banner';
       banner.id = 'travelBanner';
       banner.innerHTML = `
-        <span class="mob-travel-banner-icon">✈️</span>
+        <span class="mob-travel-banner-icon"><i class="ti ti-plane" aria-hidden="true"></i></span>
         <span class="mob-travel-banner-text">${data.name} 도착을 환영해요</span>
-        <button onclick="Mob._openTravelArchive()">더 알아보기</button>
-        <button class="mob-travel-banner-close" onclick="this.parentElement.remove()">
+        <button type="button" onclick="Mob._openTravelArchive()">더 알아보기</button>
+        <button type="button" class="mob-travel-banner-close" aria-label="닫기" onclick="this.parentElement.remove()">
           <i class="ti ti-x"></i>
         </button>`;
       el('viewHome')?.prepend(banner);
-      toast(`✈️ ${data.name} 도착! 여행 정보를 확인해보세요`, 'ok', 5000);
+      toast(`${data.name}에 도착했어요. 여행 정보를 확인해 보세요`, 'ok', 5000);
     } catch {
       /* 아직 생성 안 된 국가는 조용히 스킵 — 에러 노출 안 함 */
     }
@@ -1248,14 +1248,14 @@ Object.assign(Mob, {
     const life  = item.life || {};
     const photos = life.photos || [];
     const mood  = life.mood || '';
-    const loc   = life.location ? `📍 ${life.location}` : '';
+    const loc   = life.location ? life.location : '';
     const rawD  = item.createdAt || item.date || '';
     const dateStr = rawD
       ? (() => { const d = new Date(rawD); return isNaN(d) ? '' : `${d.getMonth()+1}/${d.getDate()}`; })()
       : '';
 
-    const MOOD_EMOJI = { great:'😄', good:'🙂', soso:'😐', bad:'😔', awful:'😞' };
-    const moodIcon = MOOD_EMOJI[mood] || '📔';
+    const MOOD_TEXT = { great:'기분 좋음', good:'좋음', soso:'보통', bad:'아쉬움', awful:'힘듦' };
+    const moodLabel = MOOD_TEXT[mood] || mood || '일상';
 
     const photosHtml = photos.length
       ? `<div class="mob-life-card-photos">${
@@ -1266,8 +1266,8 @@ Object.assign(Mob, {
     return `
     <div class="mob-card mob-life-card" data-id="${id}">
       <div class="mob-life-card-header">
-        <span class="mob-life-card-mood">${moodIcon}</span>
-        <span class="mob-life-card-meta">${dateStr}${loc ? '  ' + loc : ''}</span>
+        <span class="mob-life-card-mood">${this._hmEsc(moodLabel)}</span>
+        <span class="mob-life-card-meta">${dateStr}${loc ? ' · ' + this._hmEsc(loc) : ''}</span>
         <button class="mob-life-card-del"
                 onclick="event.stopPropagation();Mob._deleteItem('${id}',this.closest('.mob-card'))"
                 title="삭제">
@@ -1687,7 +1687,7 @@ Object.assign(Mob, {
         </div>`;
       }
       if (item.reminder) {
-        body += `<div class="mob-detail-reminder">✨ ${item.reminder}</div>`;
+        body += `<div class="mob-detail-reminder">${item.reminder}</div>`;
       }
 
     } else if ((type === 'language' || cat === 'en') &&
@@ -1784,13 +1784,13 @@ Object.assign(Mob, {
         }
         if (item.lesson) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">💡 교훈</div>
+            <div class="mob-detail-sec-label">교훈</div>
             <div class="mob-detail-full-text">${item.lesson}</div>
           </div>`;
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">🕵️ 비하인드 스토리</div>
+            <div class="mob-detail-sec-label">그 뒤 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }
@@ -1812,13 +1812,13 @@ Object.assign(Mob, {
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">🕵️ 비하인드 스토리</div>
+            <div class="mob-detail-sec-label">그 뒤 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }
         if (item.application) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">✨ 적용</div>
+            <div class="mob-detail-sec-label">적용</div>
             <div class="mob-detail-full-text">${item.application}</div>
           </div>`;
         }
@@ -1830,19 +1830,19 @@ Object.assign(Mob, {
         </div>`;
         if (item.origin || item.story) {
           body += `<div class="mob-detail-section">
-            ${item.origin ? `<div class="mob-detail-sec-label">📖 유래</div><div class="mob-detail-full-text">${item.origin}</div>` : ''}
+            ${item.origin ? `<div class="mob-detail-sec-label">유래</div><div class="mob-detail-full-text">${item.origin}</div>` : ''}
             ${item.story  ? `<div class="mob-detail-sec-label" style="margin-top:10px">이야기</div><div class="mob-detail-full-text">${item.story}</div>` : ''}
           </div>`;
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">🕵️ 비하인드 스토리</div>
+            <div class="mob-detail-sec-label">그 뒤 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }
         if (item.application) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">✨ 적용</div>
+            <div class="mob-detail-sec-label">적용</div>
             <div class="mob-detail-full-text">${item.application}</div>
           </div>`;
         }
@@ -1853,12 +1853,12 @@ Object.assign(Mob, {
         const sec = (lbl, html) => html ? `<div class="mob-detail-section">
             <div class="mob-detail-sec-label">${lbl}</div>${html}</div>` : '';
         const txt = t => t ? `<div class="mob-detail-full-text">${t}</div>` : '';
-        body += sec('💡 한 줄', txt(dp.lesson))
-          + sec('🧭 그때 판', txt(dp.background))
-          + sec('📚 오늘 알게 된 말', (dp.terms || []).map(t =>
+        body += sec('오늘의 한 줄', txt(dp.lesson))
+          + sec('배경', txt(dp.background))
+          + sec('알아 두면 좋은 말', (dp.terms || []).map(t =>
               `<div class="mob-detail-field-row"><span class="mob-detail-field-label">${t.t}</span><span class="mob-detail-field-val">${t.d}</span></div>`).join(''))
-          + sec('🔭 그 후, 그리고 지금', txt(dp.after))
-          + sec('🗣 써먹는 한마디', txt(dp.talk));
+          + sec('그 후', txt(dp.after))
+          + sec('써먹는 한마디', txt(dp.talk));
       }
 
     } else if (type === 'image_analysis') {
@@ -2098,7 +2098,7 @@ Object.assign(Mob, {
         body: JSON.stringify({ userCategoryId: catId, categoryConfirmed: true })
       });
       this._closeCategorySheet();
-      toast(`✅ '${catName}'으로 변경됐어요`, 'ok');
+      toast(`'${catName}'으로 바꿨어요`, 'ok');
       /* 로컬 state 반영 후 홈 피드 갱신 */
       const item = state.items.find(i => (i.id || i._id) === itemId);
       if (item) { item.userCategoryId = catId; item.categoryConfirmed = true; }

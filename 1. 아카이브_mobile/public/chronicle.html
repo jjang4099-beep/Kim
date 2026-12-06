@@ -531,7 +531,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
   border:solid var(--jusa-on); border-width:0 2px 2px 0; transform:rotate(45deg)}
 .note__body blockquote{margin:10px 0; padding:2px 0 2px 16px; border-left:3px solid var(--text-1); color:var(--text-1)}
 .note__body blockquote.callout{display:block; padding:14px 16px 14px 46px; border:0; border-radius:10px; background:var(--hover); position:relative}
-.note__body blockquote.callout::before{content:'💡'; position:absolute; left:16px; top:13px}
+.note__body blockquote.callout{border-left:3px solid var(--accent); padding-left:16px}
 .note__body hr{margin:18px 0; border:0; border-top:1px solid var(--border)}
 .note__body a.mention{display:inline-block; padding:0 7px; margin:0 1px; border-radius:6px; line-height:1.6; cursor:pointer;
   background:color-mix(in srgb, var(--jusa) 10%, transparent); color:var(--jusa); font-weight:500; text-decoration:none; user-select:all}
@@ -1401,7 +1401,7 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
     </label>
     <span class="muted" id="filterNote"></span>
     <button type="button" class="btn btn--primary compose-btn" id="composeBtn">＋ 기록하기</button>
-    <button type="button" class="btn note-btn" id="noteBtn">🗒 새 노트</button>
+    <button type="button" class="btn note-btn" id="noteBtn">＋ 새 노트</button>
   </div>
   <!-- 분류 — 추억/공부를 나눠 보거나, 영어·역사처럼 한 갈래만 골라 복습 -->
   <div class="cats" id="cats" role="group" aria-label="분류"></div>
@@ -1511,6 +1511,6 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
   </article>
 </div>
 
-<script src="js/chronicle.js?v=56"></script>
+<script src="js/chronicle.js?v=57"></script>
 </body>
 </html>

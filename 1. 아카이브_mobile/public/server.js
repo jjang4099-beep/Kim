@@ -6775,8 +6775,10 @@ app.post('/api/encyclopedia/answer/:courseId', (req, res) => {
 
 function buildEncyclopedia(userId, mode, year) {
   const { entries, life } = _encyEntries(userId, mode);
-  const mineIds = new Set(entries.map(e => e.id));
-  const wordOf = Object.fromEntries(entries.map(e => [e.id, e.word]));
+  /* 이어진 항목은 지금 보는 연도 안의 항목끼리만(Gemini 검수 12-06: 다른 해 항목 칩을 누르면 아무 반응이 없었다) */
+  const inYear = EncyLib.filterYear(entries, year);
+  const mineIds = new Set(inYear.map(e => e.id));
+  const wordOf = Object.fromEntries(inYear.map(e => [e.id, e.word]));
   const linkMap = {};
   for (const l of _kmapCatalog().links) {
     if (!mineIds.has(l.a) || !mineIds.has(l.b)) continue;

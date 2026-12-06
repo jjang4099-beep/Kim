@@ -38,10 +38,6 @@ const k = scanDir(path.join(BASE, 'knowledge_db'), [
   { key: 'english_words',       prefix: 'WD' },
   { key: 'english_patterns',    prefix: 'PT' },
 ]);
-const e = scanDir(path.join(BASE, 'exam_db'), [
-  { key: 'exam_vocab_themes', prefix: 'EV_PACK', nested: { field: 'words', prefix: 'EV' } },
-  { key: 'exam_history_items', prefix: 'EH' },
-]);
 const w = scanDir(path.join(BASE, 'work_db'), [
   { key: 'classic_quotes', prefix: 'CLQ' },
   { key: 'idiom_cards',    prefix: 'IDC' },
@@ -60,7 +56,3 @@ console.log('=== 직장인 work_db (오늘 신규) ===');
 console.log(line('고전 LIBER', 'CLQ', w.classic_quotes.max, w.classic_quotes.count));
 console.log(line('고사성어', 'IDC', w.idiom_cards.max, w.idiom_cards.count));
 console.log(line('인사이트', 'INS', w.daily_insights.max, w.daily_insights.count));
-console.log('=== 수험생 exam_db ===');
-console.log(line('수능 영단어 팩', 'EV_PACK', e.exam_vocab_themes.max, e.exam_vocab_themes.count));
-console.log(`${'수능 영단어(단어)'.padEnd(22)} 다음:EV_${pad((e.__nested || 0) + 1)}  (마지막 EV_${pad(e.__nested || 0)})`);
-console.log(line('한국사', 'EH', e.exam_history_items.max, e.exam_history_items.count));

@@ -69,7 +69,6 @@ const DAILY_FEEDS_PATH       = path.join(_DATA_DIR, 'dailyFeeds.json');
 const SUBSCRIPTIONS_PATH     = path.join(_SEED_DIR, 'subscriptions.json'); // 읽기전용 카탈로그 — 컨테이너 내장
 const USERS_PATH             = path.join(_DATA_DIR, 'users.json');
 const PUSH_SUBS_PATH         = path.join(_DATA_DIR, 'push_subscriptions.json');
-const EXAM_SETTINGS_PATH     = path.join(_DATA_DIR, 'exam_settings.json');
 
 /* 영어 테마 카테고리 — 관리 화면 체크박스·시드 검증이 같은 목록을 본다.
    여기에 없는 값으로 팩을 만들면 어떤 설정으로도 매칭되지 않아 콘텐츠가 죽는다.
@@ -126,8 +125,6 @@ app.use('/uploads', express.static(UPLOADS_DIR));
 const PUBLIC_API_PATHS = new Set([
   '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me',
   '/api/en-theme/today', '/api/en-theme/list',
-  '/api/exam/daily-knowledge',
-  '/api/lecture-recommend', '/api/log/lecture-click',
   '/api/push/vapid-key',
   '/health',
 ]);
@@ -223,56 +220,6 @@ async function initSQLiteDB() {
     CREATE INDEX IF NOT EXISTS idx_ee_order    ON english_expressions(theme_id, expression_order);
 
     /* ══════════════════════════════════════════════════
-       수험생 모드 지식 배달 — 영어 단어 / 한국사
-       (직장인 english_themes와 완전 독립. data/exam_db/*.json에서 시드)
-    ══════════════════════════════════════════════════ */
-
-    /* 수능 영어 단어 — 상위 테마팩 */
-    CREATE TABLE IF NOT EXISTS exam_vocab_themes (
-      id            INTEGER PRIMARY KEY AUTOINCREMENT,
-      pack_id       TEXT UNIQUE NOT NULL,
-      theme_title   TEXT NOT NULL,
-      level         TEXT    DEFAULT 'high',
-      tip           TEXT    DEFAULT '',
-      delivery_date TEXT,
-      created_at    TEXT    DEFAULT (datetime('now','localtime'))
-    );
-    CREATE INDEX IF NOT EXISTS idx_evt_pack_id ON exam_vocab_themes(pack_id);
-
-    /* 수능 영어 단어 — 하위 개별 단어 (theme_id FK) */
-    CREATE TABLE IF NOT EXISTS exam_vocab_words (
-      id          INTEGER PRIMARY KEY AUTOINCREMENT,
-      theme_id    INTEGER NOT NULL REFERENCES exam_vocab_themes(id) ON DELETE CASCADE,
-      word_order  INTEGER NOT NULL,
-      word_id     TEXT UNIQUE,
-      word        TEXT NOT NULL,
-      pos         TEXT DEFAULT '',
-      meaning     TEXT NOT NULL,
-      example_en  TEXT DEFAULT '',
-      example_ko  TEXT DEFAULT '',
-      csat_ref    TEXT DEFAULT '',
-      synonyms    TEXT DEFAULT ''
-    );
-    CREATE INDEX IF NOT EXISTS idx_evw_theme_id ON exam_vocab_words(theme_id);
-    CREATE INDEX IF NOT EXISTS idx_evw_order    ON exam_vocab_words(theme_id, word_order);
-
-    /* 한국사 핵심 지식 */
-    CREATE TABLE IF NOT EXISTS exam_history_items (
-      id            INTEGER PRIMARY KEY AUTOINCREMENT,
-      item_id       TEXT UNIQUE NOT NULL,
-      era           TEXT DEFAULT '',
-      era_label     TEXT DEFAULT '',
-      title         TEXT NOT NULL,
-      summary       TEXT DEFAULT '',
-      key_point     TEXT DEFAULT '',
-      exam_tip      TEXT DEFAULT '',
-      delivery_date TEXT,
-      created_at    TEXT DEFAULT (datetime('now','localtime'))
-    );
-    CREATE INDEX IF NOT EXISTS idx_ehi_item_id ON exam_history_items(item_id);
-    CREATE INDEX IF NOT EXISTS idx_ehi_era     ON exam_history_items(era);
-
-    /* ══════════════════════════════════════════════════
        유저 커스텀 카테고리
     ══════════════════════════════════════════════════ */
     CREATE TABLE IF NOT EXISTS user_categories (
@@ -331,11 +278,9 @@ async function initSQLiteDB() {
   _migrateCategoriesUserId();
   _migrateEnExpressionsExampleKo();
   _migrateEnThemesCategory();
-  _migrateExamHistoryUnitCode();
   _migrateSeedModePeriods();
   _seedEnglishThemes();
   _migrateVocabPackContext();          // 팩 시드 이후에 돌아야 팩을 찾을 수 있다
-  _seedExamKnowledge();
   _seedDefaultCategories();
   _migrateCreateOwnerAccount();
   _importLifeRecords();                // 볼륨의 life_import/*.json — 계정에 사진 기록 일괄 추가
@@ -439,45 +384,6 @@ function _migrateSeedModePeriods() {
     if (seeded) console.log(`[SQLite] 모드 시기 최초 기록 ${seeded}명 (가입 시점 기준)`);
   } catch (e) {
     console.warn('[SQLite] 모드 시기 시드 실패 (무시):', e.message);
-  }
-}
-
-/* 한국사 시대 구분: era 코드 → 표준 라벨 + 교육과정 단원 코드.
-   시드 JSON은 정리했지만 이미 들어간 행은 INSERT OR IGNORE라 갱신되지 않으므로 여기서 맞춘다. */
-const EXAM_HISTORY_ERA = {
-  ancient:             { label: '선사·고조선',   unitCode: 'HIST_01' },
-  three_kingdoms:      { label: '삼국시대',      unitCode: 'HIST_02' },
-  unified_silla:       { label: '통일신라·발해', unitCode: 'HIST_03' },
-  goryeo:              { label: '고려',          unitCode: 'HIST_04' },
-  joseon_early:        { label: '조선 전기',     unitCode: 'HIST_05' },
-  joseon_late:         { label: '조선 후기',     unitCode: 'HIST_06' },
-  modern:              { label: '근대',          unitCode: 'HIST_07' },
-  japanese_occupation: { label: '일제강점기',    unitCode: 'HIST_08' },
-  contemporary:        { label: '현대',          unitCode: 'HIST_09' },
-};
-
-/** exam_history_items.unit_code 컬럼 추가 + era_label 표기 정규화 (멱등) */
-function _migrateExamHistoryUnitCode() {
-  try {
-    const cols = getSQLiteDB().exec('PRAGMA table_info(exam_history_items)');
-    const hasCol = cols.length && cols[0].values.some(row => row[1] === 'unit_code');
-    if (!hasCol) {
-      getSQLiteDB().run(`ALTER TABLE exam_history_items ADD COLUMN unit_code TEXT DEFAULT ''`);
-      console.log('[SQLite] exam_history_items.unit_code 컬럼 추가 완료');
-    }
-    let fixed = 0;
-    for (const [era, v] of Object.entries(EXAM_HISTORY_ERA)) {
-      const stmt = getSQLiteDB().prepare(
-        `UPDATE exam_history_items SET era_label = ?, unit_code = ?
-         WHERE era = ? AND (era_label != ? OR unit_code != ?)`
-      );
-      stmt.run([v.label, v.unitCode, era, v.label, v.unitCode]);
-      stmt.free();
-      fixed += getSQLiteDB().getRowsModified();
-    }
-    if (fixed) console.log(`[SQLite] 한국사 시대 라벨·단원코드 정규화 ${fixed}건`);
-  } catch (e) {
-    console.warn('[SQLite] 한국사 단원코드 마이그레이션 실패 (무시):', e.message);
   }
 }
 
@@ -920,109 +826,6 @@ function _queryEnThemePack(subId, categories, level) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   수험생 지식 배달 — 시드 / 쿼리 유틸리티
-   data/exam_db/*.json → exam_vocab_themes / exam_vocab_words / exam_history_items
-   (INSERT OR IGNORE → 멱등, 재시작마다 안전 실행. 직장인 knowledge_db와 완전 독립)
-══════════════════════════════════════════════════════════ */
-
-/** 서버 시작 시 exam_db 배치 파일에서 영어단어/한국사를 SQLite로 시드 */
-function _seedExamKnowledge() {
-  const dir = path.join(__dirname, 'data', 'exam_db');
-  if (!fs.existsSync(dir)) return;
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort();
-  let vSeeded = 0, hSeeded = 0;
-  for (const file of files) {
-    try {
-      const batch = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-
-      /* ── 영어 단어 팩 ── */
-      for (const pack of (batch.exam_vocab_themes || [])) {
-        const tStmt = getSQLiteDB().prepare(
-          `INSERT OR IGNORE INTO exam_vocab_themes (pack_id, theme_title, level, tip, delivery_date)
-           VALUES (?,?,?,?,?)`
-        );
-        tStmt.run([pack.id, pack.theme_title || '', pack.level || 'high', pack.tip || '', pack.delivery_date || null]);
-        tStmt.free();
-        const themeRow = _sqlGet('SELECT id FROM exam_vocab_themes WHERE pack_id = ?', [pack.id]);
-        if (!themeRow) continue;
-        let order = 0;
-        for (const w of (pack.words || [])) {
-          order++;
-          const wStmt = getSQLiteDB().prepare(
-            `INSERT OR IGNORE INTO exam_vocab_words
-             (theme_id, word_order, word_id, word, pos, meaning, example_en, example_ko, csat_ref, synonyms)
-             VALUES (?,?,?,?,?,?,?,?,?,?)`
-          );
-          wStmt.run([
-            themeRow.id, w.order || order, w.id || null,
-            w.word, w.pos || '', w.meaning || '',
-            w.example_en || '', w.example_ko || '', w.csat_ref || '', w.synonyms || ''
-          ]);
-          wStmt.free();
-          vSeeded++;
-        }
-      }
-
-      /* ── 한국사 ── */
-      for (const h of (batch.exam_history_items || [])) {
-        const era = EXAM_HISTORY_ERA[h.era];
-        const hStmt = getSQLiteDB().prepare(
-          `INSERT OR IGNORE INTO exam_history_items
-           (item_id, era, era_label, unit_code, title, summary, key_point, exam_tip, delivery_date)
-           VALUES (?,?,?,?,?,?,?,?,?)`
-        );
-        hStmt.run([
-          h.id, h.era || '', era?.label || h.era_label || '', h.unitCode || era?.unitCode || '',
-          h.title,
-          h.summary || '', h.key_point || '', h.exam_tip || '', h.delivery_date || null
-        ]);
-        hStmt.free();
-        hSeeded++;
-      }
-    } catch (e) {
-      console.warn(`[ExamKnowledge Seed] ${file} 실패:`, e.message);
-    }
-  }
-  if (vSeeded || hSeeded) console.log(`[ExamKnowledge Seed] 단어 ${vSeeded}개 / 한국사 ${hSeeded}개 시드 완료`);
-}
-
-/**
- * 수험생 오늘의 배달 — 영어 단어 팩 1개(5단어) + 한국사 1개 (AI 호출 없음)
- * 날짜 기반 결정적(deterministic) 로테이션:
- *   같은 날엔 항상 같은 내용(일관성), 날짜가 바뀌면 다음 팩/항목으로 순환.
- *   데이터가 늘수록 더 다양해짐.
- */
-function _queryExamDaily(dateStr) {
-  try {
-    const base = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
-    const epochDay = Math.floor(base.getTime() / 86400000);
-
-    /* 영어 단어 팩 */
-    let vocab = null;
-    const packs = _sqlQuery('SELECT * FROM exam_vocab_themes ORDER BY id ASC', []);
-    if (packs.length) {
-      const pack = packs[epochDay % packs.length];
-      const words = _sqlQuery(
-        'SELECT * FROM exam_vocab_words WHERE theme_id = ? ORDER BY word_order ASC', [pack.id]
-      );
-      vocab = { pack, words };
-    }
-
-    /* 한국사 — 영어와 다른 오프셋으로 조합 다양화 */
-    let history = null;
-    const histItems = _sqlQuery('SELECT * FROM exam_history_items ORDER BY id ASC', []);
-    if (histItems.length) {
-      history = histItems[epochDay % histItems.length];
-    }
-
-    return { vocab, history };
-  } catch (e) {
-    console.warn('[ExamDaily Query] 실패:', e.message);
-    return { vocab: null, history: null };
-  }
-}
-
-/* ══════════════════════════════════════════════════════════
    기본 카테고리 시드 — user_categories 테이블이 비어있을 때만 실행
 ══════════════════════════════════════════════════════════ */
 const DEFAULT_CATEGORIES = [
@@ -1031,11 +834,6 @@ const DEFAULT_CATEGORIES = [
   { name:'역사',     emoji:'🏛️', color:'#92400e', modes:'both', is_default:1, order:3 },
   { name:'명언',     emoji:'💡', color:'#7c3aed', modes:'both', is_default:1, order:4 },
   { name:'고사성어', emoji:'📜', color:'#c2410c', modes:'work', is_default:1, order:5 },
-  { name:'수학',     emoji:'📐', color:'#2563eb', modes:'exam', is_default:1, order:6 },
-  { name:'국어',     emoji:'📖', color:'#dc2626', modes:'exam', is_default:1, order:7 },
-  { name:'한국사',   emoji:'🇰🇷', color:'#92400e', modes:'exam', is_default:1, order:8 },
-  { name:'탐구',     emoji:'🔬', color:'#059669', modes:'exam', is_default:1, order:9 },
-  { name:'자격증',   emoji:'📋', color:'#7c3aed', modes:'exam', is_default:1, order:10 },
   { name:'기타',     emoji:'📌', color:'#6b7280', modes:'both', is_default:1, order:99 },
 ];
 
@@ -2951,7 +2749,7 @@ async function generateIdiomFeed(sub) {
 /* ══════════════════════════════════════════════════════════
    직장인 전용 콘텐츠 (work_db) — 고전 LIBER / 인사이트 / 고사성어
    public/data/work_db/*.json → 메모리 캐시 → 배달 회전 서빙 (AI 호출 0원)
-   ⚠️ 직장인(PROFESSIONAL) 전용. 수험생(exam_db) 경로와 완전 분리.
+   ⚠️ 직장인(PROFESSIONAL) 전용(수험생 exam_db는 12-06에 걷어냄).
 ══════════════════════════════════════════════════════════ */
 let _wdb = null;
 function loadWorkDB() {
@@ -3934,7 +3732,7 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
 });
 
 app.patch('/api/auth/mode', requireAuth, (req, res) => {
-  const mode = normalizeMode(req.body?.mode);
+  const mode = MODE_PRO;   /* 수험생 모드는 걷어냈다(12-06) — 무엇이 와도 PROFESSIONAL로 기록 */
   UsersDB.updateCurrentMode(req.userId, mode);
   /* 시기 기록 — 같은 모드면 내부에서 알아서 무시된다(멱등) */
   const changed = UsersDB.recordModeChange(req.userId, mode);
@@ -5401,15 +5199,6 @@ const IMG_EXT_MAP = {
   'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp',
   'image/gif': '.gif',  'image/heic': '.heic', 'image/heif': '.heif'
 };
-function mimeFromUrl(u) {
-  const e = (u || '').toLowerCase();
-  if (e.endsWith('.png'))  return 'image/png';
-  if (e.endsWith('.webp')) return 'image/webp';
-  if (e.endsWith('.gif'))  return 'image/gif';
-  if (e.endsWith('.heic')) return 'image/heic';
-  if (e.endsWith('.heif')) return 'image/heif';
-  return 'image/jpeg';
-}
 /* multer 임시 업로드 → 영구 경로 이동 → [{ url, path, mimeType }] */
 function persistUploads(files) {
   return files.map(f => {
@@ -5421,163 +5210,46 @@ function persistUploads(files) {
   });
 }
 
-/* 수험생 오답 아이템 기본 골격 (분석 전/대기 상태) */
-function buildExamItemBase(subject, imageUrls, userHint, now) {
-  return {
-    id: uuidv4(), type: 'wrong_answer', domain: 'exam', category: 'exam',
-    title: `[${EXAM_SUBJECTS[subject] || subject}] 오답`,
-    text: '', summary: '', mode: MODE_EXAM,
-    imageUrl: imageUrls[0], thumbnailUrl: imageUrls[0], imageUrls,
-    userHint, keywords: [], classifier: 'gemini-exam', source: 'image-upload',
-    date: toDateStr(now), time: toTimeStr(now),
-    createdAt: now.toISOString(), updatedAt: now.toISOString(), insights: [],
-    analysisStatus: 'pending',
-    wrongAnswer: {
-      subject, subjectName: EXAM_SUBJECTS[subject] || subject, unit: '단원 미분류',
-      problemSummary: '', answer: '', requiredConcepts: [], hasSolution: false,
-      solutionReview: { errorStep: '', diagnosis: '', fix: '' }, modelSteps: [],
-      whatToReinforce: '', relatedConcepts: [],
-      whyWrong: '', keyConceptName: '', keyConceptExplain: '', concepts: [], solvingTip: '',
-      reviewStatus: 'pending', reviewCount: 0, reviewEase: 2.5, reviewAt: null, lastReview: null,
-    }
-  };
-}
-
-/* analysisResult → 아이템에 분석 결과 반영 (분석 완료 처리) */
-function applyExamAnalysis(item, a, subject) {
-  const reqConcepts = Array.isArray(a.requiredConcepts) ? a.requiredConcepts : [];
-  const review      = a.solutionReview || {};
-  const related     = Array.isArray(a.relatedConcepts) ? a.relatedConcepts : [];
-  const first       = reqConcepts[0] || {};
-  item.title   = a.title || item.title;
-  item.text    = a.problemSummary || '';
-  item.summary = a.problemSummary || '';
-  item.keywords = related;
-  item.analysisStatus = 'done';
-  item.updatedAt = new Date().toISOString();
-  item.wrongAnswer = {
-    ...item.wrongAnswer,
-    unit: a.unit || '단원 미분류',
-    problemSummary: a.problemSummary || '', answer: a.answer || '',
-    requiredConcepts: reqConcepts, hasSolution: !!a.hasSolution,
-    solutionReview: { errorStep: review.errorStep || '', diagnosis: review.diagnosis || '', fix: review.fix || '' },
-    modelSteps: Array.isArray(a.modelSteps) ? a.modelSteps : [],
-    whatToReinforce: a.whatToReinforce || '', relatedConcepts: related,
-    whyWrong: review.diagnosis || a.problemSummary || '',
-    keyConceptName: first.term || '', keyConceptExplain: first.desc || '',
-    concepts: related, solvingTip: a.whatToReinforce || '',
-  };
-}
-
-/* 저장된 이미지들로 과외 분석 실행 → analysisResult | null */
-async function runExamImageAnalysis(stored, subject, userHint) {
-  if (!process.env.GEMINI_API_KEY) return null;
-  const images = stored.map(s => ({ buffer: fs.readFileSync(s.path), mimeType: s.mimeType }));
-  const rawText = await callGeminiWithImageExam(images, subject, userHint);
-  const cleaned = (rawText || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-  const parsed  = safeParseJSON(cleaned);
-  return (parsed && (parsed.unit || parsed.problemSummary || parsed.answer)) ? parsed : null;
-}
-
-/* 보관된 오답 1건을 분석 → DB 업데이트 (백그라운드/지금 분석 공용) */
-async function analyzeStoredExamItemById(userId, itemId) {
-  const item = ItemsDB.getItemByIdForUser(userId, itemId);
-  if (!item || item.type !== 'wrong_answer') return;
-  const subject = item.wrongAnswer?.subject || 'math';
-  const urls    = item.imageUrls?.length ? item.imageUrls : (item.imageUrl ? [item.imageUrl] : []);
-  if (!urls.length) return;
-  const stored  = urls.map(u => ({ path: path.join(UPLOADS_DIR, path.basename(u)), mimeType: mimeFromUrl(u) }));
-  item.analysisStatus = 'analyzing'; item.updatedAt = new Date().toISOString(); ItemsDB.updateItemForUser(userId, item);
-  try {
-    const a = await runExamImageAnalysis(stored, subject, item.userHint || '');
-    const fresh = ItemsDB.getItemByIdForUser(userId, itemId) || item;
-    if (a) { applyExamAnalysis(fresh, a, subject); }
-    else   { fresh.analysisStatus = 'failed'; fresh.updatedAt = new Date().toISOString(); }
-    ItemsDB.updateItemForUser(userId, fresh);
-    console.log(`[오답분석] ${itemId} → ${fresh.analysisStatus}`);
-  } catch (e) {
-    console.error('[오답분석] 실패:', e.message);
-    const fresh = ItemsDB.getItemByIdForUser(userId, itemId);
-    if (fresh) { fresh.analysisStatus = 'failed'; fresh.updatedAt = new Date().toISOString(); ItemsDB.updateItemForUser(userId, fresh); }
-  }
-}
-
 app.post('/api/analyze-image', upload.array('image', 10), async (req, res) => {
   const files = req.files || [];
   if (!files.length) {
     return res.status(400).json({ success: false, error: '이미지 파일이 없습니다.' });
   }
 
-  const userHint    = (req.body.memo || '').trim();
-  const examMode    = req.body.mode === 'exam';
-  const action      = req.body.action === 'store' ? 'store' : 'analyze';  // 기본=분석
-  const examSubject = (req.body.subject || 'math').trim();
+  const userHint = (req.body.memo || '').trim();
 
   let stored = [];
   try {
     stored = persistUploads(files);
-    console.log(`[이미지분석] ${stored.length}장 저장 (mode=${examMode ? 'exam' : 'work'}, action=${action})`);
+    console.log(`[이미지분석] ${stored.length}장 저장`);
 
-    // ══ 직장인 모드 — 단일 분석 유지(첫 장) ══
-    if (!examMode) {
-      const s0 = stored[0];
-      let analysisResult;
-      if (!process.env.GEMINI_API_KEY) {
-        analysisResult = generateMockImageAnalysis(path.basename(s0.url), userHint);
-      } else {
-        const rawText = await callGeminiWithImage(fs.readFileSync(s0.path), s0.mimeType, userHint);
-        const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-        const parsed  = safeParseJSON(cleaned);
-        analysisResult = (parsed && parsed.title) ? parsed
-          : { title: '사진 분석 결과', summary: rawText.slice(0, 100), concepts: [], steps: [], fullAnalysis: rawText };
-      }
-      const now = new Date();
-      const newItem = {
-        id: uuidv4(), type: 'image_analysis', category: 'inbox', mode: normalizeMode(req.body.mode),
-        title: analysisResult.title || '사진 분석 결과',
-        text: analysisResult.summary || '', summary: analysisResult.summary || '',
-        aiSummary: analysisResult.fullAnalysis || '',
-        concepts: analysisResult.concepts || [], steps: analysisResult.steps || [],
-        imageUrl: s0.url, thumbnailUrl: s0.url, userHint,
-        keywords: (analysisResult.concepts || []).slice(0, 3).map(c => c.term || ''),
-        classifier: 'gemini-vision', source: 'image-upload',
-        date: toDateStr(now), time: toTimeStr(now),
-        createdAt: now.toISOString(), updatedAt: now.toISOString(), insights: []
-      };
-      ItemsDB.insertItem(req.userId, newItem);
-      return res.status(201).json({ success: true, item: newItem, analysis: analysisResult });
+    /* 첫 장을 분석한다(수험생 '사진마다 오답 1건' 흐름은 12-06에 걷어냄) */
+    const s0 = stored[0];
+    let analysisResult;
+    if (!process.env.GEMINI_API_KEY) {
+      analysisResult = generateMockImageAnalysis(path.basename(s0.url), userHint);
+    } else {
+      const rawText = await callGeminiWithImage(fs.readFileSync(s0.path), s0.mimeType, userHint);
+      const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const parsed  = safeParseJSON(cleaned);
+      analysisResult = (parsed && parsed.title) ? parsed
+        : { title: '사진 분석 결과', summary: rawText.slice(0, 100), concepts: [], steps: [], fullAnalysis: rawText };
     }
-
-    // ══ 수험생 모드 — 사진 1장당 오답 1건(각각 독립 분석) ══
-    const now   = new Date();
-    /* 사진마다 별도 오답 아이템 생성 → 각 문제가 자기 카드/분석을 가진다 */
-    const items = stored.map(s => buildExamItemBase(examSubject, [s.url], userHint, now));
-
-    // ── 보관하기: N건 즉시 저장(분석 대기) → 응답 → 순차 백그라운드 분석 ──
-    if (action === 'store') {
-      items.forEach(it => { it.analysisStatus = 'pending'; ItemsDB.insertItem(req.userId, it); });
-      console.log(`[이미지분석] 보관 완료(분석 대기): ${items.length}건`);
-      res.status(201).json({ success: true, stored: true, count: items.length, items });
-      if (process.env.GEMINI_API_KEY) {
-        /* 레이트리밋 보호를 위해 순차 분석 */
-        const userId = req.userId;
-        setImmediate(async () => {
-          for (const it of items) { await analyzeStoredExamItemById(userId, it.id).catch(() => {}); }
-        });
-      }
-      return;
-    }
-
-    // ── 분석하기: 각 사진을 지금 바로(병렬) 분석 ──
-    await Promise.all(items.map(async (it, i) => {
-      const a = await runExamImageAnalysis([stored[i]], examSubject, userHint).catch(() => null);
-      if (a) applyExamAnalysis(it, a, examSubject);
-      else   it.analysisStatus = process.env.GEMINI_API_KEY ? 'failed' : 'pending';
-      ItemsDB.insertItem(req.userId, it);
-    }));
-    const doneCnt = items.filter(it => it.analysisStatus === 'done').length;
-    console.log(`[이미지분석] 분석 완료: ${doneCnt}/${items.length}건`);
-    return res.status(201).json({ success: true, count: items.length, items });
+    const now = new Date();
+    const newItem = {
+      id: uuidv4(), type: 'image_analysis', category: 'inbox', mode: MODE_PRO,
+      title: analysisResult.title || '사진 분석 결과',
+      text: analysisResult.summary || '', summary: analysisResult.summary || '',
+      aiSummary: analysisResult.fullAnalysis || '',
+      concepts: analysisResult.concepts || [], steps: analysisResult.steps || [],
+      imageUrl: s0.url, thumbnailUrl: s0.url, userHint,
+      keywords: (analysisResult.concepts || []).slice(0, 3).map(c => c.term || ''),
+      classifier: 'gemini-vision', source: 'image-upload',
+      date: toDateStr(now), time: toTimeStr(now),
+      createdAt: now.toISOString(), updatedAt: now.toISOString(), insights: []
+    };
+    ItemsDB.insertItem(req.userId, newItem);
+    return res.status(201).json({ success: true, item: newItem, analysis: analysisResult });
 
   } catch (e) {
     console.error('[이미지분석] 실패:', e.message);
@@ -5585,523 +5257,6 @@ app.post('/api/analyze-image', upload.array('image', 10), async (req, res) => {
     files.forEach(f  => { try { if (fs.existsSync(f.path)) fs.unlinkSync(f.path); } catch {} });
     return res.status(500).json({ success: false, error: e.message });
   }
-});
-
-/* GET /api/exam/wrong/export-pdf?subject=all|math|… — 오답 문제 사진을 깨끗한 문제집 PDF로
-   A4 세로, 한 페이지에 2×2(=4문제). 분석/정답 없이 '문제 사진'만 — 다시 풀어보기용.
-   pdf-lib는 한글 글리프를 못 그리므로 PDF 내부 텍스트는 영문/숫자만(문제는 이미지). */
-const PDF_SUBJECT_EN = {
-  all: 'All Subjects', math: 'Mathematics', korean: 'Korean', english: 'English',
-  history: 'Korean History', science: 'Science', cert: 'Certificate', etc: 'Others',
-};
-app.get('/api/exam/wrong/export-pdf', async (req, res) => {
-  try {
-    const subject = (req.query.subject || 'all').trim();
-    const KNOWN   = ['math', 'korean', 'english', 'history', 'science', 'cert'];
-
-    let items = ItemsDB.getItemsByUser(req.userId, MODE_EXAM).filter(i => i.type === 'wrong_answer');
-    if (subject !== 'all') {
-      items = subject === 'etc'
-        ? items.filter(i => !KNOWN.includes(i.wrongAnswer?.subject))
-        : items.filter(i => i.wrongAnswer?.subject === subject);
-    }
-    /* 누적 순(오래된 → 최신)으로 문제 번호 부여 */
-    items.sort((a, b) => new Date(a.createdAt || a.date) - new Date(b.createdAt || b.date));
-
-    /* 문제 사진 경로 수집 (사진 1장 = 문제 1개) */
-    const photos = [];
-    items.forEach(it => {
-      const urls = it.imageUrls?.length ? it.imageUrls : (it.imageUrl ? [it.imageUrl] : []);
-      urls.forEach(u => {
-        const p = path.join(UPLOADS_DIR, path.basename(u));
-        if (fs.existsSync(p)) photos.push({ path: p, mime: mimeFromUrl(u) });
-      });
-    });
-    if (!photos.length) {
-      return res.status(404).json({ success: false, error: '내보낼 오답 문제가 없습니다.' });
-    }
-
-    const { PDFDocument, rgb, StandardFonts } = require('pdf-lib');
-    const pdf   = await PDFDocument.create();
-    const font  = await pdf.embedFont(StandardFonts.Helvetica);
-    const fontB = await pdf.embedFont(StandardFonts.HelveticaBold);
-
-    /* A4 세로 레이아웃 (pt) */
-    const PAGE_W = 595.28, PAGE_H = 841.89, M = 40, HEADER_H = 50, GUT = 16;
-    const usableW = PAGE_W - 2 * M;
-    const usableH = PAGE_H - 2 * M - HEADER_H;
-    const colW = (usableW - GUT) / 2;
-    const rowH = (usableH - GUT) / 2;
-    const gridTopY = PAGE_H - M - HEADER_H;
-    const ink  = rgb(0.165, 0.235, 0.40);   /* #2A3C66 */
-    const gray = rgb(0.45, 0.50, 0.62);
-    const lineGray = rgb(0.80, 0.82, 0.88);
-
-    const cellRect = (j) => {
-      const c = j % 2, r = Math.floor(j / 2);
-      return { x: M + c * (colW + GUT), yTop: gridTopY - r * (rowH + GUT), w: colW, h: rowH };
-    };
-    const embedAuto = async (photo) => {
-      const buf = fs.readFileSync(photo.path);
-      return photo.mime === 'image/png' ? pdf.embedPng(buf) : pdf.embedJpg(buf);
-    };
-
-    const subjEn   = PDF_SUBJECT_EN[subject] || 'Wrong Answers';
-    const dateStr  = toDateStr(new Date());
-    const totalPg  = Math.ceil(photos.length / 4);
-
-    for (let i = 0; i < photos.length; i += 4) {
-      const pageNo = i / 4 + 1;
-      const page   = pdf.addPage([PAGE_W, PAGE_H]);
-
-      /* 헤더 */
-      page.drawText('WRONG-ANSWER WORKSHEET', { x: M, y: PAGE_H - M - 12, size: 8.5, font, color: gray });
-      page.drawText(subjEn, { x: M, y: PAGE_H - M - 30, size: 15, font: fontB, color: ink });
-      const rt  = `${dateStr}    p.${pageNo} / ${totalPg}`;
-      const rtW = font.widthOfTextAtSize(rt, 9);
-      page.drawText(rt, { x: PAGE_W - M - rtW, y: PAGE_H - M - 12, size: 9, font, color: gray });
-      page.drawLine({
-        start: { x: M, y: gridTopY + 8 }, end: { x: PAGE_W - M, y: gridTopY + 8 },
-        thickness: 1, color: ink,
-      });
-
-      for (let j = 0; j < 4 && (i + j) < photos.length; j++) {
-        const num = i + j + 1;
-        const { x, yTop, w, h } = cellRect(j);
-        /* 셀 테두리 */
-        page.drawRectangle({ x, y: yTop - h, width: w, height: h, borderColor: lineGray, borderWidth: 1, color: rgb(1, 1, 1) });
-        /* 문제 번호 */
-        page.drawText(String(num), { x: x + 11, y: yTop - 20, size: 13, font: fontB, color: ink });
-
-        /* 이미지 박스(번호줄 아래) */
-        const padX = 12, labelH = 26, padB = 12;
-        const boxX = x + padX, boxW = w - 2 * padX;
-        const boxH = h - labelH - padB, boxY = yTop - labelH - boxH;
-        try {
-          const img = await embedAuto(photos[i + j]);
-          const scale = Math.min(boxW / img.width, boxH / img.height);
-          const dw = img.width * scale, dh = img.height * scale;
-          page.drawImage(img, { x: boxX + (boxW - dw) / 2, y: boxY + (boxH - dh) / 2, width: dw, height: dh });
-        } catch {
-          page.drawText('(image unavailable)', { x: boxX + 8, y: boxY + boxH / 2, size: 9, font, color: gray });
-        }
-      }
-    }
-
-    const bytes = await pdf.save();
-    const asciiName = `wrong-answers-${subject}-${dateStr}.pdf`;
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="${asciiName}"`);
-    res.setHeader('Content-Length', bytes.length);
-    console.log(`[오답PDF] ${subject} ${photos.length}문제 / ${totalPg}쪽`);
-    return res.end(Buffer.from(bytes));
-  } catch (e) {
-    console.error('[오답PDF] 실패:', e.message);
-    return res.status(500).json({ success: false, error: 'PDF 생성 실패: ' + e.message });
-  }
-});
-
-/* POST /api/exam/wrong/:id/analyze — 보관된 오답을 지금 분석 (대기/실패분 수동 분석) */
-app.post('/api/exam/wrong/:id/analyze', async (req, res) => {
-  const item = ItemsDB.getItemByIdForUser(req.userId, req.params.id);
-  if (!item || item.type !== 'wrong_answer') {
-    return res.status(404).json({ success: false, error: '오답을 찾을 수 없습니다.' });
-  }
-  if (!process.env.GEMINI_API_KEY) {
-    return res.status(400).json({ success: false, error: '분석 기능이 비활성화되어 있어요.' });
-  }
-  if (item.analysisStatus === 'analyzing') {
-    return res.json({ success: true, item, analyzing: true });
-  }
-  await analyzeStoredExamItemById(req.userId, item.id);
-  const updated = ItemsDB.getItemByIdForUser(req.userId, item.id);
-  return res.json({ success: true, item: updated });
-});
-
-// ══════════════════════════════════════════════════
-//  수험생 모드 API (Exam Mode)
-// ══════════════════════════════════════════════════
-
-/* 과목 코드 → 한국어 레이블 */
-const EXAM_SUBJECTS = {
-  math:    '수학',
-  korean:  '국어',
-  english: '영어',
-  history: '한국사',
-  science: '탐구',
-  cert:    '자격증',
-};
-
-/* 과목별 추천 채널 (Phase 1 — 수동 큐레이션) */
-const LECTURE_CHANNELS = {
-  math:    ['수학의神', '수악중독', 'EBSi 수학'],
-  korean:  ['EBSi 국어', '현우진 국어'],
-  english: ['EBSi 영어', '조정식 영어'],
-  history: ['EBSi 한국사', '설민석'],
-  science: ['EBSi 과학탐구'],
-  cert:    ['에듀윌', '해커스'],
-};
-
-/* 수험생 오답 분석용 Gemini 프롬프트 — 1:1 과외 선생님 톤
-   images: [{ buffer, mimeType }] 배열 (한 문제가 여러 장에 걸쳐 있을 수 있음) */
-async function callGeminiWithImageExam(images, subject = 'math', userHint = '') {
-  const { GoogleGenerativeAI } = require('@google/generative-ai');
-  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-1.5-flash' });
-  const subjectName = EXAM_SUBJECTS[subject] || '수학';
-  const imgList = Array.isArray(images) ? images : [images];
-  const multiNote = imgList.length > 1
-    ? `\n\n사진이 ${imgList.length}장 첨부되었습니다. 한 문제가 여러 장에 나뉘어 있을 수 있으니 모두 종합해서 분석하세요.`
-    : '';
-
-  const hintSection = userHint
-    ? `\n\n[학생이 남긴 메모]\n"${userHint}"\n이 메모를 최우선으로 반영해서 짚어주세요.`
-    : '';
-
-  const prompt = `당신은 ${subjectName}을(를) 가르치는 다정하지만 정확한 1:1 과외 선생님입니다.
-학생이 문제 사진을 보냈습니다. 사진에는 (1) 문제만 있을 수도 있고, (2) 문제 + 학생이 직접 푼 풀이과정이 함께 있을 수도 있습니다.
-
-먼저 사진을 꼼꼼히 보고 판단하세요:
-- 학생이 손으로 쓴 풀이/계산/답이 보이면 → 그 풀이를 채점하듯 읽고, 정확히 어느 단계에서 어긋났는지 짚어주세요.
-- 문제만 있으면 → 이 문제를 풀려면 무엇을 알아야 하는지에 집중하세요.
-
-학생에게 보여줄 흐름은 반드시 [정답 → 풀이 과정 → 개념 설명] 순서입니다.
-설명은 학생이 "아, 그래서 그렇구나" 하고 이해할 만큼은 자세히, 그러나 핵심 위주로 간결하게 적으세요.
-전체 응답이 너무 길어지지 않도록 각 항목은 꼭 필요한 만큼만 쓰세요.${multiNote}${hintSection}
-
-[수식 표기 규칙 — 매우 중요]
-- 절대로 LaTeX나 역슬래시(\\)를 쓰지 마세요. (\\frac, \\sqrt, \\times 등 금지)
-- 수식은 사람이 읽는 평범한 텍스트로: 분수는 "3/2", 거듭제곱은 "x^2", 첨자는 "a_n", 루트는 "√2", 곱셈은 "×", 나눗셈은 "÷", 부등호는 "≤ ≥ ≠", 원주율은 "π" 처럼.
-- 부등호 < 와 > 는 꼭 필요할 때만 쓰고, 가능하면 "이하/이상/미만/초과" 같은 한국어로 풀어 쓰세요.
-
-반드시 아래 JSON 형식으로만 출력하세요 (마크다운 코드블록 없이 순수 JSON, 모든 문자열에 역슬래시 금지):
-{
-  "title": "카드 제목 (예: [${subjectName}] 등차수열의 합)",
-  "unit": "대단원 > 소단원 (예: 수열 > 등차수열의 합)",
-  "problemSummary": "이 문제가 무엇을 묻고 있는지 학생 말로 1~2문장 요약",
-  "answer": "이 문제의 정답을 명확히 (예: 정답은 3번, 또는 42, 또는 x = 5). 객관식이면 번호와 값 모두.",
-  "modelSteps": [
-    "1. 풀이 과정 첫 단계 (왜 이렇게 하는지 한마디 포함)",
-    "2. 둘째 단계",
-    "3. 정답에 도달하는 마지막 단계"
-  ],
-  "requiredConcepts": [
-    {"term": "이 문제를 풀려면 반드시 알아야 할 개념명", "desc": "그 개념이 무엇이고 이 문제에서 어떻게 쓰이는지 2~3문장으로 설명"},
-    {"term": "개념2 (필요할 때만)", "desc": "설명"}
-  ],
-  "hasSolution": true,
-  "solutionReview": {
-    "errorStep": "학생 풀이에서 어긋난 지점을 콕 집어서 (풀이가 없으면 빈 문자열)",
-    "diagnosis": "왜 그렇게 틀렸는지 원인 진단 — 개념 오해인지 계산 실수인지 (풀이가 없으면 빈 문자열)",
-    "fix": "그 부분을 어떻게 바로잡아야 하는지 (풀이가 없으면 빈 문자열)"
-  },
-  "whatToReinforce": "과외쌤의 첨언 — 다음에 같은 유형에서 실수하지 않으려면 무엇을 보완해야 하는지 2~3문장, 따뜻하지만 구체적으로",
-  "relatedConcepts": ["연관개념1", "연관개념2", "연관개념3"]
-}
-
-주의: hasSolution은 사진에 학생 풀이가 실제로 보일 때만 true. 풀이가 없으면 false로 두고 solutionReview의 세 값은 모두 빈 문자열로 두세요.`;
-
-  const timeoutP = new Promise((_, rej) => setTimeout(() => rej(new Error('Gemini 타임아웃')), 45000));
-  const imageParts = imgList.map(im => ({
-    inlineData: { mimeType: im.mimeType, data: im.buffer.toString('base64') }
-  }));
-  const result = await Promise.race([
-    model.generateContent({
-      contents: [{
-        role: 'user',
-        parts: [ ...imageParts, { text: prompt } ]
-      }],
-      generationConfig: { maxOutputTokens: 4096, temperature: 0.35 }
-    }),
-    timeoutP
-  ]);
-
-  /* finishReason 로깅 + 잘림(MAX_TOKENS) 시에도 부분 텍스트 안전 추출 */
-  const cand   = result?.response?.candidates?.[0];
-  const reason = cand?.finishReason;
-  if (reason && reason !== 'STOP') console.warn(`[이미지분석/exam] finishReason: ${reason}`);
-  let text = '';
-  try { text = result.response.text() || ''; } catch { /* MAX_TOKENS 등에서 throw 방지 */ }
-  if (!text && cand?.content?.parts?.length) {
-    text = cand.content.parts.map(p => p.text || '').join('');
-  }
-  return text;
-}
-
-/* ══════════════════════════════════════════════════
-   수험생 지식 배달 — 영어 단어 / 한국사 (AI 호출 없음, DB 기반)
-══════════════════════════════════════════════════ */
-
-/* GET /api/exam/daily-knowledge — 오늘의 영어 단어 팩 + 한국사 1건 */
-app.get('/api/exam/daily-knowledge', (req, res) => {
-  try {
-    const today = toDateStr(new Date());
-    const { vocab, history } = _queryExamDaily(today);
-    res.json({
-      success: true,
-      date: today,
-      vocab: vocab ? {
-        packId:     vocab.pack.pack_id,
-        themeTitle: vocab.pack.theme_title,
-        tip:        vocab.pack.tip,
-        level:      vocab.pack.level,
-        words: vocab.words.map(w => ({
-          id: w.word_id, word: w.word, pos: w.pos, meaning: w.meaning,
-          exampleEn: w.example_en, exampleKo: w.example_ko,
-          csatRef: w.csat_ref, synonyms: w.synonyms
-        }))
-      } : null,
-      history: history ? {
-        id:       history.item_id,
-        era:      history.era,
-        eraLabel: history.era_label, unitCode: history.unit_code || '',
-        title:    history.title,
-        summary:  history.summary,
-        keyPoint: history.key_point,
-        examTip:  history.exam_tip
-      } : null
-    });
-  } catch (e) {
-    res.status(500).json({ success: false, error: e.message });
-  }
-});
-
-/* POST /api/exam/daily-knowledge/save — 배달된 단어팩/한국사를 서재(items, EXAM_PREP)에 저장
-   Body: { kind:'vocab'|'history', id }  (id = pack_id 또는 item_id) */
-app.post('/api/exam/daily-knowledge/save', (req, res) => {
-  const { kind, id } = req.body || {};
-  if (!kind || !id) return res.status(400).json({ success: false, error: 'kind, id 필요' });
-  try {
-    const now  = new Date();
-    const date = toDateStr(now);
-    let item   = null;
-
-    if (kind === 'vocab') {
-      const pack = _sqlGet('SELECT * FROM exam_vocab_themes WHERE pack_id = ?', [id]);
-      if (!pack) return res.status(404).json({ success: false, error: '단어팩을 찾을 수 없습니다.' });
-      const words = _sqlQuery(
-        'SELECT * FROM exam_vocab_words WHERE theme_id = ? ORDER BY word_order ASC', [pack.id]
-      );
-      const text = [`[수능 영단어] ${pack.theme_title}`, pack.tip]
-        .concat(words.map(w => `• ${w.word} (${w.pos}) — ${w.meaning}\n   ${w.example_en}`))
-        .filter(Boolean).join('\n');
-      item = {
-        id: `exv_${pack.pack_id}`, type: 'exam_vocab',
-        mode: MODE_EXAM, category: 'exam', domain: 'exam',
-        title: `[수능 영단어] ${pack.theme_title}`,
-        text, summary: pack.tip || '',
-        date, createdAt: now.toISOString(),
-        examVocab: {
-          packId: pack.pack_id, themeTitle: pack.theme_title, tip: pack.tip, level: pack.level,
-          words: words.map(w => ({
-            id: w.word_id, word: w.word, pos: w.pos, meaning: w.meaning,
-            exampleEn: w.example_en, exampleKo: w.example_ko, csatRef: w.csat_ref, synonyms: w.synonyms
-          }))
-        }
-      };
-    } else if (kind === 'word') {
-      /* 단어 1개 단위 저장 — packId로 정확히 특정 */
-      const { packId } = req.body || {};
-      const w = packId
-        ? _sqlGet(`SELECT w.* FROM exam_vocab_words w
-                   JOIN exam_vocab_themes t ON w.theme_id = t.id
-                   WHERE t.pack_id = ? AND w.word_id = ? LIMIT 1`, [packId, id])
-        : _sqlGet('SELECT * FROM exam_vocab_words WHERE word_id = ? LIMIT 1', [id]);
-      if (!w) return res.status(404).json({ success: false, error: '단어를 찾을 수 없습니다.' });
-      const text = [`${w.word} (${w.pos}) — ${w.meaning}`, w.example_en, w.example_ko]
-        .filter(Boolean).join('\n');
-      item = {
-        id: `exw_${packId || 'x'}_${w.word_id}`, type: 'exam_word',
-        mode: MODE_EXAM, category: 'exam', domain: 'exam',
-        title: `${w.word} — ${w.meaning}`,
-        text, summary: w.meaning || '',
-        date, createdAt: now.toISOString(),
-        examWord: {
-          id: w.word_id, word: w.word, pos: w.pos, meaning: w.meaning,
-          exampleEn: w.example_en, exampleKo: w.example_ko,
-          csatRef: w.csat_ref, synonyms: w.synonyms, packId: packId || ''
-        }
-      };
-    } else if (kind === 'history') {
-      const h = _sqlGet('SELECT * FROM exam_history_items WHERE item_id = ?', [id]);
-      if (!h) return res.status(404).json({ success: false, error: '한국사 항목을 찾을 수 없습니다.' });
-      const text = [`[한국사] ${h.title}`, h.summary,
-        h.key_point ? `핵심: ${h.key_point}` : '',
-        h.exam_tip  ? `시험팁: ${h.exam_tip}` : ''].filter(Boolean).join('\n');
-      item = {
-        id: `exh_${h.item_id}`, type: 'exam_history',
-        mode: MODE_EXAM, category: 'exam', domain: 'exam',
-        title: `[한국사] ${h.title}`,
-        text, summary: h.summary || '',
-        date, createdAt: now.toISOString(),
-        examHistory: {
-          id: h.item_id, era: h.era, eraLabel: h.era_label, unitCode: h.unit_code || '', title: h.title,
-          summary: h.summary, keyPoint: h.key_point, examTip: h.exam_tip
-        }
-      };
-    } else {
-      return res.status(400).json({ success: false, error: 'kind는 vocab|history' });
-    }
-
-    /* 중복 저장 방지 — 동일 id로 이 유저가 이미 저장했으면 그대로 성공 반환
-       (id는 exw_/exh_ 접두 결정적 id라 유저별 체크 없인 다른 유저 저장분과 충돌한다) */
-    const exists = _sqlGet('SELECT id FROM items WHERE id = ? AND user_id = ?', [item.id, req.userId]);
-    if (exists) return res.json({ success: true, alreadySaved: true, id: item.id });
-
-    ItemsDB.insertItem(req.userId, item);
-    res.json({ success: true, id: item.id });
-  } catch (e) {
-    res.status(500).json({ success: false, error: e.message });
-  }
-});
-
-/* GET /api/exam/settings — 유저별 D-day 설정 */
-app.get('/api/exam/settings', (req, res) => {
-  const all = readJSON(EXAM_SETTINGS_PATH, {});
-  const settings = all[req.userId] || { examDate: null, examName: '' };
-  res.json({ success: true, ...settings });
-});
-
-/* POST /api/exam/settings */
-app.post('/api/exam/settings', (req, res) => {
-  const { examDate, examName } = req.body;
-  const all = readJSON(EXAM_SETTINGS_PATH, {});
-  const settings = { examDate: examDate || null, examName: examName || '' };
-  all[req.userId] = settings;
-  writeJSON(EXAM_SETTINGS_PATH, all);
-  res.json({ success: true, ...settings });
-});
-
-/* GET /api/exam/today-summary */
-app.get('/api/exam/today-summary', (req, res) => {
-  const items = ItemsDB.getItemsByUser(req.userId, MODE_EXAM);
-  const now   = new Date();
-  const todayStr = toDateStr(now);
-
-  /* 오늘 틀린 문제 수 */
-  const todayWrong = items.filter(i => i.type === 'wrong_answer' && i.date === todayStr).length;
-
-  /* 복습 대기 중인 오답 (reviewAt <= now) */
-  const reviewDue = items.filter(i =>
-    i.type === 'wrong_answer' &&
-    i.wrongAnswer?.reviewAt &&
-    new Date(i.wrongAnswer.reviewAt) <= now
-  ).length;
-
-  /* 연속 학습일 (오답 저장 기준, 최대 365일 역추적) */
-  const wrongDates = new Set(
-    items.filter(i => i.type === 'wrong_answer').map(i => i.date).filter(Boolean)
-  );
-  let streak = 0;
-  const cursor = new Date();
-  while (wrongDates.has(toDateStr(cursor)) && streak < 365) {
-    streak++;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-
-  res.json({ success: true, todayWrong, reviewDue, streak });
-});
-
-/* GET /api/exam/weakness-analysis */
-app.get('/api/exam/weakness-analysis', (req, res) => {
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 30);
-
-  const items = ItemsDB.getItemsByUser(req.userId, MODE_EXAM).filter(i =>
-    i.type === 'wrong_answer' && new Date(i.createdAt) >= cutoff
-  );
-
-  /* 과목 + 단원별 집계 */
-  const unitMap = {};
-  items.forEach(i => {
-    const w = i.wrongAnswer || {};
-    const key = `${w.subject || 'etc'}::${w.unit || '미분류'}`;
-    if (!unitMap[key]) {
-      unitMap[key] = {
-        subject:     w.subject || 'etc',
-        subjectName: EXAM_SUBJECTS[w.subject] || w.subject || '기타',
-        unit:        w.unit || '미분류',
-        concepts:    [],
-        count:       0
-      };
-    }
-    unitMap[key].count++;
-    (w.concepts || []).forEach(c => {
-      if (!unitMap[key].concepts.includes(c)) unitMap[key].concepts.push(c);
-    });
-  });
-
-  const topWeakness = Object.values(unitMap)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 3);
-
-  const subjectCounts = {};
-  items.forEach(i => {
-    const s = i.wrongAnswer?.subject || 'etc';
-    subjectCounts[s] = (subjectCounts[s] || 0) + 1;
-  });
-
-  res.json({ success: true, topWeakness, subjectCounts, totalWrong: items.length });
-});
-
-/* GET /api/lecture-recommend?concept=X&subject=Y */
-app.get('/api/lecture-recommend', (req, res) => {
-  const { concept = '', subject = 'math' } = req.query;
-  const searchQuery = encodeURIComponent(`${concept} 개념 강의`);
-  res.json({
-    success: true,
-    links: [
-      {
-        title:    `"${concept}" 유튜브 강의 검색`,
-        url:      `https://www.youtube.com/results?search_query=${searchQuery}`,
-        platform: 'YouTube',
-        isFree:   true,
-      },
-      {
-        title:    `EBSi에서 "${concept}" 찾기`,
-        url:      `https://www.ebsi.co.kr/ebs/search/search.ebs?searchKeyword=${encodeURIComponent(concept)}`,
-        platform: 'EBSi',
-        isFree:   true,
-      }
-    ]
-  });
-});
-
-/* PATCH /api/items/:id/wrong-review  (SM-2 오답 복습 평가) */
-app.patch('/api/items/:id/wrong-review', (req, res) => {
-  const item = ItemsDB.getItemByIdForUser(req.userId, req.params.id);
-  if (!item) return res.status(404).json({ success: false, error: '항목을 찾을 수 없습니다.' });
-  if (item.type !== 'wrong_answer') return res.status(400).json({ success: false, error: '오답 항목이 아닙니다.' });
-
-  const quality    = Number(req.body.quality) || 3;
-  const w          = item.wrongAnswer || {};
-  const ease       = w.reviewEase  || 2.5;
-  const count      = (w.reviewCount || 0) + 1;
-  const { interval, ease: newEase } = calcNextReview(ease, count, quality);
-
-  const nextDate = new Date();
-  nextDate.setDate(nextDate.getDate() + interval);
-
-  /* wrongAnswer 필드 내 복습 상태 업데이트 */
-  item.wrongAnswer = {
-    ...w,
-    reviewCount:  count,
-    reviewEase:   newEase,
-    reviewAt:     nextDate.toISOString(),
-    reviewStatus: quality >= 4 ? 'done' : quality >= 3 ? 'reviewing' : 'pending',
-    lastReview:   new Date().toISOString(),
-  };
-  item.updatedAt = new Date().toISOString();
-  ItemsDB.updateItemForUser(req.userId, item);
-
-  res.json({ success: true, item, nextReviewAt: item.wrongAnswer.reviewAt, intervalDays: interval });
-});
-
-/* 로그 클릭 API (Phase 2 CPA 준비) */
-app.post('/api/log/lecture-click', (req, res) => {
-  const { concept, subject, platform, url } = req.body;
-  console.log(`[강의클릭] ${subject}/${concept} → ${platform}`);
-  res.json({ success: true });
 });
 
 // ══════════════════════════════════════════════════

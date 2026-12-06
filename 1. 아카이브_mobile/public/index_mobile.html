@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=130"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=131"/>
   <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
@@ -281,7 +281,7 @@
         </button>
         <button class="mvw-lib-main-type-tab" data-type="life"
                 onclick="Mob.setLibType('life',this)">
-          다녀온 곳
+          일상 기록
         </button>
       </div>
 
@@ -290,7 +290,7 @@
         <!-- 연도 필터 바 — 라이프 기록이 쌓이면 노출(JS가 items에서 연도 추출해 렌더) -->
         <div class="mvw-life-year-bar" id="lifeYearBar"></div>
         <div id="lifeTimeline">
-          <div class="mob-loading"><span class="mob-spin"></span> 라이프 기록 불러오는 중…</div>
+          <div class="mob-loading"><span class="mob-spin"></span> 일상 기록 불러오는 중…</div>
         </div>
       </div>
 
@@ -656,37 +656,37 @@
      모달: 지식 추가
 ══════════════════════════════════════════════════════ -->
 <div class="mob-modal" id="mobAddModal" hidden>
-  <div class="mob-modal-sheet mob-add-sheet">
+  <div class="mob-modal-sheet mob-add-sheet" role="dialog" aria-modal="true" aria-label="남기기">
     <div class="mob-modal-handle"></div>
     <div class="mob-modal-header">
-      <span class="mob-modal-title">지식 추가</span>
-      <button class="mob-modal-close" onclick="Mob.closeAdd()">
+      <span class="mob-modal-title">남기기</span>
+      <button type="button" class="mob-modal-close" aria-label="닫기" onclick="Mob.closeAdd()">
         <i class="ti ti-x"></i>
       </button>
     </div>
 
     <!-- 탭 모드 선택 -->
     <div class="mob-add-mode-bar">
-      <button class="mob-add-mode-btn active" id="mobAddTabText"
+      <button type="button" class="mob-add-mode-btn active" id="mobAddTabText"
         onclick="Mob.setAddType('knowledge',this)">
         <i class="ti ti-pencil"></i> 지식
       </button>
-      <button class="mob-add-mode-btn" id="mobAddTabImage"
+      <button type="button" class="mob-add-mode-btn" id="mobAddTabImage"
         onclick="Mob.setAddType('image',this)">
         <i class="ti ti-camera"></i> 사진 분석
       </button>
-      <button class="mob-add-mode-btn" id="mobAddTabLife"
+      <button type="button" class="mob-add-mode-btn" id="mobAddTabLife"
         onclick="Mob.setAddType('life',this)">
-        <i class="ti ti-camera-heart"></i> 라이프
+        <i class="ti ti-notebook"></i> 일상
       </button>
     </div>
 
     <!-- 텍스트 패널 -->
     <div class="mob-modal-body" id="mobAddTextPane">
       <textarea id="mobAddInput" class="mob-add-input"
-        placeholder="유튜브 URL, 기사 링크, 또는 메모를 붙여넣으세요…" rows="4"></textarea>
-      <button class="mob-add-submit" onclick="Mob.submitAdd()">
-        <i class="ti ti-sparkles"></i> AI 분석하여 서재에 저장
+        placeholder="유튜브 주소, 기사 링크, 또는 메모를 붙여 넣어 주세요" rows="4"></textarea>
+      <button type="button" class="mob-add-submit" onclick="Mob.submitAdd()">
+        기록 저장
       </button>
       <div class="mob-add-status" id="mobAddStatus" hidden></div>
     </div>
@@ -765,16 +765,16 @@
       <textarea id="lifeTextInput" class="mob-life-text"
                 placeholder="오늘 어떤 하루였나요?"></textarea>
 
-      <!-- 감정 선택 -->
-      <div class="mob-life-meta-row">
-        <span class="mob-life-meta-label">감정</span>
+      <!-- 감정 선택 (이모지 대신 수첩 텍스트 칩 3×2) -->
+      <div class="mob-life-meta-row mob-life-mood-row">
+        <span class="mob-life-meta-label">기분</span>
         <div class="mob-life-mood-select">
-          <button class="mob-mood-opt" onclick="Mob._selectMood('😊',this)">😊</button>
-          <button class="mob-mood-opt" onclick="Mob._selectMood('🔥',this)">🔥</button>
-          <button class="mob-mood-opt" onclick="Mob._selectMood('😌',this)">😌</button>
-          <button class="mob-mood-opt" onclick="Mob._selectMood('😢',this)">😢</button>
-          <button class="mob-mood-opt" onclick="Mob._selectMood('💪',this)">💪</button>
-          <button class="mob-mood-opt" onclick="Mob._selectMood('🤔',this)">🤔</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('기분 좋음',this)">기분 좋음</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('뿌듯함',this)">뿌듯함</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('평온함',this)">평온함</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('생각 많음',this)">생각 많음</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('열정',this)">열정</button>
+          <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('아쉬움',this)">아쉬움</button>
         </div>
       </div>
 
@@ -801,8 +801,8 @@
         </select>
       </div>
 
-      <button class="mob-add-submit" onclick="Mob._submitLife()">
-        <i class="ti ti-heart"></i> 기록 저장
+      <button type="button" class="mob-add-submit" onclick="Mob._submitLife()">
+        기록 저장
       </button>
     </div>
 
@@ -843,11 +843,11 @@
 <script src="js/auth.js?v=3"></script>
 <script src="js/home.js?v=54"></script>
 <script src="js/feed.js?v=34"></script>
-<script src="js/library.js?v=12"></script>
-<script src="js/manage.js?v=15"></script>
+<script src="js/library.js?v=13"></script>
+<script src="js/manage.js?v=16"></script>
 <script src="js/english.js?v=5"></script>
 <script src="js/days.js?v=4"></script>
-<script src="js/add.js?v=6"></script>
+<script src="js/add.js?v=7"></script>
 <script src="js/app_exam.js?v=11"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=4"></script>

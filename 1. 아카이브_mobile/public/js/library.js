@@ -336,7 +336,7 @@ Object.assign(Mob, {
     if (!items.length) {
       tl.innerHTML = `
         <div class="ml-empty-life">
-          <p class="ml-empty">아직 다녀온 곳이 없어요. 사진과 함께 남기면 여기 날짜순으로 쌓여요.</p>
+          <p class="ml-empty">아직 남긴 일상 기록이 없어요. 사진이나 한 줄 메모를 남기면 날짜순으로 쌓여요.</p>
           <button type="button" class="ml-first" onclick="Mob.openAdd();Mob.setAddType('life',el('mobAddTabLife'))">첫 기록 남기기</button>
         </div>`;
       return;

@@ -7639,3 +7639,44 @@ html[data-theme="dark"] .dy-mem__ph {
 .dy-set-info small { font-size: 12.5px; color: var(--text-2); }
 .dy-set-acts { display: flex; align-items: center; gap: 4px; flex: none; }
 .dy-set-acts .hm-link { min-height: 44px; min-width: 44px; padding: 0 6px; font-size: 13px; }
+
+/* ══ 설정 현행화 — 매일 배달과 알림 · 계정(12-06) ══ */
+.set-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#viewManage .mvw-dp-status-chip {
+  margin-left: auto; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  font: 700 12px var(--font-ui); color: var(--brass, var(--text-2));
+}
+.set-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--border);
+}
+.set-row__lbl { font: 600 14.5px var(--font-ui); color: var(--text-1); }
+.set-time-wrap { display: flex; align-items: center; gap: 8px; }
+#viewManage .mvw-dp-time-input {
+  min-height: 44px; height: 44px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text-1); font: 600 14px var(--font-ui);
+}
+.set-save-btn { min-height: 44px; min-width: 60px; padding: 0 14px; font-size: 13.5px; }
+#viewManage .mvw-dp-push-btn {
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-1); font: 600 13.5px var(--font-ui);
+}
+.set-link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 50px; padding: 6px 0;
+  border: 0; border-bottom: 1px solid var(--border); background: none;
+  color: var(--text-1); font: 600 14.5px var(--font-book); text-align: left; cursor: pointer;
+}
+.set-link-row i { color: var(--text-3); font-size: 16px; }
+.set-sub-toggle { margin: 4px 0 0; color: var(--text-3); font-size: 13px; }
+.set-acct { margin: 0 0 14px; }
+.set-acct__name { margin: 0 0 2px; font: 700 16px var(--font-book); color: var(--text-1); }
+.set-acct__email { margin: 0; font: 500 13px var(--font-ui); color: var(--text-2); }
+#viewManage .mvw-logout-btn {
+  min-height: 44px; width: 100%; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); font: 600 14px var(--font-ui);
+}

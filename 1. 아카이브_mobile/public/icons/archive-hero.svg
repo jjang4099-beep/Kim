@@ -7,11 +7,11 @@
     .bg-s { stroke: #F3F5F2; }
     .hl { fill: #EDE36A; }
     @media (prefers-color-scheme: dark) {
-      .ink { fill: #E3E8ED; }
-      .ink-s { stroke: #E3E8ED; }
-      .brass { fill: #C99573; }
-      .brass-s { stroke: #C99573; }
-      .bg-s { stroke: #141C26; }
+      .ink { fill: #EFECE6; }
+      .ink-s { stroke: #EFECE6; }
+      .brass { fill: #D4A373; }
+      .brass-s { stroke: #D4A373; }
+      .bg-s { stroke: #161513; }
       .hl { fill: rgba(237, 227, 106, .30); }
     }
   </style>

@@ -385,7 +385,7 @@ Object.assign(Mob, {
   /* 12-06: 폰 상단 막대 색을 종이(라이트)·밤 수첩(다크)에 맞춘다 — 전엔 옛 파랑(#2563eb) 고정 */
   _syncThemeColor(theme) {
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', theme === 'dark' ? '#141C26' : '#F3F5F2');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#161513' : '#F3F5F2');
   },
 
   _setTheme(theme, btn) {
@@ -432,6 +432,7 @@ Object.assign(Mob, {
     el('footTabChron')?.setAttribute('aria-selected', t === 'chron');
     el('footTabDays')?.setAttribute('aria-selected', t === 'days');
     el('footTabAll')?.setAttribute('aria-selected', t === 'all');
+    const allTab = el('footTabAll'); if (allTab) allTab.textContent = this._encyOn?.() ? '백과사전' : '모아 보기';   /* 수험생 모드는 옛 모아 보기 */
     if (t === 'chron') this._embedLoad('footChron');
     if (t === 'days') this.renderDays?.();
     /* 12-06 백과사전 — 직장인 모드에서 '백과사전' 탭은 새 화면, 옛 배운 것·일상 기록은 숨김(수험생 모드는 그대로) */

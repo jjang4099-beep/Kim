@@ -6790,7 +6790,8 @@ function buildEncyclopedia(userId, mode, year) {
   const travel = EncyLib.groupTravel(life);
   return {
     share: st.share ? { url: `/share/${st.share.token}`, year: st.share.year } : null,
-    year, years: EncyLib.yearsOf(entries), counts: EncyLib.countsOf(shown),
+    year, years: [...new Set([...EncyLib.yearsOf(entries), ...travel.countries.flatMap(c => c.trips.map(t => String(t.from).slice(0, 4))), ...travel.otherDays.map(x => String(x.date).slice(0, 4))])].filter(y => /^\d{4}$/.test(y)).sort().reverse(),   /* 여행만 있는 해도 연도 고르기에 */
+    counts: EncyLib.countsOf(shown),
     knowledge: EncyLib.groupKnowledge(shown),
     travel: {
       countries: travel.countries.map(c => ({ ...c, trips: EncyLib.filterYear(c.trips, year, 'from') })).filter(c => c.trips.length),

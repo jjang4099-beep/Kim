@@ -7265,7 +7265,7 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #26231F; }
 /* 장서표(Ex Libris) 표지 헤더 */
 .ency-cover { margin: 0 0 14px; padding: 14px 0 0; border-top: 2px solid var(--text-1); border-bottom: 1px solid var(--border); }
 .ency-cover__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.ency-cover__kicker { margin: 0 0 2px; font: 700 10.5px/1.2 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--brass, var(--text-3)); }
+.ency-cover__kicker { margin: 0 0 2px; font: 700 12px/1.2 var(--font-ui); letter-spacing: .02em; color: var(--brass, var(--text-3)); }   /* 12-06 영문 대문자 꼬리표 대신 한국어 */
 .ency-cover__title { margin: 0; font: 800 22px/1.25 var(--font-book); letter-spacing: -.015em; color: var(--text-1); }
 .ency-year select { height: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-1); font: 600 14px/42px var(--font-ui); vertical-align: middle; }
 .ency-vols { display: flex; gap: 6px; margin-bottom: -1px; }
@@ -7376,3 +7376,7 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #26231F; }
 .ency-share__url { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-1); font: 13px var(--font-ui); box-sizing: border-box; }
 .ency-share__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ency-share__btns .hm-link { min-height: 44px; }
+
+/* 장서표 표지 아래 줄 — 지식권·여행권 탭과 [공유] (12-06 합치기) */
+.ency-cover__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.ency-cover__bar .ency-share-btn { margin-bottom: 6px; }

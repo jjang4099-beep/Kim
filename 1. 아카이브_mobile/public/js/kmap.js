@@ -362,6 +362,8 @@ Object.assign(Mob, {
         : c.id === d.current ? '<p class="km-now">지금 걷는 길이에요</p>'
         : gotRelic ? `<p class="km-now">다 읽은 길이에요</p><button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this, true)">처음부터 다시 읽기</button>`
         : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`;
+      /* 12-06 백과사전 2단계: 다 읽은 길이면 수문장 앞에 서서 한 줄 물음에 답한다(답했으면 내 답 보기) */
+      const guard = gotRelic ? `<button type="button" class="hm-link km-guard-btn" onclick="Mob.encyGuardOpen('${c.id}')">${c.answer ? '내 답 보기' : '수문장 앞에 서기'}</button>` : '';
       return `<li class="km-row${c.id === d.current ? ' is-cur' : ''}">
         <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
         <ol class="ms-ticks" aria-label="${c.total}편 중 ${n}편 읽음">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>
@@ -370,6 +372,7 @@ Object.assign(Mob, {
           <span class="km-relic-pill${gotRelic ? ' is-got' : ''}">${this._kmArtSVG('relic', relic.glyph, 'km-relic-sm')}${e(relic.name)}</span>
           <div class="km-row-cta">${foot}</div>
         </div>
+        ${guard ? `<div class="km-row-guard">${guard}</div>` : ''}
       </li>`;
     }).join('')}</ul>`;
   },

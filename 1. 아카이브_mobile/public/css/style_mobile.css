@@ -7306,3 +7306,15 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #223041; }
 .ency-trip__t { margin: 0 0 4px; font: 700 15px var(--font-book); }
 .ency-trip__t small { font: 500 12px var(--font-ui); color: var(--text-3); }
 @media (prefers-reduced-motion: reduce) { .ency-timer i { animation: none; } }
+
+/* ══ 백과사전 2단계 — 수문장 앞에 서기(12-06) ══ */
+.ency-guard__head { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.ency-guard__art { width: 72px; height: 54px; flex-shrink: 0; color: var(--text-1); }
+.ency-guard__word { margin: 2px 0 10px; font: 800 19px/1.35 var(--font-book); color: var(--text-1); }
+.ency-guard__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ency-guard__btns .hm-link { min-height: 44px; }
+.ency-guard__ans textarea { width: 100%; box-sizing: border-box; min-height: 88px; margin: 10px 0 4px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-1); font: 15px/1.6 var(--font-ui); resize: vertical; }
+.ency-guard__ans textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.km-guard-btn { min-height: 44px; display: inline-flex; align-items: center; }
+.km-row-guard { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.km-row-guard .km-guard-btn { padding: 0; font-weight: 700; color: var(--brass, var(--accent)); }

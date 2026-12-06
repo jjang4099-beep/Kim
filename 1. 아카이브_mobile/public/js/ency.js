@@ -117,24 +117,28 @@ Object.assign(Mob, {
       const en = b.entries.find(x => x.id === id);
       if (en) return { en, field: f, branch: b };
     }
+    /* 2단계 수문장 장면의 되새김 카드 */
+    const card = (state.encyScene?.cards || []).find(x => x.id === id);
+    if (card) return { en: card, field: { label: '' }, branch: {}, scene: true };
     return null;
   },
 
   /* ── 항목 시트 ── */
   encyOpen(id) {
-    const hit = this._encyFind(id); if (!hit) return;
+    const hit = this._encyFind(id); if (!hit || hit.scene) return;
     this._encyStopTimer();
     const { en, field } = hit, e = s => this._hmEsc(s);
     const name = ['', '발견', '되새김', '내 언어'][en.depth];
+    const isCourse = en.kind === 'course';   // 과정 항목(수문장 답): 핵심 한 줄 자리에 물음, 되새김 없음
     this._dySheet(`
       <div class="ency-sheet" data-entry="${e(en.id)}">
         <p class="ency-sheet__path">${e(field.label)} › ${e(en.branch)}</p>
         <h3 class="ency-sheet__w">${e(en.word)}</h3>
-        <p class="ency-sheet__date">${en.first ? `${e(fmt(en.first))}에 처음 만났어요` : ''}</p>
-        ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">핵심 한 줄</p><p class="ency-core__t"><span class="hl-mark">${e(en.core)}</span></p></div>` : ''}
-        ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">내가 쓴 말</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}</div>` : ''}
+        <p class="ency-sheet__date">${en.first ? `${e(fmt(en.first))}에 ${isCourse ? '수문장 앞에 섰어요' : '처음 만났어요'}` : ''}</p>
+        ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">${isCourse ? '수문장의 물음' : '핵심 한 줄'}</p><p class="ency-core__t">${isCourse ? e(en.core) : `<span class="hl-mark">${e(en.core)}</span>`}</p></div>` : ''}
+        ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">${isCourse ? '내 답' : '내가 쓴 말'}</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}</div>` : ''}
         <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>
-        ${en.core ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
+        ${en.core && !isCourse ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
         ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
         ${en.savedItemId ? `<button type="button" class="hm-link ency-saved" data-item="${e(en.savedItemId)}" onclick="Mob.encyOpenSaved(this.dataset.item)">담은 기록 보기</button>` : ''}
       </div>`, '백과사전 항목');
@@ -168,12 +172,14 @@ Object.assign(Mob, {
     this._encyStopTimer();
     const hit = this._encyFind(id), core = el('encyCore'); if (!hit || !core) return;
     core.innerHTML = `<p class="ency-lbl">핵심 한 줄</p><p class="ency-core__t"><span class="hl-mark">${this._hmEsc(hit.en.core)}</span></p><p class="ency-done">다시 떠올렸어요.</p>`;
+    /* 수문장 장면 카드 중 내 백과사전에 아직 없는 편(가입 전에 받은 편)은 기록 없이 답만 연다 */
+    if (hit.scene && !hit.en.mine) { el('encyRecallBtn')?.removeAttribute('hidden'); return; }
     try {
       const r = await fetchJSON(`/api/encyclopedia/recall/${encodeURIComponent(id)}?mode=${this._modeEnum()}`, { method: 'POST' }, 15000);
       if (!r.success) throw new Error(r.error || '');
       const wasNew = !(hit.en.recalls > 0);   // 처음 떠올린 항목이면 되새김 수 +1
       hit.en.recalls = r.recall.count; hit.en.depth = r.depth;
-      if (wasNew && state.ency.counts) state.ency.counts.recalled += 1;
+      if (wasNew && state.ency?.counts) state.ency.counts.recalled += 1;   // 수문장 장면에선 백과사전을 아직 안 불러왔을 수 있다
       const dp = el('encyDepth'); if (dp) dp.innerHTML = `${this._encyDepthHTML(r.depth)} <span>${['', '발견', '되새김', '내 언어'][r.depth]}까지 왔어요</span>`;
       document.querySelectorAll(`.ency-row[data-ency="${CSS.escape(id)}"] .ency-depth`).forEach(n => { n.outerHTML = this._encyDepthHTML(r.depth); });
     } catch {
@@ -218,5 +224,76 @@ Object.assign(Mob, {
     }
     this.dyClose?.();
     this.openDetailModal(itemId);
+  },
+
+  /* ══ 2단계 — 수문장 앞에 서기: 되새김 카드(첫·가운데·끝) → 과정의 한 줄 물음 → 내 답 ══ */
+  async encyGuardOpen(courseId) {
+    try {
+      const d = await fetchJSON(`/api/encyclopedia/course/${encodeURIComponent(courseId)}?mode=${this._modeEnum()}`, {}, 20000);
+      if (!d.success) throw new Error(d.error || '');
+      this._encyStopTimer();
+      state.encyScene = { courseId, data: d, cards: d.cards || [], step: 0 };
+      this._encyGuardRender();
+    } catch { toast('수문장을 불러오지 못했어요', 'err'); }
+  },
+
+  _encyGuardRender() {
+    const sc = state.encyScene; if (!sc) return;
+    const d = sc.data, e = s => this._hmEsc(s), g = d.guardian || { kind: 'serpent', name: '수문장' };
+    const head = `<div class="ency-guard__head">${this._kmArtSVG?.('guardian', g.kind, 'ency-guard__art') || ''}
+        <div><p class="ency-sheet__path">${e(g.name)}</p><h3 class="ency-sheet__w">${e(d.course.title)}</h3>
+        <p class="ency-sheet__date">${d.course.total}편을 다 지나왔어요</p></div></div>`;
+    let body;
+    if (sc.step < sc.cards.length) {
+      const c = sc.cards[sc.step], last = sc.step === sc.cards.length - 1;
+      body = `<p class="ency-lbl">되새김 ${sc.step + 1} / ${sc.cards.length}</p>
+        <h4 class="ency-guard__word">${e(c.word)}</h4>
+        <div class="ency-core" id="encyCore"><p class="ency-core__q">이 편의 핵심을 떠올려 보세요</p></div>
+        <div class="ency-guard__btns">
+          <button type="button" class="rd-save" id="encyRecallBtn" data-ency="${e(c.id)}" onclick="Mob.encyRecall(this.dataset.ency)">떠올리기</button>
+          <button type="button" class="hm-link" onclick="Mob.encyGuardNext()">${last ? '물음으로 가기' : '다음 카드'}</button>
+        </div>`;
+    } else {
+      const prev = d.answer?.text || '';
+      body = `<p class="ency-lbl">${e(g.name)}의 물음</p>
+        <p class="ency-core__t"><span class="hl-mark">${e(d.course.ask)}</span></p>
+        <label class="ency-guard__ans"><span class="sr-only">내 답</span>
+          <textarea id="encyGuardText" maxlength="200" rows="3" placeholder="한 줄로 적어 보세요" oninput="Mob._encyGuardCount()">${e(prev)}</textarea></label>
+        <p class="ency-sec"><span id="encyGuardLeft">${200 - prev.length}</span>자 남았어요</p>
+        <button type="button" class="rd-save" onclick="Mob.encyGuardSave(this)">${prev ? '고쳐 남기기' : '남기기'}</button>`;
+    }
+    this._dySheet(`<div class="ency-sheet ency-guard">${head}${body}</div>`, '수문장 앞에서');
+  },
+
+  encyGuardNext() {
+    if (!state.encyScene) return;
+    this._encyStopTimer();
+    state.encyScene.step += 1;
+    this._encyGuardRender();
+  },
+  _encyGuardCount() {
+    const t = el('encyGuardText'), n = el('encyGuardLeft');
+    if (t && n) n.textContent = String(200 - t.value.length);
+  },
+  async encyGuardSave(btn) {
+    const sc = state.encyScene, t = el('encyGuardText'); if (!sc || !t) return;
+    const text = t.value.trim();
+    if (!text) { toast('한 줄을 적어 주세요', ''); t.focus(); return; }
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetchJSON(`/api/encyclopedia/answer/${encodeURIComponent(sc.courseId)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
+      }, 15000);
+      if (!r.success) throw new Error(r.error || '');
+      /* 지도 과정 줄의 버튼('내 답 보기')과 다음 백과사전 열람에 반영 */
+      for (const f of state.courses?.fields || []) for (const g of f.groups) for (const c of g.courses) if (c.id === sc.courseId) c.answer = r.answer;
+      sc.data.answer = r.answer;
+      toast('남겼어요. 백과사전에 들어갔어요', 'ok');
+      this.dyClose?.();
+      if (state.kmCont) this.renderKMap?.();
+    } catch {
+      toast('남기지 못했어요. 다시 해 주세요', 'err');
+      if (btn) btn.disabled = false;
+    }
   },
 });

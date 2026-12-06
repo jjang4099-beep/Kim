@@ -178,6 +178,7 @@ const state = {
   encyMine         : false,    /* 내 언어만 */
   encyMore         : {},       /* 갈래 많은 분야 펼침 { fieldId: true } */
   encyRecallTimer  : null,     /* { id, iv } — 되새김 15초 */
+  encyScene        : null,     /* 2단계 수문장 장면 { courseId, data, cards, step } */
   /* 지식 순환 시스템(v87) — 서재 뷰 모드·스마트 태그·캘린더 */
   libraryViewMode  : 'card',   /* 'card' | 'list' | 'calendar' */
   libraryTag       : null,     /* 선택된 스마트 태그(#키워드) */

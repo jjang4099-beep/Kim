@@ -379,11 +379,19 @@ Object.assign(Mob, {
     const saved = localStorage.getItem('app-theme') || 'light'; // 기본: Papyrus
     document.documentElement.setAttribute('data-theme', saved);
     this._syncThemeButtons(saved);
+    this._syncThemeColor(saved);
+  },
+
+  /* 12-06: 폰 상단 막대 색을 종이(라이트)·밤 수첩(다크)에 맞춘다 — 전엔 옛 파랑(#2563eb) 고정 */
+  _syncThemeColor(theme) {
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#141C26' : '#F3F5F2');
   },
 
   _setTheme(theme, btn) {
     localStorage.setItem('app-theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
+    this._syncThemeColor(theme);
     document.querySelectorAll('iframe.embed-frame').forEach(f => { try { f.contentDocument?.documentElement.setAttribute('data-theme', theme); } catch {} });
     this._syncThemeButtons(theme);
     const lbl = el('themeActiveLabel');

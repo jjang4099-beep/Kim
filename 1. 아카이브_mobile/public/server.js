@@ -136,7 +136,7 @@ app.use('/api', (req, res, next) => {
      (예: '/api/auth/register' → '/auth/register') — 화이트리스트는 전체 경로 기준이므로
      originalUrl에서 쿼리스트링만 떼어내 비교한다 */
   const fullPath = req.originalUrl.split('?')[0];
-  if (PUBLIC_API_PATHS.has(fullPath) || fullPath.startsWith('/api/country/')) return next();
+  if (PUBLIC_API_PATHS.has(fullPath) || fullPath.startsWith('/api/country/') || fullPath.startsWith('/api/share/')) return next();   // 12-06 백과사전 공유 — 토큰으로만 조회
   return requireAuth(req, res, next);
 });
 
@@ -6782,9 +6782,12 @@ function buildEncyclopedia(userId, mode, year) {
     if (!mineIds.has(l.a) || !mineIds.has(l.b)) continue;
     (linkMap[l.a] ||= []).push(l.b); (linkMap[l.b] ||= []).push(l.a);
   }
-  const shown = EncyLib.filterYear(entries, year).map(e => ({ ...e, links: (linkMap[e.id] || []).slice(0, 5).map(id => ({ id, word: wordOf[id] })) }));
+  const st = EncyDB.getState(userId);
+  const shown = EncyLib.filterYear(entries, year).map(e => ({ ...e, links: (linkMap[e.id] || []).slice(0, 5).map(id => ({ id, word: wordOf[id] })),
+    public: !!st.public[e.id], featured: st.featured.includes(e.id) }));   /* 3단계 공유: 공개·대표 표시(내 화면에서만) */
   const travel = EncyLib.groupTravel(life);
   return {
+    share: st.share ? { url: `/share/${st.share.token}`, year: st.share.year } : null,
     year, years: EncyLib.yearsOf(entries), counts: EncyLib.countsOf(shown),
     knowledge: EncyLib.groupKnowledge(shown),
     travel: {
@@ -6819,6 +6822,59 @@ app.post('/api/encyclopedia/recall/:entryId', (req, res) => {
     res.status(500).json({ success: false, error: '기록하지 못했어요' });
   }
 });
+
+/* ── 3단계 공유(12-06) — 설계 §6.6. 비공개 문장은 shareView가 아예 빼므로 공개 응답에 실릴 길이 없다 ── */
+app.patch('/api/encyclopedia/entry/:entryId', (req, res) => {
+  try {
+    const id = String(req.params.entryId || '');
+    const e = _encyEntries(req.userId, normalizeMode(req.query.mode || req.body?.mode)).entries.find(x => x.id === id);
+    if (!e) return res.status(404).json({ success: false, error: '백과사전에 없는 항목이에요' });
+    if (!e.mine?.text) return res.status(400).json({ success: false, error: '내가 쓴 말이 있는 항목만 공유할 수 있어요' });
+    const b = req.body || {};
+    if (typeof b.public === 'boolean') EncyDB.setPublic(req.userId, id, b.public);
+    if (typeof b.featured === 'boolean') {
+      const r = EncyDB.setFeatured(req.userId, id, b.featured);
+      if (!r.ok) return res.status(400).json({ success: false, error: r.reason === 'max' ? '대표 문장은 5개까지예요' : '공유할 때 보이기를 먼저 켜 주세요' });
+    }
+    const st = EncyDB.getState(req.userId);
+    res.json({ success: true, public: !!st.public[id], featured: st.featured.includes(id) });
+  } catch (e) {
+    console.error('[백과사전] 공개 설정 실패:', e.message);
+    res.status(500).json({ success: false, error: '바꾸지 못했어요' });
+  }
+});
+
+app.post('/api/encyclopedia/share', (req, res) => {
+  try {
+    const y = String(req.body?.year || '');
+    const year = y === 'all' || /^\d{4}$/.test(y) ? y : toDateStr().slice(0, 4);
+    const s = EncyDB.createShare(req.userId, year);
+    res.json({ success: true, url: `/share/${s.token}`, year: s.year });
+  } catch (e) {
+    console.error('[백과사전] 공유 링크 실패:', e.message);
+    res.status(500).json({ success: false, error: '공유 링크를 만들지 못했어요' });
+  }
+});
+
+app.delete('/api/encyclopedia/share', (req, res) => {
+  try { EncyDB.deleteShare(req.userId); res.json({ success: true }); }
+  catch (e) { res.status(500).json({ success: false, error: '공유를 끄지 못했어요' }); }
+});
+
+/* 공개 — 토큰으로만 소유자를 찾는다(전역 requireAuth의 접두 예외 '/api/share/') */
+app.get('/api/share/:token', (req, res) => {
+  try {
+    const owner = EncyDB.findShareOwner(req.params.token);
+    if (!owner) return res.status(404).json({ success: false, error: '공유가 꺼졌거나 없는 링크예요' });
+    const entries = EncyLib.filterYear(_encyEntries(owner.userId, MODE_PRO).entries, owner.year);
+    res.set('Cache-Control', 'no-store');
+    res.json({ success: true, ...EncyLib.shareView(entries, EncyDB.getState(owner.userId), owner.year) });
+  } catch (e) {
+    console.error('[백과사전] 공유 조회 실패:', e.message);
+    res.status(500).json({ success: false, error: '불러오지 못했어요' });
+  }
+});
+app.get('/share/:token', (req, res) => res.sendFile(path.join(__dirname, 'share.html')));
 
 /* 퀴즈·제목에 쓰는 원본 색인 */
 let _questIdx = null;

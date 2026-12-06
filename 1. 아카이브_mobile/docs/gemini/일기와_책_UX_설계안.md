@@ -97,10 +97,23 @@
 
 ---
 
-## 4. 구현 분담 및 순서 (백과사전 3단계 완료 후)
+## 4. 구현 현황 및 서버 연동 계약 (Claude 전달용)
 
-1. **[서버 · Claude]** `POST /api/items/book` (즉시 저장) + `lib/encyclopedia.js` `읽은 책` 갈래 매핑 + 오늘 일기 조회 지원.
-2. **[프론트/UX · Gemini]**
-   - `홈 > 오늘` 일기 카드(빈 상태 / 채워진 상태 + 실시간 갱신)
-   - `#mobAddModal` 직장인 모드 `오늘의 일기 | 읽은 책` 2탭 개편 (장소 접기/펼치기, 사진 썸네일)
-   - `style_mobile.css` 라이트·밤의 서재 다크 모드 스타일 + 44px 터치 타깃 검증.
+### ✅ 프론트/UX 구현 완료 (`gemini/ux`)
+- **`홈 > 오늘` 일기 슬롯** (`public/js/home.js`, `public/css/style_mobile.css`):
+  - 오늘 작성된 `contentType === 'life'`가 없으면 점선 초대 카드 → 탭 시 `Mob.openAdd('diary')` 1탭 진입.
+  - 작성되면 황동 왼쪽 선 + `64×64px` 사진 썸네일 + 일기 본문 카드로 채워짐(`hmOpenDiary` → 상세 보기, `+ 더 남기기` 지원).
+- **`+ 남기기` 2탭 개편** (`public/index_mobile.html`, `public/js/add.js`):
+  - **수험생 모드 폐지 결정**에 따라 기존 `지식` / `사진 분석` 탭은 숨기고 **`오늘의 일기` | `읽은 책`** 2탭으로 단순화.
+  - `오늘의 일기`: 사진 추가 + 짧은 일기 전면 노출, 날짜/장소/기분은 `오늘 · 장소 · 기분 더하기` 접힘 드로어로 정리.
+  - `읽은 책`: `책 제목` + `저자(선택)` + `인상 깊은 문장/내 생각` + `책 표지·밑줄 사진(선택)`.
+
+### 🔧 서버 연동 계약 (Claude 작업 필요)
+프론트 `Mob._submitBook()` (`public/js/add.js`)은 아래 계약을 호출하며, 404일 때는 기존 `POST /api/items`로 자동 폴백하도록 해두었음:
+1. **`POST /api/items/book`** (`multipart/form-data`, `photos` 최대 3장):
+   - 필드: `title` (필수), `author` (선택), `thought` (필수), `mode` (`PROFESSIONAL`), `photos` (선택)
+   - 동작: **AI 분석 대기 없이 즉시 저장** (`contentType: 'book'`, `title`, `myInsight: thought`, `summary: author ? `${author} 지음` : ''`, `book: { author, photos }`, `date: toDateStr()`).
+   - 응답: `201 { success: true, item }`
+2. **`public/lib/encyclopedia.js` (`collectEntries`)**:
+   - `it.contentType === 'book'`이면 `field: 'library'`, `branch: '읽은 책'`, `word: it.title`, `core: it.book?.author ? `${it.book.author} 지음` : ''`, `mine: it.myInsight` (깊이 3 `내 언어`)로 자동 등재.
+3. **수험생 모드 정리** (사용자 결정): 추후 `exam` 모드 관련 진입/UI/라우트 정리 예정.

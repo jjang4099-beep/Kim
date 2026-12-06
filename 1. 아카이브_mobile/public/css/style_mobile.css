@@ -4356,8 +4356,8 @@ html[data-theme="dark"] .mvw-lib-ai-kw {
 }
 .mvw-theme-seg {
   display      : grid;
-  grid-template-columns: 1fr 1fr;
-  gap          : 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap          : 8px;
   margin-bottom: 12px;
 }
 .mvw-theme-seg-btn {
@@ -6689,19 +6689,19 @@ html[data-theme="light"] {
   --font-book: Hahmlet, 'Noto Serif KR', serif;
 }
 html[data-theme="dark"] {
-  /* 밤의 서재(12-06) — 차가운 슬레이트 대신 따뜻한 먹색 종이·상아색 잉크·황동 포인트 */
-  --bg: #161513; --bg-2: #1F1D1A; --surface: #1F1D1A;
-  --text-1: #EFECE6; --text-2: #ACA69C; --text-3: #837D73; --title-ink: #EFECE6;
-  --border: #312E29;
-  --accent: #8FB4DA; --accent2: #8FB4DA; --accent-g: #8FB4DA;
-  --brass: #D4A373; --sage: #9DBB97; --err: #f87171;
-  --hl: rgba(237, 227, 106, .26);
+  /* 밤의 서재(12-06) — 따뜻한 먹색 종이·상아색 잉크 + 선명한 황동·호박 형광펜 강조 */
+  --bg: #161513; --bg-2: #201E1B; --surface: #201E1B;
+  --text-1: #F3EFE8; --text-2: #B6AFA4; --text-3: #8D867B; --title-ink: #F3EFE8;
+  --border: #38342E;
+  --accent: #9BC4EC; --accent2: #9BC4EC; --accent-g: #9BC4EC;
+  --brass: #E6B97A; --sage: #A6C89E; --err: #f87171;
+  --hl: rgba(245, 212, 92, .40);
   --shadow: none;
-  --mob-gold: #D4A373; --mob-card: #1F1D1A; --mob-section: #1B1916; --mob-border: #312E29;
-  --kmc-bg: #1F1D1A; --kmc-border: #312E29;
-  --bg-card-main: #1F1D1A; --bg-card-expanded: #1B1916; --bg-highlight-box: #26231F;
-  --accent-color: #8FB4DA; --color-premium-gold: #D4A373;
-  --text-primary: #EFECE6; --text-muted: #ACA69C;
+  --mob-gold: #E6B97A; --mob-card: #201E1B; --mob-section: #1B1916; --mob-border: #38342E;
+  --kmc-bg: #201E1B; --kmc-border: #38342E;
+  --bg-card-main: #201E1B; --bg-card-expanded: #1B1916; --bg-highlight-box: #282520;
+  --accent-color: #9BC4EC; --color-premium-gold: #E6B97A;
+  --text-primary: #F3EFE8; --text-muted: #B6AFA4;
 }
 body { font-family: var(--font-ui); background: var(--bg); color: var(--text-1); }
 
@@ -7525,3 +7525,33 @@ html[data-theme="dark"] #mobAddModal .mob-life-meta-input {
   background: var(--text-1); color: var(--bg); font: 700 15px var(--font-ui);
 }
 #mobAddModal .mob-add-submit:disabled { opacity: .6; }
+
+/* ══ 다크모드 색감 강조 & 추억 사진 톤 조화(12-06) ══ */
+html[data-theme="dark"] .hl-mark {
+  color: #FFFDF8;
+  background: linear-gradient(transparent 46%, var(--hl) 46%, var(--hl) 94%, transparent 94%);
+  padding: 0 2px; border-radius: 2px;
+}
+html[data-theme="dark"] .hm-diary__frame {
+  background: #27241F;
+  border-color: rgba(230, 185, 122, .22);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+/* 밝은 낮 사진이 먹색 바탕 위에서 눈부시게 튀지 않도록 은은하게 톤 조화 */
+html[data-theme="dark"] .hm-diary__ph,
+html[data-theme="dark"] .ency-day__ph,
+html[data-theme="dark"] .mvw-life-photo-cell img,
+html[data-theme="dark"] .mob-life-photo-slider img,
+html[data-theme="dark"] .mob-life-preview-thumb img,
+html[data-theme="dark"] .mob-letter__photo,
+html[data-theme="dark"] .mob-letter__scenes img {
+  filter: brightness(.88) contrast(1.04) saturate(.95);
+  transition: filter .25s ease;
+}
+html[data-theme="dark"] .mvw-life-photo-cell,
+html[data-theme="dark"] .ency-day__ph,
+html[data-theme="dark"] .mob-letter__photo,
+html[data-theme="dark"] .mob-letter__scenes img {
+  box-shadow: 0 0 0 1px rgba(230, 185, 122, .14), 0 3px 12px rgba(0, 0, 0, .32);
+}
+html[data-theme="dark"] .mob-life-photo-slider img:active { filter: brightness(.97); }

@@ -11,13 +11,18 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script>
 /* 테마를 첫 페인트 전에 적용한다 — 이 스크립트가 body 뒤로 가면 화면이 한 번 번쩍인다.
-   저장 키('app-theme')는 모바일 앱과 공유한다(같은 오리진). 앱에서 테마를 바꾸면 여기도 따라온다.
-   저장값이 없으면 속성을 붙이지 않고 시스템 설정(prefers-color-scheme)에 맡긴다. */
+   저장 키('app-theme')는 모바일 앱과 공유한다(같은 오리진).
+   기본('auto'/미설정)은 오전 6시~오후 7시 라이트, 저녁 7시~아침 6시 다크. */
 (function () {
   try {
-    var t = localStorage.getItem('app-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) { /* 사생활 보호 모드 등 — 시스템 설정으로 */ }
+    var pref = localStorage.getItem('app-theme') || 'auto';
+    var h = new Date().getHours();
+    var t = (pref === 'light' || pref === 'dark') ? pref : ((h >= 6 && h < 19) ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {
+    var h2 = new Date().getHours();
+    document.documentElement.setAttribute('data-theme', (h2 >= 6 && h2 < 19) ? 'light' : 'dark');
+  }
 })();
 </script>
 <style>
@@ -1262,12 +1267,12 @@ html[data-embed]{
   --seal-bg:#2F5D8A; --numeral-bg:none; --numeral-fg:#1E2B3A;
 }
 html[data-embed][data-theme="dark"]{
-  --bg:#161513; --surface:#1F1D1A; --border:#312E29; --border-soft:#26231F; --hover:#24221E;   /* 12-06 밤의 서재 — 앱 다크와 같은 먹색·상아색 */
-  --text-1:#EFECE6; --text-2:#ACA69C; --text-3:#837D73;
-  --jusa:#8FB4DA; --jusa-on:#161513; --daycell-on:#26231F;
+  --bg:#161513; --surface:#201E1B; --border:#38342E; --border-soft:#282520; --hover:#26231F;   /* 12-06 밤의 서재 — 선명한 강조·먹색 종이 */
+  --text-1:#F3EFE8; --text-2:#B6AFA4; --text-3:#8D867B;
+  --jusa:#9BC4EC; --jusa-on:#161513; --daycell-on:#282520;
   --serif:Hahmlet,'Noto Serif KR',serif; --r-card:14px; --r-ctl:999px; --r-cell:12px;
-  --primary-bg:#8FB4DA; --seg-on-bg:#EFECE6; --seg-on-fg:#161513; --cell-on-bg:#EFECE6; --cell-on-fg:#161513;
-  --seal-bg:#8FB4DA; --numeral-bg:none; --numeral-fg:#EFECE6;
+  --primary-bg:#9BC4EC; --seg-on-bg:#F3EFE8; --seg-on-fg:#161513; --cell-on-bg:#F3EFE8; --cell-on-fg:#161513;
+  --seal-bg:#9BC4EC; --numeral-bg:none; --numeral-fg:#F3EFE8;
 }
 html[data-embed] body{background:var(--bg)}
 html[data-embed] .wrap{padding-top:8px}
@@ -1285,28 +1290,45 @@ html[data-embed="learn"] #kmap > .lede{margin-top:4px;font-size:13.5px}
    칩은 해도 위 지명표처럼(투명 바탕, 얇은 잉크 테두리, 세리프 이름), 지금 시대는 벽돌 점선, 다 읽은 시대는 잉크 */
 html[data-embed="learn"] #kmap > .lede, html[data-embed="learn"] #kqTabs, html[data-embed="learn"] .kqm__fold{display:none!important}
 html[data-embed="learn"] #kmap{--kq-c:#9A5B34; --kq-gold:#3F4A55; --kq-c-soft:rgba(154,91,52,.07)}
-html[data-embed="learn"][data-theme="dark"] #kmap{--kq-c:#C99573; --kq-gold:#C9D3DC; --kq-c-soft:rgba(201,149,115,.1)}
+html[data-embed="learn"][data-theme="dark"] #kmap{--kq-c:#E6B97A; --kq-gold:#DFD9CE; --kq-c-soft:rgba(230,185,122,.14)}
 html[data-embed="learn"] .ktl{background:transparent; border:0; box-shadow:none; padding:0}
 html[data-embed="learn"] .ktl__head h3{font-size:20px}
 html[data-embed="learn"] .ktl__map{padding:12px 10px 14px; border:1px solid #D3DAD7; border-radius:14px;
   background-color:#E6EDEC; background-image:linear-gradient(#D3DCDB 1px, transparent 1px), linear-gradient(90deg, #D3DCDB 1px, transparent 1px); background-size:40px 40px}
-html[data-embed="learn"][data-theme="dark"] .ktl__map{border-color:#2B3644; background-color:#18222E; background-image:linear-gradient(#24303D 1px, transparent 1px), linear-gradient(90deg, #24303D 1px, transparent 1px)}
+html[data-embed="learn"][data-theme="dark"] .ktl__map{border-color:#38342E; background-color:#1B1916; background-image:linear-gradient(#292622 1px, transparent 1px), linear-gradient(90deg, #292622 1px, transparent 1px)}
 html[data-embed="learn"] .ktl-chip{background:rgba(250,251,249,.88); border:1px solid #97A4B1; border-radius:10px; box-shadow:none}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip{background:rgba(34,48,65,.9); border-color:#3A4656}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip{background:rgba(36,33,29,.92); border-color:#443F38}
 html[data-embed="learn"] .ktl-chip b{font-family:var(--serif); font-weight:800}
 html[data-embed="learn"] .ktl-chip.is-prog{border-color:var(--text-1)}
 html[data-embed="learn"] .ktl-chip.is-cur{border:1.5px dashed var(--kq-c); background:rgba(250,251,249,.96); padding:6px 11px 8px}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-cur{background:rgba(34,48,65,.96)}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-cur{background:rgba(38,35,30,.96)}
 html[data-embed="learn"] .ktl-chip.is-clr{border-color:var(--text-1); background:rgba(250,251,249,.96)}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-clr{background:rgba(34,48,65,.96)}
+html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-clr{background:rgba(38,35,30,.96)}
 html[data-embed="learn"] .ktl-chip.is-clr b::after{content:" ★"; font-size:11px; color:var(--text-1)}
 html[data-embed="learn"] .ktl-chip__pg{height:2px}
 html[data-embed="learn"] .ktl-era{border-radius:10px; background:transparent}
 html[data-embed="learn"] .ktl-era[aria-pressed="true"]{border-color:var(--text-1); background:rgba(250,251,249,.9)}
-html[data-embed="learn"][data-theme="dark"] .ktl-era[aria-pressed="true"]{background:rgba(34,48,65,.9)}
-/* 분야 색 — 앱의 분야 구분색(영어 잉크 파랑·역사 벽돌·지혜 이끼)으로 */
+html[data-embed="learn"][data-theme="dark"] .ktl-era[aria-pressed="true"]{background:rgba(38,35,30,.9)}
+/* 분야 색 — 앱의 분야 구분색(영어 잉크 파랑·역사 황동·지혜 이끼)으로 */
 html[data-embed]{--d-language:#2F5D8A;--d-humanities:#9A5B34;--d-life:#5E7D5A}
-html[data-embed][data-theme="dark"]{--d-language:#8FB4DA;--d-humanities:#C99573;--d-life:#9DBB97}
+html[data-embed][data-theme="dark"]{--d-language:#9BC4EC;--d-humanities:#E6B97A;--d-life:#A6C89E}
+/* 연대기 다크모드 사진 톤 조화 — 밝은 사진이 먹색 바탕에서 확 튀지 않게 부드럽게 감싼다 */
+html[data-theme="dark"] .entry figure img,
+html[data-theme="dark"] .entry .shots img,
+html[data-theme="dark"] .entry__thumb,
+html[data-theme="dark"] .scene img,
+html[data-theme="dark"] .album__grid img,
+html[data-theme="dark"] .album__play img,
+html[data-theme="dark"] .md__gallery img {
+  filter: brightness(.88) contrast(1.04) saturate(.95);
+  transition: filter .25s ease;
+}
+html[data-theme="dark"] .entry figure,
+html[data-theme="dark"] .entry .shots figure,
+html[data-theme="dark"] .scene {
+  border: 1px solid rgba(230, 185, 122, .14);
+}
+html[data-theme="dark"] .md__gallery img:active { filter: brightness(.97); }
 /* 발자취: 지식 지도는 배우기 쪽에 있으니 뺀다 */
 html[data-embed="foot"] #kmap{display:none!important}
 /* 11-29 → 12-06 발자취 연대기 정리(결정 1-A) — 월 이동+날짜 줄만 기본 노출, 나머지(연도·통계·거르기·보기 전환)는 "더 보기"로 접기 */

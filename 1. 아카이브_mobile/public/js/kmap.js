@@ -202,9 +202,9 @@ Object.assign(Mob, {
           onclick="Mob.kmOpenCont('${c.id}')" onkeydown="if(event.key==='Enter')Mob.kmOpenCont('${c.id}')">
         <path class="km-wc-shape" d="${shape}"/>
         ${reveal ? `<path class="km-wc-fogcover" d="${shape}"/>` : ''}
-        <text class="km-wc-name" x="${x + 16}" y="${y + 28}">${e(c.label)}</text>
-        <text class="km-wc-hint" x="${x + 16}" y="${y + 45}">${e(found ? status : (hintNames || '곧 열려요'))}</text>
-        ${!found ? `<text class="km-wc-fog" x="${x + 16}" y="${y + 61}">${e(status)}</text>` : ''}
+        <text class="km-wc-name" x="${x + 22}" y="${y + 31}">${e(c.label)}</text>
+        <text class="km-wc-hint" x="${x + 22}" y="${y + 48}">${e(found ? status : (hintNames || '곧 열려요'))}</text>
+        ${!found ? `<text class="km-wc-fog" x="${x + 22}" y="${y + 64}">${e(status)}</text>` : ''}
         ${beacons}${guard}
       </g>`;
     }).join('');

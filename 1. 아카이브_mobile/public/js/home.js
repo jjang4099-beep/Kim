@@ -1790,7 +1790,7 @@ Object.assign(Mob, {
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">그 뒤 이야기</div>
+            <div class="mob-detail-sec-label">숨은 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }
@@ -1812,7 +1812,7 @@ Object.assign(Mob, {
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">그 뒤 이야기</div>
+            <div class="mob-detail-sec-label">숨은 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }
@@ -1836,7 +1836,7 @@ Object.assign(Mob, {
         }
         if (item.behindStory) {
           body += `<div class="mob-detail-section">
-            <div class="mob-detail-sec-label">그 뒤 이야기</div>
+            <div class="mob-detail-sec-label">숨은 이야기</div>
             <div class="mob-detail-full-text">${item.behindStory}</div>
           </div>`;
         }

@@ -104,3 +104,25 @@ test('과정 항목은 같은 갈래의 맨 위', () => {
   const g = E.groupKnowledge(E.collectEntries({ ...base, got: { HI_1: '2026-11-02' }, courses, answers: { greece: { text: '답', date: '2026-12-05' } } }));
   assert.deepEqual(g[0].branches[0].entries.map(e => e.id), ['course:greece', 'HI_1']);
 });
+
+/* ── 3단계 공유: shareView는 비공개 문장을 아예 내보내지 않는다 ── */
+const mk = (id, text, depth = 3) => ({ id, word: `표제어${id}`, field: 'history', branch: '갈래', branchOrder: 0, order: 0, kind: 'history', first: '2026-11-01', core: `핵심${id}`, mine: text ? { text, count: 1, itemId: null } : null, recalls: 0, depth });
+test('shareView: 비공개·대표 아닌 문장은 응답 어디에도 없다', () => {
+  const es = [mk('A', '아무도 몰라야 할 문장'), mk('B', '공개지만 대표 아님'), mk('C', '대표지만 공개 아님'), mk('D', '공개이고 대표'), mk('E', null, 1)];
+  const out = E.shareView(es, { public: { B: true, D: true }, featured: ['C', 'D'] }, '2026');
+  const json = JSON.stringify(out);
+  for (const secret of ['아무도 몰라야 할 문장', '공개지만 대표 아님', '대표지만 공개 아님', '핵심A', '2026-11-01']) assert.ok(!json.includes(secret), `새어 나감: ${secret}`);
+  assert.deepEqual(out.quotes, [{ word: '표제어D', field: '역사', text: '공개이고 대표' }]);
+});
+test('shareView: 대표 문장은 최대 5개', () => {
+  const es = ['1', '2', '3', '4', '5', '6'].map(i => mk(i, `문장${i}`));
+  const out = E.shareView(es, { public: Object.fromEntries(es.map(e => [e.id, true])), featured: es.map(e => e.id) }, 'all');
+  assert.equal(out.quotes.length, 5);
+});
+test('shareView: 정해진 키만, 표제어 원소에 id·핵심 한 줄 없음', () => {
+  const out = E.shareView([mk('A', null, 2)], { public: {}, featured: [] }, '2026');
+  assert.deepEqual(Object.keys(out).sort(), ['counts', 'depth', 'fields', 'headwords', 'quotes', 'year']);
+  assert.deepEqual(Object.keys(out.headwords[0]).sort(), ['branch', 'depth', 'field', 'word']);
+  assert.deepEqual(out.depth, { 1: 0, 2: 1, 3: 0 });
+  assert.deepEqual(out.fields, [{ label: '역사', count: 1 }]);
+});

@@ -166,4 +166,26 @@ function groupTravel(lifeItems = []) {
   return { countries, otherDays };
 }
 
-module.exports = { FIELDS, headword, coreLine, depthOf, collectEntries, groupKnowledge, filterYear, yearsOf, countsOf, groupTravel };
+/**
+ * 공유 보기(3단계) — 로그인 없이 보는 화면에 내보낼 것만 새로 만든다.
+ * 내 문장은 public이면서 대표(featured)인 것만, 최대 5개. id·핵심 한 줄·날짜·여행권은 넣지 않는다.
+ * 화면에서 가리는 게 아니라 여기서 아예 빼므로, 서버 응답에 비공개 문장이 실릴 길이 없다.
+ */
+function shareView(entries = [], { public: pub = {}, featured = [] } = {}, year = 'all') {
+  const labelOf = fid => (FIELDS.find(f => f.id === fid) || { label: fid }).label;
+  const byId = new Map(entries.map(e => [e.id, e]));
+  const quotes = [];
+  for (const id of featured) {
+    const e = byId.get(id);
+    if (!e || !pub[id] || !e.mine?.text) continue;
+    quotes.push({ word: e.word, field: labelOf(e.field), text: e.mine.text });
+    if (quotes.length >= 5) break;
+  }
+  const depth = { 1: 0, 2: 0, 3: 0 };
+  entries.forEach(e => { depth[e.depth] = (depth[e.depth] || 0) + 1; });
+  const fields = groupKnowledge(entries).map(f => ({ label: f.label, count: f.count }));
+  const headwords = groupKnowledge(entries).flatMap(f => f.branches.flatMap(b => b.entries.map(e => ({ word: e.word, field: f.label, branch: b.label, depth: e.depth }))));
+  return { year, counts: countsOf(entries), depth, fields, quotes, headwords };
+}
+
+module.exports = { FIELDS, headword, coreLine, depthOf, collectEntries, groupKnowledge, filterYear, yearsOf, countsOf, groupTravel, shareView };

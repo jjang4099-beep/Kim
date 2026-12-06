@@ -16,9 +16,7 @@ Object.assign(Mob, {
       const data = await fetchJSON('/api/auth/me', {}, 8000);
       if (data?.success) {
         state.currentUser = data.user;
-        if (data.user.currentMode) {
-          localStorage.setItem('userMode', data.user.currentMode === 'EXAM_PREP' ? 'exam' : 'work');
-        }
+        localStorage.setItem('userMode', 'work');   /* 모드는 하나(12-06 수험생 모드 걷어냄) */
         return true;
       }
     } catch {}

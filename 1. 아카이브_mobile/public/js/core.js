@@ -2,7 +2,7 @@
  * core.js — SJ 서재 모바일 앱 공통 기반
  * ────────────────────────────────────────────
  * 역할: 전역 상수 · 공통 유틸 · 전역 상태(state) · 뷰 설정 · Mob 네임스페이스 선언
- * 로드 순서: ① core.js → ② app_mobile.js(Mob 메서드) → ③ app_exam.js(ExamMob) → ④ pwa.js
+ * 로드 순서: ① core.js → ② auth·home·feed 등 Mob 메서드 파일 → ③ pwa.js (수험생 ExamMob은 12-06 걷어냄)
  * 모든 도메인 파일은 여기서 선언한 전역(DOMAINS·state·el·fetchJSON 등)과 Mob 객체에 의존한다.
  */
 
@@ -154,7 +154,6 @@ const state = {
   selectedImageFiles: [],   /* 다중 사진 첨부(수험생 보관/분석) */
   feedLoaded       : false,
   feedItems        : [],
-  examDaily        : null,   /* 수험생 모드 오늘의 배달(영어단어+한국사) */
   courses          : null,   /* 지식 과정 — /api/courses 응답 { chosen, current, fields, stats } */
   courseOpen       : '',     /* 지식 과정 화면에서 펼쳐 둔 과정 id */
   kmCont           : null,   /* 지식의 대륙 — 열어 둔 대륙 id(null = 세계 해도), 12-02 */

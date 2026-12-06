@@ -2,7 +2,7 @@
  * add.js — 지식 추가 모달 (텍스트 입력 · 이미지 분석)
  * ────────────────────────────────────────────
  * 담당: 추가 모달 열기/닫기, 텍스트/이미지 탭 전환, AI 분석 저장(직장인/수험생 모드)
- * 의존: core.js(Mob·state·el·toast·fetchJSON), app_exam.js(ExamMob.selectedSubject)
+ * 의존: core.js(Mob·state·el·toast·fetchJSON)
  */
 
 'use strict';
@@ -90,12 +90,10 @@ Object.assign(Mob, {
   _renderImageThumbs() {
     const files  = state.selectedImageFiles || [];
     if (!files.length) { this.resetImageInput(); return; }
-    const isExam = localStorage.getItem('userMode') === 'exam';
     const grid   = el('mobImgThumbGrid');
     el('mobImgPickArea').hidden   = true;
     el('mobImgPreviewRow').hidden = false;
-    el('mobImgSubmitBtn').hidden  = isExam;     // 직장인 = 단일 버튼
-    el('examImgBtnRow').hidden    = !isExam;    // 수험생 = 보관/분석
+    el('mobImgSubmitBtn').hidden  = false;
     if (grid) {
       grid.innerHTML = files.map((f, i) => `
         <div class="mob-img-thumb">
@@ -121,7 +119,6 @@ Object.assign(Mob, {
     el('mobImgPickArea').hidden   = false;
     el('mobImgPreviewRow').hidden = true;
     el('mobImgSubmitBtn').hidden  = true;
-    el('examImgBtnRow').hidden    = true;
     el('mobImgStatus').hidden     = true;
     el('mobImgMemo').value        = '';
   },
@@ -154,21 +151,17 @@ Object.assign(Mob, {
   async submitImageAnalysis(action = 'analyze') {
     const files = state.selectedImageFiles || [];
     if (!files.length) { toast('사진을 선택하세요'); return; }
-    const isExam = localStorage.getItem('userMode') === 'exam';
-    const store  = isExam && action === 'store';
+    const store  = false;   /* '보관 후 분석'은 수험생 전용이었다(12-06 걷어냄) */
     const status = el('mobImgStatus');
     const memo   = el('mobImgMemo')?.value.trim() || '';
 
     /* 눌린 버튼 스피너 + 전체 비활성화 */
-    const allBtns = isExam
-      ? [el('examImgBtnRow')?.querySelector('.mob-img-btn-store'),
-         el('examImgBtnRow')?.querySelector('.mob-img-btn-analyze')]
-      : [el('mobImgSubmitBtn')];
+    const allBtns = [el('mobImgSubmitBtn')];
     const activeBtn = store ? allBtns[0] : allBtns[allBtns.length - 1];
     const activeOrig = activeBtn ? activeBtn.innerHTML : '';
     allBtns.forEach(b => { if (b) b.disabled = true; });
     if (activeBtn) activeBtn.innerHTML = `<span class="mob-spin"></span> ${store ? '보관 중…' : '분석 중…'}`;
-    status.textContent = store ? '사진 압축 후 보관해요…' : '문제를 분석하고 있어요…';
+    status.textContent = store ? '사진 압축 후 보관해요…' : '사진을 분석하고 있어요…';
     status.hidden = false;
 
     try {
@@ -177,13 +170,7 @@ Object.assign(Mob, {
       const formData = new FormData();
       compressed.forEach(f => formData.append('image', f));   // 다중 첨부
       if (memo) formData.append('memo', memo);
-      if (isExam) {
-        formData.append('mode', 'exam');
-        formData.append('subject', ExamMob.selectedSubject || 'math');
-        formData.append('action', action);
-      } else {
-        formData.append('mode', 'work');
-      }
+      formData.append('mode', 'work');
 
       const ctrl  = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), store ? 120000 : 90000);

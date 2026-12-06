@@ -4,7 +4,7 @@
    직장인 모드에서만 쓴다(수험생 모드는 옛 모아 보기 그대로).
 ══════════════════════════════════════════════════════════════ */
 Object.assign(Mob, {
-  _encyOn() { return document.body.dataset.mode !== 'exam'; },
+  _encyOn() { return true; },   /* 수험생 모드(옛 모아 보기)를 걷어내 백과사전이 언제나 켜짐(12-06) */
 
   async loadEncy() {
     const box = el('footEncy'); if (!box) return;

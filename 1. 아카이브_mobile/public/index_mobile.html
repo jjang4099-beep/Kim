@@ -34,7 +34,6 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
   <link rel="stylesheet" href="css/style_mobile.css?v=140"/>
-  <link rel="stylesheet" href="css/exam.css?v=10"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
 
@@ -158,14 +157,6 @@
       나만의 지식 신전에<br>
       <strong>어떤 정체성을 담을까요?</strong>
     </div>
-    <button class="mode-card exam" onclick="Mob.setMode('exam')" hidden><!-- 수험생 모드 가림(11-28) -->
-      <div class="icon-box"><i class="ti ti-school"></i></div>
-      <div class="card-info">
-        <h2>수험생 모드</h2>
-        <p>오답 분석 · 개념 자동 배달 · 약점 관리</p>
-        <p>성적 향상을 위한 지능형 학습 페이스메이커</p>
-      </div>
-    </button>
     <button class="mode-card work" onclick="Mob.setMode('work')">
       <div class="icon-box"><i class="ti ti-briefcase"></i></div>
       <div class="card-info">
@@ -216,29 +207,6 @@
 
   <!-- ── 뷰 1: 홈 ── -->
   <div class="mob-view active" id="viewHome">
-
-    <!-- 수험생 모드 — 학자의 성소 대들보(Epistyle) + D-day 헤더 (exam 모드에서만 표시) -->
-    <div class="exam-home-header" id="examHomeHeader" hidden>
-      <div class="scholar-epistyle">
-        <span class="scholar-epistyle-title">THE SCHOLAR&rsquo;S SANCTUARY</span>
-      </div>
-      <div class="exam-home-row">
-        <div class="exam-dday-block scholar-dday-num" id="examDdayBlock" data-dday-tier="far" onclick="ExamMob.openExamSettings()">
-          <span class="exam-dday-label" id="examDdayLabel">시험까지</span>
-          <span class="exam-dday-num" id="examDdayNum">D-?</span>
-        </div>
-        <div class="exam-today-stats">
-          <div class="exam-stat-chip" onclick="Mob.switchView('summary',el('bnSummary'))">
-            <i class="ti ti-refresh"></i>
-            <span id="examReviewDue">0</span>개 복습 대기
-          </div>
-          <div class="exam-stat-chip">
-            <i class="ti ti-flame"></i>
-            <span id="examStreak">0</span>일 연속
-          </div>
-        </div>
-      </div>
-    </div>
 
     <div id="mobFeed">
       <div class="mob-loading" id="mobLoading">
@@ -372,21 +340,6 @@
         <i class="ti ti-building-bank"></i> PUBLIC SANCTUARY <i class="ti ti-building-bank"></i>
       </div>
 
-      <!-- 수험생 모드 — 오답/개념 탭 (exam 모드에서만 표시) -->
-      <div class="mvw-lib-type-tabs" id="libTypeTabs" hidden>
-        <button class="mvw-lib-type-tab" data-type="wrong"
-                onclick="ExamMob.setLibType('wrong',this)">
-          <i class="ti ti-x"></i> 오답 노트
-        </button>
-        <button class="mvw-lib-type-tab active" data-type="concept"
-                onclick="ExamMob.setLibType('concept',this)">
-          <i class="ti ti-bulb"></i> 개념 서재
-        </button>
-      </div>
-
-      <!-- 오답 노트 타임라인 (exam 모드) -->
-      <div id="wrongAnswerTimeline" hidden></div>
-
       <!-- 서재 인라인 실시간 검색창 -->
       <div class="mvw-lib-search-wrap" id="libSearchWrap">
         <div class="mvw-lib-search-inner">
@@ -417,48 +370,6 @@
   <!-- ── 뷰 4: 학습 관리 ── -->
   <div class="mob-view" id="viewManage">
     <div class="mvw-manage-wrap">
-
-      <!-- 최상단 모드 전환 -->
-      <div class="mvw-mode-selector" hidden><!-- 수험생 모드 가림(11-28) — 모드가 하나뿐이라 전환 버튼째 숨김 -->
-        <button class="mvw-mode-btn exam" id="modeBtnExam" onclick="Mob.setMode('exam')">
-          <i class="ti ti-school"></i> 수험생
-        </button>
-        <button class="mvw-mode-btn work" id="modeBtnWork" onclick="Mob.setMode('work')">
-          <i class="ti ti-briefcase"></i> 직장인
-        </button>
-      </div>
-
-      <!-- 수험생 모드 전용 대시보드 (exam 모드에서만 표시) -->
-      <div class="mvw-section-block mvw-exam-block" id="examDashboard" hidden>
-
-        <!-- D-day 설정 -->
-        <div class="mvw-block-title"><i class="ti ti-calendar-event"></i> 시험 설정</div>
-        <div class="mvw-exam-dday-setting">
-          <input type="text"  id="examNameInput" class="mvw-exam-input"
-                 placeholder="시험 이름 (예: 수능 2027, 공무원 9급)"/>
-          <input type="date"  id="examDateInput" class="mvw-exam-input"/>
-          <button class="mvw-exam-save-btn" onclick="ExamMob.saveExamSettings()">
-            <i class="ti ti-device-floppy"></i> 저장
-          </button>
-        </div>
-
-        <!-- 약점 TOP 3 -->
-        <div class="mvw-block-title" style="margin-top:24px">
-          <i class="ti ti-target"></i> 나의 약점 TOP 3
-        </div>
-        <div id="examWeaknessTop3">
-          <div class="mob-loading"><span class="mob-spin"></span></div>
-        </div>
-
-        <!-- 과목별 오답 바 차트 -->
-        <div class="mvw-block-title" style="margin-top:20px">
-          <i class="ti ti-chart-bar"></i> 과목별 오답 현황
-        </div>
-        <div id="examSubjectBars">
-          <div class="mob-loading"><span class="mob-spin"></span></div>
-        </div>
-
-      </div>
 
       <!-- 배달 설정 패널 -->
       <div class="mvw-section-block mvw-delivery-panel" id="deliveryPanel">
@@ -691,22 +602,6 @@
 <!-- 지식 상세는 인라인 아코디언(.mob-inline-detail)으로 일원화 — 모달 제거 (v59) -->
 
 <!-- ══════════════════════════════════════════════════════
-     모달: 시험 오답노트 상세 (exam 전용 — 지식카드와 분리)
-══════════════════════════════════════════════════════ -->
-<div class="mob-modal" id="examWrongModal" hidden>
-  <div class="mob-modal-sheet">
-    <div class="mob-modal-handle"></div>
-    <div class="mob-modal-header">
-      <span class="mob-modal-badge" id="examWrongBadge"></span>
-      <button class="mob-modal-close" onclick="ExamMob.closeWrongDetail()">
-        <i class="ti ti-x"></i>
-      </button>
-    </div>
-    <div class="mob-modal-body" id="examWrongBody"></div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════════════
      모달: 서재 지식 상세 (카드 클릭 → 팝업으로 상세 표시)
 ══════════════════════════════════════════════════════ -->
 <div class="mob-modal" id="libDetailModal" hidden onclick="if(event.target===this)Mob.closeDetailModal()">
@@ -770,20 +665,6 @@
       <input type="file" id="mobImageInput" accept="image/*" multiple
         style="display:none" onchange="Mob.handleImageSelect(this)"/>
 
-      <!-- 수험생 모드 — 과목 선택 (exam 모드에서만 표시) -->
-      <div class="mob-exam-subject-row" id="examSubjectRow" hidden>
-        <span class="mob-exam-subject-label"><i class="ti ti-school"></i> 과목 선택</span>
-        <div class="mob-exam-subject-chips">
-          <button class="mob-subj-chip active" data-subj="math"    onclick="ExamMob.setSubject('math',this)">수학</button>
-          <button class="mob-subj-chip"        data-subj="korean"  onclick="ExamMob.setSubject('korean',this)">국어</button>
-          <button class="mob-subj-chip"        data-subj="english" onclick="ExamMob.setSubject('english',this)">영어</button>
-          <button class="mob-subj-chip"        data-subj="history" onclick="ExamMob.setSubject('history',this)">한국사</button>
-          <button class="mob-subj-chip"        data-subj="science" onclick="ExamMob.setSubject('science',this)">탐구</button>
-          <button class="mob-subj-chip"        data-subj="cert"    onclick="ExamMob.setSubject('cert',this)">자격증</button>
-        </div>
-        <p class="mob-exam-subject-hint">문제와 <b>내 풀이</b>를 함께 찍으면, 어디서 어긋났는지 선생님처럼 짚어드려요.</p>
-      </div>
-
       <div class="mob-img-pick-area" id="mobImgPickArea" onclick="el('mobImageInput').click()">
         <i class="ti ti-camera-plus"></i>
         <p>탭하여 촬영 또는 갤러리에서 선택</p>
@@ -807,19 +688,6 @@
         <i class="ti ti-eye-spark"></i> AI 비서에게 분석 요청
       </button>
 
-      <!-- 수험생 모드 — 보관하기 / 분석하기 두 버튼 -->
-      <div class="mob-img-dual-btns" id="examImgBtnRow" hidden>
-        <button class="mob-img-btn-store" onclick="Mob.submitImageAnalysis('store')">
-          <i class="ti ti-archive"></i>
-          <span>보관하기</span>
-          <em>저장 후 백그라운드 분석</em>
-        </button>
-        <button class="mob-img-btn-analyze" onclick="Mob.submitImageAnalysis('analyze')">
-          <i class="ti ti-sparkles"></i>
-          <span>분석하기</span>
-          <em>지금 바로 풀이 받기</em>
-        </button>
-      </div>
 
       <div class="mob-add-status" id="mobImgStatus" hidden></div>
     </div>
@@ -940,17 +808,16 @@
 <!-- 토스트 -->
 <div class="mob-toast" id="mobToast" hidden></div>
 
-<script src="js/core.js?v=28"></script>
-<script src="js/auth.js?v=3"></script>
-<script src="js/home.js?v=62"></script>
-<script src="js/feed.js?v=37"></script>
+<script src="js/core.js?v=29"></script>
+<script src="js/auth.js?v=4"></script>
+<script src="js/home.js?v=63"></script>
+<script src="js/feed.js?v=38"></script>
 <script src="js/library.js?v=14"></script>
 <script src="js/manage.js?v=17"></script>
 <script src="js/english.js?v=5"></script>
 <script src="js/days.js?v=4"></script>
-<script src="js/ency.js?v=6"></script>
-<script src="js/add.js?v=9"></script>
-<script src="js/app_exam.js?v=11"></script>
+<script src="js/ency.js?v=7"></script>
+<script src="js/add.js?v=10"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=4"></script>
 <script src="js/kmap.js?v=9"></script>

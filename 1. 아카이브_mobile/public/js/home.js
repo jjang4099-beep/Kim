@@ -7,7 +7,7 @@
  *       서재 검색(openSearch/_doSearch), 공통 액션(_catLabel/_openSource/_deleteItem),
  *       전역 이벤트 리스너(click/keydown/DOMContentLoaded)
  * 의존: core.js(전역·유틸·state·Mob). 배달/서재/관리/추가 메서드는 feed/library/manage/add.js.
- * 로드 순서: core.js → home.js → feed/library/manage/add.js → app_exam.js → pwa.js
+ * 로드 순서: core.js → home.js → feed/library/manage/add.js → pwa.js
  */
 
 'use strict';
@@ -17,9 +17,6 @@ Object.assign(Mob, {
   /* ────────────────────────────────────────────
      초기화
   ────────────────────────────────────────────── */
-  /* 수험생 모드 가림(11-28 사용자: "일단 마스킹, 본질적인 가치에 집중") — 코드는 그대로, 입구만 닫고 모두 직장인 모드로. 다시 열려면 false */
-  _EXAM_MASKED: true,
-
   async init() {
     const loginScreen = el('loginScreen');
     const ok = await this.checkAuth();
@@ -27,10 +24,10 @@ Object.assign(Mob, {
       if (loginScreen) loginScreen.hidden = false;
       return;
     }
-    /* 가림 중이면 모드 고르기 없이 직장인 모드로(수험생 모드였던 계정도 옮긴다) */
-    if (this._EXAM_MASKED && localStorage.getItem('userMode') !== 'work') {
+    /* 모드는 하나(work) — 수험생 모드는 걷어냈다(12-06). 예전 수험생 기기·계정도 모드 고르기 없이 바로 */
+    if (localStorage.getItem('userMode') !== 'work' || state.currentUser?.currentMode === 'EXAM_PREP') {
       localStorage.setItem('userMode', 'work');
-      this._syncMode('work');
+      this._syncMode();
     }
     this._enterAppEntrance();
 
@@ -235,40 +232,19 @@ Object.assign(Mob, {
     if (to === 'english') { this.switchView('courses', el('bnLearn')); this.learnTab('list'); }
   },
 
-  setMode(mode) {
-    if (this._EXAM_MASKED && mode === 'exam') mode = 'work';   // 수험생 모드 가림 중
-    const prevMode = localStorage.getItem('userMode');
-    localStorage.setItem('userMode', mode);
-    const switching = prevMode && prevMode !== mode;
-    /* 서버에 현재 모드를 알린다 — '시기'(언제부터 언제까지 수험생이었나)가 여기서 쌓인다.
-       ⚠️ 소급이 안 되는 기록이라 실패해도 앱 동작은 막지 않고 조용히 넘어간다.
-       (이 호출이 없던 동안 users.current_mode는 가입 기본값에 멈춰 있었다) */
-    this._syncMode(mode);
-    /* 떠나는 모드의 표시 상태를 메모리 버킷에 보관(서버 데이터 아님, 순수 클라이언트 캐시) */
-    if (switching) this._snapshotMode(prevMode);
-
+  /* 수험생 모드는 걷어냈다(12-06, specs/2026-12-06-exam-mode-retire.md) — 모드는 언제나 work(PROFESSIONAL).
+     setMode는 첫 화면의 '시작하기'가 부르는 입구라 남겨 둔다 */
+  setMode() {
+    localStorage.setItem('userMode', 'work');
+    this._syncMode();
     const enter = () => {
-      this._applyMode(mode);
-      /* 이번 세션에 이미 열었던 모드면 → 캐시 복원으로 깜빡임 없이 즉시 렌더 */
-      const restored = switching && this._restoreMode(mode);
-      if (restored) {
-        this.renderFeed(state.items);
-        this.checkFeedBadge();
-        this._loadHomeItems(state.currentCat, true);   /* 조용히 최신화(스피너·빈화면 없음) */
-        if (state.currentView === 'summary') this._loadLibraryView(true);
-        if (state.currentView === 'feed')    this._loadFeedView(true);
-        if (state.currentView === 'manage')  this._loadManageView();
-      } else {
-        /* 첫 진입(또는 첫 모드 선택) — 기존대로 격리 초기화 후 로드 */
-        if (switching) this._resetModeState();
-        this._loadHomeItems();
-        this.checkFeedBadge();
-        if (state.currentView === 'manage')  this._loadManageView();
-        if (state.currentView === 'summary') this._loadLibraryView(true);
-        if (state.currentView === 'feed')    this._loadFeedView(true);
-      }
+      this._applyMode();
+      this._loadHomeItems();
+      this.checkFeedBadge();
+      if (state.currentView === 'manage')  this._loadManageView();
+      if (state.currentView === 'summary') this._loadLibraryView(true);
+      if (state.currentView === 'feed')    this._loadFeedView(true);
     };
-
     const entrance = el('appEntrance');
     const isVisible = entrance && entrance.style.display !== 'none';
     if (isVisible) {
@@ -279,96 +255,23 @@ Object.assign(Mob, {
     }
   },
 
-  /** 현재 모드를 서버에 동기화 (실패해도 앱 흐름을 막지 않는다)
-      _modeEnum()은 localStorage를 읽으므로 호출 순서에 기대지 않도록 인자로 변환한다 */
-  async _syncMode(mode) {
-    const enumMode = mode === 'exam' ? 'EXAM_PREP' : 'PROFESSIONAL';
+  /** 서버에 기록된 현재 모드를 PROFESSIONAL로 맞춘다(예전 수험생 계정 정리). 실패해도 앱 흐름은 막지 않는다 */
+  async _syncMode() {
     try {
       await fetchJSON('/api/auth/mode', {
         method : 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body   : JSON.stringify({ mode: enumMode }),
+        body   : JSON.stringify({ mode: 'PROFESSIONAL' }),
       }, 8000);
-    } catch { /* 오프라인·비로그인 — 다음 전환 때 다시 기록된다 */ }
+    } catch { /* 오프라인 — 다음에 다시 */ }
   },
 
-  /* 모드별 표시 상태 버킷 — 전환해도 다시 안 받게 메모리에 보관 */
-  _modeBuckets: { work: null, exam: null },
+  /** API의 mode 파라미터 — 이제 하나뿐(서버의 모드 격리는 그대로 둔다) */
+  _modeEnum() { return 'PROFESSIONAL'; },
 
-  /** 현재 화면 상태를 해당 모드 버킷에 스냅샷 */
-  _snapshotMode(mode) {
-    this._modeBuckets[mode] = {
-      items:            state.items,
-      feedItems:        state.feedItems,
-      feedLoaded:       state.feedLoaded,
-      examDaily:        state.examDaily,
-      currentCat:       state.currentCat,
-      activeFeedFilter: state.activeFeedFilter,
-      examSavedIds:     this._examSavedIds,
-    };
-  },
-
-  /** 모드 버킷이 있으면 화면 상태를 복원하고 true. 없으면 false */
-  _restoreMode(mode) {
-    const b = this._modeBuckets[mode];
-    if (!b) return false;
-    state.items            = b.items     || [];
-    state.feedItems        = b.feedItems || [];
-    state.feedLoaded       = b.feedLoaded;
-    state.examDaily        = b.examDaily || null;
-    state.currentCat       = b.currentCat || 'all';
-    state.activeFeedFilter = b.activeFeedFilter || 'all';
-    this._examSavedIds     = b.examSavedIds;
-    /* 서재는 모드별 DOM 오염 방지 위해 방문 시 재조회하도록 무효화 */
-    state.libraryItems  = [];
-    state.libraryLoaded = false;
-    /* 홈 탭 active 표시도 복원 */
-    document.querySelectorAll('.mob-tab').forEach(t =>
-      t.classList.toggle('active', t.dataset.cat === state.currentCat));
-    return true;
-  },
-
-  /** 현재 세션 모드를 서버 격리 ENUM으로 변환 ('exam'→EXAM_PREP, 그 외→PROFESSIONAL) */
-  _modeEnum() {
-    return localStorage.getItem('userMode') === 'exam' ? 'EXAM_PREP' : 'PROFESSIONAL';
-  },
-
-  /** 모드 전환 시 이전 모드의 흔적이 남지 않도록 전역 상태를 완전 초기화 */
-  _resetModeState() {
-    state.items         = [];
-    state.feedItems     = [];
-    state.feedLoaded    = false;
-    state.libraryItems  = [];
-    state.libraryLoaded = false;
-    state.onThisDay     = null;
-    state.courses       = null;
-    state.courseOpen    = '';
-    state.currentCat    = 'all';
-    state.activeFeedFilter = 'all';
-    /* 지식 순환 상태 — 이전 모드 태그/날짜 선택이 넘어오지 않도록 초기화 */
-    state.libraryTag          = null;
-    state.librarySelectedDate = null;
-    state.libraryCalMonth     = null;
-    const feed = el('mobFeed');
-    if (feed) feed.innerHTML = '';
-  },
-
-  _applyMode(mode) {
-    document.body.dataset.mode = mode;
-    el('modeBtnExam')?.classList.toggle('active', mode === 'exam');
-    el('modeBtnWork')?.classList.toggle('active', mode === 'work');
-    if (mode === 'exam') {
-      ExamMob.init();
-      el('examHomeHeader')?.removeAttribute('hidden');
-      el('examSubjectRow')?.removeAttribute('hidden');
-      el('examDashboard')?.removeAttribute('hidden');
-    } else {
-      el('examHomeHeader')?.setAttribute('hidden', '');
-      el('examSubjectRow')?.setAttribute('hidden', '');
-      el('examDashboard')?.setAttribute('hidden', '');
-    }
-    /* 사진 첨부 버튼 세트는 선택 시점에 모드별로 토글되므로 여기선 항상 숨김 리셋 */
-    el('examImgBtnRow')?.setAttribute('hidden', '');
+  _applyMode() {
+    document.body.dataset.mode = 'work';
+    /* 사진 첨부 버튼은 사진을 고를 때 보인다 — 여기선 숨김 리셋 */
     el('mobImgSubmitBtn')?.setAttribute('hidden', '');
   },
 
@@ -466,25 +369,7 @@ Object.assign(Mob, {
     if (viewName === 'feed')    this._loadFeedView();
     if (viewName === 'courses') { this.learnTab(this._savedTab('learnTab', 'list')); this._loadCoursesView(); }   /* 배우기 — 내 공부(영어 포함) / 지식 지도 */
     if (viewName === 'summary') { this.footTab(this._savedTab('footTab', 'chron')); this._loadFootStats(); }                         /* 발자취 — 연대기 / 모아 보기 */
-    if (viewName === 'manage')  {
-      this._loadManageView();
-      const mode = document.body.dataset.mode;
-      el('modeBtnExam')?.classList.toggle('active', mode === 'exam');
-      el('modeBtnWork')?.classList.toggle('active', mode === 'work');
-      if (mode === 'exam') {
-        el('examDashboard')?.removeAttribute('hidden');
-        ExamMob._loadWeaknessAnalysis();
-        ExamMob._restoreExamSettings();
-      } else {
-        el('examDashboard')?.setAttribute('hidden', '');
-      }
-    }
-    if (viewName === 'summary') {
-      if (!this._encyOn?.()) this._loadLibraryView(true);   /* 탭 포커스마다 항상 fresh fetch — 직장인 모드는 백과사전(footTab)이 불러옴 */
-      if (document.body.dataset.mode === 'exam') {
-        el('libTypeTabs')?.removeAttribute('hidden');
-      }
-    }
+    if (viewName === 'manage')  this._loadManageView();
 
     state.currentView = viewName;
   },
@@ -513,19 +398,6 @@ Object.assign(Mob, {
       </div>`;
     } finally {
       if (load) load.style.display = 'none';
-    }
-
-    /* ② 수험생 모드 — 오늘의 영어단어 + 한국사 배달 (직장인 배달 원천은 배제) */
-    if (this._modeEnum() === 'EXAM_PREP') {
-      state.feedItems = [];
-      try {
-        const ex = await fetchJSON('/api/exam/daily-knowledge', {}, 10000);
-        if (ex?.success) {
-          state.examDaily = ex;
-          this.renderFeed(state.items);
-        }
-      } catch {}
-      return;
     }
 
     /* ③ 배달 피드 미리보기 — 직장인(전문직) 모드 전용 */
@@ -815,185 +687,8 @@ Object.assign(Mob, {
   },
 
   renderFeed(items) {
-    const feed = el('mobFeed');
-    const load = el('mobLoading');
-    if (!feed) return;
-    /* 직장인 모드 홈은 수첩 화면(11-29). 수험생 모드는 가려져 있지만 옛 흐름을 그대로 둔다 */
-    if (this._modeEnum() !== 'EXAM_PREP') { this._renderHomeNotebook(items); return; }
-
-    /* ── 피드/수험 상태 먼저 확인 (빈 상태 판단에 필요) ── */
-    const hasFeedPreview = state.feedItems && state.feedItems.length > 0;
-    const ex = (this._modeEnum() === 'EXAM_PREP') ? state.examDaily : null;
-    /* 저장된 수험 지식 id 동기화 — 단어/팩/한국사 토글 상태가 새로고침 후에도 유지 */
-    if (ex) this._examSavedIds = new Set((state.items || []).map(i => i.id));
-    const examCards = ex ? [ex.vocab ? 1 : 0, ex.history ? 1 : 0].reduce((a, b) => a + b, 0) : 0;
-    const hasExamDaily = examCards > 0;
-
-    /* ── 전체 빈 상태 — DB·배달·수험 모두 없을 때만 ── */
-    if ((!items || items.length === 0) && !hasFeedPreview && !hasExamDaily) {
-      feed.innerHTML = `<div class="mob-loading">
-        <i class="ti ti-mood-empty"></i>&nbsp;아직 지식이 없어요.&nbsp;
-        ➕ 버튼을 눌러 첫 번째를 저장해 보세요!
-      </div>`;
-      if (load) feed.prepend(load);
-      return;
-    }
-
-    /* ── 최신순 정렬 ── */
-    const sorted = [...(items || [])].sort((a, b) =>
-      new Date(b.createdAt) - new Date(a.createdAt)
-    );
-
-    /* ── 오늘 / 지난 지식 분리 ── */
-    const todayMidnight = new Date();
-    todayMidnight.setHours(0, 0, 0, 0);
-
-    /* daily_delivery는 배달 미리보기/배달탭에서만 표시 — 홈 today/past에서 제외
-       life 항목은 관리탭 토글 ON일 때만 홈에 표시 */
-    const showLife = localStorage.getItem('showLifeOnHome') === 'true';
-    const userItems = sorted.filter(i =>
-      i.type !== 'daily_delivery' &&
-      (showLife || i.category !== 'life')
-    );
-
-    const todayItems = userItems.filter(i => {
-      const d = new Date(i.createdAt); d.setHours(0,0,0,0);
-      return d.getTime() === todayMidnight.getTime();
-    });
-    const pastItems = userItems.filter(i => {
-      const d = new Date(i.createdAt); d.setHours(0,0,0,0);
-      return d.getTime() < todayMidnight.getTime();
-    });
-
-    let html = this._onThisDayHTML();
-
-    /* ── [오늘] 섹션 헤더 ── */
-    html += `
-      <div class="mob-section-hd today">
-        <span>오늘 배달된 지식</span>
-        <span class="mob-section-badge">${todayItems.length + (hasFeedPreview ? state.feedItems.length : 0) + examCards}개</span>
-      </div>`;
-
-    /* ── 수험생 모드 배달 카드 (영어단어 + 한국사) ── */
-    if (hasExamDaily) {
-      html += '<div class="mob-card-list">';
-      if (ex.vocab)   html += this._cardExamVocab(ex.vocab, true);   /* 홈: 접힘(더 보기) */
-      if (ex.history) html += this._cardExamHistory(ex.history);
-      html += '</div>';
-    }
-
-    /* ── 배달 피드 카테고리 미리보기 (1 per 구독, 클릭 시 배달탭 해당 필터로 이동) ── */
-    if (hasFeedPreview) {
-      /* 묶음(_feedGroupOf) 기준 중복 제거 — 카테고리별 딱 1개만 보장.
-         10-25: subId 기준이라 지식 한줌의 두 장(역사 daily_knowledge + 오늘의 지혜 daily_wisdom)이
-         따로 떠서 '역사 한줌에 고사성어가 섞여 나온다'처럼 보였고, 지혜 카드를 누르면
-         배달탭이 daily_wisdom 필터로 열려 빈 화면이 됐다. 이제 한 장으로 묶고 지혜는 부제로 붙인다. */
-      const seenSubs = new Set();
-      const ordered  = this._orderFeeds(state.feedItems);
-      const previews = ordered.filter(item => {
-        const key = this._feedGroupOf(item) || item.label || JSON.stringify(item).slice(0, 40);
-        if (seenSubs.has(key)) return false;
-        seenSubs.add(key);
-        return true;
-      });
-      const wisdom = ordered.find(i => i.subId === 'daily_wisdom');
-      html += '<div class="mob-feed-preview-list">';
-      previews.forEach(item => {
-        const companion = this._feedGroupOf(item) === 'daily_knowledge' && item !== wisdom ? wisdom : null;
-        html += this._cardFeedPreview(item, companion);
-      });
-      html += '</div>';
-      /* 받은 지식이 어디에 쌓였는지 — 연대기의 지식 지도로 */
-      /* 지식 과정 — 오늘 이야기가 어느 과정의 몇 편째인지, 눌러서 받을 분야를 고른다 */
-      const crs = state.feedItems.find(f => f.series && f.subType === 'history')?.series;
-      html += `<button class="mob-kmap-link mob-crs-link" onclick="Mob.switchView('courses')">
-        <i class="ti ti-school"></i><span><b>지식 과정</b> ${crs
-          ? `${crs.title} <em>${crs.no}/${crs.total}</em> · 다른 분야 고르기`
-          : '역사·경제… 받을 분야를 골라 보세요'}</span><i class="ti ti-chevron-right"></i></button>`;
-      html += `<a class="mob-kmap-link" href="chronicle.html#kmap">
-        <i class="ti ti-map-2"></i><span><b>지식 지도</b> 분야별로 어디까지 왔는지</span><i class="ti ti-chevron-right"></i></a>`;
-    }
-
-    if (todayItems.length === 0 && !hasFeedPreview && !hasExamDaily) {
-      /* ── Smart Empty View ── */
-      html += `
-        <div class="mob-today-empty" id="todayEmptyBox">
-          <div class="mob-today-empty-text">
-            오늘 배달된 새로운 지식이 아직 없습니다.<br>
-            🎁 아래 지난 지식을 복습하거나,<br>
-            ➕ 버튼을 눌러 새로운 지식을 추가해 보세요!
-          </div>
-          <button class="mob-past-scroll-btn" onclick="Mob._scrollToPast()">
-            <i class="ti ti-arrow-down"></i>&nbsp;지난 지식 바로보기
-          </button>
-        </div>`;
-    } else if (todayItems.length > 0) {
-      /* 오늘 아카이브 아이템 — daily_delivery는 compact 요약 카드로 */
-      html += '<div class="mob-card-list">';
-      todayItems.forEach(item => {
-        html += item.type === 'daily_delivery'
-          ? this._cardDlvSummary(item)
-          : this.cardHTML(item);
-      });
-      html += '</div>';
-    }
-
-    /* ── [지난 지식] 섹션 — Fisher-Yates 셔플 후 평면 렌더링 ── */
-    if (pastItems.length > 0) {
-      /* Fisher-Yates 인플레이스 셔플 */
-      const shuffled = [...pastItems];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-
-      html += `
-        <div class="mob-section-hd past" id="pastSection">
-          <span>지난 지식 복습하기</span>
-          <span class="mob-section-badge">${shuffled.length}개</span>
-        </div>`;
-      html += '<div class="mob-card-list">';
-      shuffled.forEach(item => {
-        html += item.type === 'daily_delivery'
-          ? this._cardDlvSummary(item)
-          : this.cardHTML(item);
-      });
-      html += '</div>';
-    }
-
-    feed.innerHTML = html;
-    if (load) feed.prepend(load);
-    if (load) load.style.display = 'none';
-
-    /* 이벤트 위임 */
-    feed.onclick = e => {
-      const card = e.target.closest('.mob-card');
-      if (!card) return;
-      /* 기존 act-btn OR 가로형 카드 삭제 OR 영어 카드 액션 버튼 */
-      const delBtn = e.target.closest('.mob-card-act-btn, .mob-card-h-del, .mob-en-act-btn');
-      if (delBtn) {
-        e.stopPropagation();
-        const action = delBtn.dataset.action;
-        const id     = card.dataset.id;
-        if (action === 'source') this._openSource(id);
-        if (action === 'delete') this._deleteItem(id, card);
-        if (action === 'copy')   this._copyItemText(id);
-        return;
-      }
-      /* .mob-dlv-card: 데일리 배달 카드 프리미엄 아코디언 */
-      if (card.classList.contains('mob-dlv-card')) {
-        card.classList.toggle('expanded');
-        return;
-      }
-      /* .mob-card-v: 클릭 시 상세 내용 펼치기/접기 (no-detail이면 건너뜀) */
-      if (card.classList.contains('mob-card-v')) {
-        if (!card.classList.contains('no-detail')) card.classList.toggle('expanded');
-        return;
-      }
-      /* 기타 카드(가로형·데일리 요약 등) → 인라인 아코디언 확장 */
-      const id = card.dataset.id;
-      if (id) this._toggleDetail(card, id);
-    };
+    /* 홈은 수첩 화면(11-29). 옛 카드형 홈은 수험생 모드와 함께 걷어냈다(12-06) */
+    this._renderHomeNotebook(items);
   },
 
   /* ══════════════════════════════════════════
@@ -1086,169 +781,6 @@ Object.assign(Mob, {
   _goToFeedFiltered(subId) {
     state.pendingFeedFilter = subId ? this._feedGroupOf({ subId }) : 'all';
     this.switchView('feed', el('bnFeed'));
-  },
-
-  /* ══════════════════════════════════════════
-     수험생 모드 배달 카드 — 영어 단어 / 한국사
-  ══════════════════════════════════════════ */
-
-  /** 오늘의 수능 영어 단어 팩 카드 — 단어별 저장 토글 */
-  _cardExamVocab(v, collapsed = false) {
-    if (!v || !v.words?.length) return '';
-    const saved = this._examSavedIds?.has(`exv_${v.packId}`);
-    const PREVIEW = 3;   /* 홈에서는 앞 N개만 보이고 나머지는 '더 보기'로 펼침 */
-    const words = v.words.map(w => {
-      const wSaved = this._examSavedIds?.has(`exw_${v.packId}_${w.id}`);
-      return `
-      <li class="mob-exv-word${wSaved ? ' saved' : ''}">
-        <div class="mob-exv-word-main">
-          <div class="mob-exv-word-top">
-            <span class="mob-exv-term">${w.word}</span>
-            ${w.pos ? `<span class="mob-exv-pos">${w.pos}</span>` : ''}
-          </div>
-          <div class="mob-exv-mean"><span class="blind-inscription" onclick="Mob._revealBlind(this,event)">${w.meaning}</span></div>
-          ${w.exampleEn ? `<div class="mob-exv-ex">${w.exampleEn}${w.exampleKo ? `<span class="mob-exv-ex-ko">${w.exampleKo}</span>` : ''}</div>` : ''}
-          ${w.csatRef ? `<div class="mob-exv-ref"><i class="ti ti-bookmark"></i> ${w.csatRef}</div>` : ''}
-        </div>
-        <button class="mob-exv-save${wSaved ? ' saved' : ''}"
-          onclick="event.stopPropagation();Mob._toggleExamWord('${v.packId}','${w.id}',this)"
-          title="${wSaved ? '서재에서 빼기' : '서재에 저장'}" aria-pressed="${wSaved ? 'true' : 'false'}">
-          <i class="ti ti-${wSaved ? 'bookmark-filled' : 'bookmark'}"></i>
-        </button>
-      </li>`;
-    }).join('');
-    const useCollapse = collapsed && v.words.length > PREVIEW;
-    return `
-    <article class="mob-exam-card mob-exam-vocab">
-      <div class="mob-exam-card-hd">
-        <span class="mob-exam-badge">수능 영단어</span>
-        <button class="mob-hum-save-btn${saved ? ' saved' : ''}"
-          onclick="event.stopPropagation();Mob._saveExamKnowledge('vocab','${v.packId}',this)"
-          title="${saved ? '저장됨 (전체)' : '단어 전체 저장'}" ${saved ? 'disabled' : ''}>
-          <i class="ti ti-${saved ? 'bookmark-filled' : 'bookmarks'}"></i>
-        </button>
-      </div>
-      <h3 class="mob-exam-title">${v.themeTitle}</h3>
-      ${v.tip ? `<p class="mob-exam-tip">${v.tip}</p>` : ''}
-      <ul class="mob-exv-list${useCollapse ? ' collapsed' : ''}" data-preview="${PREVIEW}">${words}</ul>
-      ${useCollapse ? `<button class="mob-exv-more-btn" data-more="${v.words.length - PREVIEW}"
-        onclick="event.stopPropagation();Mob._toggleExamVocabMore(this)">
-        <span class="mob-exv-more-txt">단어 ${v.words.length - PREVIEW}개 더 보기</span>
-        <i class="ti ti-chevron-down"></i>
-      </button>` : ''}
-    </article>`;
-  },
-
-  /* 은밀한 음각 가리기 — 터치하면 정답 노출(딥 미드나잇 네이비), 다시 누르면 가림 */
-  _revealBlind(elm, ev) {
-    if (ev) ev.stopPropagation();
-    elm.classList.toggle('revealed');
-  },
-
-  /* 홈 영단어 카드 '더 보기/접기' 토글 */
-  _toggleExamVocabMore(btn) {
-    const ul = btn.closest('.mob-exam-vocab')?.querySelector('.mob-exv-list');
-    if (!ul) return;
-    const stillCollapsed = ul.classList.toggle('collapsed');
-    btn.classList.toggle('open', !stillCollapsed);
-    const txt = btn.querySelector('.mob-exv-more-txt');
-    if (txt) txt.textContent = stillCollapsed ? `단어 ${btn.dataset.more}개 더 보기` : '접기';
-  },
-
-  /** 오늘의 한국사 지식 카드 */
-  _cardExamHistory(h) {
-    if (!h) return '';
-    const saved = this._examSavedIds?.has(`exh_${h.id}`);
-    return `
-    <article class="mob-exam-card mob-exam-history">
-      <div class="mob-exam-card-hd">
-        <span class="mob-exam-badge hist">한국사${h.eraLabel ? ` · ${h.eraLabel}` : ''}</span>
-        <button class="mob-hum-save-btn${saved ? ' saved' : ''}"
-          onclick="event.stopPropagation();Mob._saveExamKnowledge('history','${h.id}',this)"
-          title="${saved ? '저장됨' : '서재에 저장'}" ${saved ? 'disabled' : ''}>
-          <i class="ti ti-${saved ? 'bookmark-filled' : 'bookmark'}"></i>
-        </button>
-      </div>
-      <h3 class="mob-exam-title">${h.title}</h3>
-      ${h.summary ? `<p class="mob-exam-summary">${h.summary}</p>` : ''}
-      ${h.keyPoint ? `<div class="mob-exam-keypoint"><b>핵심</b> ${h.keyPoint}</div>` : ''}
-      ${h.examTip ? `<div class="mob-insight-zone">
-        <span class="mob-insight-zone-label">출제자의 눈 · INSIGHT</span>
-        <span class="mob-insight-zone-text">${h.examTip}</span>
-      </div>` : ''}
-    </article>`;
-  },
-
-  /** 수험생 배달 지식을 서재(EXAM_PREP)에 저장 */
-  async _saveExamKnowledge(kind, id, btn) {
-    if (btn?.classList.contains('saved')) return;
-    try {
-      if (btn) { btn.disabled = true; btn.innerHTML = '<span class="mob-spin"></span>'; }
-      const data = await fetchJSON('/api/exam/daily-knowledge/save', {
-        method : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body   : JSON.stringify({ kind, id })
-      });
-      if (data.success) {
-        (this._examSavedIds ||= new Set()).add(data.id);
-        if (btn) {
-          btn.classList.add('saved');
-          btn.innerHTML = '<i class="ti ti-bookmark-filled"></i>';
-          btn.title = '저장됨';
-        }
-        state.libraryLoaded = false;
-        toast(data.alreadySaved ? '이미 저장된 지식입니다' : '서재에 저장됐습니다!', 'ok');
-      }
-    } catch {
-      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-bookmark"></i>'; }
-      toast('저장 실패', 'err');
-    }
-  },
-
-  /** 단어 1개 서재 저장/해제 토글 */
-  async _toggleExamWord(packId, wordId, btn) {
-    if (!btn || btn.dataset.busy === '1') return;
-    const itemId   = `exw_${packId}_${wordId}`;
-    const isSaved  = btn.classList.contains('saved');
-    const li       = btn.closest('.mob-exv-word');
-    btn.dataset.busy = '1';
-    const original = btn.innerHTML;
-    btn.innerHTML  = '<span class="mob-spin"></span>';
-    try {
-      if (isSaved) {
-        /* 해제 — 서재에서 제거 */
-        const data = await fetchJSON(`/api/items/${itemId}`, { method: 'DELETE' });
-        if (data.success === false) throw new Error(data.error || '');
-        this._examSavedIds?.delete(itemId);
-        btn.classList.remove('saved');
-        li?.classList.remove('saved');
-        btn.innerHTML = '<i class="ti ti-bookmark"></i>';
-        btn.title = '서재에 저장';
-        btn.setAttribute('aria-pressed', 'false');
-        toast('서재에서 뺐어요', 'ok');
-      } else {
-        /* 저장 */
-        const data = await fetchJSON('/api/exam/daily-knowledge/save', {
-          method : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body   : JSON.stringify({ kind: 'word', id: wordId, packId })
-        });
-        if (!data.success) throw new Error(data.error || '');
-        (this._examSavedIds ||= new Set()).add(data.id || itemId);
-        btn.classList.add('saved');
-        li?.classList.add('saved');
-        btn.innerHTML = '<i class="ti ti-bookmark-filled"></i>';
-        btn.title = '서재에서 빼기';
-        btn.setAttribute('aria-pressed', 'true');
-        toast(data.alreadySaved ? '이미 저장된 단어예요' : '단어를 서재에 저장했어요', 'ok');
-      }
-      state.libraryLoaded = false;
-    } catch {
-      btn.innerHTML = original;
-      toast('처리 실패', 'err');
-    } finally {
-      btn.dataset.busy = '';
-    }
   },
 
   /**
@@ -1457,12 +989,6 @@ Object.assign(Mob, {
     const cat      = item.category || '';   /* exam 분기 판별용 — 미정의 버그 수정 */
     const domain   = getItemDomain(item);
     let   domMeta  = DOMAINS[domain] || { icon: '💡', label: '기타', color: '#6b7280' };
-    /* 수험생 배달 저장분(exam_vocab/exam_history)은 8대 도메인 밖 — 전용 라벨로 보정 */
-    if (cat === 'exam') {
-      domMeta = item.type === 'exam_history'
-        ? { icon: '🏛️', label: '한국사',     color: '#b45309' }
-        : { icon: '🗽', label: '수능 영단어', color: '#2563eb' };
-    }
     const catIcon  = domMeta.icon;
     const catLabel = domMeta.label;
 
@@ -2210,7 +1736,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     Mob.closeSearch();
     Mob._hideAllModals();
-    if (typeof ExamMob !== 'undefined' && ExamMob.closeWrongDetail) ExamMob.closeWrongDetail();
   }
 });
 

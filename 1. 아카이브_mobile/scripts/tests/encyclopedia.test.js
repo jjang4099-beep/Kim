@@ -126,3 +126,9 @@ test('shareView: 정해진 키만, 표제어 원소에 id·핵심 한 줄 없음
   assert.deepEqual(out.depth, { 1: 0, 2: 1, 3: 0 });
   assert.deepEqual(out.fields, [{ label: '역사', count: 1 }]);
 });
+test('연재로 합쳐진 옛 편(aliases)은 그 연재 편 항목으로 모인다 — 같은 주제가 두 번 나오지 않게', () => {
+  const r = E.collectEntries({ ...base, got: { OLD_1: '2026-11-01', HI_1: '2026-11-05' }, aliases: { OLD_1: 'HI_1', OLD_2: 'NOPE' },
+    items: [{ id: 's', date: '2026-11-02', feedData: { item_id: 'OLD_1' }, myInsight: '옛 편에 남긴 생각' }] });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].id, 'HI_1'); assert.equal(r[0].first, '2026-11-01'); assert.equal(r[0].mine.text, '옛 편에 남긴 생각');
+});

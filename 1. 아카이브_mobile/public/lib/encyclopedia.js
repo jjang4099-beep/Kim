@@ -52,7 +52,9 @@ const dateOfItem = it => {
 };
 
 /** 내 항목 목록 */
-function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = '9999-12-31', items = [], recalls = {}, bank = [], courses = {}, answers = {} } = {}) {
+function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = '9999-12-31', items = [], recalls = {}, bank = [], courses = {}, answers = {}, aliases = {} } = {}) {
+  /* 연재로 합쳐진 옛 편(aliases: 옛 id → 연재 편 id)은 연재 편 항목으로 모은다 — 같은 주제가 두 번 나오지 않게 */
+  const main = id => (aliases[id] && sources[aliases[id]] ? aliases[id] : id);
   const map = new Map();
   const ensure = (id, base) => {
     let e = map.get(id);
@@ -67,7 +69,8 @@ function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = 
   };
 
   // (1) 받은 편 — 가입일 이후·오늘까지, 원천에 있는 것만
-  for (const [id, d] of Object.entries(got)) {
+  for (const [rawId, d] of Object.entries(got)) {
+    const id = main(rawId);
     if (!sources[id] || !DATE_RE.test(d) || d < since || d > today) continue;
     fromSource(id, d);
   }
@@ -75,7 +78,7 @@ function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = 
   for (const it of items) {
     if (!it || it.contentType === 'life' || it.type === 'daily_delivery') continue;
     const d = dateOfItem(it);
-    const sid = it.feedData?.item_id;
+    const sid = it.feedData?.item_id ? main(it.feedData.item_id) : undefined;
     let e;
     if (sid && sources[sid]) e = fromSource(sid, d);
     else {

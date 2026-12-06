@@ -6720,7 +6720,7 @@ function _encyEntries(userId, mode) {
   const st = EncyDB.getState(userId);
   const entries = EncyLib.collectEntries({
     sources: _encySources(), got: _questGot().got, since: _encySince(userId, items), today: toDateStr(),
-    items, recalls: st.recalls, bank, courses: _encyCourses(), answers: st.answers,
+    items, recalls: st.recalls, bank, courses: _encyCourses(), answers: st.answers, aliases: loadCourseDB().historyThemes.aliases || {},
   });
   return { entries, life: items.filter(i => i.contentType === 'life') };
 }

@@ -1977,6 +1977,28 @@ function getRecentDeliveredIDs(subId, days = 60) {
   return [...new Set(ids)];
 }
 
+/** sinceDate(YYYY-MM-DD, 그날 포함) 뒤로 배달된 item_id — 12-06 '다시 읽기'에서 다시 받은 편을 셀 때 */
+function getDeliveredIDsSince(subId, sinceDate) {
+  const all = readDailyFeeds();
+  const wanted = new Set(Array.isArray(subId) ? subId : [subId]);
+  const ids = new Set();
+  for (const [date, feeds] of Object.entries(all)) {
+    if (date < sinceDate) continue;
+    for (const key of wanted) { const f = feeds?.[key]; if (f?.item_id) ids.add(f.item_id); }
+  }
+  return [...ids];
+}
+/** 다 읽은 과정을 다시 읽는 중이면 { id, since, seen, left } — seen = 다시 읽기 시작한 날부터 받은 편.
+    left가 0이면 다시 읽기를 다 마친 것(호출하는 쪽에서 끝난 것으로 본다). */
+function _rereadOf(user, keys = ['daily_knowledge', 'hist_daily']) {
+  const rr = user?.feed_settings?.daily_knowledge?.reread;
+  if (!rr?.id || !rr.since) return null;
+  const s = loadDeepLayers().series.find(x => x.id === rr.id);
+  if (!s) return null;
+  const seen = getDeliveredIDsSince(keys, rr.since);
+  return { id: rr.id, since: rr.since, seen, left: s.items.filter(id => !seen.includes(id)).length };
+}
+
 /** 오늘보다 앞선 가장 최근 배달의 item_id — 연재(series)의 '다음 편'을 고를 때 쓴다 */
 function _lastDeliveredId(subId) {
   const all = readDailyFeeds();
@@ -2130,11 +2152,13 @@ function _preferDeep(cands, recentIds) {
  * 연재 다음 편 고르기. 어제 나간 항목이 연재 중이면 그 다음 안 본 편,
  * 아니면 아직 안 끝난 첫 연재의 첫 안 본 편. pool에 없는 항목(시대 필터로 빠진 것)은 건너뛴다.
  */
-function _pickSeriesItem(pool, recentIds, keys, prefer = '') {
+function _pickSeriesItem(pool, recentIds, keys, prefer = '', reread = null) {
   const { series } = loadDeepLayers();
   if (!series.length) return null;
   const byId = new Map(pool.map(i => [i.id, i]));
-  const open = s => s.items.filter(id => byId.has(id) && !recentIds.includes(id));
+  /* 12-06 다시 읽기: 그 과정만은 '다시 읽기 시작한 날부터 받은 편'만 읽은 것으로 친다(그 전 기록은 그대로 남는다) */
+  const seenIn = s => (reread && s.id === reread.id ? reread.seen : recentIds);
+  const open = s => s.items.filter(id => byId.has(id) && !seenIn(s).includes(id));
   const lastId = _lastDeliveredId(keys);
   /* 11-22~ 지도에서 시대 테마를 골랐으면(h:<id>) 그 테마부터 — 다 받았으면 아래 기본 순서 */
   if (prefer.startsWith('h:')) {
@@ -2155,7 +2179,7 @@ function _pickSeriesItem(pool, recentIds, keys, prefer = '') {
   const idx = inPool.indexOf(id);
   const t = x => (byId.get(x)?.title || '').replace(/\s*\([^)]*\)\s*$/, '');
   /* 예고는 이미 본 편을 건너뛴 '실제로 내일 나갈 편' */
-  const nextId = inPool.slice(idx + 1).find(x => !recentIds.includes(x));
+  const nextId = inPool.slice(idx + 1).find(x => !seenIn(s).includes(x));
   return {
     item: byId.get(id),
     series: {
@@ -3123,7 +3147,9 @@ async function generateHumanitiesFeed(sub, user) {
       const lessons      = loadCourseDB().lessons;
       const seriesPool   = chosenCourse ? [...kdb.history_facts, ...lessons]
                          : eraFilter === '상관없음' ? [...pool, ...lessons] : pool;
-      const seriesPick = _pickSeriesItem(seriesPool, longIds, _dedupKeys(sub), chosenCourse);
+      const reread       = chosenCourse ? _rereadOf(user, _dedupKeys(sub)) : null;   /* 12-06 다 읽은 과정 다시 읽기 */
+      const seriesPick = _pickSeriesItem(seriesPool, longIds, _dedupKeys(sub), chosenCourse,
+                                         reread && reread.id === chosenCourse && reread.left > 0 ? reread : null);
       /* 10-25 200일 시뮬레이션: 연재가 끝난 뒤 180일 창만 보면, 10월에 나간 연재 편이 반년 만에 다시 나왔다
          (한 번도 안 나간 era 항목이 100개 넘게 남아 있는데도). 1년 안에 안 본 것 먼저, 없을 때만 180일 창. */
       const curatedNew = pool.filter(i => i.era && !longIds.includes(i.id));
@@ -6902,9 +6928,13 @@ function buildCourses() {
   const { catalog } = loadCourseDB();
   const { series }  = loadDeepLayers();
   const openCount = s => s.items.filter(id => titleOf.has(id) && !got[id]).length;
-  /* 지금 받는 과정 — 오늘 카드가 속한 과정, 없으면 고른 과정(또는 그 다음 단계), 그것도 없으면 마지막으로 받던 과정 */
+  /* 12-06 다시 읽는 중인 과정(다 마치면 없는 것으로) */
+  const rrRaw = _rereadOf(user);
+  const rr = rrRaw && rrRaw.left > 0 && rrRaw.id === chosen ? rrRaw : null;
+  /* 지금 받는 과정 — 오늘 카드가 속한 과정, 없으면 다시 읽는 과정, 고른 과정(또는 그 다음 단계), 그것도 없으면 마지막으로 받던 과정 */
   const chosenS = chosen ? [series.find(s => s.id === chosen), ..._courseNextStages(chosen)].filter(Boolean).find(openCount) : null;
   const current = todayFeed?.series?.id
+    || rr?.id
     || chosenS?.id
     || series.find(s => s.items.includes(lastId) && openCount(s))?.id
     || '';
@@ -6914,10 +6944,12 @@ function buildCourses() {
     const groups = f.groups.map(g => ({
       id: g.id, label: g.label,
       courses: g.courses.map((s, i) => {
-        const items = s.items.filter(id => titleOf.has(id)).map(id => ({ id, title: plain(titleOf.get(id)), got: got[id] || null }));
+        const again = rr && rr.id === s.id;   /* 12-06 다시 읽는 중이면 편마다 다시 받았는지(re)와 진행 */
+        const items = s.items.filter(id => titleOf.has(id)).map(id => ({ id, title: plain(titleOf.get(id)), got: got[id] || null, ...(again ? { re: rr.seen.includes(id) } : {}) }));
         const done  = items.filter(x => x.got).length;
         return { id: s.id, title: s.title, stage: i + 1, desc: catalog.courses[s.id]?.desc || '',
                  total: items.length, done, items,
+                 ...(again ? { again: { done: items.filter(x => x.re).length, next: plain(items.find(x => !x.re)?.title || ''), since: rr.since } } : {}),
                  relic: catalog.courses[s.id]?.relic || null,   /* 12-02 지식의 대륙: 길 끝의 보물 */
                  next: plain(items.find(x => !x.got)?.title || '') };
       }),
@@ -6964,6 +6996,9 @@ app.post('/api/courses/select', (req, res) => {
     if (!user.feed_settings) user.feed_settings = {};
     const cfg = { ...(user.feed_settings.daily_knowledge || {}) };
     if (courseId) cfg.course = courseId; else delete cfg.course;
+    /* 12-06 다시 읽기 — 다 읽은 과정을 처음부터. 시작한 날을 적어 두고, 그날부터 받은 편만 '다시 읽은 편'으로 센다 */
+    const reread = !!req.body?.reread && !!target;
+    if (reread) cfg.reread = { id: courseId, since: toDateStr() }; else delete cfg.reread;
     user.feed_settings.daily_knowledge = cfg;
     user.updated_at = new Date().toISOString();
     writeUsers(users);

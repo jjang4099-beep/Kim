@@ -365,29 +365,33 @@ Object.assign(Mob, {
   kmOpenLand(key) {
     const d = state.courses, l = state.kmLands?.[key]; if (!d || !l) return;
     const e = s => this._hmEsc(s);
-    const rows = l.courses.map(c => `<li class="km-row">
-        <div class="km-row-top"><b>${e(c.title)}</b><span>${c.done} / ${c.total}편</span></div>
-        <ol class="ms-ticks">${c.items.map((x, i) => `<li class="${x.got ? 'is-got' : ''}${!x.got && i === c.done ? ' is-next' : ''}"></li>`).join('')}</ol>
+    /* 12-06: 다시 읽는 중이면 눈금·편수는 다시 읽은 만큼, 다 읽은 길은 '다시 읽기' */
+    const rows = l.courses.map(c => {
+      const ag = c.again, n = ag ? ag.done : c.done, mark = x => (ag ? x.re : x.got);
+      const foot = ag ? `<p class="km-now">다시 읽는 중이에요${ag.next ? `, 다음 편 ${e(ag.next)}` : ''}</p>`
+        : c.id === d.current ? '<p class="km-now">지금 걷는 길이에요</p>'
+        : c.total && c.done === c.total ? `<p class="km-now">다 읽은 길이에요</p><button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this, true)">처음부터 다시 읽기</button>`
+        : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`;
+      return `<li class="km-row">
+        <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
+        <ol class="ms-ticks">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>
         ${c.desc ? `<p class="ms-sub">${e(c.desc)}</p>` : ''}
-        ${c.id === d.current ? '<p class="km-now">지금 걷는 길이에요</p>' : c.total && c.done === c.total ? '<p class="km-now">다 읽은 길이에요</p>'
-          : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`}
-      </li>`).join('');
+        ${foot}
+      </li>`;
+    }).join('');
     this._dySheet(`<p class="rd-kicker">${e(l.sub || l.field?.label || '')}</p><h3 class="dy-title">${e(l.label)}</h3>
       ${l.soon ? `<p class="hm-quiet">${e(l.field?.desc || '')} 이 땅은 곧 열려요. 차근차근 길을 내고 있어요.</p>`
         : rows ? `<ul class="km-list">${rows}</ul>` : '<p class="hm-quiet">아직 이 땅에 난 길이 없어요.</p>'}
       ${l.field?.id === 'history' ? '<button type="button" class="hm-link" onclick="Mob.dyClose();Mob.kmTimeline()">이 시대를 연표로 보기</button>' : ''}`);
   },
 
-  async kmWalk(id, btn) {
-    if (btn) btn.disabled = true;
-    try {
-      const r = await fetchJSON('/api/courses/select', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: id }) }, 15000);
-      if (!r?.success) throw new Error(r?.error || '');
-      toast('내일 아침부터 이 길로 한 편씩 와요', 'ok');
-      state.courses = null;
-      if (!el('dySheet')?.hidden) this.dyClose();
-      await this.renderKMap();
-    } catch (e) { if (btn) btn.disabled = false; toast(e.message || '고르지 못했어요', 'err'); }
+  /** 이 길 걷기 / 처음부터 다시 읽기 — 내 공부와 같은 _selectCourse를 쓴다.
+      12-06: 전에는 여기서만 { course } 로 보내 서버(courseId를 읽음)가 '고르기 풀기'로 알아듣고 아무것도 저장하지 않았다 */
+  async kmWalk(id, btn, reread = false) {
+    const ok = await this._selectCourse(id, btn, { reread });
+    if (!ok) return;
+    if (!el('dySheet')?.hidden) this.dyClose();
+    await this.renderKMap();
   },
 
   /** 옛 역사 연표(앱 속 보기)로 바꿔 보기 */

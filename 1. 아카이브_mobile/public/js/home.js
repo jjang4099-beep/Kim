@@ -549,6 +549,39 @@ Object.assign(Mob, {
   },
   _hmEsc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); },
 
+  /** 아래에서 올라오는 창(.en-sheet) 끌어내려 닫기 — 영어 표현 카드·소중한 날·지식의 대륙 시트 공용.
+      12-02 사용자 제보: 손잡이가 있는데 끌면 안쪽 스크롤만 튕기고 닫히지 않았다(끌기 처리가 없었음).
+      패널이 맨 위까지 스크롤된 상태에서 아래로 끌면 손가락을 따라 내려오고, 80px 넘게 또는 빠르게 튕기면 close(), 덜 끌면 제자리. */
+  _sheetDrag(sheet, close) {
+    const panel = sheet?.querySelector('.en-sheet__panel');
+    if (!panel || panel._drag) return;
+    panel._drag = true;
+    let y0 = 0, t0 = 0, dy = 0, on = false;
+    panel.addEventListener('touchstart', ev => {
+      on = panel.scrollTop <= 0;
+      y0 = ev.touches[0].clientY; t0 = Date.now(); dy = 0;
+    }, { passive: true });
+    panel.addEventListener('touchmove', ev => {
+      if (!on) return;
+      if (panel.scrollTop > 0) { on = false; panel.style.transform = ''; return; }   // 안쪽을 스크롤하던 중이면 끌기 아님
+      dy = ev.touches[0].clientY - y0;
+      if (dy <= 0) { panel.style.transform = ''; return; }                        // 위로 밀면 평소처럼 스크롤
+      if (ev.cancelable) ev.preventDefault();                                      // 튕김 대신 창이 따라 내려오게
+      panel.style.transition = 'none';
+      panel.style.transform = `translateY(${dy}px)`;
+    }, { passive: false });
+    const end = () => {
+      if (!on) return;
+      on = false;
+      panel.style.transition = '';
+      const fast = dy > 30 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      panel.style.transform = '';
+      if (dy > 80 || fast) close();
+    };
+    panel.addEventListener('touchend', end);
+    panel.addEventListener('touchcancel', end);
+  },
+
   _renderHomeNotebook(items) {
     const feed = el('mobFeed'), load = el('mobLoading');
     if (!feed) return;

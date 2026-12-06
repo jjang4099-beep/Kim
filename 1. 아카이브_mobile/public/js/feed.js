@@ -1652,11 +1652,14 @@ Object.assign(Mob, {
     }
 
     /* 지금 읽는 연재 — 편수만큼 책갈피 눈금 */
-    const ticks = c => `<ol class="ms-ticks" aria-label="${c.total}편 중 ${c.done}편 읽음">${c.items.map((x, i) => `<li class="${x.got ? 'is-got' : ''}${!x.got && i === c.done ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`;
+    /* 12-06: 다시 읽는 중인 과정은 눈금·편수를 다시 읽은 만큼(re)으로 */
+    const prog = c => (c.again ? { n: c.again.done, mark: x => x.re, next: c.again.next } : { n: c.done, mark: x => x.got, next: c.next });
+    const ticks = c => { const p = prog(c); return `<ol class="ms-ticks" aria-label="${c.total}편 중 ${p.n}편 읽음">${c.items.map((x, i) => `<li class="${p.mark(x) ? 'is-got' : ''}${!p.mark(x) && i === p.n ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`; };
+    const curP = cur ? prog(cur) : null;
     const curRow = cur ? `<div class="ms-row"><span class="ms-field is-hist">${e(cur.field.label)}</span><div class="ms-main">
-        <p class="ms-title">${e(cur.title)}<span class="ms-count">${cur.done} / ${cur.total}편</span></p>
+        <p class="ms-title">${e(cur.title)}<span class="ms-count">${cur.again ? '다시 읽는 중, ' : ''}${curP.n} / ${cur.total}편</span></p>
         ${ticks(cur)}
-        <p class="ms-sub">${cur.next ? `다음 편, ${e(cur.next)}` : '이 연재를 다 읽었어요.'}</p>
+        <p class="ms-sub">${curP.next ? `다음 편, ${e(curP.next)}` : '이 연재를 다 읽었어요.'}</p>
         ${d.chosen ? `<button type="button" class="hm-link ms-auto" onclick="Mob._selectCourse('', this)">정해진 순서대로 받기로 돌리기</button>` : ''}
       </div></div>`
       : `<div class="ms-row"><span class="ms-field is-hist">지식</span><div class="ms-main"><p class="ms-title">아직 고른 과정이 없어요</p>
@@ -1664,7 +1667,8 @@ Object.assign(Mob, {
 
     /* 다 읽은 과정 */
     const doneHTML = finished.length
-      ? `<ul class="ms-done">${finished.map(c => `<li><span class="hl-mark">${e(c.title)}</span><small>${e(c.field.label)}, ${c.total}편${c.at ? `, ${dateKo(c.at)}에 마침` : ''}</small></li>`).join('')}</ul>`
+      ? `<ul class="ms-done">${finished.map(c => `<li><div class="ms-done-t"><span class="hl-mark">${e(c.title)}</span><small>${e(c.field.label)}, ${c.total}편${c.at ? `, ${dateKo(c.at)}에 마침` : ''}</small></div>
+          ${c.again ? '<span class="ms-again-now">다시 읽는 중</span>' : `<button type="button" class="ms-again" onclick="Mob._selectCourse('${c.id}', this, { reread: true })">다시 읽기</button>`}</li>`).join('')}</ul>`
       : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 쌓여요.</p>`;
 
     /* 더 배울 수 있는 것 — 분야별로 몇 개 중 몇 개 */
@@ -1684,12 +1688,13 @@ Object.assign(Mob, {
     this._renderCourses();
   },
 
-  async _selectCourse(id, btn) {
+  /** 과정 고르기 — 내 공부·지식 지도 공용. opts.reread = 다 읽은 과정을 처음부터 다시. 성공하면 true */
+  async _selectCourse(id, btn, opts = {}) {
     if (btn) btn.disabled = true;
     try {
       const data = await fetchJSON('/api/courses/select', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ courseId: id }),
+        body: JSON.stringify({ courseId: id, reread: !!opts.reread }),
       }, 15000);
       if (!data?.success) throw new Error(data?.error || '');
       state.courses = data;
@@ -1705,10 +1710,14 @@ Object.assign(Mob, {
         } catch { state.feedItems = []; }
       }
       this._renderCourses();
-      toast(!id ? '정해진 순서대로 받을게요' : data.switched ? '오늘 이야기부터 이 과정으로 바꿨어요' : '다음 편부터 이 과정으로 받아요', 'ok');
+      toast(!id ? '정해진 순서대로 받을게요'
+        : opts.reread ? (data.switched ? '오늘 이야기부터 처음부터 다시 읽어요' : '내일 아침부터 처음부터 다시 와요')
+        : data.switched ? '오늘 이야기부터 이 과정으로 바꿨어요' : '다음 편부터 이 과정으로 받아요', 'ok');
+      return true;
     } catch (e) {
       toast(e?.message || '과정을 바꾸지 못했어요', 'err');
       if (btn) btn.disabled = false;
+      return false;
     }
   },
 

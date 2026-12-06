@@ -7089,3 +7089,12 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #223041; }
 html[data-theme="dark"] .km-log li b { color: #C99573; } html[data-theme="dark"] .km-relic { color: #C99573; }
 html[data-theme="dark"] .km-moment { border-left-color: #C99573; }
 @media (prefers-reduced-motion: reduce) { .km-wc-fogcover { animation: none; opacity: 0; } .km-moment { animation: none; } }
+
+/* ── 12-06 내 공부 '다시 읽기', 아래 창 끌어내려 닫기 ── */
+.ms-done li { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.ms-done-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ms-again { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--text-1); border-radius: 999px; background: transparent; color: var(--text-1); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.ms-again:disabled { opacity: .5; }
+.ms-done li .ms-again-now { flex: none; align-self: center; font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; color: #9A5B34; }
+html[data-theme="dark"] .ms-done li .ms-again-now { color: #C99573; }
+.en-sheet__panel { overscroll-behavior: contain; }

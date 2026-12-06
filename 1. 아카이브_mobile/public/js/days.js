@@ -53,6 +53,7 @@ Object.assign(Mob, {
       sheet.id = 'dySheet'; sheet.className = 'en-sheet'; sheet.hidden = true;
       sheet.innerHTML = '<div class="en-sheet__back" onclick="Mob.dyClose()"></div><div class="en-sheet__panel" role="dialog" aria-modal="true" aria-label="소중한 날" tabindex="-1"></div>';
       document.body.appendChild(sheet);
+      this._sheetDrag?.(sheet, () => Mob.dyClose());   /* 12-06 끌어내려 닫기 */
       document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el('dySheet')?.hidden) Mob.dyClose(); });
     }
     const panel = sheet.querySelector('.en-sheet__panel');

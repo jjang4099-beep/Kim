@@ -100,20 +100,15 @@
 ## 4. 구현 현황 및 서버 연동 계약 (Claude 전달용)
 
 ### ✅ 프론트/UX 구현 완료 (`gemini/ux`)
-- **`홈 > 오늘` 일기 슬롯** (`public/js/home.js`, `public/css/style_mobile.css`):
-  - 오늘 작성된 `contentType === 'life'`가 없으면 점선 초대 카드 → 탭 시 `Mob.openAdd('diary')` 1탭 진입.
-  - 작성되면 황동 왼쪽 선 + `64×64px` 사진 썸네일 + 일기 본문 카드로 채워짐(`hmOpenDiary` → 상세 보기, `+ 더 남기기` 지원).
-- **`+ 남기기` 2탭 개편** (`public/index_mobile.html`, `public/js/add.js`):
-  - **수험생 모드 폐지 결정**에 따라 기존 `지식` / `사진 분석` 탭은 숨기고 **`오늘의 일기` | `읽은 책`** 2탭으로 단순화.
-  - `오늘의 일기`: 사진 추가 + 짧은 일기 전면 노출, 날짜/장소/기분은 `오늘 · 장소 · 기분 더하기` 접힘 드로어로 정리.
-  - `읽은 책`: `책 제목` + `저자(선택)` + `인상 깊은 문장/내 생각` + `책 표지·밑줄 사진(선택)`.
+- **`홈 > 오늘` 일기 슬롯 (`오늘의 한 페이지`)** (`public/js/home.js`, `public/css/style_mobile.css`):
+  - 오늘 작성된 `contentType === 'life'`가 없으면 만년필 아이콘 + 점선 책갈피 초대 카드 → 1탭으로 `오늘의 일기` 열림.
+  - 작성되면 황동 왼쪽 선 + 폴라로이드 매트 프레임 사진(`60×60px`) + 세리프 본문 + 기분·장소 각주(`평온함 · 서울`) 카드로 채워짐(`+ 한 장 더`, 상세 보기 지원).
+- **감성 수첩 `+ 남기기` 2탭 (`오늘의 일기` | `작품 · 감상`)** (`public/index_mobile.html`, `public/js/add.js`):
+  - **오늘의 일기**: 책갈피 밑줄 탭, `TODAY'S PAGE` + 세리프 날짜 머리말, **오늘 만난 지식(`더닝-크루거 효과` 등)과 형광펜으로 자연스럽게 이어지는 질문**, 모노라인 사진 슬롯, **30px 괘선 종이 노트** 글쓰기, `기분 · 장소 · 날짜 더하기` 접힘 드로어.
+  - **작품 · 감상**: 책에 한정하지 않고 **`책` | `영화` | `전시 · 공연` | `글 · 영상`** 4개 갈래 칩 제공(갈래별 제목/만든이/감상/사진 안내 문구 자동 전환) + 무테두리 독서노트 제목줄 + 괘선 노트 글쓰기.
+- **P0 CSS 회귀 복구** (`public/css/style_mobile.css` `L32`):
+  - `exam.css` 삭제(`3656ed1`) 때 함께 빠진 전역 `[hidden] { display: none !important; }` 보호 규칙 복구(로그인 후 `#loginScreen`이 화면을 덮던 문제 해결).
 
-### 🔧 서버 연동 계약 (Claude 작업 필요)
-프론트 `Mob._submitBook()` (`public/js/add.js`)은 아래 계약을 호출하며, 404일 때는 기존 `POST /api/items`로 자동 폴백하도록 해두었음:
-1. **`POST /api/items/book`** (`multipart/form-data`, `photos` 최대 3장):
-   - 필드: `title` (필수), `author` (선택), `thought` (필수), `mode` (`PROFESSIONAL`), `photos` (선택)
-   - 동작: **AI 분석 대기 없이 즉시 저장** (`contentType: 'book'`, `title`, `myInsight: thought`, `summary: author ? `${author} 지음` : ''`, `book: { author, photos }`, `date: toDateStr()`).
-   - 응답: `201 { success: true, item }`
-2. **`public/lib/encyclopedia.js` (`collectEntries`)**:
-   - `it.contentType === 'book'`이면 `field: 'library'`, `branch: '읽은 책'`, `word: it.title`, `core: it.book?.author ? `${it.book.author} 지음` : ''`, `mine: it.myInsight` (깊이 3 `내 언어`)로 자동 등재.
-3. **수험생 모드 정리** (사용자 결정): 추후 `exam` 모드 관련 진입/UI/라우트 정리 예정.
+### 🔧 서버 확장 메모 (Claude 다음 작업 시 3줄 추가)
+- 현재 프론트는 `POST /api/items/book`에 `kind` (`book` | `movie` | `exhibit` | `media`) 필드를 함께 전송 중(지금도 저장·백과사전 등재는 정상 동작하며, 모두 `내 서재 › 읽은 책`으로 들어감).
+- 추후 `server.js` `POST /api/items/book`에서 `kind`를 `book.kind`에 저장하고, `lib/encyclopedia.js`에서 `kind`별로 갈래명(`book` → `읽은 책`, `movie` → `본 영화`, `exhibit` → `전시 · 공연`, `media` → `글 · 영상`)을 분기해 주면 백과사전 `내 서재`가 4갈래로 깔끔하게 나뉨.

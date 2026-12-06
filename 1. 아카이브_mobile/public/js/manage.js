@@ -15,15 +15,23 @@ Object.assign(Mob, {
      관리 뷰 로드 (배달설정 + 통계 병렬)
   ══════════════════════════════════════════ */
   async _loadManageView() {
+    this._renderAccountInfo();
+    this.renderDaysManage?.().catch?.(() => {});
     try {
       const settingsResp = await fetchJSON('/api/user/settings', {}, 10000);
       this._renderDeliverySettings(settingsResp);
-      this._initLifeOnHomeToggle();
-      /* 카테고리 칩 (실패해도 무시) */
-      this._renderCategoryChips().catch(() => {});
     } catch {
       toast('설정을 불러오지 못했어요', 'err');
     }
+  },
+
+  _renderAccountInfo() {
+    const box = el('manageAccountInfo'); if (!box) return;
+    const u = state.currentUser;
+    if (!u) { box.innerHTML = ''; return; }
+    const e = s => this._hmEsc ? this._hmEsc(s) : String(s || '');
+    box.innerHTML = `<p class="set-acct__name">${e(u.name || '사용자')}</p>
+      ${u.email ? `<p class="set-acct__email">${e(u.email)}</p>` : ''}`;
   },
 
   /* 발자취 — 올해 한눈에(통계·히트맵·복습 큐)와 나의 역사 편지. 11-29 재구성으로 관리 탭에서 옮겨 옴(4단계에서 새로 짠다) */

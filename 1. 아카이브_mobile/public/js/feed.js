@@ -1314,7 +1314,7 @@ Object.assign(Mob, {
       return `
         <div class="mvw-en-section">
           <div class="mvw-en-section-title">받을 과정</div>
-          <button type="button" class="mvw-crs-open" onclick="Mob.switchView('courses')">
+          <button type="button" class="mvw-crs-open" onclick="Mob.switchView('courses', el('bnLearn'))">
             <span>역사·경제… 분야와 과정 고르기</span><i class="ti ti-chevron-right"></i></button>
         </div>
         <div class="mvw-en-section">
@@ -1370,7 +1370,7 @@ Object.assign(Mob, {
 
     /* 상태 칩 */
     const chip = el('dpStatusChip');
-    if (chip) chip.textContent = `배달: ${user.delivery_time || '07:30'}`;
+    if (chip) chip.textContent = `매일 ${user.delivery_time || '07:30'}`;
   },
 
   /* ── 피드별 상세 패널 토글 (범용) ── */
@@ -1514,12 +1514,12 @@ Object.assign(Mob, {
         body   : JSON.stringify({ delivery_time: delivTime, enabled_feeds })
       });
       const chip = el('dpStatusChip');
-      if (chip) chip.textContent = `배달: ${delivTime}`;
+      if (chip) chip.textContent = `매일 ${delivTime}`;
       toast('배달 설정을 저장했어요', 'ok');
     } catch {
       toast('설정 저장 실패', 'err');
     } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-device-floppy"></i> 설정 저장'; }
+      if (btn) { btn.disabled = false; btn.textContent = '저장'; }
     }
   },
 

@@ -9,13 +9,50 @@
 
 Object.assign(Mob, {
 
-  openAdd(initialTab = 'diary') {
+  openAdd(initialTab = 'diary', presetDate = '') {
     const modal = el('mobAddModal');
     if (!modal) return;
-    const tab = initialTab === 'book' ? 'book' : 'diary';
+    const tab = (initialTab === 'book' || initialTab === 'work') ? 'book' : 'diary';
+    if (presetDate && /^\d{4}-\d{2}-\d{2}$/.test(presetDate) && el('lifeDateInput')) {
+      el('lifeDateInput').value = presetDate;
+      this._updateLifeOptSummary();
+    } else {
+      this._hydrateDiaryPage();
+    }
+    this._selectWorkKind(state.workKind || 'book');
     this.setAddType(tab, tab === 'book' ? el('mobAddTabBook') : el('mobAddTabLife'));
     modal.hidden = false;
     setTimeout(() => (tab === 'book' ? el('bookTitleInput') : el('lifeTextInput'))?.focus(), 60);
+  },
+
+  /* 오늘의 일기 머리말(날짜 + 오늘 만난 지식과 이어지는 조용한 물음) */
+  _hydrateDiaryPage() {
+    const dtEl = el('diaryPageDate'), prEl = el('diaryPrompt');
+    const rawDate = el('lifeDateInput')?.value;
+    const isPast = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate !== toLocalDateStr(new Date());
+    const d = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? new Date(rawDate + 'T12:00:00') : new Date();
+    if (dtEl) dtEl.textContent = `${isPast ? `${d.getFullYear()}년 ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일 ${dayLabel(d)}요일`;
+    if (!prEl) return;
+    if (isPast) {
+      prEl.textContent = '그날의 사진이나 짧은 기억을 지금이라도 천천히 채워 둘 수 있어요.';
+      return;
+    }
+    const feeds = state.feedItems || [];
+    const wis = feeds.find(f => f.subId === 'daily_wisdom');
+    const his = feeds.find(f => f.subId === 'daily_knowledge');
+    const rawTopic = wis?.topic || wis?.idiom || his?.title || '';
+    const topic = String(rawTopic).split(' — ')[0].replace(/\s*\([^()]*\)\s*$/, '').trim();
+    const e = s => (this._hmEsc ? this._hmEsc(s) : String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])));
+    if (topic) {
+      prEl.innerHTML = `오늘 만난 <span class="hl-mark">${e(topic)}</span>처럼, 하루 중 문득 걸음을 멈춘 순간이 있었나요?`;
+    } else {
+      const defaults = [
+        '오늘 하루 중 가장 오래 기억하고 싶은 장면은 무엇이었나요?',
+        '오늘 스쳐 지나간 말이나 풍경 중에 마음에 남은 것이 있나요?',
+        '하루를 접기 전, 나에게 남기고 싶은 한 줄은 무엇인가요?',
+      ];
+      prEl.textContent = defaults[d.getDate() % defaults.length];
+    }
   },
 
   closeAdd() {
@@ -28,14 +65,16 @@ Object.assign(Mob, {
     this._resetBookForm();
   },
 
-  /* 탭 전환 (오늘의 일기 | 읽은 책 — 레거시 knowledge/image 호환) */
+  /* 탭 전환 (오늘의 일기 | 작품 · 감상 — 레거시 knowledge/image 호환) */
   setAddType(type, btn) {
-    const norm = type === 'life' ? 'diary' : type;
+    const norm = type === 'life' ? 'diary' : (type === 'work' ? 'book' : type);
     state.addType = norm;
-    document.querySelectorAll('.mob-add-mode-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    else if (norm === 'diary') el('mobAddTabLife')?.classList.add('active');
-    else if (norm === 'book') el('mobAddTabBook')?.classList.add('active');
+    document.querySelectorAll('.mob-add-mode-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    const activeBtn = btn || (norm === 'diary' ? el('mobAddTabLife') : norm === 'book' ? el('mobAddTabBook') : null);
+    if (activeBtn) { activeBtn.classList.add('active'); activeBtn.setAttribute('aria-selected', 'true'); }
     if (el('mobAddTextPane'))  el('mobAddTextPane').hidden  = (norm !== 'knowledge');
     if (el('mobAddImagePane')) el('mobAddImagePane').hidden = (norm !== 'image');
     if (el('mobAddLifePane'))  el('mobAddLifePane').hidden  = (norm !== 'diary');
@@ -222,16 +261,17 @@ Object.assign(Mob, {
       const res = await fetch('/api/items/life', { method: 'POST', body: formData });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || '저장 실패');
-      toast('오늘의 일기를 남겼어요', 'ok');
+      toast('오늘 페이지를 남겼어요', 'ok');
       this.closeAdd();
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);
       if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy?.();
+      if (state.currentView === 'summary' && el('viewSummary')?.classList.contains('is-days')) this.renderDays?.();
       if (!el('lifeLibrary')?.hidden) this._loadLifeLibrary();
     } catch (e) {
       toast('저장하지 못했어요 — ' + (e.message || '잠시 뒤 다시 시도해 주세요'), 'err');
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '오늘의 일기 남기기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '오늘 페이지 남기기'; }
     }
   },
 
@@ -249,8 +289,9 @@ Object.assign(Mob, {
     const d = el('lifeDateInput')?.value || '';
     const loc = el('lifeLocationInput')?.value?.trim() || '';
     const mood = state.selectedMood || '';
-    const parts = [d || '오늘', loc, mood].filter(Boolean);
-    out.textContent = parts.length > 1 ? parts.join(' · ') : '오늘 · 장소 · 기분 더하기';
+    const parts = [mood, loc, d].filter(Boolean);
+    out.textContent = parts.length ? parts.join(' · ') : '기분 · 장소 · 날짜 더하기';
+    this._hydrateDiaryPage();
   },
 
   _resetLifeForm() {
@@ -276,7 +317,29 @@ Object.assign(Mob, {
     this._updateLifeOptSummary();
   },
 
-  /* ── 읽은 책 폼 (12-06) — POST /api/items/book(AI 분석 없이 바로 저장) ── */
+  /* ── 작품 · 감상 폼 (12-06: 책 · 영화 · 전시·공연 · 글·영상) — POST /api/items/book(kind 확장 지원) ── */
+  _WORK_META: {
+    book:    { label: '읽은 책',   titlePh: '책 제목',           creatorPh: '저자 (선택)',        thoughtPh: '밑줄 친 문장이나 읽고 난 여운을 남겨 보세요',    photoLbl: '책 표지 · 밑줄 페이지 남기기' },
+    movie:   { label: '본 영화',   titlePh: '영화 · 드라마 제목', creatorPh: '감독 (선택)',        thoughtPh: '오래 남을 장면이나 대사를 적어 보세요',          photoLbl: '포스터 · 기억에 남은 장면 남기기' },
+    exhibit: { label: '전시·공연', titlePh: '전시 · 공연 이름',   creatorPh: '작가 · 장소 (선택)', thoughtPh: '가장 오래 발길이 머문 순간은 언제였나요?',       photoLbl: '티켓 · 전시 사진 남기기' },
+    media:   { label: '글 · 영상', titlePh: '글 · 영상 제목',     creatorPh: '출처 · 채널 (선택)', thoughtPh: '내 생각에 닿은 한 문장을 남겨 보세요',           photoLbl: '관련 사진 남기기' },
+  },
+
+  _selectWorkKind(kind) {
+    const k = this._WORK_META[kind] ? kind : 'book';
+    state.workKind = k;
+    const m = this._WORK_META[k];
+    document.querySelectorAll('.work-kind').forEach(b => {
+      const on = b.dataset.kind === k;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (el('bookTitleInput'))   el('bookTitleInput').placeholder   = m.titlePh;
+    if (el('bookAuthorInput'))  el('bookAuthorInput').placeholder  = m.creatorPh;
+    if (el('bookThoughtInput')) el('bookThoughtInput').placeholder = m.thoughtPh;
+    if (el('bookPhotoLabel'))   el('bookPhotoLabel').textContent   = m.photoLbl;
+  },
+
   _previewBookPhotos(input) {
     const files = Array.from(input.files || []).slice(0, 3);
     state.bookPhotos = files;
@@ -307,20 +370,24 @@ Object.assign(Mob, {
     if (el('bookPhotoPreview')) el('bookPhotoPreview').innerHTML = '';
     if (el('bookPhotoInput'))   el('bookPhotoInput').value   = '';
     state.bookPhotos = [];
+    this._selectWorkKind('book');
   },
 
   async _submitBook() {
+    const kind    = state.workKind || 'book';
+    const meta    = this._WORK_META[kind] || this._WORK_META.book;
     const title   = el('bookTitleInput')?.value?.trim() || '';
     const author  = el('bookAuthorInput')?.value?.trim() || '';
     const thought = el('bookThoughtInput')?.value?.trim() || '';
-    if (!title) { toast('책 제목을 적어 주세요', 'err'); el('bookTitleInput')?.focus(); return; }
-    if (!thought) { toast('인상 깊은 문장이나 내 생각을 한 줄 적어 주세요', 'err'); el('bookThoughtInput')?.focus(); return; }
+    if (!title) { toast(`${meta.titlePh}을 적어 주세요`, 'err'); el('bookTitleInput')?.focus(); return; }
+    if (!thought) { toast('기억해 두고 싶은 문장이나 감상을 한 줄 적어 주세요', 'err'); el('bookThoughtInput')?.focus(); return; }
 
     const btn = el('bookSubmitBtn');
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="mob-spin"></span> 남기는 중…'; }
 
     try {
       const formData = new FormData();
+      formData.append('kind', kind);
       formData.append('title', title);
       formData.append('author', author);
       formData.append('thought', thought);

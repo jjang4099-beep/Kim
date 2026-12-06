@@ -276,38 +276,72 @@ Object.assign(Mob, {
   },
 
   /* ══════════════════════════════════════════
-     테마 환경설정 (라이트 Papyrus / 다크 Midnight)
+     테마 환경설정 — 기본 시간 자동(06~19시 라이트 / 19~06시 다크), 설정에서 고정 가능
   ══════════════════════════════════════════ */
-  _initTheme() {
-    const saved = localStorage.getItem('app-theme') || 'light'; // 기본: Papyrus
-    document.documentElement.setAttribute('data-theme', saved);
-    this._syncThemeButtons(saved);
-    this._syncThemeColor(saved);
+  _themeByClock() {
+    const h = new Date().getHours();
+    return (h >= 6 && h < 19) ? 'light' : 'dark';
   },
 
-  /* 12-06: 폰 상단 막대 색을 종이(라이트)·밤 수첩(다크)에 맞춘다 — 전엔 옛 파랑(#2563eb) 고정 */
+  _resolveTheme(pref) {
+    return (pref === 'light' || pref === 'dark') ? pref : this._themeByClock();
+  },
+
+  _applyResolvedTheme(resolved) {
+    document.documentElement.setAttribute('data-theme', resolved);
+    this._syncThemeColor(resolved);
+    document.querySelectorAll('iframe.embed-frame').forEach(f => {
+      try { f.contentDocument?.documentElement.setAttribute('data-theme', resolved); } catch {}
+    });
+  },
+
+  _initTheme() {
+    const pref = localStorage.getItem('app-theme') || 'auto';
+    const resolved = this._resolveTheme(pref);
+    this._applyResolvedTheme(resolved);
+    this._syncThemeButtons(pref);
+    this._syncThemeLabel(pref, resolved);
+    if (!this._themeWatcher) {
+      this._themeWatcher = () => {
+        const curPref = localStorage.getItem('app-theme') || 'auto';
+        if (curPref !== 'auto') return;
+        const next = this._themeByClock();
+        if (document.documentElement.getAttribute('data-theme') !== next) {
+          this._applyResolvedTheme(next);
+          this._syncThemeLabel('auto', next);
+        }
+      };
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) this._themeWatcher(); });
+      setInterval(this._themeWatcher, 60000);
+    }
+  },
+
+  /* 12-06: 폰 상단 막대 색을 종이(라이트)·밤 수첩(다크)에 맞춘다 */
   _syncThemeColor(theme) {
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', theme === 'dark' ? '#161513' : '#F3F5F2');
   },
 
-  _setTheme(theme, btn) {
-    localStorage.setItem('app-theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    this._syncThemeColor(theme);
-    document.querySelectorAll('iframe.embed-frame').forEach(f => { try { f.contentDocument?.documentElement.setAttribute('data-theme', theme); } catch {} });
-    this._syncThemeButtons(theme);
+  _syncThemeLabel(pref, resolved) {
     const lbl = el('themeActiveLabel');
-    if (lbl) {
-      lbl.textContent = theme === 'light'
-        ? '라이트로 바꿨어요.'
-        : '다크로 바꿨어요.';
-    }
+    if (!lbl) return;
+    lbl.textContent = pref === 'auto'
+      ? `시간에 맞춰 자동 전환 중이에요 (지금은 ${resolved === 'dark' ? '다크' : '라이트'}).`
+      : pref === 'light' ? '라이트로 고정했어요.' : '다크로 고정했어요.';
   },
 
-  _syncThemeButtons(theme) {
+  _setTheme(pref, btn) {
+    const p = (pref === 'light' || pref === 'dark') ? pref : 'auto';
+    localStorage.setItem('app-theme', p);
+    const resolved = this._resolveTheme(p);
+    this._applyResolvedTheme(resolved);
+    this._syncThemeButtons(p);
+    this._syncThemeLabel(p, resolved);
+  },
+
+  _syncThemeButtons(pref) {
     document.querySelectorAll('#themeSegButtons .mvw-theme-seg-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.theme === theme);
+      b.classList.toggle('active', b.dataset.theme === pref);
     });
   },
 
@@ -558,14 +592,15 @@ Object.assign(Mob, {
 
   _hmDiaryHTML(diaries) {
     const e = s => this._hmEsc(s);
+    const penSvg = '<svg class="hm-diary__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     if (!diaries || !diaries.length) {
       return `<div class="hm-diary is-empty">
         <button type="button" class="hm-diary__btn" onclick="Mob.openAdd('diary')">
-          <div>
-            <span class="hm-kicker">오늘의 일기</span>
-            <p class="hm-diary__ask">오늘 하루, 사진 한 장과 짧은 일기를 남겨 볼까요?</p>
+          <div class="hm-diary__lead">
+            <span class="hm-kicker is-brass">${penSvg}오늘의 한 페이지</span>
+            <p class="hm-diary__ask">오늘 하루를 사진 한 장과 짧은 문장으로 접어 둘까요?</p>
           </div>
-          <span class="hm-diary__cta">쓰기</span>
+          <span class="hm-diary__cta">펼쳐 쓰기</span>
         </button>
       </div>`;
     }
@@ -573,16 +608,17 @@ Object.assign(Mob, {
     const ph = (d.life?.photos || [])[0] || '';
     const txt = String(d.text || '').trim();
     const more = diaries.length - 1;
+    const meta = [d.life?.mood, d.life?.location].filter(Boolean).join(' · ');
     return `<div class="hm-diary is-filled">
       <div class="hm-diary__head">
-        <span class="hm-kicker is-brass">오늘의 일기 · 남겼어요</span>
-        <button type="button" class="hm-diary__more" onclick="Mob.openAdd('diary')">+ 더 남기기</button>
+        <span class="hm-kicker is-brass">${penSvg}오늘의 한 페이지</span>
+        <button type="button" class="hm-diary__more" onclick="Mob.openAdd('diary')">+ 한 장 더</button>
       </div>
       <button type="button" class="hm-diary__body" data-life="${e(d.id)}" onclick="Mob.hmOpenDiary(this.dataset.life)">
-        ${ph ? `<img class="hm-diary__ph" src="${e(ph)}" alt="" loading="lazy"/>` : ''}
+        ${ph ? `<span class="hm-diary__frame"><img class="hm-diary__ph" src="${e(ph)}" alt="" loading="lazy"/></span>` : ''}
         <span class="hm-diary__text">
-          <span>${e(txt || '오늘의 사진을 남겼어요.')}</span>
-          ${more > 0 ? `<small class="hm-diary__extra">외 ${more}개의 기록</small>` : ''}
+          <span class="hm-diary__quote">${e(txt || '오늘의 장면을 사진으로 남겼어요.')}</span>
+          ${meta || more > 0 ? `<small class="hm-diary__meta">${e([meta, more > 0 ? `외 ${more}장` : ''].filter(Boolean).join(' · '))}</small>` : ''}
         </span>
       </button>
     </div>`;

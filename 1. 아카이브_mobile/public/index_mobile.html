@@ -2,11 +2,18 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8"/>
-  <!-- 테마를 첫 페인트 전에 적용 — 시스템 다크 색 누수(라이트 모드에서 검은 배경) 방지 -->
+  <!-- 테마를 첫 페인트 전에 적용 — 기본 '자동'(오전 6시~오후 7시 라이트 / 저녁 7시~아침 6시 다크), 설정에서 고정 가능 -->
   <script>
     (function(){
-      try { document.documentElement.setAttribute('data-theme', localStorage.getItem('app-theme') || 'light'); }
-      catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      try {
+        var pref = localStorage.getItem('app-theme') || 'auto';
+        var h = new Date().getHours();
+        var theme = (pref === 'light' || pref === 'dark') ? pref : ((h >= 6 && h < 19) ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {
+        var h2 = new Date().getHours();
+        document.documentElement.setAttribute('data-theme', (h2 >= 6 && h2 < 19) ? 'light' : 'dark');
+      }
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
@@ -33,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=141"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=147"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
 
@@ -367,116 +374,91 @@
     </div>
   </div>
 
-  <!-- ── 뷰 4: 학습 관리 ── -->
+  <!-- ── 뷰 4: 설정 (12-06 현행화: 매일 배달과 알림 · 소중한 날 · 화면 테마 · 계정) ── -->
   <div class="mob-view" id="viewManage">
     <div class="mvw-manage-wrap">
 
-      <!-- 배달 설정 패널 -->
+      <!-- ① 매일 배달과 알림 -->
       <div class="mvw-section-block mvw-delivery-panel" id="deliveryPanel">
-        <div class="mvw-block-title">
-          <i class="ti ti-gift"></i> 지식 배달
+        <div class="mvw-block-title set-head">
+          <span>매일 배달과 알림</span>
           <span class="mvw-dp-status-chip" id="dpStatusChip">로딩 중…</span>
         </div>
 
-        <!-- 메인 생성 버튼 (결정 3-A: 화면에서만 숨김, 기능·코드는 보존) -->
+        <!-- 메인 생성 버튼 (숨김 보존) -->
         <div class="mvw-dp-gen-wrap" hidden>
-          <button type="button" class="mvw-dp-gen-btn" id="dpGenBtn"
-                  onclick="Mob._generateFeedNow()">
-            오늘 배달 받기
-          </button>
+          <button type="button" class="mvw-dp-gen-btn" id="dpGenBtn" onclick="Mob._generateFeedNow()">오늘 배달 받기</button>
         </div>
 
-        <!-- 옵션 설정 슬라이드 토글 -->
-        <button type="button" class="mvw-dp-options-toggle" onclick="Mob._toggleDeliveryOptions()">
-          <i class="ti ti-settings"></i>
-          <span class="mvw-dp-options-toggle-text">받을 것과 배달 시간 바꾸기</span>
-          <i class="ti ti-chevron-down" id="dpOptionsChevron"></i>
+        <!-- 배달 시간 & 바로 저장 -->
+        <div class="set-row">
+          <label class="set-row__lbl" for="dpDeliveryTime">배달 시간</label>
+          <div class="set-time-wrap">
+            <input type="time" id="dpDeliveryTime" class="mvw-dp-time-input" value="07:30"/>
+            <button type="button" class="rd-save set-save-btn" id="dpSaveBtn" onclick="Mob._saveDeliverySettings()">저장</button>
+          </div>
+        </div>
+
+        <!-- 폰 알림 -->
+        <div class="set-row" id="dpPushRow">
+          <span class="set-row__lbl">배달 알림</span>
+          <button type="button" class="mvw-dp-push-btn" id="dpPushBtn" onclick="Mob._enablePushNotification(this)">알림 켜기</button>
+        </div>
+
+        <!-- 받을 과정 · 매일 영어 바로가기 -->
+        <button type="button" class="set-link-row" onclick="Mob.switchView('courses', el('bnLearn'))">
+          <span>받을 지식 · 매일 영어 바꾸기</span>
+          <i class="ti ti-chevron-right" aria-hidden="true"></i>
         </button>
 
-        <!-- 접힌 설정 패널 (기본 숨김) -->
+        <!-- 세부 선호(접힘 기본) -->
+        <button type="button" class="add-opt-toggle set-sub-toggle" onclick="Mob._toggleDeliveryOptions()">
+          <span>지식 한줌 세부 설정</span>
+          <i class="ti ti-chevron-down" id="dpOptionsChevron" aria-hidden="true"></i>
+        </button>
         <div class="mvw-dp-options-panel" id="dpOptionsPanel">
-
-          <div class="mvw-dp-time-row">
-            <label class="mvw-dp-label" for="dpDeliveryTime">
-              <i class="ti ti-clock"></i> 배달 시간
-            </label>
-            <input type="time" id="dpDeliveryTime" class="mvw-dp-time-input" value="07:30"/>
-          </div>
-
-          <!-- 배달 시간에 폰 알림 받기 — 반드시 유저 탭(gesture) 안에서 권한 요청해야 팝업이 뜸 -->
-          <div class="mvw-dp-time-row" id="dpPushRow">
-            <label class="mvw-dp-label">
-              <i class="ti ti-bell"></i> 배달 알림
-            </label>
-            <button class="mvw-dp-push-btn" id="dpPushBtn" onclick="Mob._enablePushNotification(this)">
-              알림 켜기
-            </button>
-          </div>
-
-          <div class="mvw-dp-subs-label">받을 지식 선택</div>
           <div class="mvw-dp-subs-list" id="dpSubsList">
             <div class="mob-loading" style="padding:12px 0"><span class="mob-spin"></span></div>
           </div>
-
-          <div class="mvw-dp-actions">
-            <button class="mvw-dp-save-btn" id="dpSaveBtn"
-                    onclick="Mob._saveDeliverySettings()">
-              <i class="ti ti-device-floppy"></i> 설정 저장
-            </button>
-          </div>
         </div>
       </div>
 
-      <!-- ══ 카테고리 관리 ══ -->
-      <div class="mvw-section-block" id="categoryManageBlock">
-        <div class="mvw-block-title">
-          <i class="ti ti-folder"></i> 카테고리 관리
-          <button class="mvw-block-edit-btn" onclick="Mob.openCategoryManager()">
-            <i class="ti ti-settings"></i> 관리
-          </button>
+      <!-- 레거시 숨김: 옛 카테고리 관리 & 미사용 홈 일상 토글(12-06 제거) -->
+      <div class="mvw-section-block" id="categoryManageBlock" hidden><div id="categoryChipList"></div></div>
+
+      <!-- ② 소중한 날 관리 (등록·알림·수정은 설정에서, 해마다의 추억은 발자취에서) -->
+      <div class="mvw-section-block" id="daysManageBlock">
+        <div class="mvw-block-title dy-set-head">
+          <span>소중한 날</span>
+          <button type="button" class="rd-save dy-set-add" onclick="Mob.dyOpenForm()">날 더하기</button>
         </div>
-        <div id="categoryChipList">
-          <div class="mob-loading" style="padding:8px 0"><span class="mob-spin"></span></div>
-        </div>
+        <p class="mvw-theme-desc">생일·기념일을 적어 두면 다가올 때 홈에서 알려 드리고, 발자취에서 해마다의 기록을 모아 볼 수 있어요.</p>
+        <div id="manageDaysList"></div>
       </div>
 
-      <!-- ══ 일상 기록 설정 ══ -->
-      <div class="mvw-section-block mvw-life-setting-section">
-        <div class="mvw-block-title">
-          일상 기록
-        </div>
-        <div class="mvw-life-home-row">
-          <div class="mvw-life-home-info">
-            <span class="mvw-life-home-label">홈에 일상 기록 보여 주기</span>
-            <small class="mvw-life-home-sub">일상 기록을 홈에서도 볼 수 있어요</small>
-          </div>
-          <button type="button" class="mvw-life-toggle" id="lifeOnHomeToggle" onclick="Mob._toggleLifeOnHome(this)" aria-label="홈에 일상 기록 보여 주기">
-            <span class="mvw-life-toggle-thumb"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ══ 시스템 테마 환경설정 ══ -->
+      <!-- ③ 화면 테마 -->
       <div class="mvw-section-block mvw-theme-section">
-        <div class="mvw-block-title">
-          화면 테마
-        </div>
-        <p class="mvw-theme-desc">라이트는 낮의 수첩, 다크는 밤의 수첩이에요.</p>
+        <div class="mvw-block-title">화면 테마</div>
+        <p class="mvw-theme-desc">아침 6시엔 라이트, 저녁 7시엔 다크로 바뀌어요. 원하는 화면으로 고정할 수도 있어요.</p>
         <div class="mvw-theme-seg" id="themeSegButtons">
-          <button class="mvw-theme-seg-btn" data-theme="light" onclick="Mob._setTheme('light',this)">
+          <button type="button" class="mvw-theme-seg-btn" data-theme="auto" onclick="Mob._setTheme('auto',this)">
+            <span class="mvw-theme-seg-label">자동</span>
+          </button>
+          <button type="button" class="mvw-theme-seg-btn" data-theme="light" onclick="Mob._setTheme('light',this)">
             <span class="mvw-theme-seg-label">라이트</span>
           </button>
-          <button class="mvw-theme-seg-btn" data-theme="dark" onclick="Mob._setTheme('dark',this)">
+          <button type="button" class="mvw-theme-seg-btn" data-theme="dark" onclick="Mob._setTheme('dark',this)">
             <span class="mvw-theme-seg-label">다크</span>
           </button>
         </div>
         <div class="mvw-theme-active-label" id="themeActiveLabel"></div>
       </div>
 
-      <!-- ══ 계정 ══ -->
+      <!-- ④ 계정 -->
       <div class="mvw-section-block mvw-account-section">
         <div class="mvw-block-title">계정</div>
-        <button class="mvw-logout-btn" onclick="Mob.logout()">로그아웃</button>
+        <div class="set-acct" id="manageAccountInfo"></div>
+        <button type="button" class="mvw-logout-btn" onclick="Mob.logout()">로그아웃</button>
       </div>
 
     </div>
@@ -630,15 +612,15 @@
       </button>
     </div>
 
-    <!-- 탭 모드 선택 (12-06: 오늘의 일기 | 읽은 책 2탭으로 단순화) -->
-    <div class="mob-add-mode-bar">
-      <button type="button" class="mob-add-mode-btn active" id="mobAddTabLife"
+    <!-- 탭 모드 선택 (12-06: 오늘의 일기 | 작품 · 감상 — 책·영화·전시·글 통합) -->
+    <div class="mob-add-mode-bar" role="tablist" aria-label="남기기 종류">
+      <button type="button" role="tab" aria-selected="true" class="mob-add-mode-btn active" id="mobAddTabLife"
         onclick="Mob.setAddType('diary',this)">
         오늘의 일기
       </button>
-      <button type="button" class="mob-add-mode-btn" id="mobAddTabBook"
+      <button type="button" role="tab" aria-selected="false" class="mob-add-mode-btn" id="mobAddTabBook"
         onclick="Mob.setAddType('book',this)">
-        읽은 책
+        작품 · 감상
       </button>
       <button type="button" class="mob-add-mode-btn" id="mobAddTabText"
         onclick="Mob.setAddType('knowledge',this)" hidden>
@@ -692,25 +674,36 @@
       <div class="mob-add-status" id="mobImgStatus" hidden></div>
     </div>
 
-    <!-- 오늘의 일기 패널 (기본 탭) -->
-    <div class="mob-modal-body" id="mobAddLifePane">
-      <!-- 사진 추가 -->
-      <button type="button" class="add-photo-btn" onclick="el('lifePhotoInput').click()">
-        <i class="ti ti-camera-plus" aria-hidden="true"></i>
-        <span>사진 한 장 더하기</span>
-        <small>선택 · 최대 10장</small>
+    <!-- 오늘의 일기 패널 (수첩 한 페이지 감성) -->
+    <div class="mob-modal-body add-diary-page" id="mobAddLifePane">
+      <header class="diary-head">
+        <p class="diary-head__kicker">오늘의 한 페이지</p>
+        <p class="diary-head__date" id="diaryPageDate"></p>
+      </header>
+
+      <!-- 오늘 만난 지식과 자연스럽게 이어지는 조용한 물음 -->
+      <p class="diary-prompt" id="diaryPrompt"></p>
+
+      <!-- 폴라로이드 감성 사진 슬롯 -->
+      <button type="button" class="diary-photo-slot" onclick="el('lifePhotoInput').click()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>오늘의 장면 한 장 남기기</span>
+        <small>선택</small>
       </button>
       <input type="file" id="lifePhotoInput" accept="image/*" multiple hidden
              onchange="Mob._previewLifePhotos(this)"/>
       <div class="mob-life-photo-preview" id="lifePhotoPreview"></div>
 
-      <!-- 작은 일기 -->
-      <textarea id="lifeTextInput" class="mob-life-text" rows="4"
-                placeholder="오늘 기억해 두고 싶은 순간을 짧게 적어 보세요"></textarea>
+      <!-- 괘선 종이 노트 글쓰기 -->
+      <div class="diary-paper">
+        <label class="sr-only" for="lifeTextInput">오늘의 일기</label>
+        <textarea id="lifeTextInput" class="mob-life-text diary-ruled" rows="5"
+                  placeholder="오늘 기억해 두고 싶은 순간을 천천히 적어 보세요"></textarea>
+      </div>
 
-      <!-- 날짜 · 장소 · 기분은 평소 접어 두어 입력 부담 0 -->
+      <!-- 기분 · 장소 · 날짜는 조용한 각주 바에 접어 둠 -->
       <button type="button" class="add-opt-toggle" id="lifeOptToggle" aria-expanded="false" onclick="Mob._toggleLifeOpts()">
-        <span id="lifeOptSummary">오늘 · 장소 · 기분 더하기</span>
+        <span id="lifeOptSummary">기분 · 장소 · 날짜 더하기</span>
         <i class="ti ti-chevron-down" aria-hidden="true"></i>
       </button>
 
@@ -718,11 +711,11 @@
         <div class="mob-life-meta-row mob-life-mood-row">
           <span class="mob-life-meta-label">기분</span>
           <div class="mob-life-mood-select">
-            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('기분 좋음',this)">기분 좋음</button>
-            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('뿌듯함',this)">뿌듯함</button>
             <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('평온함',this)">평온함</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('고마움',this)">고마움</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('뿌듯함',this)">뿌듯함</button>
             <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('생각 많음',this)">생각 많음</button>
-            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('열정',this)">열정</button>
+            <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('설렘',this)">설렘</button>
             <button type="button" class="mob-mood-opt" onclick="Mob._selectMood('아쉬움',this)">아쉬움</button>
           </div>
         </div>
@@ -730,7 +723,7 @@
         <div class="mob-life-meta-row">
           <span class="mob-life-meta-label"><i class="ti ti-map-pin" aria-hidden="true"></i></span>
           <input type="text" id="lifeLocationInput" oninput="Mob._updateLifeOptSummary()"
-                 placeholder="장소 (예: 도쿄, 일본 — 여행권에 쌓여요)" class="mob-life-meta-input"/>
+                 placeholder="장소 (예: 교토, 일본 — 여행권에 쌓여요)" class="mob-life-meta-input"/>
         </div>
 
         <div class="mob-life-meta-row">
@@ -744,26 +737,35 @@
       </div>
 
       <button type="button" class="mob-add-submit" onclick="Mob._submitLife()">
-        오늘의 일기 남기기
+        오늘 페이지 남기기
       </button>
     </div>
 
-    <!-- 읽은 책 패널 (12-06) -->
-    <div class="mob-modal-body" id="mobAddBookPane" hidden>
+    <!-- 작품 · 감상 패널 (12-06: 책 · 영화 · 전시·공연 · 글·영상 통합) -->
+    <div class="mob-modal-body add-work-page" id="mobAddBookPane" hidden>
+      <div class="work-kinds" role="radiogroup" aria-label="작품 갈래">
+        <button type="button" class="work-kind is-on" data-kind="book" aria-pressed="true" onclick="Mob._selectWorkKind('book',this)">책</button>
+        <button type="button" class="work-kind" data-kind="movie" aria-pressed="false" onclick="Mob._selectWorkKind('movie',this)">영화</button>
+        <button type="button" class="work-kind" data-kind="exhibit" aria-pressed="false" onclick="Mob._selectWorkKind('exhibit',this)">전시 · 공연</button>
+        <button type="button" class="work-kind" data-kind="media" aria-pressed="false" onclick="Mob._selectWorkKind('media',this)">글 · 영상</button>
+      </div>
+
       <div class="add-book-fields">
-        <label class="sr-only" for="bookTitleInput">책 제목</label>
+        <label class="sr-only" for="bookTitleInput">작품 제목</label>
         <input type="text" id="bookTitleInput" class="add-book-input is-title"
                placeholder="책 제목" maxlength="120"/>
-        <label class="sr-only" for="bookAuthorInput">저자</label>
+        <label class="sr-only" for="bookAuthorInput">만든이 또는 출처</label>
         <input type="text" id="bookAuthorInput" class="add-book-input"
                placeholder="저자 (선택)" maxlength="80"/>
-        <label class="sr-only" for="bookThoughtInput">인상 깊은 문장이나 내 생각</label>
-        <textarea id="bookThoughtInput" class="mob-life-text" rows="4"
-                  placeholder="기억해 두고 싶은 문장이나 읽고 난 생각을 남겨 보세요"></textarea>
-        <button type="button" class="add-photo-btn" onclick="el('bookPhotoInput').click()">
-          <i class="ti ti-book-2" aria-hidden="true"></i>
-          <span>책 표지 · 밑줄 사진</span>
-          <small>선택 · 최대 3장</small>
+        <div class="diary-paper">
+          <label class="sr-only" for="bookThoughtInput">남겨 두고 싶은 문장이나 감상</label>
+          <textarea id="bookThoughtInput" class="mob-life-text diary-ruled" rows="4"
+                    placeholder="밑줄 친 문장이나 읽고 난 여운을 남겨 보세요"></textarea>
+        </div>
+        <button type="button" class="diary-photo-slot" id="bookPhotoBtn" onclick="el('bookPhotoInput').click()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span id="bookPhotoLabel">책 표지 · 밑줄 페이지 남기기</span>
+          <small>선택</small>
         </button>
         <input type="file" id="bookPhotoInput" accept="image/*" multiple hidden
                onchange="Mob._previewBookPhotos(this)"/>
@@ -810,14 +812,14 @@
 
 <script src="js/core.js?v=29"></script>
 <script src="js/auth.js?v=4"></script>
-<script src="js/home.js?v=63"></script>
-<script src="js/feed.js?v=38"></script>
-<script src="js/library.js?v=14"></script>
-<script src="js/manage.js?v=17"></script>
+<script src="js/home.js?v=66"></script>
+<script src="js/feed.js?v=39"></script>
+<script src="js/library.js?v=15"></script>
+<script src="js/manage.js?v=19"></script>
 <script src="js/english.js?v=5"></script>
-<script src="js/days.js?v=4"></script>
-<script src="js/ency.js?v=7"></script>
-<script src="js/add.js?v=10"></script>
+<script src="js/days.js?v=7"></script>
+<script src="js/ency.js?v=8"></script>
+<script src="js/add.js?v=12"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=4"></script>
 <script src="js/kmap.js?v=9"></script>

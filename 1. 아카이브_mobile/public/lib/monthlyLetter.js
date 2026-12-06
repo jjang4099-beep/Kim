@@ -23,17 +23,19 @@ const periodLabel = period => {
 
 /** 기간의 사실 — items는 그 유저의 기록 전부, got은 {지식 id: 받은 날}, stageOf(id) → {cat, theme, stage} | null,
  *  englishRead는 매일 영어에서 읽은 편 {편 id: 읽은 날}(12-06 — 전엔 영어 라이브러리 편이 편지에 안 셌다) */
-function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null, englishRead = {} }) {
+function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null, englishRead = {}, extraQuotes = [] }) {
   period = period || ym;
   const months = periodMonths(period);
   const inPeriod = d => months.some(m => String(d).startsWith(m));
   const mine = items.filter(i => inPeriod(dateOf(i)));
   const lifes = mine.filter(i => i.contentType === 'life').sort((a, b) => dateOf(a).localeCompare(dateOf(b)));
   const kept = mine.filter(i => i.contentType !== 'life');
-  const quotes = mine.filter(thoughtOf)
-    .sort((a, b) => dateOf(b).localeCompare(dateOf(a)))
-    .slice(0, 3)
-    .map(i => ({ text: thoughtOf(i), title: String(i.title || ''), date: dateOf(i) }));
+  /* 12-06: 수문장 답(extraQuotes: {text, title, date})도 기간 안이면 내 생각과 함께 최근순 3개 안에서 */
+  const extra = (extraQuotes || []).filter(q => q && String(q.text || '').trim() && inPeriod(q.date))
+    .map(q => ({ text: String(q.text).trim(), title: String(q.title || ''), date: String(q.date) }));
+  const quotes = [...mine.filter(thoughtOf).map(i => ({ text: thoughtOf(i), title: String(i.title || ''), date: dateOf(i) })), ...extra]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
   const recIds = Object.keys(got).filter(id => inPeriod(got[id]));
   const byStage = {};
   let english = 0;
@@ -53,7 +55,7 @@ function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null, e
   const days = new Set(mine.map(dateOf)).size;
   return {
     period, ym: period, label: periodLabel(period), days, received: recIds.length + enReads, saved: kept.length,
-    thoughts: mine.filter(thoughtOf).length, english, path, quotes, scenes,
+    thoughts: mine.filter(thoughtOf).length + extra.length, english, path, quotes, scenes,
     cover: (scenes.find(s => s.photo) || {}).photo || '',
     thin: !days && !recIds.length && !enReads,
   };

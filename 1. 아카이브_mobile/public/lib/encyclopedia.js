@@ -52,7 +52,7 @@ const dateOfItem = it => {
 };
 
 /** 내 항목 목록 */
-function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = '9999-12-31', items = [], recalls = {}, bank = [] } = {}) {
+function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = '9999-12-31', items = [], recalls = {}, bank = [], courses = {}, answers = {} } = {}) {
   const map = new Map();
   const ensure = (id, base) => {
     let e = map.get(id);
@@ -91,6 +91,12 @@ function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = 
   for (const b of bank) {
     if (!b || b.status !== 'mastered' || !b.slug) continue;
     ensure(`en:${b.slug}`, { word: b.phrase || b.slug, field: 'english', branch: '익힌 표현', branchOrder: 0, order: 0, kind: 'english', first: b.date || '', core: b.meaning || '' });
+  }
+  // (3-1) 수문장 답(2단계) — 답이 있는 과정은 과정 항목(표제어 = 과정 이름, 갈래 맨 위, 핵심 한 줄 = 물음)
+  for (const [cid, a] of Object.entries(answers || {})) {
+    const c = courses[cid]; if (!c || !a || !String(a.text || '').trim()) continue;
+    const e = ensure(`course:${cid}`, { word: c.title, field: c.field, branch: c.title, branchOrder: c.branchOrder ?? 0, order: -1, kind: 'course', first: a.date || '', core: c.ask || '' });
+    e._thoughts.push({ text: String(a.text).trim(), date: a.date || '', itemId: null });
   }
   // (4) 내 언어·되새김·깊이
   return [...map.values()].map(e => {

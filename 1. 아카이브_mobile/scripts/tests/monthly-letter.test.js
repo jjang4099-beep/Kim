@@ -83,3 +83,9 @@ test('대체 편지: 분기면 단위를 분기로, 조사도 맞춘다', () => 
   const r = ML.fallbackLetter({ thin: true, label: '2026년 4분기', period: '2026-Q4' });
   assert.match(r.letter, /^2026년 4분기는 /); assert.match(r.letter, /쉬어 가는 분기도/); assert.equal(r.title, '쉬어 간 분기');
 });
+test('수문장 답(extraQuotes)도 기간 안이면 인용 후보', () => {
+  const f = ML.letterFacts({ period: '2026-Q4', items: [], got: {}, extraQuotes: [
+    { text: '추첨으로 뽑는 습관', title: '고대 그리스', date: '2026-12-05' },
+    { text: '기간 밖', title: '로마', date: '2026-09-30' } ] });
+  assert.deepEqual(f.quotes.map(q => q.text), ['추첨으로 뽑는 습관']);
+});

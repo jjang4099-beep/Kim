@@ -91,3 +91,16 @@ test('countsOf: 되새김은 실제로 떠올린 항목만(내 언어만 있는 
 test('headword: 가운데 끼인 영어 괄호도 뗀다', () => {
   assert.equal(E.headword('피드백 샌드위치 (Feedback Sandwich)와 그 한계'), '피드백 샌드위치와 그 한계');
 });
+test('수문장 답이 있는 과정은 과정 항목(내 언어), 답 없는 과정은 없음', () => {
+  const courses = { greece: { title: '고대 그리스', field: 'history', branchOrder: 3, ask: '아테네의 습관 하나는?' }, rome: { title: '로마 공화정', field: 'history', branchOrder: 4, ask: '로마는?' } };
+  const r = E.collectEntries({ ...base, courses, answers: { greece: { text: '추첨으로 뽑는 습관', date: '2026-12-05' } } });
+  assert.equal(r.length, 1);
+  const c = r[0];
+  assert.deepEqual([c.id, c.word, c.field, c.branch, c.branchOrder, c.order, c.kind, c.first, c.core, c.mine.text, c.depth],
+    ['course:greece', '고대 그리스', 'history', '고대 그리스', 3, -1, 'course', '2026-12-05', '아테네의 습관 하나는?', '추첨으로 뽑는 습관', 3]);
+});
+test('과정 항목은 같은 갈래의 맨 위', () => {
+  const courses = { greece: { title: '고대 그리스', field: 'history', branchOrder: 0, ask: '물음?' } };
+  const g = E.groupKnowledge(E.collectEntries({ ...base, got: { HI_1: '2026-11-02' }, courses, answers: { greece: { text: '답', date: '2026-12-05' } } }));
+  assert.deepEqual(g[0].branches[0].entries.map(e => e.id), ['course:greece', 'HI_1']);
+});

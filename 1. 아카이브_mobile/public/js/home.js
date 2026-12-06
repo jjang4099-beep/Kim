@@ -558,14 +558,15 @@ Object.assign(Mob, {
 
   _hmDiaryHTML(diaries) {
     const e = s => this._hmEsc(s);
+    const penSvg = '<svg class="hm-diary__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     if (!diaries || !diaries.length) {
       return `<div class="hm-diary is-empty">
         <button type="button" class="hm-diary__btn" onclick="Mob.openAdd('diary')">
-          <div>
-            <span class="hm-kicker">오늘의 일기</span>
-            <p class="hm-diary__ask">오늘 하루, 사진 한 장과 짧은 일기를 남겨 볼까요?</p>
+          <div class="hm-diary__lead">
+            <span class="hm-kicker is-brass">${penSvg}오늘의 한 페이지</span>
+            <p class="hm-diary__ask">오늘 하루를 사진 한 장과 짧은 문장으로 접어 둘까요?</p>
           </div>
-          <span class="hm-diary__cta">쓰기</span>
+          <span class="hm-diary__cta">펼쳐 쓰기</span>
         </button>
       </div>`;
     }
@@ -573,16 +574,17 @@ Object.assign(Mob, {
     const ph = (d.life?.photos || [])[0] || '';
     const txt = String(d.text || '').trim();
     const more = diaries.length - 1;
+    const meta = [d.life?.mood, d.life?.location].filter(Boolean).join(' · ');
     return `<div class="hm-diary is-filled">
       <div class="hm-diary__head">
-        <span class="hm-kicker is-brass">오늘의 일기 · 남겼어요</span>
-        <button type="button" class="hm-diary__more" onclick="Mob.openAdd('diary')">+ 더 남기기</button>
+        <span class="hm-kicker is-brass">${penSvg}오늘의 한 페이지</span>
+        <button type="button" class="hm-diary__more" onclick="Mob.openAdd('diary')">+ 한 장 더</button>
       </div>
       <button type="button" class="hm-diary__body" data-life="${e(d.id)}" onclick="Mob.hmOpenDiary(this.dataset.life)">
-        ${ph ? `<img class="hm-diary__ph" src="${e(ph)}" alt="" loading="lazy"/>` : ''}
+        ${ph ? `<span class="hm-diary__frame"><img class="hm-diary__ph" src="${e(ph)}" alt="" loading="lazy"/></span>` : ''}
         <span class="hm-diary__text">
-          <span>${e(txt || '오늘의 사진을 남겼어요.')}</span>
-          ${more > 0 ? `<small class="hm-diary__extra">외 ${more}개의 기록</small>` : ''}
+          <span class="hm-diary__quote">${e(txt || '오늘의 장면을 사진으로 남겼어요.')}</span>
+          ${meta || more > 0 ? `<small class="hm-diary__meta">${e([meta, more > 0 ? `외 ${more}장` : ''].filter(Boolean).join(' · '))}</small>` : ''}
         </span>
       </button>
     </div>`;

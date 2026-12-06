@@ -29,6 +29,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }   /* hidden 속성 보호 (exam.css 제거 후 이관) */
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: 'DM Sans', 'Noto Serif KR', sans-serif;
@@ -7381,87 +7382,144 @@ html[data-theme="dark"] .km-ship .km-ship-sail { fill: #26231F; }
 .ency-cover__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .ency-cover__bar .ency-share-btn { margin-bottom: 6px; }
 
-/* ══ 홈 '오늘의 일기' 카드 & '남기기' 2탭(오늘의 일기 | 읽은 책) (12-06) ══ */
-.hm-diary { margin: 16px 0 4px; }
+/* ══ 홈 '오늘의 한 페이지' 카드 & 감성 수첩 '남기기' (오늘의 일기 | 작품 · 감상) (12-06) ══ */
+.hm-diary { margin: 18px 0 6px; }
+.hm-diary__ico {
+  width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
 .hm-diary.is-empty .hm-diary__btn {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  width: 100%; min-height: 72px; padding: 14px 16px;
-  border: 1px dashed var(--border); border-radius: 12px;
-  background: transparent; color: var(--text-1); text-align: left; cursor: pointer;
+  width: 100%; min-height: 76px; padding: 16px 16px 16px 18px;
+  border: 1px dashed var(--border); border-left: 2px solid var(--border);
+  border-radius: 2px 12px 12px 2px;
+  background: var(--surface); color: var(--text-1); text-align: left; cursor: pointer;
 }
-.hm-diary.is-empty .hm-diary__btn:active { border-color: var(--text-2); background: var(--surface); }
-.hm-diary__ask { margin: 4px 0 0; font: 600 14.5px/1.5 var(--font-book); color: var(--text-2); word-break: keep-all; }
+.hm-diary.is-empty .hm-diary__btn:active { border-color: var(--brass, var(--text-2)); }
+.hm-diary__lead .hm-kicker.is-brass { color: var(--brass, var(--text-2)); display: inline-flex; align-items: center; }
+.hm-diary__ask { margin: 5px 0 0; font: 500 14.5px/1.6 var(--font-book); color: var(--text-2); word-break: keep-all; }
 .hm-diary__cta {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
-  min-height: 36px; min-width: 56px; padding: 0 12px;
+  min-height: 36px; min-width: 68px; padding: 0 12px;
   border: 1px solid var(--border); border-radius: 999px;
-  background: var(--surface); color: var(--text-1); font: 700 13px var(--font-ui);
+  background: var(--bg); color: var(--text-1); font: 700 12.5px var(--font-ui);
 }
 .hm-diary.is-filled {
-  padding: 12px 14px 14px 16px;
+  padding: 14px 16px 16px 18px;
   border: 1px solid var(--border); border-left: 2.5px solid var(--brass, var(--accent));
-  border-radius: 0 12px 12px 0; background: var(--surface);
+  border-radius: 2px 12px 12px 2px; background: var(--surface);
 }
-.hm-diary__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.hm-diary__head .hm-kicker.is-brass { color: var(--brass, var(--accent)); margin: 0; }
+.hm-diary__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.hm-diary__head .hm-kicker.is-brass { color: var(--brass, var(--accent)); margin: 0; display: inline-flex; align-items: center; }
 .hm-diary__more {
   min-height: 44px; min-width: 44px; padding: 0 4px; margin: -10px 0 -10px;
   border: 0; background: none; color: var(--text-2); font: 600 12.5px var(--font-ui); cursor: pointer;
 }
 .hm-diary__body {
-  display: flex; align-items: flex-start; gap: 12px;
+  display: flex; align-items: flex-start; gap: 14px;
   width: 100%; min-height: 44px; padding: 4px 0 0;
   border: 0; background: none; color: var(--text-1); text-align: left; cursor: pointer;
 }
-.hm-diary__ph {
-  width: 64px; height: 64px; flex: none; object-fit: cover;
-  border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
+.hm-diary__frame {
+  flex: none; padding: 4px 4px 8px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
 }
-.hm-diary__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.hm-diary__text > span {
-  font: 600 15px/1.6 var(--font-book); color: var(--text-1); word-break: keep-all;
+.hm-diary__ph {
+  width: 60px; height: 60px; display: block; object-fit: cover; border-radius: 2px;
+}
+.hm-diary__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.hm-diary__quote {
+  font: 500 15.5px/1.75 var(--font-book); color: var(--text-1); word-break: keep-all;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.hm-diary__extra { font: 500 12px var(--font-ui); color: var(--text-3); }
+.hm-diary__meta { font: 500 12px var(--font-ui); color: var(--text-3); letter-spacing: .01em; }
 
-/* 남기기 2탭(오늘의 일기 | 읽은 책) & 간결한 입력 폼 */
+/* 남기기 바텀시트 — 종이 수첩 책갈피 탭 + 괘선 노트 */
+#mobAddModal .mob-add-sheet { background: var(--surface); }
 #mobAddModal .mob-add-mode-btn[hidden] { display: none !important; }
 #mobAddModal .mob-add-mode-bar {
-  display: flex; gap: 6px; padding: 0 18px 12px;
+  display: flex; gap: 18px; padding: 0 20px;
   border-bottom: 1px solid var(--border); background: transparent;
 }
 #mobAddModal .mob-add-mode-btn {
-  flex: 1; min-height: 44px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--bg);
-  color: var(--text-2); font: 700 14.5px var(--font-book);
+  flex: none; min-height: 44px; padding: 0 2px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--text-3); font: 700 15px var(--font-book);
+  margin-bottom: -1px;
 }
 #mobAddModal .mob-add-mode-btn.active {
-  border-color: var(--text-1); background: var(--text-1); color: var(--bg);
+  border-bottom-color: var(--text-1); background: transparent; color: var(--text-1);
 }
-.add-photo-btn {
+
+/* 일기 머리말 + 오늘의 지식 연결 물음 */
+.diary-head { padding: 4px 0 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+.diary-head__kicker { margin: 0 0 2px; font: 700 10.5px/1.2 var(--font-ui); letter-spacing: .16em; color: var(--brass, var(--text-3)); }
+.diary-head__date { margin: 0; font: 800 19px/1.3 var(--font-book); color: var(--text-1); }
+.diary-prompt {
+  margin: 0 0 14px; font: 500 14px/1.65 var(--font-book); color: var(--text-2); word-break: keep-all;
+}
+
+/* 폴라로이드 감성 사진 슬롯 */
+.diary-photo-slot {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
-  padding: 0 14px; margin-bottom: 10px;
-  border: 1px dashed var(--border); border-radius: 10px;
-  background: var(--bg); color: var(--text-1); font: 600 14px var(--font-ui); cursor: pointer;
+  padding: 0 14px; margin-bottom: 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text-1); font: 600 13.5px var(--font-ui); cursor: pointer;
 }
-.add-photo-btn i { font-size: 18px; color: var(--brass, var(--text-2)); }
-.add-photo-btn small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.diary-photo-slot svg {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: var(--brass, var(--text-2)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.diary-photo-slot small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-3); }
+
+/* 괘선 종이 노트 글쓰기 (다크모드 레거시 #1e293b 덮어씀) */
+.diary-paper {
+  margin: 2px 0 8px; padding: 4px 2px;
+  border-top: 1px solid var(--border);
+}
+#mobAddModal .diary-ruled,
+html[data-theme="dark"] #mobAddModal .diary-ruled {
+  width: 100%; min-height: 120px; padding: 2px 2px 6px;
+  border: 0; border-radius: 0;
+  background-color: transparent !important;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--border) 29px, var(--border) 30px);
+  background-attachment: local;
+  color: var(--text-1); font: 500 15.5px/30px var(--font-book);
+  resize: vertical; outline: none; box-sizing: border-box;
+}
+#mobAddModal .diary-ruled::placeholder { color: var(--text-3); }
+html[data-theme="dark"] #mobAddModal .mob-life-meta-input {
+  background: var(--bg) !important; color: var(--text-1); border-color: var(--border);
+}
+
 .add-opt-toggle {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  width: 100%; min-height: 44px; padding: 0 4px; margin: 2px 0 8px;
+  width: 100%; min-height: 44px; padding: 0 2px; margin: 2px 0 8px;
   border: 0; background: none; color: var(--text-2); font: 600 13px var(--font-ui); cursor: pointer;
 }
 .add-opt-toggle i { transition: transform .2s ease; }
 .add-opt-toggle.is-open i { transform: rotate(180deg); }
-.add-opt-drawer { padding: 4px 0 8px; border-top: 1px dashed var(--border); }
-.add-book-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.add-book-input {
-  width: 100%; min-height: 44px; padding: 0 14px; box-sizing: border-box;
-  border: 1px solid var(--border); border-radius: 10px;
-  background: var(--surface); color: var(--text-1); font: 15px var(--font-ui);
+.add-opt-drawer { padding: 6px 0 10px; border-top: 1px dashed var(--border); }
+
+/* 작품 · 감상 갈래 칩 + 무테두리 독서노트 제목줄 */
+.work-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.work-kind {
+  min-height: 44px; min-width: 56px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--text-2); font: 600 13.5px var(--font-book); cursor: pointer;
 }
-.add-book-input.is-title { font-family: var(--font-book); font-weight: 700; font-size: 16px; }
-.add-book-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.work-kind.is-on {
+  border-color: var(--brass, var(--text-1)); color: var(--brass, var(--text-1));
+  background: var(--surface); font-weight: 700;
+}
+.add-book-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.add-book-input {
+  width: 100%; min-height: 44px; padding: 6px 2px; box-sizing: border-box;
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+  background: transparent; color: var(--text-1); font: 500 14.5px var(--font-ui);
+}
+.add-book-input.is-title { font-family: var(--font-book); font-weight: 800; font-size: 18px; }
+.add-book-input:focus { outline: none; border-bottom-color: var(--brass, var(--text-1)); }
 #mobAddModal .mob-add-submit {
   width: 100%; min-height: 46px; border-radius: 12px;
   background: var(--text-1); color: var(--bg); font: 700 15px var(--font-ui);

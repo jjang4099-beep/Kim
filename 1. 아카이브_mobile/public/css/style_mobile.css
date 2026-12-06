@@ -95,10 +95,13 @@ img { display: block; max-width: 100%; }
   animation: aepFadeOut 0.5s ease forwards;
 }
 .aep-logo {
-  width : 140px;
-  height: 140px;
-  filter: drop-shadow(0 0 28px rgba(212,175,55,0.5))
-          drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+  width : 196px;
+  height: auto;
+  --logo-ink: #F3F5F2;
+  --logo-brass: #C99573;
+  --logo-bg: #1E2B3A;
+  --logo-hl: rgba(237, 227, 106, .30);
+  filter: none;
 }
 .aep-wordmark {
   font-family   : Georgia, 'Times New Roman', serif;
@@ -267,7 +270,7 @@ img { display: block; max-width: 100%; }
   gap       : 12px;
   animation : aepFadeIn 0.35s ease-out both;
 }
-.mob-login-logo-img { width: 48px; height: 48px; margin-bottom: 0; border-radius: 50%; }
+.mob-login-logo-img { width: 164px; height: auto; margin-bottom: -2px; }
 .mob-login-logo {
   margin     : 0;
   font-family: var(--font-book);
@@ -386,7 +389,7 @@ html[data-theme="dark"] .mob-login-input:focus {
   padding-top: var(--safe-t);
 }
 .mob-topbar-left  { display: flex; align-items: center; gap: 8px; }
-.mob-parthenon    { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; }
+.mob-parthenon    { width: 34px; height: 34px; flex-shrink: 0; display: block; }
 .mob-title {
   font-family: 'Noto Serif KR', serif;
   font-size: 17px; font-weight: 700; color: var(--text-1); letter-spacing: -.3px;

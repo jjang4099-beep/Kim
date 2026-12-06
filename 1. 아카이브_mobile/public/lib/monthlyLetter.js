@@ -21,8 +21,9 @@ const periodLabel = period => {
   return `${y}년 ${m}월`;
 };
 
-/** 기간의 사실 — items는 그 유저의 기록 전부, got은 {지식 id: 받은 날}, stageOf(id) → {cat, theme, stage} | null */
-function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null }) {
+/** 기간의 사실 — items는 그 유저의 기록 전부, got은 {지식 id: 받은 날}, stageOf(id) → {cat, theme, stage} | null,
+ *  englishRead는 매일 영어에서 읽은 편 {편 id: 읽은 날}(12-06 — 전엔 영어 라이브러리 편이 편지에 안 셌다) */
+function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null, englishRead = {} }) {
   period = period || ym;
   const months = periodMonths(period);
   const inPeriod = d => months.some(m => String(d).startsWith(m));
@@ -42,6 +43,8 @@ function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null })
     const k = `${s.cat}\u0001${s.theme}\u0001${s.stage}`;
     (byStage[k] ||= { cat: s.cat, theme: s.theme, stage: s.stage, count: 0 }).count++;
   });
+  const enReads = Object.values(englishRead || {}).filter(d => inPeriod(d)).length;
+  english += enReads;
   const path = Object.values(byStage).sort((a, b) => b.count - a.count).slice(0, 4);
   const scenes = lifes
     .filter(i => ownText(i) || ((i.life && i.life.photos) || []).length)
@@ -49,10 +52,10 @@ function letterFacts({ period, ym, items = [], got = {}, stageOf = () => null })
     .slice(0, 4);
   const days = new Set(mine.map(dateOf)).size;
   return {
-    period, ym: period, label: periodLabel(period), days, received: recIds.length, saved: kept.length,
+    period, ym: period, label: periodLabel(period), days, received: recIds.length + enReads, saved: kept.length,
     thoughts: mine.filter(thoughtOf).length, english, path, quotes, scenes,
     cover: (scenes.find(s => s.photo) || {}).photo || '',
-    thin: !days && !recIds.length,
+    thin: !days && !recIds.length && !enReads,
   };
 }
 
@@ -76,13 +79,15 @@ function letterPrompt(f) {
 
 /** AI가 없거나 실패했을 때 — 기록으로 만든 짧은 편지 */
 function fallbackLetter(f) {
-  if (f.thin) return { title: '쉬어 간 달', letter: `${f.label}은 조용히 지나갔어요. 쉬어 가는 달도 당신의 역사에 들어갑니다. 다음 달에 남길 한 줄을 기다릴게요.` };
+  const isQ = /-Q[1-4]$/.test(String(f.period || '')), unit = isQ ? '분기' : '달';
+  const eun = /[가-힣]$/.test(f.label) && (f.label.charCodeAt(f.label.length - 1) - 0xAC00) % 28 ? '은' : '는';
+  if (f.thin) return { title: `쉬어 간 ${unit}`, letter: `${f.label}${eun} 조용히 지나갔어요. 쉬어 가는 ${unit}도 당신의 역사에 들어가요. 다음 ${unit}에 남길 한 줄을 기다릴게요.` };
   const bits = [];
   if (f.days) bits.push(`${f.days}일 동안 기록을 남겼고`);
-  if (f.received) bits.push(`지식 ${f.received}편을 받아 들였어요`);
+  if (f.received) bits.push(`지식 ${f.received}편을 받아들였어요`);
   const walk = f.path[0] ? ` 가장 오래 머문 곳은 ${f.path[0].theme}의 "${f.path[0].stage}"였어요.` : '';
   const q = f.quotes[0] ? ` 그리고 "${f.quotes[0].text}"라는 생각을 남겼죠.` : '';
-  return { title: `${f.label}의 당신`, letter: `${f.label}, 당신은 ${bits.join(' ')}.${walk}${q} 이 한 달도 당신의 역사로 차곡차곡 쌓였습니다.` };
+  return { title: `${f.label}의 당신`, letter: `${f.label}, 당신은 ${bits.join(' ')}.${walk}${q} 이 ${isQ ? '석 달' : '한 달'}도 당신의 역사로 차곡차곡 쌓였어요.` };
 }
 
 /** 모델 출력 → 제목·편지 */

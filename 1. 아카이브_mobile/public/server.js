@@ -3965,7 +3965,7 @@ app.get('/api/auth/mode-periods', requireAuth, (req, res) => {
  */
 app.get('/api/push/vapid-key', (req, res) => {
   const key = process.env.PUBLIC_VAPID_KEY;
-  if (!key) return res.status(503).json({ success: false, error: 'VAPID 키 미설정' });
+  if (!key) return res.json({ success: false, enabled: false, error: 'VAPID 키 미설정' });
   res.json({ success: true, publicKey: key });
 });
 
@@ -6328,7 +6328,7 @@ app.get('/api/letter/:period', async (req, res) => {
     buildQuest(req.userId, mode).categories.forEach(c => c.themes.forEach(t => t.stages.forEach(st => st.items.forEach(x => {
       if (x.id) where[x.id] = { cat: c.label, theme: t.label, stage: st.title };
     }))));
-    const facts = MonthlyLetter.letterFacts({ period: ym, items, got, stageOf: id => where[id] || where[aliases[id]] || null });
+    const facts = MonthlyLetter.letterFacts({ period: ym, items, got, stageOf: id => where[id] || where[aliases[id]] || null, englishRead: EnglishUserDB.readMap(req.userId) });
     const period = `${ym}@${MonthlyLetter.fingerprint(facts)}`;
     const cached = SummariesDB.getCachedSummary(req.userId, mode, 'letter-monthly', period);
     if (cached && req.query.force !== '1') return res.json(cached);

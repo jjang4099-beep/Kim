@@ -74,3 +74,12 @@ test('지문은 기록이 바뀌면 달라진다', () => {
   const b = ML.fingerprint(ML.letterFacts({ ym: '2026-11', items: items.slice(1), got, stageOf }));
   assert.notEqual(a, b);
 });
+
+test('매일 영어에서 읽은 편도 받은 지식·영어로 센다(12-06)', () => {
+  const f = ML.letterFacts({ period: '2026-Q4', items: [], got: {}, englishRead: { 'en-daily-b1-001': '2026-11-02', 'en-daily-b1-002': '2026-12-01', 'en-daily-b1-003': '2026-09-30' } });
+  assert.equal(f.english, 2); assert.equal(f.received, 2); assert.equal(f.thin, false);
+});
+test('대체 편지: 분기면 단위를 분기로, 조사도 맞춘다', () => {
+  const r = ML.fallbackLetter({ thin: true, label: '2026년 4분기', period: '2026-Q4' });
+  assert.match(r.letter, /^2026년 4분기는 /); assert.match(r.letter, /쉬어 가는 분기도/); assert.equal(r.title, '쉬어 간 분기');
+});

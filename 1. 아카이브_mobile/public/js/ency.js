@@ -1,0 +1,222 @@
+/* ══════════════════════════════════════════════════════════════
+   나의 백과사전(12-06) — 발자취 > 백과사전. 지식권(분야 › 갈래 › 표제어, 깊이 3칸, 15초 되새김)과 여행권(나라별·그 밖의 하루).
+   설계: docs/superpowers/specs/2026-12-06-encyclopedia-design.md · 계획: plans/2026-12-06-encyclopedia-stage1.md
+   직장인 모드에서만 쓴다(수험생 모드는 옛 모아 보기 그대로).
+══════════════════════════════════════════════════════════════ */
+Object.assign(Mob, {
+  _encyOn() { return document.body.dataset.mode !== 'exam'; },
+
+  async loadEncy() {
+    const box = el('footEncy'); if (!box) return;
+    if (!state.ency) box.innerHTML = '<div class="mob-loading"><span class="mob-spin"></span></div>';
+    try {
+      const y = state.encyYear ? `year=${encodeURIComponent(state.encyYear)}&` : '';
+      const data = await fetchJSON(`/api/encyclopedia?${y}mode=${this._modeEnum()}`, {}, 20000);
+      if (!data.success) throw new Error(data.error || '');
+      state.ency = data;
+      state.encyYear = data.year;
+      this._encyRender();
+    } catch {
+      box.innerHTML = '<p class="ency-empty">백과사전을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+    }
+  },
+
+  /* ── 그리기 ── */
+  _encyRender() {
+    const box = el('footEncy'), d = state.ency; if (!box || !d) return;
+    const e = s => this._hmEsc(s);
+    const thisYear = toLocalDateStr(new Date()).slice(0, 4);
+    const years = [...new Set([thisYear, ...(d.years || [])])].sort().reverse();
+    const opt = (v, t) => `<option value="${e(v)}"${state.encyYear === v ? ' selected' : ''}>${e(t)}</option>`;
+    const know = state.encyVol !== 'travel';
+    box.innerHTML = `
+      <div class="ency-top">
+        <label class="ency-year"><span class="sr-only">연도</span>
+          <select onchange="Mob.encySetYear(this.value)">${years.map(y => opt(y, `${y}년`)).join('')}${opt('all', '모든 해')}</select>
+        </label>
+        <div class="ency-vols" role="tablist" aria-label="권">
+          <button type="button" role="tab" aria-selected="${know}" onclick="Mob.encyVol('know')">지식권</button>
+          <button type="button" role="tab" aria-selected="${!know}" onclick="Mob.encyVol('travel')">여행권</button>
+        </div>
+      </div>
+      <div id="encyBody">${know ? this._encyKnowHTML() : this._encyTravelHTML()}</div>`;
+  },
+
+  _encyDepthHTML(depth) {
+    const name = ['', '발견', '되새김', '내 언어'][depth] || '발견';
+    return `<span class="ency-depth d${depth}" role="img" aria-label="깊이 ${name}까지"><i></i><i></i><i></i></span>`;
+  },
+
+  _encyMatch(en, q) {
+    if (!q) return true;
+    return String(en.word || '').toLowerCase().includes(q) || String(en.mine?.text || '').toLowerCase().includes(q);
+  },
+
+  _encyKnowHTML() {
+    const d = state.ency, e = s => this._hmEsc(s);
+    const c = d.counts || { entries: 0, recalled: 0, mine: 0 };
+    if (!c.entries) return '<p class="ency-empty">아직 펼칠 항목이 없어요. 오늘 지식 한줌을 읽으면 첫 표제어가 생겨요.</p>';
+    const q = String(state.encyQuery || '').trim().toLowerCase();
+    const fields = (d.knowledge || []).map(f => {
+      const branches = f.branches.map(b => ({ ...b, entries: b.entries.filter(en => (!state.encyMine || en.depth === 3) && this._encyMatch(en, q)) }))
+        .filter(b => b.entries.length);
+      if (!branches.length) return '';
+      const many = branches.length > 10 && !state.encyMore[f.id] && !q;
+      const shown = many ? branches.slice(0, 5) : branches;
+      return `<section class="ency-field">
+          <h3 class="ency-field__t">${e(f.label)} <small>${branches.reduce((n, b) => n + b.entries.length, 0)}</small></h3>
+          ${shown.map(b => `<div class="ency-branch">
+            <h4 class="ency-branch__t">${e(b.label)} <small>${b.entries.length}</small></h4>
+            <ul class="ency-list">${b.entries.map(en => `<li><button type="button" class="ency-row" data-ency="${e(en.id)}" onclick="Mob.encyOpen(this.dataset.ency)">
+              <span class="ency-row__w">${e(en.word)}</span>${this._encyDepthHTML(en.depth)}</button></li>`).join('')}</ul>
+          </div>`).join('')}
+          ${many ? `<button type="button" class="ency-more" onclick="Mob.encyMoreBranches('${e(f.id)}')">갈래 ${branches.length - 5}개 더 보기</button>` : ''}
+        </section>`;
+    }).join('');
+    return `
+      <p class="ency-count">항목 ${c.entries}개 중 ${c.mine}개에 내 말을 남겼어요 <small>되새김 ${c.recalled}개</small></p>
+      <div class="ency-find">
+        <label class="ency-search"><span class="sr-only">표제어 찾기</span>
+          <input type="search" placeholder="표제어 찾기" value="${e(state.encyQuery || '')}" oninput="Mob.encySearch(this.value)" enterkeyhint="search"/>
+        </label>
+        <button type="button" class="ency-mine-btn" aria-pressed="${!!state.encyMine}" onclick="Mob.encyToggleMine()">${state.encyMine ? '내 언어만' : '전체'}</button>
+      </div>
+      <div id="encyFields">${fields || '<p class="ency-empty">찾는 표제어가 없어요.</p>'}</div>`;
+  },
+
+  _encyTravelHTML() {
+    const t = state.ency.travel || { countries: [], otherDays: [] }, e = s => this._hmEsc(s);
+    const range = tr => tr.from === tr.to ? fmt(tr.from) : `${fmt(tr.from)} – ${fmt(tr.to)}`;
+    const countries = t.countries.length
+      ? `<ul class="ency-list">${t.countries.map(c => `<li><button type="button" class="ency-row" data-code="${e(c.code)}" onclick="Mob.encyOpenCountry(this.dataset.code)">
+          <span class="ency-row__w">${e(c.name)}</span><span class="ency-row__s">여행 ${c.trips.length}번, 마지막 ${e(range(c.trips[c.trips.length - 1]))}</span></button></li>`).join('')}</ul>`
+      : '<p class="ency-empty">아직 다녀온 나라가 없어요. 여행 사진을 남기면 나라별로 쌓여요.</p>';
+    const days = t.otherDays.length
+      ? `<section class="ency-field"><h3 class="ency-field__t">그 밖의 하루 <small>${t.otherDays.length}</small></h3>
+          <ul class="ency-list">${t.otherDays.map(x => `<li><button type="button" class="ency-row ency-day" data-life="${e(x.id)}" onclick="Mob.encyOpenLife(this.dataset.life)">
+            ${x.photo ? `<img class="ency-day__ph" src="${e(x.photo)}" alt="" loading="lazy"/>` : ''}
+            <span class="ency-day__t"><small>${e(fmt(x.date))}</small>${e(x.text || '사진 기록')}</span></button></li>`).join('')}</ul></section>`
+      : '';
+    return `<section class="ency-field"><h3 class="ency-field__t">나라 <small>${t.countries.length}</small></h3>${countries}</section>${days}`;
+  },
+
+  /* ── 조작 ── */
+  encyVol(v) { state.encyVol = v === 'travel' ? 'travel' : 'know'; this._encyRender(); },
+  encySetYear(y) { state.encyYear = y; this.loadEncy(); },
+  encySearch(q) {
+    state.encyQuery = q;
+    const box = el('encyFields'); if (!box) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = this._encyKnowHTML();
+    box.innerHTML = tmp.querySelector('#encyFields')?.innerHTML || '';
+  },
+  encyToggleMine() { state.encyMine = !state.encyMine; this._encyRender(); },
+  encyMoreBranches(fid) { state.encyMore[fid] = true; this._encyRender(); },
+
+  _encyFind(id) {
+    for (const f of state.ency?.knowledge || []) for (const b of f.branches) {
+      const en = b.entries.find(x => x.id === id);
+      if (en) return { en, field: f, branch: b };
+    }
+    return null;
+  },
+
+  /* ── 항목 시트 ── */
+  encyOpen(id) {
+    const hit = this._encyFind(id); if (!hit) return;
+    this._encyStopTimer();
+    const { en, field } = hit, e = s => this._hmEsc(s);
+    const name = ['', '발견', '되새김', '내 언어'][en.depth];
+    this._dySheet(`
+      <div class="ency-sheet" data-entry="${e(en.id)}">
+        <p class="ency-sheet__path">${e(field.label)} › ${e(en.branch)}</p>
+        <h3 class="ency-sheet__w">${e(en.word)}</h3>
+        <p class="ency-sheet__date">${en.first ? `${e(fmt(en.first))}에 처음 만났어요` : ''}</p>
+        ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">핵심 한 줄</p><p class="ency-core__t"><span class="hl-mark">${e(en.core)}</span></p></div>` : ''}
+        ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">내가 쓴 말</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}</div>` : ''}
+        <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>
+        ${en.core ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
+        ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
+        ${en.savedItemId ? `<button type="button" class="hm-link ency-saved" data-item="${e(en.savedItemId)}" onclick="Mob.encyOpenSaved(this.dataset.item)">담은 기록 보기</button>` : ''}
+      </div>`, '백과사전 항목');
+  },
+
+  /* ── 15초 되새김 — 15초는 안내, 바로 확인하기로 언제든 연다. 맞았는지 묻지 않는다 ── */
+  _encyStopTimer() {
+    if (state.encyRecallTimer?.iv) clearInterval(state.encyRecallTimer.iv);
+    state.encyRecallTimer = null;
+  },
+  encyRecall(id) {
+    if (state.encyRecallTimer) return;   // 연달아 눌러도 타이머는 하나
+    const hit = this._encyFind(id), core = el('encyCore'); if (!hit || !core) return;
+    el('encyRecallBtn')?.setAttribute('hidden', '');
+    core.innerHTML = `<p class="ency-lbl">핵심 한 줄</p>
+      <p class="ency-core__q">떠올려 보세요</p>
+      <div class="ency-timer" aria-hidden="true"><i></i></div>
+      <p class="ency-sec"><span id="encySec">15</span>초</p>
+      <button type="button" class="rd-save" data-ency="${this._hmEsc(id)}" onclick="Mob.encyReveal(this.dataset.ency)">바로 확인하기</button>`;
+    let left = 15;
+    const iv = setInterval(() => {
+      if (el('dySheet')?.hidden) { this._encyStopTimer(); return; }   // 시트를 닫으면 기록 없이 멈춤
+      left -= 1;
+      const s = el('encySec'); if (s) s.textContent = String(Math.max(0, left));
+      if (left <= 0) this.encyReveal(id);
+    }, 1000);
+    state.encyRecallTimer = { id, iv };
+  },
+  async encyReveal(id) {
+    if (!state.encyRecallTimer || state.encyRecallTimer.id !== id) return;   // 이미 열었으면 한 번만
+    this._encyStopTimer();
+    const hit = this._encyFind(id), core = el('encyCore'); if (!hit || !core) return;
+    core.innerHTML = `<p class="ency-lbl">핵심 한 줄</p><p class="ency-core__t"><span class="hl-mark">${this._hmEsc(hit.en.core)}</span></p><p class="ency-done">다시 떠올렸어요.</p>`;
+    try {
+      const r = await fetchJSON(`/api/encyclopedia/recall/${encodeURIComponent(id)}?mode=${this._modeEnum()}`, { method: 'POST' }, 15000);
+      if (!r.success) throw new Error(r.error || '');
+      const wasNew = !(hit.en.recalls > 0);   // 처음 떠올린 항목이면 되새김 수 +1
+      hit.en.recalls = r.recall.count; hit.en.depth = r.depth;
+      if (wasNew && state.ency.counts) state.ency.counts.recalled += 1;
+      const dp = el('encyDepth'); if (dp) dp.innerHTML = `${this._encyDepthHTML(r.depth)} <span>${['', '발견', '되새김', '내 언어'][r.depth]}까지 왔어요</span>`;
+      document.querySelectorAll(`.ency-row[data-ency="${CSS.escape(id)}"] .ency-depth`).forEach(n => { n.outerHTML = this._encyDepthHTML(r.depth); });
+    } catch {
+      toast('기록하지 못했어요. 다시 해 볼게요', 'err');
+    }
+    el('encyRecallBtn')?.removeAttribute('hidden');
+  },
+
+  /* ── 여행권 ── */
+  encyOpenCountry(code) {
+    const c = (state.ency?.travel?.countries || []).find(x => x.code === code); if (!c) return;
+    const e = s => this._hmEsc(s);
+    const range = tr => tr.from === tr.to ? fmt(tr.from) : `${fmt(tr.from)} – ${fmt(tr.to)}`;
+    this._dySheet(`
+      <div class="ency-sheet">
+        <p class="ency-sheet__path">여행권</p>
+        <h3 class="ency-sheet__w">${e(c.name)}</h3>
+        ${c.trips.slice().reverse().map(tr => `<section class="ency-trip">
+          <p class="ency-trip__t">${e(range(tr))} <small>${tr.days}일${tr.cities.length ? `, ${e(tr.cities.join(', '))}` : ''}${tr.photos ? `, 사진 ${tr.photos}장` : ''}</small></p>
+          <ul class="ency-list">${tr.items.map(x => `<li><button type="button" class="ency-row ency-day" data-life="${e(x.id)}" onclick="Mob.encyOpenLife(this.dataset.life)">
+            ${x.photo ? `<img class="ency-day__ph" src="${e(x.photo)}" alt="" loading="lazy"/>` : ''}
+            <span class="ency-day__t"><small>${e(fmt(x.date))}</small>${e(x.text || '사진 기록')}</span></button></li>`).join('')}</ul>
+        </section>`).join('')}
+      </div>`, `${c.name} 여행`);
+  },
+
+  /* 일상 기록 상세는 state.lifeItems를 본다 — 아직 안 불러왔으면 한 번 불러온다 */
+  async encyOpenLife(id) {
+    if (!(state.lifeItems || []).find(i => i.id === id)) {
+      try { const d = await fetchJSON('/api/items/life', {}, 20000); state.lifeItems = d.items || []; }
+      catch { toast('기록을 불러오지 못했어요', 'err'); return; }
+    }
+    this.dyClose?.();
+    this.openLifeDetail(id);
+  },
+  async encyOpenSaved(itemId) {
+    if (!this._findItem(itemId)) {
+      try {
+        const d = await fetchJSON(`/api/items?limit=500&sort=desc&mode=${this._modeEnum()}`, {}, 20000);
+        parseFeedsArray(d.items ?? d).forEach(it => { const k = it._id || it.id; if (!state.items.find(i => (i._id || i.id) === k)) state.items.push(it); });
+      } catch { toast('기록을 불러오지 못했어요', 'err'); return; }
+    }
+    this.dyClose?.();
+    this.openDetailModal(itemId);
+  },
+});

@@ -132,7 +132,7 @@ function yearsOf(entries = []) {
 }
 
 function countsOf(entries = []) {
-  return { entries: entries.length, recalled: entries.filter(e => e.depth >= 2).length, mine: entries.filter(e => e.depth === 3).length };
+  return { entries: entries.length, recalled: entries.filter(e => (e.recalls || 0) > 0).length, mine: entries.filter(e => e.depth === 3).length };
 }
 
 /** 여행권 — 같은 나라·이틀 이내 = 한 여행(연대기 tripsOf와 같은 규칙), 장소 없는 기록은 그 밖의 하루 */

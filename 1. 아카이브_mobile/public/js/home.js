@@ -434,6 +434,11 @@ Object.assign(Mob, {
     el('footTabAll')?.setAttribute('aria-selected', t === 'all');
     if (t === 'chron') this._embedLoad('footChron');
     if (t === 'days') this.renderDays?.();
+    /* 12-06 백과사전 — 직장인 모드에서 '백과사전' 탭은 새 화면, 옛 배운 것·일상 기록은 숨김(수험생 모드는 그대로) */
+    const ency = t === 'all' && this._encyOn?.();
+    const box = el('footEncy'); if (box) box.hidden = !ency;
+    ['libMainTypeBar', 'knowledgeLibraryPanel', 'lifeLibrary'].forEach(id => el(id)?.classList.toggle('ency-off', !!ency));
+    if (ency) this.loadEncy();
   },
 
   /* ══════════════════════════════════════════
@@ -473,7 +478,7 @@ Object.assign(Mob, {
       }
     }
     if (viewName === 'summary') {
-      this._loadLibraryView(true);   /* 탭 포커스마다 항상 fresh fetch */
+      if (!this._encyOn?.()) this._loadLibraryView(true);   /* 탭 포커스마다 항상 fresh fetch — 직장인 모드는 백과사전(footTab)이 불러옴 */
       if (document.body.dataset.mode === 'exam') {
         el('libTypeTabs')?.removeAttribute('hidden');
       }

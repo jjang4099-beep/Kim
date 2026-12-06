@@ -84,3 +84,7 @@ test('groupTravel: 같은 나라 이틀 이내 = 한 여행, 장소 없으면 �
   assert.deepEqual(t.countries[0].trips[0].cities, ['오사카', '교토']);
   assert.deepEqual(t.otherDays.map(x => x.id), ['d']);
 });
+test('countsOf: 되새김은 실제로 떠올린 항목만(내 언어만 있는 항목은 되새김 0)', () => {
+  const es = [{ id: 'a', depth: 3, recalls: 0 }, { id: 'b', depth: 2, recalls: 1 }, { id: 'c', depth: 1, recalls: 0 }];
+  assert.deepEqual(E.countsOf(es), { entries: 3, recalled: 1, mine: 1 });
+});

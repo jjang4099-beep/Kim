@@ -554,7 +554,7 @@ Object.assign(Mob, {
         const sr = f.series;
         const subParts = [f.period, f.region && !String(f.period || '').includes(f.region) ? f.region : ''].filter(Boolean);
         tasks.push({ part: 'knowledge', group: 'daily_knowledge',
-          kicker: sr ? `역사, ${sr.title} 연재 ${sr.no}편째` : '역사',
+          kicker: sr ? `${f.field || '역사'}, ${sr.title} 연재 ${sr.no}편째` : (f.field || '역사'),   /* 12-06: 역사 밖 과정(경제·공학·과학·생활의 문)은 분야 이름으로 */
           title: f.title || '오늘의 역사', sub: subParts.join(', ') });
       } else if (f.subId === 'daily_wisdom') {   /* 12-01: 역사와 따로 — 홈 세 줄(영어 · 역사 · 오늘의 지혜) */
         /* 12-02: 갈래마다 칸이 다르다 — 고사성어는 뜻, 인사이트는 한 줄 머리말을 아래에 */

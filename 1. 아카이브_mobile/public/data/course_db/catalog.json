@@ -41,7 +41,8 @@
       "guardian": { "kind": "eel", "name": "번개 뱀장어", "song": "호박 조각을 털가죽에 문지르면 무슨 일이 일어날까?" },
       "desc": "번개에서 반도체까지 — 전기를 길들인 이야기",
       "groups": [
-        { "id": "elec_basic", "label": "전기공학 기초", "lane": "전기", "courses": ["elec_story"] }
+        { "id": "elec_basic", "label": "전기공학 기초", "lane": "전기", "courses": ["elec_story"] },
+        { "id": "elec_daily", "label": "일상의 전기·통신", "lane": "전기", "courses": ["elec_phone"] }
       ]
     }
   ],
@@ -66,6 +67,7 @@
     "econ_money":   { "desc": "금화에서 금리까지 — 돈이 굴러가는 원리를 이야기 10편으로", "ask": "열 편을 지나고 나니, 내 말로 정의하면 돈은 결국 무엇인가요?", "relic": { "name": "리디아 금화", "glyph": "coin" } },
     "econ_crisis":  { "desc": "플라자 합의에서 2022년 인플레이션까지 — 1985년 이후 돈의 사건 10편", "ask": "1985년 이후 열 번의 위기를 지나왔어요. 다음 위기가 오면 나는 무엇부터 챙기겠나요?", "relic": { "name": "폭풍을 견딘 닻", "glyph": "anchor" } },
     "mech_machines": { "desc": "지렛대에서 제트 엔진까지 — 기계가 움직이는 원리 10편", "ask": "지렛대에서 제트 엔진까지, 내 하루를 가장 많이 도와주는 기계의 원리는 무엇인가요?", "relic": { "name": "황동 톱니바퀴", "glyph": "gear" } },
+    "elec_phone":   { "desc": "전화 연결에서 고속 충전까지 — 손 안의 스마트폰에 숨은 원리 10편", "ask": "매일 손에 쥐고 있던 스마트폰 안에서, 원리를 알고 나니 가장 경이로웠던 기술 하나는 무엇인가요?", "relic": { "name": "안테나", "glyph": "antenna" } },
     "elec_story":   { "desc": "탈레스의 호박에서 트랜지스터까지 — 전기를 길들인 이야기 10편", "ask": "전기가 하루 동안 끊긴다면 가장 먼저 아쉬울 것은 무엇이고, 그건 누구 덕분에 생긴 걸까요?", "relic": { "name": "필라멘트 전구", "glyph": "bulb" } },
     "science_body": { "desc": "하비의 혈액 순환에서 mRNA 백신까지 — 의학과 생명 10편", "ask": "하비에서 mRNA 백신까지 지나며, 내 몸을 대하는 생각이 달라진 것이 있나요?", "relic": { "name": "파스퇴르의 플라스크", "glyph": "flask" } }
   }

@@ -172,6 +172,7 @@ Object.assign(Mob, {
         <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>
         ${en.core && !isCourse ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
         ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
+        ${['history', 'idiom', 'insight', 'classic'].includes(en.kind) ? `<button type="button" class="hm-link ency-saved" data-ency="${e(en.id)}" onclick="Mob.encyReadOriginal(this.dataset.ency)">원문 다시 읽기</button>` : ''}
         ${en.savedItemId ? `<button type="button" class="hm-link ency-saved" data-item="${e(en.savedItemId)}" onclick="Mob.encyOpenSaved(this.dataset.item)">담은 기록 보기</button>` : ''}
         ${isCourse ? `<button type="button" class="hm-link ency-saved" data-course="${e(String(en.id).replace(/^course:/, ''))}" onclick="Mob.encyGuardOpen(this.dataset.course)">내 답 고치기</button>` : ''}
       </div>`, '백과사전 항목');
@@ -259,6 +260,17 @@ Object.assign(Mob, {
     }
     this.dyClose?.();
     this.openLifeDetail(id);
+  },
+  /* 원문 다시 읽기 — 그 편이 배달됐던 카드를 받아 오늘 읽기 화면과 같은 화면으로 연다 */
+  async encyReadOriginal(id) {
+    try {
+      const r = await fetchJSON(`/api/knowledge-map/item/${encodeURIComponent(id)}?mode=${this._modeEnum()}`, {}, 20000);
+      if (!r.success || !r.feed) throw new Error('');
+      const f = { ...r.feed, date: r.feed.date || r.date, subId: r.feed.subId || r.subId, saved: !!r.mine };
+      this._encyStopTimer();
+      this.dyClose?.();
+      this.openReaderWith(f);
+    } catch { toast('원문을 찾지 못했어요', 'err'); }
   },
   async encyOpenSaved(itemId) {
     if (!this._findItem(itemId)) {

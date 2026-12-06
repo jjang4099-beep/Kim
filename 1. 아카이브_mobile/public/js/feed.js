@@ -1737,6 +1737,12 @@ Object.assign(Mob, {
     const feeds = state.feedItems || [];
     const f = feeds.find(x => x.subId === (kind === 'wisdom' ? 'daily_wisdom' : 'daily_knowledge'));
     if (!f) { this._goToFeedFiltered('daily_knowledge'); return; }
+    this.openReaderWith(f, kind);
+  },
+  /* 12-06 백과사전 '원문 다시 읽기' — 오늘 카드가 아니라 예전에 받은 카드(f)도 같은 읽기 화면으로 */
+  openReaderWith(f, kind) {
+    if (!f) return;
+    kind = kind || (f.subId === 'daily_wisdom' || ['idiom', 'insight', 'liber'].includes(f.subType) ? 'wisdom' : 'knowledge');
     const view = el('readerView'), body = el('readerBody'); if (!view || !body) return;
     body.innerHTML = `<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>
       <div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button></div>

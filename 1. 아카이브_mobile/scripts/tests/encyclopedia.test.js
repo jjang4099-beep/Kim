@@ -88,3 +88,6 @@ test('countsOf: 되새김은 실제로 떠올린 항목만(내 언어만 있는 
   const es = [{ id: 'a', depth: 3, recalls: 0 }, { id: 'b', depth: 2, recalls: 1 }, { id: 'c', depth: 1, recalls: 0 }];
   assert.deepEqual(E.countsOf(es), { entries: 3, recalled: 1, mine: 1 });
 });
+test('headword: 가운데 끼인 영어 괄호도 뗀다', () => {
+  assert.equal(E.headword('피드백 샌드위치 (Feedback Sandwich)와 그 한계'), '피드백 샌드위치와 그 한계');
+});

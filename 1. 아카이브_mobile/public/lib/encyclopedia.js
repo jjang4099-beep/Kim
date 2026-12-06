@@ -17,6 +17,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 function headword(title) {
   let t = String(title || '').split(' — ')[0];
   t = t.replace(/\s*\([^()]*\)\s*$/, '');
+  t = t.replace(/\s*\([A-Za-z][^()가-힣]*\)/g, '');   // 가운데 끼인 영어 괄호(예: 피드백 샌드위치 (Feedback Sandwich)와 그 한계)
   return t.trim();
 }
 

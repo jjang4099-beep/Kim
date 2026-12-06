@@ -167,7 +167,7 @@ Object.assign(Mob, {
         <p class="ency-sheet__path">${e(field.label)} › ${e(en.branch)}</p>
         <h3 class="ency-sheet__w">${e(en.word)}</h3>
         <p class="ency-sheet__date">${en.first ? `${e(fmt(en.first))}에 ${isCourse ? '수문장 앞에 섰어요' : isBook ? '읽고 남겼어요' : '처음 만났어요'}` : ''}</p>
-        ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">${isCourse ? '수문장의 물음' : isBook ? '저자' : '핵심 한 줄'}</p><p class="ency-core__t">${isCourse || isBook ? e(en.core) : `<span class="hl-mark">${e(en.core)}</span>`}</p></div>` : ''}
+        ${en.core ? `<div class="ency-core" id="encyCore"><p class="ency-lbl">${isCourse ? '수문장의 물음' : isBook ? (en.branch === '읽은 책' ? '저자' : '만든 이') : '핵심 한 줄'}</p><p class="ency-core__t">${isCourse || isBook ? e(en.core) : `<span class="hl-mark">${e(en.core)}</span>`}</p></div>` : ''}
         ${en.mine ? `<div class="ency-mine"><p class="ency-lbl">${isCourse ? '내 답' : '내가 쓴 말'}</p><p>${e(en.mine.text)}</p>${en.mine.count > 1 ? `<small>외 ${en.mine.count - 1}개</small>` : ''}
           <div class="ency-pub" id="encyPub">${this._encyPubHTML(en)}</div></div>` : ''}
         <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>

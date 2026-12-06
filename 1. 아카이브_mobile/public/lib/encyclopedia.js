@@ -11,6 +11,13 @@ const FIELDS = [
   { id: 'english', label: '영어' }, { id: 'library', label: '내 서재' },
 ];
 const FIELD_RANK = Object.fromEntries(FIELDS.map((f, i) => [f.id, i]));
+/* 작품 · 감상의 갈래와 만든 이 표기 — 서버 POST /api/items/book의 kind와 같은 목록 */
+const WORK_KINDS = {
+  book:    { branch: '읽은 책',     by: a => `${a} 지음` },
+  movie:   { branch: '본 영화',     by: a => `${a} 감독` },
+  exhibit: { branch: '전시 · 공연', by: a => a },
+  media:   { branch: '글 · 영상',   by: a => a },
+};
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** 제목 → 표제어: ' — ' 앞부분, 끝의 '(…)' 하나를 뗀다 */
@@ -82,10 +89,12 @@ function collectEntries({ sources = {}, got = {}, since = '0000-00-00', today = 
     let e;
     if (sid && sources[sid]) e = fromSource(sid, d);
     else if (it.contentType === 'book') {
-      /* 읽은 책(12-06) — 내 서재 › 읽은 책(담은 글보다 위), 핵심 한 줄 = 저자, 내 생각은 아래 (4)에서 내 언어로 */
+      /* 작품 · 감상(12-06) — 내 서재 › 읽은 책·본 영화·전시 · 공연·글 · 영상(담은 글보다 위), 핵심 한 줄 = 만든 이,
+         내 생각은 아래 (4)에서 내 언어로. 모르는 kind는 책으로 */
+      const w = WORK_KINDS[it.book?.kind] || WORK_KINDS.book;
       const au = String(it.book?.author || '').trim();
-      e = ensure(it.id, { word: String(it.title || '').trim() || '제목 없는 책', field: 'library', branch: '읽은 책', branchOrder: -1, order: 0, kind: 'book', first: d,
-        core: au ? `${au} 지음` : '' });
+      e = ensure(it.id, { word: String(it.title || '').trim() || '제목 없는 작품', field: 'library', branch: w.branch, branchOrder: -1, order: 0, kind: 'book', first: d,
+        core: au ? w.by(au) : '' });
     } else {
       const word = String(it.title || '').trim() || String(it.text || '').trim().slice(0, 30);
       e = ensure(it.id, { word, field: 'library', branch: '담은 글', branchOrder: 0, order: 0, kind: 'library', first: d,
@@ -196,4 +205,4 @@ function shareView(entries = [], { public: pub = {}, featured = [] } = {}, year 
   return { year, counts: countsOf(entries), depth, fields, quotes, headwords };
 }
 
-module.exports = { FIELDS, headword, coreLine, depthOf, collectEntries, groupKnowledge, filterYear, yearsOf, countsOf, groupTravel, shareView };
+module.exports = { FIELDS, WORK_KINDS, headword, coreLine, depthOf, collectEntries, groupKnowledge, filterYear, yearsOf, countsOf, groupTravel, shareView };

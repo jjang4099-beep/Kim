@@ -116,7 +116,10 @@ Object.assign(Mob, {
    */
   _libCardCat(item) {
     const st = (item.feedData && item.feedData.subType) || item.subType || '';
-    if (item.contentType === 'book') return { key: 'other', label: '읽은 책', code: 'BOOK', arch: 'other', icon: '' };   /* 12-06 읽은 책 */
+    if (item.contentType === 'book') {   /* 12-06 작품 · 감상 — 책·영화·전시·글 */
+      const w = { movie: ['본 영화', 'FILM'], exhibit: ['전시 · 공연', 'ART'], media: ['글 · 영상', 'MEDIA'] }[item.book?.kind] || ['읽은 책', 'BOOK'];
+      return { key: 'other', label: w[0], code: w[1], arch: 'other', icon: '' };
+    }
     /* code: Cinzel 음각 뱃지에 찍히는 영문 코드 / arch: 파스텔 색 모디파이어 */
     if (st === 'history') return { key: 'history', label: '역사',     code: 'HIS',  arch: 'his', icon: '🏛️' };
     if (st === 'quote')   return { key: 'quote',   label: '명언',     code: 'QUO',  arch: 'quo', icon: '💡' };

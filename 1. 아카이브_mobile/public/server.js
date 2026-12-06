@@ -4533,16 +4533,17 @@ app.post('/api/items/book', upload.array('photos', 3), (req, res) => {
   try {
     const s = v => (typeof v === 'string' ? v.trim() : '');
     const title = s(req.body.title), author = s(req.body.author), thought = s(req.body.thought);
-    if (!title)   { drop(); return res.status(400).json({ success: false, error: '책 제목을 적어 주세요.' }); }
+    const kind = EncyLib.WORK_KINDS[s(req.body.kind)] ? s(req.body.kind) : 'book';   /* 작품 · 감상: book|movie|exhibit|media, 모르면 책 */
+    if (!title)   { drop(); return res.status(400).json({ success: false, error: '제목을 적어 주세요.' }); }
     if (!thought) { drop(); return res.status(400).json({ success: false, error: '인상 깊은 문장이나 내 생각을 한 줄 적어 주세요.' }); }
     if (title.length > 120 || author.length > 80 || thought.length > 4000) {
-      drop(); return res.status(400).json({ success: false, error: '글이 너무 길어요. 제목은 120자, 저자는 80자, 생각은 4000자까지예요.' });
+      drop(); return res.status(400).json({ success: false, error: '글이 너무 길어요. 제목은 120자, 만든 이는 80자, 생각은 4000자까지예요.' });
     }
     const item = {
       id:          uuidv4(),
       title,
       text:        thought,
-      summary:     author ? `${author} 지음` : '',
+      summary:     author ? EncyLib.WORK_KINDS[kind].by(author) : '',
       myInsight:   thought,
       category:    'book',
       contentType: 'book',
@@ -4550,7 +4551,7 @@ app.post('/api/items/book', upload.array('photos', 3), (req, res) => {
       mode:        MODE_PRO,
       createdAt:   new Date().toISOString(),
       date:        toDateStr(new Date()),
-      book: { author, photos: files.map(f => `/uploads/${f.filename}`) },
+      book: { kind, author, photos: files.map(f => `/uploads/${f.filename}`) },
     };
     ItemsDB.insertItem(req.userId, item);
     res.status(201).json({ success: true, item });

@@ -71,6 +71,18 @@ test('읽은 책: 내 서재 › 읽은 책, 표제어=책 제목, 핵심 한 �
   const g = E.groupKnowledge(r).find(f => f.id === 'library');
   assert.deepEqual(g.branches.map(b => b.label), ['읽은 책']);
 });
+test('작품 · 감상: kind별 갈래와 만든 이 표기(영화=감독), 모르는 kind는 읽은 책', () => {
+  const r = E.collectEntries({ ...base, items: [
+    { id: 'm', date: '2026-11-10', contentType: 'book', title: '기생충', myInsight: '계단', book: { kind: 'movie', author: '봉준호' } },
+    { id: 'x', date: '2026-11-11', contentType: 'book', title: '모네 展', myInsight: '빛', book: { kind: 'exhibit', author: '예술의전당' } },
+    { id: 'v', date: '2026-11-12', contentType: 'book', title: '어떤 강연', myInsight: '질문', book: { kind: 'media', author: '' } },
+    { id: 'q', date: '2026-11-13', contentType: 'book', title: '이상한 값', myInsight: '?', book: { kind: 'game', author: '누구' } } ] });
+  const by = Object.fromEntries(r.map(e => [e.id, [e.branch, e.core, e.kind, e.depth]]));
+  assert.deepEqual(by.m, ['본 영화', '봉준호 감독', 'book', 3]);
+  assert.deepEqual(by.x, ['전시 · 공연', '예술의전당', 'book', 3]);
+  assert.deepEqual(by.v, ['글 · 영상', '', 'book', 3]);
+  assert.deepEqual(by.q, ['읽은 책', '누구 지음', 'book', 3]);
+});
 test('영어: 익힌 표현만', () => {
   const r = E.collectEntries({ ...base, bank: [{ slug: 'get-ahead', phrase: 'get ahead of', meaning: '앞서 대처하다', status: 'mastered', date: '2026-11-20' }, { slug: 'x', phrase: 'x', meaning: '', status: 'new', date: '2026-11-21' }] });
   assert.deepEqual(r.map(e => [e.id, e.field, e.word, e.core]), [['en:get-ahead', 'english', 'get ahead of', '앞서 대처하다']]);

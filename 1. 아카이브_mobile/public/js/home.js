@@ -1298,7 +1298,7 @@ Object.assign(Mob, {
       const e = s => this._hmEsc(s);
       const au = item.book?.author || '';
       const photos = item.book?.photos || [];
-      if (au) body += `<div class="mob-detail-section"><div class="mob-detail-sec-label">저자</div><div class="mob-detail-full-text">${e(au)}</div></div>`;
+      if (au) body += `<div class="mob-detail-section"><div class="mob-detail-sec-label">${!item.book?.kind || item.book.kind === 'book' ? '저자' : '만든 이'}</div><div class="mob-detail-full-text">${e(au)}</div></div>`;
       if (item.text) body += `<div class="mob-detail-section"><div class="mob-detail-sec-label">남긴 문장과 생각</div><div class="mob-detail-full-text" style="white-space:pre-wrap">${e(item.text)}</div></div>`;
       if (photos.length) body += `<div class="mob-detail-section mob-life-photo-preview">${photos.map(u => `<div class="mob-life-preview-thumb"><img src="${e(u)}" alt="" loading="lazy"/></div>`).join('')}</div>`;
 

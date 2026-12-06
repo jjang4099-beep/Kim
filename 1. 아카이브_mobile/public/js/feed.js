@@ -1732,9 +1732,9 @@ Object.assign(Mob, {
     if (!f) { this._goToFeedFiltered('daily_knowledge'); return; }
     const view = el('readerView'), body = el('readerBody'); if (!view || !body) return;
     body.innerHTML = `<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>
-      <button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button>
+      <div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button></div>
       <article class="rd ${kind === 'wisdom' ? 'is-wisdom' : 'is-history'}">${kind === 'wisdom' ? this._rdWisdomHTML(f) : this._rdKnowledgeHTML(f)}
-        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeReader()">다 읽었어</button></div>
+        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeReader()">다 읽었어요</button></div>
       </article>`;
     view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
     /* 얼마나 읽었는지 — 맨 위 얇은 선 */
@@ -1806,7 +1806,7 @@ Object.assign(Mob, {
     const e = s => this._hmEsc(s), dp = k.deep || {}, sr = k.series;
     const lesson = dp.lesson || k.lesson;
     const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
-    const chips = [k.period, k.region, `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
+    const chips = [k.period, k.region && !String(k.period || '').includes(k.region) ? k.region : '', `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
       .map(c => `<span class="rd-chip">${e(c)}</span>`).join('');
     const deep = this._rdDeepHTML(dp);
     return `<header class="rd-head">

@@ -460,7 +460,7 @@ Object.assign(Mob, {
   },
   async openLetter(ym) {
     const view = el('letterView'), body = el('letterBody'); if (!view || !body) return;
-    const close = `<button type="button" class="mob-letter__close" onclick="Mob.closeLetter()" aria-label="편지 닫기"><i class="ti ti-x"></i></button>`;
+    const close = `<div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeLetter()" aria-label="편지 닫기"><i class="ti ti-x"></i></button></div>`;
     view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
     body.innerHTML = `${close}<div class="mob-letter__wait"><span class="mob-spin"></span><p>편지를 쓰고 있어요</p></div>`;
     try {

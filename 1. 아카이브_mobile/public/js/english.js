@@ -31,7 +31,7 @@ Object.assign(Mob, {
     const d = await this._enLoadToday();
     if (!d?.item) { this.switchView('courses', el('bnLearn')); this.learnTab('list'); return; }
     const view = el('engView'), body = el('engBody'); if (!view || !body) return;
-    body.innerHTML = `<button type="button" class="mob-letter__close" onclick="Mob.closeEnglishDaily()" aria-label="닫기"><i class="ti ti-x"></i></button>${this._enPieceHTML(d)}`;
+    body.innerHTML = `<div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeEnglishDaily()" aria-label="닫기"><i class="ti ti-x"></i></button></div>${this._enPieceHTML(d)}`;
     view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
     this.enTab('read');
   },
@@ -40,6 +40,7 @@ Object.assign(Mob, {
     this.enCloseSheet();
     const view = el('engView'); if (view) view.hidden = true;
     document.body.style.overflow = '';
+    if (state.record) this._hmMarkToday?.(state.record);
   },
   enTab(tab) {
     ['read', 'listen'].forEach(t => {
@@ -95,6 +96,7 @@ Object.assign(Mob, {
           <p class="en-hint">첨삭은 곧 열려요.</p></section>
         <p class="rd-lesson"><span class="hl-mark">${e(r.takeaway.en)}</span></p>
         <p class="rd-meta">${e(r.takeaway.ko)}</p>
+        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeEnglishDaily()">다 읽었어요</button></div>
       </div>
       <div id="enPane-listen" hidden>
         <p class="rd-meta">${e(ls.scenarioKo)}</p>
@@ -127,7 +129,7 @@ Object.assign(Mob, {
     const st = d.bank?.[slug] || {};
     const pair = (label, en, ko) => en ? `<p class="en-card-lbl">${label}</p><p class="en-card-en">${e(en)}</p>${ko ? `<p class="en-card-ko">${e(ko)}</p>` : ''}` : '';
     const panel = sheet.querySelector('.en-sheet__panel');
-    panel.innerHTML = `<div class="en-sheet__grip" aria-hidden="true"></div>
+    panel.innerHTML = `<div class="en-sheet__top"><div class="en-sheet__grip" aria-hidden="true"></div><button type="button" class="en-sheet__close" onclick="Mob.enCloseSheet()" aria-label="닫기"><i class="ti ti-x"></i></button></div>
       <div class="en-card-head"><h3>${e(x.phrase)}</h3><button type="button" class="en-listen" onclick="Mob.enSpeak(${JSON.stringify(x.phrase).replace(/"/g, '&quot;')})">듣기</button></div>
       <p class="en-card-mean">${e(x.meaning)}</p>
       ${pair('본문에서', x.quote, x.quoteKo)}${pair('회사에서', x.work, x.workKo)}${pair('일상에서', x.life, x.lifeKo)}

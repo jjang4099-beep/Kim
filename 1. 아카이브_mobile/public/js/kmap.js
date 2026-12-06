@@ -1,10 +1,10 @@
 /**
  * kmap.js — 배우기 [지식 지도] '지식의 대륙'
- * 12-01 탐험 지도 + 별 → 12-02 B안 '항해와 미지의 땅'(설계 docs/superpowers/specs/2026-12-02-knowledge-voyage-design.md)
- *  - 첫 화면 = 세계 해도: 대륙과 언어의 바다만 간략히. 밟은 대륙은 잉크 해안선, 안 간 대륙은 안개와 괴수.
- *    내가 땅을 처음 밟은 순서대로 이은 항로와 배, 다음 항로 카드, 항해 일지.
- *  - 대륙을 누르면 대륙 화면: 그 대륙의 땅(분야·갈래)들 — 길 = 별 줄, 읽은 편 = 빛나는 별. 미지의 땅엔 괴수.
- *  - 괴수를 누르면 노래 한 줄과 "이 항로로 가기"(문제 없음 — 그 땅의 길 하나를 끝까지 읽으면 물러난다). 길 끝 = 보물.
+ * 12-01 탐험 지도 + 별 → 12-02 B안 '항해와 미지의 땅' → 12-06 UX 개선
+ *  - 첫 화면 = 세계 해도: 상단 수첩식 항해 현황(밝힌 땅·읽은 편·보물·바다의 표현),
+ *    유기적 대륙 배치(인문 상단 넓게 + 사회·과학기술 중단 + 바다 수로 항로로 글자 겹침 차단),
+ *    안개 속 지명 힌트, 괴수의 호기심 질문 카드, 보물 실루엣 도감, 항해 일지.
+ *  - 대륙 화면 = 상단 컴팩트 섬 지도(SVG) + 하단 HTML 수첩 과정 목록(땅 탭 시 즉시 전환, 풀네임·눈금·보물).
  *  - 계산은 lib/voyage.js(Mob._voyage), 그림은 kmap_art.js(Mob._kmArt). 데이터: GET /api/courses + 오늘의 영어 뱅크.
  */
 Object.assign(Mob, {
@@ -49,7 +49,7 @@ Object.assign(Mob, {
     return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; };
   },
   /* 사각형 → 손으로 그린 듯한 땅 모양(가장자리를 살짝 흔든 둥근 다각형) */
-  _kmBlob([x, y, w, h], seed, wobble = 0.07) {
+  _kmBlob([x, y, w, h], seed, wobble = 0.05) {
     const r = this._kmRand(seed), n = 14, cx = x + w / 2, cy = y + h / 2;
     const pts = [];
     for (let i = 0; i < n; i++) {
@@ -83,92 +83,181 @@ Object.assign(Mob, {
     return cs.find(c => c.id === state.courses.current) || cs.find(c => c.done < c.total) || null;
   },
 
-  /* ══ 세계 해도 ══ */
+  /* ══ 세계 해도 — 유기적 비대칭 대륙 + 중앙 바다 수로(항로 겹침 차단) ══ */
   _kmWorldLayout(v) {
-    const W = 360, GAP = 10, CW = (W - 28 - GAP) / 2, CH = 150;
-    const conts = v.conts.map((c, i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const box = [14 + col * (CW + GAP), 16 + row * (CH + 14), CW, CH];
-      /* 항구 — 분야마다 하나, 대륙 아래쪽에 고르게 */
-      const n = Math.max(1, c.fieldIds.length);
-      const harbors = Object.fromEntries(c.fieldIds.map((id, k) => [id,
-        [box[0] + 22 + (k + 0.5) * (box[2] - 44) / n, box[1] + box[3] * 0.72 + Math.sin(k * 1.7) * 6]]));
-      return { ...c, box, harbors };
-    });
-    const rows = Math.ceil(conts.length / 2);
-    const seaY = 16 + rows * (CH + 14) + 4;
-    return { W, conts, seaY, height: seaY + 86 };
+    const W = 360, channelY = 152;
+    const byId = Object.fromEntries(v.conts.map(c => [c.id, c]));
+    const conts = [];
+    if (byId.humanities) {
+      conts.push({ ...byId.humanities, box: [14, 14, 332, 122], dock: [180, 134], wide: true });
+    }
+    if (byId.society) {
+      conts.push({ ...byId.society, box: [14, 168, 158, 132], dock: [93, 170], wide: false });
+    }
+    if (byId.tech) {
+      conts.push({ ...byId.tech, box: [188, 168, 158, 132], dock: [267, 170], wide: false });
+    }
+    let nextY = 314;
+    if (byId.etc) {
+      const hasAny = byId.etc.fieldIds.length > 0;
+      const h = hasAny ? 88 : 42;
+      conts.push({ ...byId.etc, box: [14, nextY, 332, h], dock: [180, nextY + 2], wide: true, horizon: !hasAny });
+      nextY += h + 14;
+    }
+    return { W, channelY, conts, seaY: nextY, height: nextY + 76 };
+  },
+
+  /** 보물 도감(획득한 보물 먼저 + 아직 못 얻은 보물은 흐린 점선 윤곽) */
+  _kmRelicGalleryHTML(lands, relics) {
+    const e = s => this._hmEsc(s);
+    const gotSet = new Set(relics.map(r => r.courseId));
+    const entries = [];
+    for (const l of lands) {
+      for (const c of l.courses) {
+        if (!c.total) continue;
+        const r = this._voyage.relicOf(c);
+        entries.push({ ...r, courseId: c.id, title: c.title, landKey: l.key, got: gotSet.has(c.id), done: c.done, total: c.total });
+      }
+    }
+    entries.sort((a, b) => Number(b.got) - Number(a.got) || b.done - a.done);
+    if (!entries.length) return '';
+    return `<div class="km-relic-head"><p class="km-sec">보물 도감</p><span class="km-relic-cnt">${relics.length} / ${entries.length}개</span></div>
+      <ul class="km-relic-strip">${entries.map(r => `<li>
+        <button type="button" class="km-relic-card${r.got ? ' is-got' : ' is-locked'}" onclick="Mob.kmOpenLand('${r.landKey}')" aria-label="${e(r.name)}, ${e(r.title)} ${r.got ? '획득함' : `${r.done}/${r.total}편`}">
+          ${this._kmArtSVG('relic', r.glyph, 'km-relic')}
+          <b>${e(r.name)}</b>
+          <small>${e(r.title)}</small>
+        </button></li>`).join('')}</ul>`;
   },
 
   _kmWorldHTML(v, m) {
-    const e = s => this._hmEsc(s), J = this._voyage.josa;
+    const e = s => this._hmEsc(s), J = this._voyage.josa, d = state.courses;
     const L = this._kmWorldLayout(v);
     const byField = Object.fromEntries(v.fields.map(f => [f.id, f]));
-    const harborOf = id => L.conts.map(c => c.harbors[id]).find(Boolean);
-    const shipCont = v.shipField ? byField[v.shipField]?.cont : null;
+    const allLands = this._kmLands(d);
+    const openLands = allLands.filter(l => !l.soon && l.courses.length);
+    const foundLands = openLands.filter(l => l.courses.some(c => c.done > 0));
+    const allCourses = openLands.flatMap(l => l.courses).filter(c => c.total > 0);
+    const totalDone = allCourses.reduce((n, c) => n + c.done, 0);
+    const bank = Object.values(state.english?.bank || {});
+    const masteredEn = bank.filter(b => b.status === 'mastered').length;
+
+    /* 현재 항해 중인 땅(배 위치) */
+    const curLand = openLands.find(l => l.courses.some(c => c.id === d.current))
+      || foundLands.at(-1) || null;
+    const dockOfCont = {};
+    let shipXY = null;
 
     const contSVG = L.conts.map(c => {
       const [x, y, w, h] = c.box, found = c.foundCount > 0;
-      const shape = this._kmBlob(c.box, c.id, 0.06);
+      const shape = this._kmBlob(c.box, c.id, c.horizon ? 0.025 : 0.045);
+      const cLands = allLands.filter(l => l.cont === c.id && !l.soon);
+      const cCourses = cLands.flatMap(l => l.courses).filter(cs => cs.total > 0);
       const ended = v.relics.filter(r => r.cont === c.id).length;
-      const status = found ? `${this._kmMD(c.found)} 발견${ended ? `, 길 ${ended}개 끝` : ''}` : '';
-      /* 안 간 대륙의 괴수 — 길이 있는 첫 분야(없으면 첫 분야, 그것도 없으면 바다뱀) */
+
+      if (c.horizon) {
+        return `<g class="km-wc is-horizon" role="button" tabindex="0" aria-label="${e(c.label)}, 곧 새 땅이 떠올라요"
+            onclick="Mob.kmOpenCont('${c.id}')" onkeydown="if(event.key==='Enter')Mob.kmOpenCont('${c.id}')">
+          <path class="km-wc-shape" d="${shape}"/>
+          <text class="km-wc-fog" x="${x + 16}" y="${y + 25}">${e(c.label)} · 곧 새 땅이 떠올라요</text>
+        </g>`;
+      }
+
       const gf = c.fieldIds.map(id => byField[id]).find(f => !f.soon) || byField[c.fieldIds[0]];
-      const guard = found ? '' : this._kmArtSVG('guardian', gf?.guardian.kind || 'serpent', 'km-guard', [x + w - 66, y + h - 62, 58]);
+      const guard = found ? '' : this._kmArtSVG('guardian', gf?.guardian.kind || 'serpent', 'km-guard', [x + w - 64, y + h - 52, 54]);
       const reveal = m?.reveal?.has(c.id);
-      return `<g class="km-wc${found ? ' is-found' : ''}" role="button" tabindex="0" aria-label="${e(c.label)}${found ? `, ${status}` : ', 미지의 땅'}"
+
+      /* 대륙 안의 땅(갈래) 불빛 점 — 읽은 곳은 형광 불빛 + 잉크 점, 아직 안 간 곳은 점선 고리 */
+      let beacons = '';
+      if (c.wide && cLands.length) {
+        const span = (w - 48) / cLands.length;
+        beacons = cLands.map((l, idx) => {
+          const bx = x + 24 + (idx + 0.5) * span;
+          const by = y + 84 + (idx % 2 ? 4 : -4);
+          const got = l.courses.reduce((n, cs) => n + cs.done, 0);
+          const shortLbl = l.label.replace('유럽사·미국사', '유럽·미국');
+          if (curLand && curLand.key === l.key) {
+            shipXY = [bx, by - 14];
+            dockOfCont[c.id] = [bx, y + h - 2];
+          }
+          return `${got > 0
+            ? `<circle class="km-glow" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7"/><circle class="km-star on" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.6"/>`
+            : `<circle class="km-star" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.2"/>`}
+            <text class="km-harbor-name${got > 0 ? ' is-lit' : ''}" x="${bx.toFixed(1)}" y="${(by + 16).toFixed(1)}" text-anchor="middle">${e(shortLbl)}</text>`;
+        }).join('');
+      } else if (found && cLands.length) {
+        const bx = x + 28, by = y + h - 28;
+        if (curLand && curLand.cont === c.id) shipXY = [bx + 18, by - 8];
+        beacons = `<circle class="km-glow" cx="${bx}" cy="${by}" r="6"/><circle class="km-star on" cx="${bx}" cy="${by}" r="2.4"/>
+          <text class="km-harbor-name is-lit" x="${bx + 10}" y="${by + 4}">${e(cLands.map(l => l.label.replace(' 기초', '')).slice(0, 2).join(' · '))}</text>`;
+      }
+
+      if (!dockOfCont[c.id]) dockOfCont[c.id] = c.dock;
+      const hintNames = cLands.map(l => l.label.replace(' 기초', '')).slice(0, 3).join(' · ');
+      const status = found
+        ? `${this._kmMD(c.found)} 발견 · ${cCourses.length}개 길${ended ? ` 중 ${ended}개 끝` : ''}`
+        : `${cCourses.length ? `${cCourses.length}개 길 · ` : ''}미지의 땅`;
+
+      return `<g class="km-wc${found ? ' is-found' : ''}" role="button" tabindex="0" aria-label="${e(c.label)}, ${e(hintNames || status)}"
           onclick="Mob.kmOpenCont('${c.id}')" onkeydown="if(event.key==='Enter')Mob.kmOpenCont('${c.id}')">
         <path class="km-wc-shape" d="${shape}"/>
         ${reveal ? `<path class="km-wc-fogcover" d="${shape}"/>` : ''}
-        ${found
-          ? `<text class="km-wc-name" x="${x + 16}" y="${y + 30}">${e(c.label)}</text><text class="km-wc-sub" x="${x + 16}" y="${y + 46}">${e(status)}</text>`
-          : `<text class="km-wc-fog" x="${x + 16}" y="${y + 30}">미지의 땅</text><text class="km-wc-sub" x="${x + 16}" y="${y + 46}">${e(c.label)}</text>`}
-        ${guard}
+        <text class="km-wc-name" x="${x + 16}" y="${y + 28}">${e(c.label)}</text>
+        <text class="km-wc-hint" x="${x + 16}" y="${y + 45}">${e(found ? status : (hintNames || '곧 열려요'))}</text>
+        ${!found ? `<text class="km-wc-fog" x="${x + 16}" y="${y + 61}">${e(status)}</text>` : ''}
+        ${beacons}${guard}
       </g>`;
     }).join('');
 
-    /* 항로 — 왼쪽 가장자리(언어의 바다 위) 출항지에서 발견한 분야의 항구를 처음 밟은 순서대로 */
-    const pts = [[6, L.seaY - 4], ...v.route.map(harborOf).filter(Boolean)];
-    let route = '';
-    if (pts.length > 1) {
-      let dStr = `M${pts[0][0]} ${pts[0][1]}`;
-      for (let i = 1; i < pts.length; i++) {
-        const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
-        dStr += ` Q${((ax + bx) / 2 - (by - ay) * 0.18).toFixed(1)} ${((ay + by) / 2 + (bx - ax) * 0.18).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
-      }
-      route = `<path class="km-route" d="${dStr}"/>${pts.slice(1).map(p => `<circle class="km-harbor" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6"/>`).join('')}`;
+    /* 항로 — 중앙 바다 수로(channelY)를 따라 발견한 대륙 항구로 연결(대륙 글자 위 통과 방지) */
+    const visitedConts = [];
+    for (const fid of v.route) {
+      const cid = byField[fid]?.cont;
+      if (cid && !visitedConts.includes(cid)) visitedConts.push(cid);
     }
-    /* 발견한 분야는 항구에 이름을 적는다(대륙 안이 비어 보이지 않게) */
-    const harborNames = v.route.map(id => { const p = harborOf(id); return p ? `<text class="km-harbor-name" x="${(p[0] - 4).toFixed(1)}" y="${(p[1] + 14).toFixed(1)}">${e(byField[id].label)}</text>` : ''; }).join('');
-    const sp = v.shipField ? harborOf(v.shipField) : null;
-    const ship = sp ? `<g class="km-ship" transform="translate(${(sp[0] + 8).toFixed(1)},${(sp[1] - 14).toFixed(1)})"><path d="M-9,8 H9 L6,13 H-6 Z"/><path class="km-ship-sail" d="M0,-9 V8 M0,-9 L8,5 H0"/></g>` : '';
+    let route = '';
+    if (visitedConts.length) {
+      let dStr = `M12 ${L.channelY}`;
+      const docks = [];
+      for (const cid of visitedConts) {
+        const dk = dockOfCont[cid]; if (!dk) continue;
+        dStr += ` Q${(dk[0] * 0.55).toFixed(1)} ${L.channelY} ${dk[0].toFixed(1)} ${dk[1].toFixed(1)}`;
+        docks.push(dk);
+      }
+      route = `<path class="km-route" d="${dStr}"/>${docks.map(p => `<circle class="km-harbor" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.8"/>`).join('')}`;
+    }
+
+    const ship = shipXY ? `<g class="km-ship" transform="translate(${shipXY[0].toFixed(1)},${shipXY[1].toFixed(1)})"><path d="M-9,7 H9 L6,12 H-6 Z"/><path class="km-ship-sail" d="M0,-8 V7 M0,-8 L8,4 H0"/></g>` : '';
 
     /* 언어의 바다 — 만난 표현만큼 반짝임, 익힌 표현은 별 */
-    const bank = Object.values(state.english?.bank || {});
     const sy = L.seaY;
     const sparks = bank.slice(0, 90).map((b, i) => {
-      const sx = 26 + ((i * 37) % 308), yy = sy + 34 + ((i * 53) % 40);
+      const sx = 24 + ((i * 37) % 312), yy = sy + 32 + ((i * 53) % 34);
       return b.status === 'mastered' ? `<circle class="km-glow" cx="${sx}" cy="${yy}" r="3.8"/><circle class="km-star on" cx="${sx}" cy="${yy}" r="1.5"/>` : `<circle class="km-spark" cx="${sx}" cy="${yy}" r="1.3"/>`;
     }).join('');
+    const seaStat = bank.length ? `만난 표현 ${bank.length}개${masteredEn ? ` · 익힌 별 ${masteredEn}개` : ''}` : '오늘의 영어를 열면 바다에 표현이 반짝여요';
 
     const shipField = v.shipField ? byField[v.shipField] : null;
     const shipContLabel = shipField ? v.conts.find(c => c.id === shipField.cont)?.label : '';
     const sum = shipField
-      ? `${e(shipContLabel)}에서 항해 중이에요.${v.relics.length ? ` 보물 ${v.relics.length}개.` : ''}`
-      : '아직 출항 전이에요. 첫 항로를 골라 보세요.';
+      ? `${e(shipContLabel)}에서 항해 중이에요. 대륙을 누르면 안의 길을 고를 수 있어요.`
+      : '아직 출항 전이에요. 첫 대륙이나 아래 항로를 골라 보세요.';
 
-    /* 다음 항로 */
+    /* 다음 항로 카드 — 괴수의 호기심 질문을 전면 노출 */
     let next = '';
     if (v.next) {
       const nf = byField[v.next.fieldId], nc = this._kmCourse(v.next.courseId);
       const ncont = v.conts.find(c => c.id === nf.cont);
+      const song = nf.guardian?.song || `${nf.label} 첫 편이면 닿아요.`;
       next = `<div class="km-next">
-          <p class="km-next-t">가장 가까운 미지의 땅, ${e(ncont.label)}</p>
-          <p class="km-next-s">${e(nf.label)} '${e(nc?.title || '')}' 첫 편이면 닿아요.</p>
+          <p class="km-next-kicker">가장 가까운 미지의 땅 · ${e(ncont.label)}</p>
+          <p class="km-next-q"><span class="hl-mark">“${e(song)}”</span></p>
+          <p class="km-next-s">${e(nf.label)} · ${e(nc?.title || '')} (${nc?.total || 0}편) — 첫 편이면 이 바다에 닿아요.</p>
           <div class="km-next-row"><button type="button" class="km-next-btn" onclick="Mob.kmWalk('${v.next.courseId}', this)">이 항로로 가기</button>
-          <button type="button" class="hm-link" onclick="Mob.kmOpenGuardian('${nf.id}')">${e(nf.guardian.name)}${J(nf.guardian.name, '이', '가')} 지키고 있어요</button></div>
+          <button type="button" class="hm-link" onclick="Mob.kmOpenGuardian('${nf.id}')">${e(nf.guardian.name)} 만나 보기</button></div>
         </div>`;
     }
+
     const log = v.journal.length
       ? `<ol class="km-log">${v.journal.slice(0, 3).map(j => `<li><b>${this._kmMD(j.date)}</b><span>${e(j.text)}</span></li>`).join('')}</ol>
          ${v.journal.length > 3 ? '<button type="button" class="hm-link" onclick="Mob.kmJournal()">항해 일지 모두 보기</button>' : ''}`
@@ -178,21 +267,29 @@ Object.assign(Mob, {
       ${m?.banner ? `<div class="km-moment" role="status">${m.banner}</div>` : ''}
       <div class="km-head">
         <p class="km-sum">지식의 바다</p>
-        <p class="km-sub">${sum} 대륙을 누르면 그 안의 땅이 보여요.</p>
+        <p class="km-sub">${sum}</p>
       </div>
+      <dl class="km-stats" aria-label="항해 현황">
+        <div><dd>${foundLands.length}<small>/${openLands.length}</small></dd><dt>밝힌 땅</dt></div>
+        <div><dd>${totalDone}</dd><dt>읽은 편</dt></div>
+        <div><dd>${v.relics.length}<small>/${allCourses.length}</small></dd><dt>보물</dt></div>
+        <div><dd>${masteredEn || bank.length}</dd><dt>${masteredEn ? '익힌 영어' : '만난 영어'}</dt></div>
+      </dl>
       <svg class="km-svg" viewBox="0 0 ${L.W} ${L.height}" role="img" aria-label="지식의 바다 해도">
         <defs>
           <pattern id="kmFog" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" class="km-fog-bg"/><circle cx="2" cy="2" r=".8" class="km-fog-dot"/></pattern>
           <pattern id="kmGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="km-grid"/></pattern>
         </defs>
         <rect width="${L.W}" height="${L.height}" class="km-sea"/><rect width="${L.W}" height="${L.height}" fill="url(#kmGrid)"/>
-        ${contSVG}${route}${harborNames}${ship}
-        <text class="km-title sea" x="26" y="${sy + 16}">언어의 바다</text>
-        <path class="km-wave" d="M150 ${sy + 12} q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        ${sparks || `<text class="km-course" x="26" y="${sy + 40}">오늘의 영어를 열면 바다에 표현이 반짝여요</text>`}
+        ${contSVG}${route}${ship}
+        <text class="km-title sea" x="20" y="${sy + 15}">언어의 바다</text>
+        <path class="km-wave" d="M116 ${sy + 11} q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+        ${sparks}
+        <text class="km-sea-stat" x="20" y="${sy + 66}">${e(seaStat)}</text>
         <g class="km-compass" transform="translate(${L.W - 22},${L.height - 20})"><circle r="10"/><path d="M0,-14 L3,0 L0,14 L-3,0 Z"/></g>
       </svg>
       ${next}
+      ${this._kmRelicGalleryHTML(openLands, v.relics)}
       <p class="km-sec">항해 일지</p>
       ${log}
       <button type="button" class="hm-link km-tl" onclick="Mob.kmTimeline()">역사를 연표로 자세히 보기</button>
@@ -220,14 +317,20 @@ Object.assign(Mob, {
     return { reveal: new Set(newF.map(f => f.cont)), banner: lines.join('') };
   },
 
-  /* ══ 대륙 화면 ══ */
+  /* ══ 대륙 화면 — 상단 컴팩트 섬 지도(SVG) + 하단 HTML 수첩 과정 목록 ══ */
   kmOpenCont(id) {
     state.kmCont = id;
+    state.kmLand = null;
     this.renderKMap();
     el('kmapNative')?.scrollIntoView?.({ block: 'start' });
   },
   kmCloseCont() {
     state.kmCont = null;
+    state.kmLand = null;
+    this.renderKMap();
+  },
+  kmSelectLand(key) {
+    state.kmLand = key;
     this.renderKMap();
   },
 
@@ -246,72 +349,107 @@ Object.assign(Mob, {
     return lands;
   },
 
+  /** 과정 리스트 HTML — 대륙 화면 하단 및 땅 시트 공용 */
+  _kmCoursesHTML(l) {
+    const d = state.courses, e = s => this._hmEsc(s);
+    if (l.soon) return `<p class="hm-quiet">${e(l.field?.desc || '')} 이 땅은 곧 열려요. 차근차근 길을 내고 있어요.</p>`;
+    if (!l.courses.length) return '<p class="hm-quiet">아직 이 땅에 난 길이 없어요.</p>';
+    return `<ul class="km-list">${l.courses.map(c => {
+      const ag = c.again, n = ag ? ag.done : c.done, mark = x => (ag ? x.re : x.got);
+      const relic = this._voyage.relicOf(c);
+      const gotRelic = c.total > 0 && c.done === c.total;
+      const foot = ag ? `<p class="km-now">다시 읽는 중이에요${ag.next ? `, 다음 편 ${e(ag.next)}` : ''}</p>`
+        : c.id === d.current ? '<p class="km-now">지금 걷는 길이에요</p>'
+        : gotRelic ? `<p class="km-now">다 읽은 길이에요</p><button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this, true)">처음부터 다시 읽기</button>`
+        : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`;
+      return `<li class="km-row${c.id === d.current ? ' is-cur' : ''}">
+        <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
+        <ol class="ms-ticks" aria-label="${c.total}편 중 ${n}편 읽음">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>
+        ${c.desc ? `<p class="ms-sub">${e(c.desc)}</p>` : ''}
+        <div class="km-row-foot">
+          <span class="km-relic-pill${gotRelic ? ' is-got' : ''}">${this._kmArtSVG('relic', relic.glyph, 'km-relic-sm')}${e(relic.name)}</span>
+          <div class="km-row-cta">${foot}</div>
+        </div>
+      </li>`;
+    }).join('')}</ul>`;
+  },
+
   _kmContHTML(v, contId) {
-    const e = s => this._hmEsc(s), J = this._voyage.josa, d = state.courses;
+    const e = s => this._hmEsc(s), d = state.courses;
     const c = v.conts.find(x => x.id === contId); if (!c) { state.kmCont = null; return this._kmWorldHTML(v, null); }
     const byField = Object.fromEntries(v.fields.map(f => [f.id, f]));
     const lands = this._kmLands(d, contId);
     state.kmLands = Object.fromEntries(lands.map(l => [l.key, l]));
 
-    /* 배치 — 땅 하나 = 한 줄(곧 열릴 땅·미지의 땅은 낮게) */
-    const W = 360, PAD = 14;
-    let y = 12;
-    for (const l of lands) {
-      const vf = byField[l.field.id], hidden = l.soon || !vf.found;
-      l.h = hidden ? 86 : 52 + Math.max(1, l.courses.length) * 30;
-      l.box = [PAD, y, W - PAD * 2, l.h];
-      y += l.h + 12;
+    /* 기본 선택 땅: 현재 걷는 길이 있는 땅 → 읽은 기록이 있는 첫 땅 → 첫 땅 */
+    let activeKey = state.kmLand && state.kmLands[state.kmLand] ? state.kmLand : null;
+    if (!activeKey && lands.length) {
+      const curL = lands.find(l => l.courses.some(cs => cs.id === d.current))
+        || lands.find(l => l.courses.some(cs => cs.done > 0))
+        || lands[0];
+      activeKey = curL.key;
+      state.kmLand = activeKey;
     }
-    const height = Math.max(y, 120);
+    const activeLand = activeKey ? state.kmLands[activeKey] : null;
 
-    const landSVG = l => {
-      const vf = byField[l.field.id], [x, y0, w] = l.box;
-      const got = l.courses.reduce((n, c2) => n + c2.done, 0), all = l.courses.reduce((n, c2) => n + c2.total, 0);
-      const hidden = l.soon || !vf.found;
-      const guardOn = l.first && !vf.retreat;   /* 괴수는 분야에 하나 — 첫 땅에만, 물러나기 전까지 */
-      const guard = guardOn
-        ? `<g class="km-guard-hit" role="button" tabindex="0" aria-label="${e(vf.guardian.name)}" onclick="event.stopPropagation();Mob.kmOpenGuardian('${vf.id}')" onkeydown="if(event.key==='Enter'){event.stopPropagation();Mob.kmOpenGuardian('${vf.id}')}">
-             <rect x="${x + w - 92}" y="${y0 + (hidden ? 10 : 4)}" width="84" height="${hidden ? 66 : 50}" fill="transparent"/>
-             ${this._kmArtSVG('guardian', vf.guardian.kind, 'km-guard', [x + w - (hidden ? 86 : 70), y0 + (hidden ? 14 : 8), hidden ? 74 : 56])}</g>` : '';
-      let body;
-      if (hidden) {
-        const line = l.soon ? '곧 열려요' : `${vf.guardian.name}${J(vf.guardian.name, '이', '가')} 지키는 미지의 땅`;
-        body = `<text class="km-name" x="${x + 16}" y="${y0 + 28}">${e(l.label)}</text>
-          <text class="km-course" x="${x + 16}" y="${y0 + 48}">${e(line)}</text>
-          ${l.first ? `<text class="km-course" x="${x + 16}" y="${y0 + 64}">괴수를 눌러 보세요</text>` : ''}`;
-      } else {
-        const chains = l.courses.map((cs, i) => {
-          const cy = y0 + 54 + i * 30, x0 = x + 128, gap = Math.max(5, Math.min(11, (w - 146 - (guardOn ? 40 : 0)) / Math.max(1, cs.total - 1)));
-          const pts = cs.items.map((it, j) => [x0 + j * gap, cy + Math.sin(j * 0.9 + i) * 2.4, !!it.got]);
-          const cur = cs.id === d.current;
-          const line = pts.length > 1 ? `<polyline class="km-link${cur ? ' is-cur' : ''}" points="${pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>` : '';
-          const stars = pts.map(p => p[2]
-            ? `<circle class="km-glow" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.4"/><circle class="km-star on" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.9"/>`
-            : `<circle class="km-star" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.5"/>`).join('');
-          const name = cs.title.length > 8 ? cs.title.slice(0, 7) + '…' : cs.title;
-          return `<g>${line}${stars}<text class="km-course${cs.done ? ' on' : ''}${cur ? ' is-cur' : ''}" x="${x + 16}" y="${(cy + 4).toFixed(1)}">${e(name)}</text>${cur ? `<text class="km-here" x="${x + 16}" y="${(cy + 15).toFixed(1)}">지금 걷는 길</text>` : ''}</g>`;
-        }).join('');
-        body = `<text class="km-name" x="${x + 16}" y="${y0 + 26}">${e(l.label)}</text>
-          <text class="km-count" x="${x + w - 16 - (guardOn ? 84 : 0)}" y="${y0 + 26}" text-anchor="end">${got} / ${all}편</text>${chains}`;
-      }
-      return `<g class="km-land${!hidden && got ? ' is-explored' : ''}${l.soon ? ' is-soon' : ''}" role="button" tabindex="0" aria-label="${e(l.label)}${l.soon ? ', 곧 열려요' : hidden ? ', 미지의 땅' : `, ${all}편 중 ${got}편`}" onclick="Mob.kmOpenLand('${l.key}')" onkeydown="if(event.key==='Enter')Mob.kmOpenLand('${l.key}')">
-          <path class="km-shape" d="${this._kmBlob(l.box, l.key)}"/>${body}${guard}</g>`;
+    /* 컴팩트 섬 지도 SVG 배치 — 2열(땅이 1개면 1열), 텍스트·경계선 겹침 차단 */
+    const W = 360, PAD = 14, GAP = 12;
+    const cols = lands.length === 1 ? 1 : 2;
+    const IW = cols === 1 ? W - PAD * 2 : (W - PAD * 2 - GAP) / 2;
+    const IH = 82;
+    const rowsCnt = Math.ceil(lands.length / cols);
+    const height = Math.max(106, PAD + rowsCnt * (IH + GAP));
+
+    const landSVG = (l, idx) => {
+      const vf = byField[l.field.id];
+      const col = idx % cols, row = Math.floor(idx / cols);
+      const x = PAD + col * (IW + GAP), y0 = PAD + row * (IH + GAP);
+      const got = l.courses.reduce((n, cs) => n + cs.done, 0);
+      const all = l.courses.reduce((n, cs) => n + cs.total, 0);
+      const explored = !l.soon && got > 0;
+      const isCur = l.courses.some(cs => cs.id === d.current);
+      const isSel = l.key === activeKey;
+      const badge = isCur
+        ? `<g class="km-ship" transform="translate(${(x + IW - 22).toFixed(1)},${(y0 + 26).toFixed(1)})"><path d="M-8,6 H8 L5,11 H-5 Z"/><path class="km-ship-sail" d="M0,-7 V6 M0,-7 L7,3 H0"/></g>`
+        : (!explored && vf?.guardian ? this._kmArtSVG('guardian', vf.guardian.kind, 'km-guard', [x + IW - 52, y0 + IH - 42, 42]) : '');
+      const statusTxt = l.soon ? '곧 열려요' : explored ? `${got} / ${all}편` : `${l.courses.length}개 길 · 미지`;
+
+      return `<g class="km-land${explored ? ' is-explored' : ''}${l.soon ? ' is-soon' : ''}${isSel ? ' is-selected' : ''}" role="button" tabindex="0" aria-pressed="${isSel}" aria-label="${e(l.label)}, ${e(statusTxt)}"
+          onclick="Mob.kmSelectLand('${l.key}')" onkeydown="if(event.key==='Enter')Mob.kmSelectLand('${l.key}')">
+        <path class="km-shape" d="${this._kmBlob([x, y0, IW, IH], l.key, 0.04)}"/>
+        <text class="km-island-name" x="${x + 14}" y="${y0 + 30}">${e(l.label)}</text>
+        <text class="km-island-sub" x="${x + 14}" y="${y0 + 49}">${e(statusTxt)}</text>
+        ${isCur ? `<text class="km-here" x="${x + 14}" y="${y0 + 66}">지금 항해 중</text>` : ''}
+        ${badge}
+      </g>`;
     };
 
-    const allCourses = c.fieldIds.flatMap(id => (this._kmField(id)?.groups || []).flatMap(g => g.courses)).filter(x => x.total > 0);
-    const ended = allCourses.filter(x => x.done === x.total).length;
+    const openLands = lands.filter(l => !l.soon);
+    const foundLandCount = openLands.filter(l => l.courses.some(cs => cs.done > 0)).length;
+    const allCourses = openLands.flatMap(l => l.courses).filter(cs => cs.total > 0);
+    const ended = allCourses.filter(cs => cs.done === cs.total).length;
     const relics = v.relics.filter(r => r.cont === contId);
-    let relicHTML;
-    if (relics.length) {
-      relicHTML = `<ul class="km-relics">${relics.map(r => `<li>${this._kmArtSVG('relic', r.glyph, 'km-relic')}<b>${e(r.name)}</b><small>${e(r.title)}</small></li>`).join('')}</ul>`;
-    } else {
-      const oc = c.fieldIds.map(id => this._kmOpenCourse(id)).find(Boolean);
-      const rr = oc ? this._voyage.relicOf(oc) : null;
-      relicHTML = `<p class="km-log-empty">아직 없어요.${oc ? ` ${e(oc.title)}${J(oc.title, '을', '를')} 끝까지 읽으면 ${e(rr.name)}${J(rr.name, '을', '를')} 얻어요.` : ''}</p>`;
-    }
-    const sub = c.fieldIds.length
-      ? `땅 ${c.fieldIds.length}곳 중 ${c.foundCount}곳 발견${allCourses.length ? `, 길 ${allCourses.length}개 중 ${ended}개를 끝까지 걸었어요` : ''}`
+
+    const sub = openLands.length
+      ? `땅 ${openLands.length}곳 중 ${foundLandCount}곳 발견${allCourses.length ? ` · 길 ${allCourses.length}개 중 ${ended}개를 끝까지 걸었어요` : ''}`
       : '아직 이 바다엔 땅이 없어요. 곧 새 땅이 떠오를 거예요.';
+
+    let detailHTML = '';
+    if (activeLand) {
+      const vf = byField[activeLand.field.id];
+      const got = activeLand.courses.reduce((n, cs) => n + cs.done, 0);
+      const all = activeLand.courses.reduce((n, cs) => n + cs.total, 0);
+      detailHTML = `<section class="km-land-detail" aria-label="${e(activeLand.label)} 과정 목록">
+        <div class="km-land-detail-head">
+          <div>
+            <p class="rd-kicker">${e(activeLand.sub || activeLand.field?.label || '')}</p>
+            <h3 class="km-land-detail-title">${e(activeLand.label)} <span>${got} / ${all}편</span></h3>
+          </div>
+          ${vf && !vf.retreat ? `<button type="button" class="hm-link km-guard-btn" onclick="Mob.kmOpenGuardian('${vf.id}')">${e(vf.guardian.name)}</button>` : ''}
+        </div>
+        ${this._kmCoursesHTML(activeLand)}
+      </section>`;
+    }
 
     return `<div class="km">
       <button type="button" class="hm-link km-back-world" onclick="Mob.kmCloseCont()">세계 해도로</button>
@@ -319,13 +457,13 @@ Object.assign(Mob, {
         <p class="km-sum">${e(c.label)}</p>
         <p class="km-sub">${sub}</p>
       </div>
-      ${lands.length ? `<svg class="km-svg" viewBox="0 0 ${W} ${height}" role="img" aria-label="${e(c.label)}">
+      ${lands.length ? `<svg class="km-svg" viewBox="0 0 ${W} ${height}" role="img" aria-label="${e(c.label)} 땅 지도">
         <defs><pattern id="kmFog" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" class="km-fog-bg"/><circle cx="2" cy="2" r=".8" class="km-fog-dot"/></pattern></defs>
         <rect width="${W}" height="${height}" class="km-sea"/>
         ${lands.map(landSVG).join('')}
       </svg>` : ''}
-      <p class="km-sec">이 대륙에서 모은 보물</p>
-      ${relicHTML}
+      ${detailHTML}
+      ${this._kmRelicGalleryHTML(openLands, relics)}
       ${c.fieldIds.includes('history') ? '<button type="button" class="hm-link km-tl" onclick="Mob.kmTimeline()">역사를 연표로 자세히 보기</button>' : ''}
     </div>`;
   },
@@ -351,42 +489,28 @@ Object.assign(Mob, {
       <h3 class="dy-title">${e(g.name)}</h3>
       ${this._kmArtSVG('guardian', g.kind, 'km-g-art')}
       ${g.song ? `<p class="km-g-song"><span class="hl-mark">${e(g.song)}</span></p>` : ''}
-      ${foot}`);
+      ${foot}`, `${g.name} 안내`);
   },
 
   /** 항해 일지 모두 보기 */
   kmJournal() {
     const e = s => this._hmEsc(s), v = this._kmVoyage();
     this._dySheet(`<h3 class="dy-title">항해 일지</h3>
-      <ol class="km-log">${v.journal.map(j => `<li><b>${this._kmMD(j.date)}</b><span>${e(j.text)}</span></li>`).join('')}</ol>`);
+      <ol class="km-log">${v.journal.map(j => `<li><b>${this._kmMD(j.date)}</b><span>${e(j.text)}</span></li>`).join('')}</ol>`, '항해 일지');
   },
 
-  /** 땅을 누르면 — 그 안의 과정(진행·눈금·이 길 걷기) */
+  /** 땅을 누르면 — 그 안의 과정(진행·눈금·이 길 걷기). 내 공부·보물 도감에서도 바로 호출 가능 */
   kmOpenLand(key) {
-    const d = state.courses, l = state.kmLands?.[key]; if (!d || !l) return;
+    const d = state.courses; if (!d) return;
+    const l = state.kmLands?.[key] || this._kmLands(d).find(x => x.key === key);
+    if (!l) return;
     const e = s => this._hmEsc(s);
-    /* 12-06: 다시 읽는 중이면 눈금·편수는 다시 읽은 만큼, 다 읽은 길은 '다시 읽기' */
-    const rows = l.courses.map(c => {
-      const ag = c.again, n = ag ? ag.done : c.done, mark = x => (ag ? x.re : x.got);
-      const foot = ag ? `<p class="km-now">다시 읽는 중이에요${ag.next ? `, 다음 편 ${e(ag.next)}` : ''}</p>`
-        : c.id === d.current ? '<p class="km-now">지금 걷는 길이에요</p>'
-        : c.total && c.done === c.total ? `<p class="km-now">다 읽은 길이에요</p><button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this, true)">처음부터 다시 읽기</button>`
-        : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`;
-      return `<li class="km-row">
-        <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
-        <ol class="ms-ticks">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>
-        ${c.desc ? `<p class="ms-sub">${e(c.desc)}</p>` : ''}
-        ${foot}
-      </li>`;
-    }).join('');
     this._dySheet(`<p class="rd-kicker">${e(l.sub || l.field?.label || '')}</p><h3 class="dy-title">${e(l.label)}</h3>
-      ${l.soon ? `<p class="hm-quiet">${e(l.field?.desc || '')} 이 땅은 곧 열려요. 차근차근 길을 내고 있어요.</p>`
-        : rows ? `<ul class="km-list">${rows}</ul>` : '<p class="hm-quiet">아직 이 땅에 난 길이 없어요.</p>'}
-      ${l.field?.id === 'history' ? '<button type="button" class="hm-link" onclick="Mob.dyClose();Mob.kmTimeline()">이 시대를 연표로 보기</button>' : ''}`);
+      ${this._kmCoursesHTML(l)}
+      ${l.field?.id === 'history' ? '<button type="button" class="hm-link" onclick="Mob.dyClose();Mob.learnTab(\'map\');Mob.kmTimeline()">이 시대를 연표로 보기</button>' : ''}`, l.label);
   },
 
-  /** 이 길 걷기 / 처음부터 다시 읽기 — 내 공부와 같은 _selectCourse를 쓴다.
-      12-06: 전에는 여기서만 { course } 로 보내 서버(courseId를 읽음)가 '고르기 풀기'로 알아듣고 아무것도 저장하지 않았다 */
+  /** 이 길 걷기 / 처음부터 다시 읽기 — 내 공부와 같은 _selectCourse를 쓴다 */
   async kmWalk(id, btn, reread = false) {
     const ok = await this._selectCourse(id, btn, { reread });
     if (!ok) return;
@@ -398,6 +522,7 @@ Object.assign(Mob, {
   kmTimeline(show = true) {
     const tl = el('kmapTimeline'), nat = el('kmapNative'); if (!tl || !nat) return;
     tl.hidden = !show; nat.hidden = show;
+    el('viewCourses')?.classList.toggle('is-tl', show);
     if (show) this._embedLoad('kmapTimeline');
   },
 });

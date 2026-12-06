@@ -52,20 +52,34 @@ Object.assign(Mob, {
   },
 
   _showLoginForm() {
-    document.querySelectorAll('.mob-login-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'login'));
+    document.querySelectorAll('.mob-login-tab').forEach(t => {
+      const on = t.dataset.tab === 'login';
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
     el('authName').hidden = true;
-    el('authPassword').setAttribute('autocomplete', 'current-password');
-    el('authPassword').setAttribute('placeholder', '비밀번호');
+    const pw = el('authPassword');
+    pw.value = '';
+    pw.setAttribute('autocomplete', 'current-password');
+    pw.setAttribute('placeholder', '비밀번호');
     el('authSubmitBtn').textContent = '로그인';
+    el('authError').textContent = '';
     el('authError').hidden = true;
   },
 
   _showRegisterForm() {
-    document.querySelectorAll('.mob-login-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'register'));
+    document.querySelectorAll('.mob-login-tab').forEach(t => {
+      const on = t.dataset.tab === 'register';
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
     el('authName').hidden = false;
-    el('authPassword').setAttribute('autocomplete', 'new-password');
-    el('authPassword').setAttribute('placeholder', '비밀번호 (8자 이상)');
+    const pw = el('authPassword');
+    pw.value = '';
+    pw.setAttribute('autocomplete', 'new-password');
+    pw.setAttribute('placeholder', '비밀번호 (8자 이상)');
     el('authSubmitBtn').textContent = '회원가입';
+    el('authError').textContent = '';
     el('authError').hidden = true;
   },
 
@@ -75,7 +89,33 @@ Object.assign(Mob, {
     const password = el('authPassword').value;
     const isRegister = document.querySelector('.mob-login-tab.active')?.dataset.tab === 'register';
     const errEl = el('authError');
+    errEl.textContent = '';
     errEl.hidden = true;
+
+    if (!email && !password) {
+      errEl.textContent = '이메일과 비밀번호를 입력해 주세요.';
+      errEl.hidden = false;
+      el('authEmail').focus();
+      return false;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errEl.textContent = '이메일 주소를 올바르게 입력해 주세요.';
+      errEl.hidden = false;
+      el('authEmail').focus();
+      return false;
+    }
+    if (!password) {
+      errEl.textContent = '비밀번호를 입력해 주세요.';
+      errEl.hidden = false;
+      el('authPassword').focus();
+      return false;
+    }
+    if (isRegister && password.length < 8) {
+      errEl.textContent = '비밀번호는 8자 이상으로 정해 주세요.';
+      errEl.hidden = false;
+      el('authPassword').focus();
+      return false;
+    }
 
     try {
       if (isRegister) {
@@ -86,7 +126,12 @@ Object.assign(Mob, {
       el('loginScreen').hidden = true;
       location.reload(); // 부트 스크립트가 처음부터 다시 checkAuth()→앱 진입 흐름을 타도록
     } catch (e) {
-      errEl.textContent = e.message || '요청에 실패했어요';
+      const msg = e.message || '';
+      if (!isRegister && /올바르지 않|일치|401|틀렸/.test(msg)) {
+        errEl.textContent = '이메일이나 비밀번호가 맞지 않아요. 다시 확인하거나 처음이라면 회원가입을 눌러 주세요.';
+      } else {
+        errEl.textContent = msg || '로그인을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      }
       errEl.hidden = false;
     }
     return false;

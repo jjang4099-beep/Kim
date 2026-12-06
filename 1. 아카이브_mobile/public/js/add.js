@@ -46,11 +46,11 @@ Object.assign(Mob, {
     const status = el('mobAddStatus');
     const btn    = document.querySelector('#mobAddTextPane .mob-add-submit');
     const text   = input?.value.trim();
-    if (!text) { toast('내용을 입력하세요'); return; }
+    if (!text) { toast('내용을 적어 주세요'); return; }
 
     btn.disabled = true;
-    btn.innerHTML = `<span class="mob-spin"></span> AI 분석 중…`;
-    status.textContent = '처리 중입니다…'; status.hidden = false;
+    btn.innerHTML = `<span class="mob-spin"></span> 저장하는 중…`;
+    status.textContent = '저장하고 있어요…'; status.hidden = false;
 
     try {
       const data = await fetchJSON('/api/items', {
@@ -67,7 +67,7 @@ Object.assign(Mob, {
       toast('저장 실패', 'err');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = `<i class="ti ti-sparkles"></i> AI 분석하여 서재에 저장`;
+      btn.textContent = '기록 저장';
     }
   },
 
@@ -210,7 +210,7 @@ Object.assign(Mob, {
     const mood     = state.selectedMood || '';
 
     if (!text && (!state.lifePhotos || !state.lifePhotos.length)) {
-      toast('사진이나 텍스트 중 하나는 입력해주세요', 'err'); return;
+      toast('사진이나 글 중 하나는 적어 주세요', 'err'); return;
     }
 
     const btn = el('mobAddLifePane')?.querySelector('.mob-add-submit');
@@ -228,13 +228,15 @@ Object.assign(Mob, {
       const res = await fetch('/api/items/life', { method: 'POST', body: formData });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || '저장 실패');
-      toast('❤️ 라이프 기록 저장됐어요', 'ok');
+      toast('일상 기록을 저장했어요', 'ok');
       this.closeAdd();
+      this._hmLoadRecord?.();
+      this._loadHomeItems?.(state.currentCat, true);
       if (!el('lifeLibrary')?.hidden) this._loadLifeLibrary();
     } catch (e) {
-      toast('저장 실패: ' + (e.message || '다시 시도해주세요'), 'err');
+      toast('저장하지 못했어요 — ' + (e.message || '잠시 뒤 다시 시도해 주세요'), 'err');
     } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-heart"></i> 기록 저장'; }
+      if (btn) { btn.disabled = false; btn.textContent = '기록 저장'; }
     }
   },
 

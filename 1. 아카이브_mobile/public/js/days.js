@@ -46,7 +46,7 @@ Object.assign(Mob, {
   },
 
   /* ── 시트(표현 카드와 같은 모양) ── */
-  _dySheet(html) {
+  _dySheet(html, label = '소중한 날') {
     let sheet = el('dySheet');
     if (!sheet) {
       sheet = document.createElement('div');
@@ -57,7 +57,8 @@ Object.assign(Mob, {
       document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el('dySheet')?.hidden) Mob.dyClose(); });
     }
     const panel = sheet.querySelector('.en-sheet__panel');
-    panel.innerHTML = `<div class="en-sheet__grip" aria-hidden="true"></div>${html}`;
+    panel.setAttribute('aria-label', label || '소중한 날');
+    panel.innerHTML = `<div class="en-sheet__top"><div class="en-sheet__grip" aria-hidden="true"></div><button type="button" class="en-sheet__close" onclick="Mob.dyClose()" aria-label="닫기"><i class="ti ti-x"></i></button></div>${html}`;
     sheet.hidden = false;
     requestAnimationFrame(() => { sheet.classList.add('is-open'); panel.focus(); });
   },

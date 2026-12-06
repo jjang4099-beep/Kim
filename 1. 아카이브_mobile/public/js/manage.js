@@ -354,11 +354,10 @@ Object.assign(Mob, {
     try {
       const cats = await fetchJSON('/api/categories', {}, 10000);
       state.userCategories = cats;
-      if (!cats.length) { wrap.innerHTML = '<div style="font-size:13px;color:var(--text-2)">카테고리 없음</div>'; return; }
-      wrap.innerHTML = cats.map(c =>
-        `<span class="mvw-cat-chip-sm" style="border-color:${c.color};color:${c.color}">
-           ${c.name}
-         </span>`
+      const visible = cats.filter(c => !c.is_default || (c.modes !== 'exam' && c.modes !== 'work'));
+      if (!visible.length) { wrap.innerHTML = '<div style="font-size:13px;color:var(--text-2)">아직 만든 카테고리가 없어요. 관리에서 추가해 보세요.</div>'; return; }
+      wrap.innerHTML = visible.map(c =>
+        `<span class="mvw-cat-chip-sm">${c.name}</span>`
       ).join('');
     } catch { wrap.innerHTML = '<div style="font-size:12px;color:var(--text-2)">불러오기 실패</div>'; }
   },
@@ -381,36 +380,34 @@ Object.assign(Mob, {
 
   _renderCategoryManager(cats) {
     const body = el('categoryManagerBody');
-    const customCats = cats.filter(c => !c.is_default);
+    /* 결정 3-A: 옛 수험생·직장인 분류는 화면에서만 숨기고 데이터·기능은 유지 */
+    const defaultCats = cats.filter(c => c.is_default && c.modes !== 'exam' && c.modes !== 'work');
+    const customCats  = cats.filter(c => !c.is_default);
     body.innerHTML = `
-      <div class="mvw-catmgr-section-title">기본 카테고리</div>
+      ${defaultCats.length ? `<div class="mvw-catmgr-section-title">기본 카테고리</div>
       <div class="mvw-catmgr-list">
-        ${cats.filter(c => c.is_default).map(c => `
+        ${defaultCats.map(c => `
           <div class="mvw-catmgr-item">
             <span class="mvw-catmgr-name">${c.name}</span>
-            <span class="mvw-catmgr-modes">${
-              c.modes === 'work' ? '<span class="mvw-catmgr-badge work">직장인</span>' :
-              c.modes === 'exam' ? '<span class="mvw-catmgr-badge exam">수험생</span>' :
-              '<span class="mvw-catmgr-badge both">공통</span>'
-            }</span>
+            <span class="mvw-catmgr-modes"><span class="mvw-catmgr-badge both">기본</span></span>
           </div>`).join('')}
-      </div>
+      </div>` : ''}
 
-      <div class="mvw-catmgr-section-title" style="margin-top:20px">내 카테고리</div>
+      <div class="mvw-catmgr-section-title" style="margin-top:${defaultCats.length ? 20 : 4}px">내 카테고리</div>
       <div class="mvw-catmgr-list" id="customCatList">
         ${customCats.length ? customCats.map(c => `
           <div class="mvw-catmgr-item">
             <span class="mvw-catmgr-name">${c.name}</span>
-            <button class="mvw-catmgr-del-btn" onclick="Mob._deleteCategory(${c.id},'${c.name}')">
+            <button type="button" class="mvw-catmgr-del-btn" aria-label="${c.name} 삭제" onclick="Mob._deleteCategory(${c.id},'${c.name}')">
               <i class="ti ti-trash"></i>
             </button>
           </div>`).join('')
-        : '<div style="font-size:13px;color:var(--text-2);padding:8px 0">아직 없어요</div>'}
+        : '<div style="font-size:13px;color:var(--text-2);padding:8px 0">아직 만든 카테고리가 없어요. 아래에서 추가해 보세요.</div>'}
       </div>
 
       <div class="mvw-catmgr-add-row">
         <input type="text" id="newCatName"    class="mvw-catmgr-input" placeholder="카테고리 이름"/>
-        <button class="mvw-catmgr-add-btn" onclick="Mob._saveNewCategory()">
+        <button type="button" class="mvw-catmgr-add-btn" onclick="Mob._saveNewCategory()">
           <i class="ti ti-plus"></i> 추가
         </button>
       </div>`;
@@ -451,16 +448,23 @@ Object.assign(Mob, {
     const now = new Date(); let y = now.getFullYear(), q = Math.floor(now.getMonth() / 3) + 1;
     const list = [];
     for (let k = 0; k < 4; k++) { list.push([y, q]); if (--q < 1) { q = 4; y--; } }
-    /* 12-02 모아 보기 정리: 네모 넷 → 이번 분기 한 줄 + 지난 편지 글자 버튼(해가 바뀐 분기만 연도를 붙인다) */
+    /* 12-02 → 12-06 모아 보기 정리(결정 2-A): 기록이 없는 지난 분기 편지 버튼은 숨김 */
     const [[y0, q0], ...past] = list;
+    const allItems = [...(state.items || []), ...(state.libraryItems || []), ...(state.lifeItems || [])];
+    const hasQ = new Set();
+    for (const it of allItems) {
+      const m = String(it.date || it.createdAt || '').match(/^(\d{4})-(\d{2})/);
+      if (m) hasQ.add(`${m[1]}-Q${Math.floor((Number(m[2]) - 1) / 3) + 1}`);
+    }
+    const pastOpen = past.filter(([yy, qq]) => hasQ.has(`${yy}-Q${qq}`));
     box.innerHTML = `<button type="button" class="ml-now" onclick="Mob.openLetter('${y0}-Q${q0}')">
         <b>${y0}년 ${q0}분기 편지</b><small>이번 분기</small></button>
-      <div class="ml-past"><span>지난 편지</span>${past.map(([yy, qq]) =>
-        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>`;
+      ${pastOpen.length ? `<div class="ml-past"><span>지난 편지</span>${pastOpen.map(([yy, qq]) =>
+        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>` : ''}`;
   },
   async openLetter(ym) {
     const view = el('letterView'), body = el('letterBody'); if (!view || !body) return;
-    const close = `<button type="button" class="mob-letter__close" onclick="Mob.closeLetter()" aria-label="편지 닫기"><i class="ti ti-x"></i></button>`;
+    const close = `<div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeLetter()" aria-label="편지 닫기"><i class="ti ti-x"></i></button></div>`;
     view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
     body.innerHTML = `${close}<div class="mob-letter__wait"><span class="mob-spin"></span><p>편지를 쓰고 있어요</p></div>`;
     try {
@@ -484,7 +488,7 @@ Object.assign(Mob, {
         ${d.cover ? `<img class="mob-letter__photo" src="${esc(d.cover)}" alt="">` : ''}
         <p class="mob-letter__kicker">나의 역사 · ${String(d.period || '').includes('Q') ? '분기' : '월간'} 편지</p>
         <h2 class="mob-letter__month">${esc(d.label)}의 당신</h2>
-        ${d.title ? `<p class="mob-letter__title">${esc(d.title)}</p>` : ''}
+        ${d.title && d.title.trim() !== `${d.label}의 당신` ? `<p class="mob-letter__title">${esc(d.title)}</p>` : ''}
       </header>
       ${d.quotes.length ? `<h3>내가 남긴 문장</h3>${d.quotes.map(q => `<blockquote class="mob-letter__quote"><p>${esc(q.text)}</p><cite>${md(q.date)}${q.title ? ` · ${esc(q.title)}` : ''}</cite></blockquote>`).join('')}` : ''}
       <section class="mob-letter__letter"><p>${esc(d.letter)}</p></section>
@@ -618,7 +622,7 @@ Object.assign(Mob, {
     localStorage.setItem('showLifeOnHome', String(next));
     btn.classList.toggle('active', next);
     this.renderFeed(state.items);
-    toast(next ? '라이프 기록이 홈에 표시됩니다' : '라이프 기록을 홈에서 숨겼습니다', 'ok');
+    toast(next ? '홈에 일상 기록을 보여 줄게요' : '홈에서 일상 기록을 숨겼어요', 'ok');
   },
 
 });

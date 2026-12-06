@@ -544,7 +544,10 @@ Object.assign(Mob, {
   ══════════════════════════════════════════ */
   /* 저장 항목 한 줄 이름 — 제목이 없으면 요약·본문 앞부분 */
   _hmItemLabel(i) {
-    const t = String(i.title || i.analysis?.title || i.summary || i.text || '').replace(/\s+/g, ' ').trim();
+    const fd = i.feedData || {};
+    const t = String(
+      i.title || fd.title || fd.topic || fd.idiom || i.analysis?.title || fd.quote || i.summary || i.text || ''
+    ).replace(/\s+/g, ' ').trim();
     return t ? (t.length > 40 ? t.slice(0, 38) + '…' : t) : '이름 없는 기록';
   },
   _hmEsc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); },
@@ -628,9 +631,10 @@ Object.assign(Mob, {
           title: String(f.title || '오늘의 영어 표현').replace(/^\[[^\]]+\]\s*/, ''), sub: f.summary || '' });
       } else if (f.subId === 'daily_knowledge') {
         const sr = f.series;
+        const subParts = [f.period, f.region && !String(f.period || '').includes(f.region) ? f.region : ''].filter(Boolean);
         tasks.push({ part: 'knowledge', group: 'daily_knowledge',
           kicker: sr ? `역사, ${sr.title} 연재 ${sr.no}편째` : '역사',
-          title: f.title || '오늘의 역사', sub: [f.period, f.region].filter(Boolean).join(', ') });
+          title: f.title || '오늘의 역사', sub: subParts.join(', ') });
       } else if (f.subId === 'daily_wisdom') {   /* 12-01: 역사와 따로 — 홈 세 줄(영어 · 역사 · 오늘의 지혜) */
         /* 12-02: 갈래마다 칸이 다르다 — 고사성어는 뜻, 인사이트는 한 줄 머리말을 아래에 */
         const w = f.subType === 'idiom'   ? { k: '오늘의 지혜, 고사성어', t: f.idiom || f.title, s: f.meaning }
@@ -666,7 +670,10 @@ Object.assign(Mob, {
     const was = state.record?.done?.[part];
     if (!was) {
       state.record = { ...(state.record || {}), done: { ...(state.record?.done || {}), [part]: true } };
-      fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000).catch(() => {});
+      this._hmMarkToday(state.record);
+      fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000)
+        .then(() => this._hmLoadRecord())
+        .catch(() => {});
     }
     if (group === 'daily_knowledge') return this.openReader('knowledge');   /* 한 편 읽기 화면 */
     if (group === 'daily_wisdom') return this.openReader('wisdom');
@@ -698,11 +705,13 @@ Object.assign(Mob, {
           const t = tasks[i]; if (!t || !r.done?.[t.part]) return;
           b.classList.add('is-done'); b.querySelector('.hm-title > span')?.classList.add('hl-mark');
         });
-        const left = tasks.filter(t => !r.done?.[t.part]).length;
+        const countable = tasks.filter(t => t.group !== 'english-setup');
+        const left = countable.filter(t => !r.done?.[t.part]).length;
         const note = el('hmNote');
-        if (note) note.textContent = !tasks.length ? '' : left === 0
-          ? `오늘 몫을 다 했어요. ${r.streak}일째 이어 가고 있어요.`
-          : `${left === tasks.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${r.streak}일째예요.` : `마치면 ${r.streak + 1}일째 이어 가요.`}`;
+        const streak = r.streak || 0;
+        if (note) note.textContent = !countable.length ? '' : left === 0
+          ? `오늘 몫을 다 했어요. ${Math.max(1, streak)}일째 이어 가고 있어요.`
+          : `${left === countable.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${Math.max(1, streak)}일째예요.` : `마치면 ${streak + 1}일째 이어 가요.`}`;
       }
     }
   },

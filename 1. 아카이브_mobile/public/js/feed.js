@@ -1226,7 +1226,6 @@ Object.assign(Mob, {
       <div class="mvw-dp-sub-item mvw-dp-sub-item--cfg" id="${sub.id}Row">
         <div class="mvw-dp-sub-info" style="cursor:pointer"
              onclick="Mob._toggleFeedDetail('${sub.id}')">
-          <span class="mvw-dp-sub-icon">${sub.icon || '📌'}</span>
           <div class="mvw-dp-sub-text">
             <div class="mvw-dp-sub-name">${sub.label}
               <span class="mvw-en-cfg-badge" id="${sub.id}Badge">${badgeTxt}</span>
@@ -1358,18 +1357,18 @@ Object.assign(Mob, {
     const histPanelBody = (fid) => {
       const era = cfg[fid]?.era || '상관없음';
       const opts = [
-        { val: '한국사',  label: '🐯 한국사' },
-        { val: '세계사',  label: '🌍 세계사'  },
-        { val: '상관없음', label: '🔀 상관없음' }
+        { val: '한국사',  label: '한국사' },
+        { val: '세계사',  label: '세계사' },
+        { val: '상관없음', label: '상관없음' }
       ];
       return `
         <div class="mvw-en-section">
-          <div class="mvw-en-section-title">🎓 받을 과정</div>
-          <button class="mvw-crs-open" onclick="Mob.switchView('courses')">
+          <div class="mvw-en-section-title">받을 과정</div>
+          <button type="button" class="mvw-crs-open" onclick="Mob.switchView('courses')">
             <span>역사·경제… 분야와 과정 고르기</span><i class="ti ti-chevron-right"></i></button>
         </div>
         <div class="mvw-en-section">
-          <div class="mvw-en-section-title">🗓️ 역사 시대 선호 <small style="font-weight:500;color:var(--text-3)">(과정을 고르지 않았을 때)</small></div>
+          <div class="mvw-en-section-title">역사 시대 선호 <small style="font-weight:500;color:var(--text-3)">(과정을 고르지 않았을 때)</small></div>
           <div class="mvw-level-group">
             ${opts.map(o => `
             <label class="mvw-level-item${era === o.val ? ' active' : ''}">
@@ -1407,10 +1406,12 @@ Object.assign(Mob, {
       const zh   = langFeeds.find(f => f.id === 'zh_expr');
       const know = humanitiesFeeds.find(f => f.id === 'daily_knowledge');
 
+      /* 결정 3-A: 중국어(zh_expr)는 화면에서만 숨기고 체크박스는 DOM에 유지해 저장 호환성 보존 */
       subsList.innerHTML = `
-        <div class="mvw-dp-group-label">언어 학습</div>
-        ${en ? wrapPanel(en, langBadge('en_expr', 7),  langPanelBody('en_expr', EN_THEMES, 7)) : ''}
-        ${zh ? wrapPanel(zh, langBadge('zh_expr', 5),  langPanelBody('zh_expr', ZH_THEMES, 5)) : ''}
+        <div hidden>
+          ${en ? wrapPanel(en, langBadge('en_expr', 7), langPanelBody('en_expr', EN_THEMES, 7)) : ''}
+          ${zh ? wrapPanel(zh, langBadge('zh_expr', 5), langPanelBody('zh_expr', ZH_THEMES, 5)) : ''}
+        </div>
         <div class="mvw-dp-group-label">지식 한줌</div>
         ${know ? wrapPanel(know, histBadge('daily_knowledge'), histPanelBody('daily_knowledge')) : ''}`;
     } else {
@@ -1639,8 +1640,8 @@ Object.assign(Mob, {
     let enRow;
     if (en.needProfile || !en.profile) {
       enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
-          <p class="ms-title">아직 정하지 않았어요</p><p class="ms-sub">수준과 주제를 고르면 매일 한 편씩 홈에 와요.</p>
-          <details class="en-set ms-set" open><summary><span class="en-set-now">고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
+          <p class="ms-title">아직 정하지 않았어요</p>
+          <details class="en-set ms-set" open><summary><span class="en-set-now">수준·주제 고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
     } else {
       const p = en.profile, ko = k => (en.topics.find(t => t.key === k) || {}).ko || k;
       const lv = (en.levels.find(l => l.key === p.level) || {}).ko || '';
@@ -1671,10 +1672,16 @@ Object.assign(Mob, {
           ${c.again ? '<span class="ms-again-now">다시 읽는 중</span>' : `<button type="button" class="ms-again" onclick="Mob._selectCourse('${c.id}', this, { reread: true })">다시 읽기</button>`}</li>`).join('')}</ul>`
       : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 쌓여요.</p>`;
 
-    /* 더 배울 수 있는 것 — 분야별로 몇 개 중 몇 개 */
-    const fields = d.fields.filter(f => !f.soon && f.coursesTotal);
-    const moreHTML = `<ul class="ms-more">${fields.map(f => `<li><b>${e(f.label)}</b><span>${f.coursesTotal}개 과정${f.coursesDone ? ` 중 ${f.coursesDone}개를 마쳤어요` : ''}</span></li>`).join('')}</ul>
-      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 고르기</button>`;
+    /* 더 배울 수 있는 것 — 땅별 진행 현황, 누르면 바로 땅 시트(Mob.kmOpenLand 재사용) */
+    const lands = (this._kmLands?.(d) || []).filter(l => !l.soon && l.courses.length);
+    const moreHTML = `<ul class="ms-more">${lands.map(l => {
+      const doneCnt = l.courses.filter(c => c.total && c.done === c.total).length;
+      const gotParts = l.courses.reduce((n, c) => n + c.done, 0);
+      const totalParts = l.courses.reduce((n, c) => n + c.total, 0);
+      const meta = doneCnt ? `${l.courses.length}개 길 중 ${doneCnt}개 마침` : gotParts ? `${gotParts} / ${totalParts}편 읽는 중` : `${l.courses.length}개 길`;
+      return `<li><button type="button" class="ms-more-btn" onclick="Mob.kmOpenLand('${l.key}')"><b>${e(l.label)}${l.sub ? `<small>${e(l.sub)}</small>` : ''}</b><span>${meta}</span></button></li>`;
+    }).join('')}</ul>
+      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 보기</button>`;
 
     wrap.innerHTML = `<div class="ms">
       <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${curRow}</section>
@@ -1732,9 +1739,9 @@ Object.assign(Mob, {
     if (!f) { this._goToFeedFiltered('daily_knowledge'); return; }
     const view = el('readerView'), body = el('readerBody'); if (!view || !body) return;
     body.innerHTML = `<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>
-      <button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button>
+      <div class="mob-letter__bar"><button type="button" class="mob-letter__close" onclick="Mob.closeReader()" aria-label="닫기"><i class="ti ti-x"></i></button></div>
       <article class="rd ${kind === 'wisdom' ? 'is-wisdom' : 'is-history'}">${kind === 'wisdom' ? this._rdWisdomHTML(f) : this._rdKnowledgeHTML(f)}
-        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeReader()">다 읽었어</button></div>
+        <div class="rd-end"><button type="button" class="rd-btn is-main" onclick="Mob.closeReader()">다 읽었어요</button></div>
       </article>`;
     view.hidden = false; view.scrollTop = 0; document.body.style.overflow = 'hidden';
     /* 얼마나 읽었는지 — 맨 위 얇은 선 */
@@ -1747,6 +1754,7 @@ Object.assign(Mob, {
   closeReader() {
     const view = el('readerView'); if (view) view.hidden = true;
     document.body.style.overflow = '';
+    if (state.record) this._hmMarkToday?.(state.record);
   },
   _rdSaveBtn(f) {
     return f.saved
@@ -1762,6 +1770,8 @@ Object.assign(Mob, {
       btn.textContent = '담았어요'; btn.classList.add('saved');
       const f = (state.feedItems || []).find(x => x.subId === subId); if (f) f.saved = true;
       toast('발자취에 담았어요', 'ok');
+      this._hmLoadRecord?.();
+      this._loadHomeItems?.(state.currentCat, true);
     } catch (e) { btn.disabled = false; btn.textContent = '담기'; toast(e.message || '담지 못했어요', 'err'); }
   },
   /* 긴 글을 2~3문장씩 끊는다(줄바꿈이 있으면 그대로) */
@@ -1803,7 +1813,7 @@ Object.assign(Mob, {
     const e = s => this._hmEsc(s), dp = k.deep || {}, sr = k.series;
     const lesson = dp.lesson || k.lesson;
     const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
-    const chips = [k.period, k.region, `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
+    const chips = [k.period, k.region && !String(k.period || '').includes(k.region) ? k.region : '', `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
       .map(c => `<span class="rd-chip">${e(c)}</span>`).join('');
     const deep = this._rdDeepHTML(dp);
     return `<header class="rd-head">

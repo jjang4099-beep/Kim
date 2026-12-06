@@ -40,3 +40,34 @@ test('수문장 답: 빈 답·공백·201자·잘못된 과정 id는 null, 유�
   assert.ok(S.setAnswer('u1', 'rome', 'ㄱ'.repeat(200), '2026-12-01'));
   assert.equal(S.getState('u2').answers.greece, undefined);
 });
+
+/* ── 3단계 공유: 공개·대표·링크 ── */
+test('공개를 끄면 대표에서도 빠지고, 공개 아닌 항목은 대표가 될 수 없다', () => {
+  assert.deepEqual(S.setFeatured('p1', 'A', true), { ok: false, reason: 'not-public' });
+  assert.equal(S.setPublic('p1', 'A', true), true);
+  assert.deepEqual(S.setFeatured('p1', 'A', true), { ok: true });
+  assert.deepEqual(S.getState('p1').featured, ['A']);
+  S.setPublic('p1', 'A', false);
+  assert.equal(S.getState('p1').public.A, undefined);
+  assert.deepEqual(S.getState('p1').featured, []);
+});
+test('대표는 5개까지', () => {
+  ['1', '2', '3', '4', '5', '6'].forEach(i => S.setPublic('p2', i, true));
+  ['1', '2', '3', '4', '5'].forEach(i => assert.deepEqual(S.setFeatured('p2', i, true), { ok: true }));
+  assert.deepEqual(S.setFeatured('p2', '6', true), { ok: false, reason: 'max' });
+  assert.deepEqual(S.setFeatured('p2', '1', false), { ok: true });
+  assert.deepEqual(S.setFeatured('p2', '6', true), { ok: true });
+});
+test('링크: 새로 만들면 옛 토큰은 끊기고, 끄면 없어진다', () => {
+  const a = S.createShare('p3', '2026');
+  assert.match(a.token, /^[A-Za-z0-9_-]{22}$/);
+  assert.deepEqual(S.findShareOwner(a.token), { userId: 'p3', year: '2026' });
+  const b = S.createShare('p3', 'all');
+  assert.notEqual(a.token, b.token);
+  assert.equal(S.findShareOwner(a.token), null);
+  assert.deepEqual(S.findShareOwner(b.token), { userId: 'p3', year: 'all' });
+  S.deleteShare('p3');
+  assert.equal(S.findShareOwner(b.token), null);
+  assert.equal(S.getState('p3').share, null);
+  assert.equal(S.findShareOwner(''), null);
+});

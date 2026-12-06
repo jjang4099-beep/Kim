@@ -44,4 +44,52 @@ function setAnswer(userId, courseId, text, date) {
   return u.answers[courseId];
 }
 
-module.exports = { getState, markRecall, setAnswer };
+/* ── 3단계 공유 — 공개로 켠 내 문장·대표 문장(최대 5)·공유 링크(유저당 하나) ── */
+const crypto = require('crypto');
+const MAX_FEATURED = 5;
+function _mut(userId, fn) {
+  const all = readJSON(FILE, {});
+  const u = all[userId] || (all[userId] = blank());
+  u.public = u.public || {}; u.featured = u.featured || [];
+  const r = fn(u);
+  writeJSON(FILE, all);
+  return r;
+}
+function setPublic(userId, entryId, on) {
+  if (!userId || !ID_RE.test(String(entryId || ''))) return false;
+  return _mut(userId, u => {
+    if (on) u.public[entryId] = true;
+    else { delete u.public[entryId]; u.featured = u.featured.filter(x => x !== entryId); }
+    return true;
+  });
+}
+function setFeatured(userId, entryId, on) {
+  if (!userId || !ID_RE.test(String(entryId || ''))) return { ok: false, reason: 'bad' };
+  return _mut(userId, u => {
+    if (!on) { u.featured = u.featured.filter(x => x !== entryId); return { ok: true }; }
+    if (!u.public[entryId]) return { ok: false, reason: 'not-public' };
+    if (u.featured.includes(entryId)) return { ok: true };
+    if (u.featured.length >= MAX_FEATURED) return { ok: false, reason: 'max' };
+    u.featured.push(entryId);
+    return { ok: true };
+  });
+}
+function createShare(userId, year) {
+  if (!userId) return null;
+  return _mut(userId, u => (u.share = { token: crypto.randomBytes(16).toString('base64url'), year: String(year || 'all'), createdAt: new Date().toISOString() }));
+}
+function deleteShare(userId) {
+  if (!userId) return;
+  _mut(userId, u => { u.share = null; });
+}
+/** 공유 조회 전용 — 토큰으로 소유자를 찾는다(나중 DB에선 토큰 인덱스) */
+function findShareOwner(token) {
+  const t = String(token || '');
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(t)) return null;
+  for (const [userId, u] of Object.entries(readJSON(FILE, {}))) {
+    if (u?.share?.token && u.share.token === t) return { userId, year: u.share.year };
+  }
+  return null;
+}
+
+module.exports = { getState, markRecall, setAnswer, setPublic, setFeatured, createShare, deleteShare, findShareOwner };

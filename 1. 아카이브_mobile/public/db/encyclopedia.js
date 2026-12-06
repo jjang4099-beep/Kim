@@ -30,4 +30,18 @@ function markRecall(userId, entryId, date) {
   return u.recalls[entryId];
 }
 
-module.exports = { getState, markRecall };
+/* 수문장 답(2단계) — 과정마다 하나, 고쳐 쓰면 덮어쓰고 처음 답한 날은 지킨다 */
+const COURSE_RE = /^[\w-]{1,40}$/;
+function setAnswer(userId, courseId, text, date) {
+  const t = String(text ?? '').trim();
+  if (!userId || !COURSE_RE.test(String(courseId || '')) || !DATE_RE.test(String(date || '')) || !t || t.length > 200) return null;
+  const all = readJSON(FILE, {});
+  const u = all[userId] || (all[userId] = blank());
+  u.answers = u.answers || {};
+  const prev = u.answers[courseId];
+  u.answers[courseId] = { text: t, date: prev?.date || date, updatedAt: new Date().toISOString() };
+  writeJSON(FILE, all);
+  return u.answers[courseId];
+}
+
+module.exports = { getState, markRecall, setAnswer };

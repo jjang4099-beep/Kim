@@ -53,14 +53,18 @@
   /* 앱 속 보기(11-29) — 앱의 배우기(learn)·발자취(foot)가 iframe으로 띄울 때. 모양은 chronicle.html의 #embedStyle이 맡는다 */
   const EMBED = ['learn', 'foot'].includes(new URLSearchParams(location.search).get('embed')) ? new URLSearchParams(location.search).get('embed') : '';
   if (EMBED) document.documentElement.dataset.embed = EMBED;
-  /* 발자취 속 연대기 — 거르기(배달 포함·분류)는 버튼 하나로 접어 둔다 */
+  /* 발자취 속 연대기(결정 1-A) — 월 이동+날짜 줄만 남기고 연도·통계·거르기·보기 전환은 "더 보기" 하나로 접는다 */
   if (EMBED === 'foot') document.addEventListener('DOMContentLoaded', () => {
-    const f = document.querySelector('.filters'); if (!f) return;
+    const bar = document.querySelector('.calendar__bar'); if (!bar) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'embed-filter-btn'; b.textContent = '거르기';
+    b.type = 'button'; b.className = 'embed-filter-btn'; b.textContent = '더 보기';
     b.setAttribute('aria-expanded', 'false');
-    b.onclick = () => { const on = document.documentElement.classList.toggle('show-filters'); b.setAttribute('aria-expanded', String(on)); };
-    f.parentNode.insertBefore(b, f);
+    b.onclick = () => {
+      const on = document.documentElement.classList.toggle('show-filters');
+      b.setAttribute('aria-expanded', String(on));
+      b.textContent = on ? '접기' : '더 보기';
+    };
+    bar.appendChild(b);
   });
 
   /* ── 분류(추억 vs 공부) ─────────────────────
@@ -346,7 +350,7 @@
 
   /* ── 렌더: 월 보기(가로 날짜 스트립) ─────── */
   function renderMonth() {
-    $('monthLabel').textContent = (state.month + 1) + '월';
+    $('monthLabel').textContent = EMBED === 'foot' ? `${state.year}년 ${state.month + 1}월` : (state.month + 1) + '월';
     const strip = $('monthStrip');
     const last  = daysInMonth(state.year, state.month);
     const todayKey = isoOf(new Date());
@@ -2077,8 +2081,7 @@
     const d = km.data;
     $('kqTabs').innerHTML = d.categories.map(c => `<button type="button" role="tab" class="kq-tab kq-c${c.id === km.cat ? ' is-on' : ''}${c.soon ? ' is-soon' : ''}"
         data-kqcat="${esc(c.id)}" aria-selected="${c.id === km.cat}" style="${kqColor(c.id)}" ${c.soon ? 'disabled' : ''}>
-        ${c.soon ? '<span class="kq-ring kq-ring--sm is-empty"></span>' : kqRing(32, c.xpIn / c.xpNeed, `<b>${c.level}</b>`, 'kq-ring--sm')}
-        <span class="kq-tab__t"><b>${esc(c.label)}</b><small>${c.soon ? '준비 중' : `${esc(c.levelTitle)} · ${c.got}편`}</small></span></button>`).join('');
+        <span class="kq-tab__t"><b>${esc(c.label)}</b><small>${c.soon ? '준비 중' : `${c.got} / ${c.total}편`}</small></span></button>`).join('');
     $('kqTabs').querySelectorAll('[data-kqcat]').forEach(b => b.addEventListener('click', () => {
       km.cat = b.dataset.kqcat; kqSave(); renderKmap();
     }));
@@ -2105,10 +2108,10 @@
     c.themes.forEach(t => t.stages.forEach(s => s.items.forEach(x => { if (x.got) all.push({ t, s, x }); })));
     all.sort((a, b) => (a.x.got < b.x.got ? 1 : -1));   // 가장 최근에 받은 편부터
     const a = all.find(o => !o.x.saved);
-    if (a) return { text: `받기만 하고 지나간 편이 <b>${c.got - c.saved}편</b> 있어요. 다시 읽고 서재에 담으면 편마다 +10 XP.`,
+    if (a) return { text: `받기만 하고 지나간 편이 <b>${c.got - c.saved}편</b> 있어요. 다시 읽고 서재에 담아 보세요.`,
                     btn: '한 편 다시 읽기', go: { theme: a.t.id, stage: a.s.id, item: a.x.id } };
     const b = all.find(o => !o.x.thought);
-    if (b) return { text: `담아 둔 편에 내 생각을 한 줄 남겨 보세요. 편마다 +20 XP, 길 위의 칸이 가장 진해져요.`,
+    if (b) return { text: `담아 둔 편에 내 생각을 한 줄 남겨 보세요. 길 위의 칸이 가장 진해져요.`,
                     btn: '생각 남기러 가기', go: { theme: b.t.id, stage: b.s.id, item: b.x.id } };
     return { text: '받은 편을 모두 내 것으로 만들었어요. 다음 편이 오면 길이 이어져요.' };
   }
@@ -2122,18 +2125,14 @@
     box.innerHTML = `
       ${c.id === 'history' ? ktlHTML(c) : kqMapHTML(c, t)}
       <div class="kq-hero">
-        ${kqRing(84, c.xpIn / c.xpNeed, `<small>Lv</small><b>${c.level}</b>`, 'kq-ring--lg')}
         <div class="kq-hero__main">
-          <span class="kq-hero__rank">${esc(c.levelTitle)}</span>
           <h3>${esc(c.label)}</h3>
           <p>${esc(c.desc)}</p>
-          <p class="kq-hero__xp">다음 레벨까지 <b>${c.xpNeed - c.xpIn} XP</b></p>
         </div>
-        <ul class="kq-ladder${KQ_BOSS ? '' : ' is-3'}" aria-label="${esc(c.label)}에서 쌓은 것">
-          <li><p><b>${c.got}</b><small>/${c.total}편</small></p><span>${kqDots(1)}받음</span><em>편마다 +10 XP</em></li>
-          <li><p><b>${c.saved}</b><small>편</small></p><span>${kqDots(2)}서재에 담음</span><em>+10 XP</em></li>
-          <li><p><b>${c.thought}</b><small>편</small></p><span>${kqDots(3)}생각 남김</span><em>+20 XP</em></li>
-          ${KQ_BOSS ? `<li><p><b>${c.bossCleared}</b><small>/${c.bossTotal}</small></p><span>수문장 격파</span><em>+50 XP</em></li>` : ''}
+        <ul class="kq-ladder is-3" aria-label="${esc(c.label)}에서 쌓은 것">
+          <li><p><b>${c.got}</b><small> / ${c.total}편</small></p><span>${kqDots(1)}받음</span></li>
+          <li><p><b>${c.saved}</b><small>편</small></p><span>${kqDots(2)}서재에 담음</span></li>
+          <li><p><b>${c.thought}</b><small>편</small></p><span>${kqDots(3)}생각 남김</span></li>
         </ul>
         <div class="kq-coach"><p>${coach.text}</p>${coach.go ? `<button type="button" id="kqCoachGo">${coach.btn}</button>` : ''}</div>
       </div>

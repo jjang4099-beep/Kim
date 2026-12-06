@@ -522,6 +522,7 @@ Object.assign(Mob, {
   kmTimeline(show = true) {
     const tl = el('kmapTimeline'), nat = el('kmapNative'); if (!tl || !nat) return;
     tl.hidden = !show; nat.hidden = show;
+    el('viewCourses')?.classList.toggle('is-tl', show);
     if (show) this._embedLoad('kmapTimeline');
   },
 });

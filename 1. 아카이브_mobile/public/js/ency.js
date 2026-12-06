@@ -29,25 +29,37 @@ Object.assign(Mob, {
     const years = [...new Set([thisYear, ...(d.years || [])])].sort().reverse();
     const opt = (v, t) => `<option value="${e(v)}"${state.encyYear === v ? ' selected' : ''}>${e(t)}</option>`;
     const know = state.encyVol !== 'travel';
+    /* 장서표 표지(Gemini 12-06) — 영문 대문자 꼬리표는 규칙(no-ai-look)대로 한국어로, 제목은 공유 페이지와 같은 말로 */
+    const coverTitle = state.encyYear === 'all' ? '나의 백과사전' : `나의 ${e(state.encyYear)}년 백과사전`;
     box.innerHTML = `
-      <div class="ency-top">
-        <div class="ency-top__l">
+      <header class="ency-cover">
+        <div class="ency-cover__top">
+          <div>
+            <p class="ency-cover__kicker">나의 장서</p>
+            <h2 class="ency-cover__title">${coverTitle}</h2>
+          </div>
           <label class="ency-year"><span class="sr-only">연도</span>
             <select onchange="Mob.encySetYear(this.value)">${years.map(y => opt(y, `${y}년`)).join('')}${opt('all', '모든 해')}</select>
           </label>
+        </div>
+        <div class="ency-cover__bar">
+          <div class="ency-vols" role="tablist" aria-label="권">
+            <button type="button" role="tab" aria-selected="${know}" onclick="Mob.encyVol('know')">지식권</button>
+            <button type="button" role="tab" aria-selected="${!know}" onclick="Mob.encyVol('travel')">여행권</button>
+          </div>
           <button type="button" class="ency-share-btn" onclick="Mob.encyShareOpen()">공유</button>
         </div>
-        <div class="ency-vols" role="tablist" aria-label="권">
-          <button type="button" role="tab" aria-selected="${know}" onclick="Mob.encyVol('know')">지식권</button>
-          <button type="button" role="tab" aria-selected="${!know}" onclick="Mob.encyVol('travel')">여행권</button>
-        </div>
-      </div>
+      </header>
       <div id="encyBody">${know ? this._encyKnowHTML() : this._encyTravelHTML()}</div>`;
   },
 
-  _encyDepthHTML(depth) {
+  _encyCountHTML(c) {
+    return `항목 <b>${c.entries}</b>개 중 <b>${c.mine}</b>개에 내 말을 남겼어요 <small>되새김 ${c.recalled}개</small>`;
+  },
+
+  _encyDepthHTML(depth, pop = false) {
     const name = ['', '발견', '되새김', '내 언어'][depth] || '발견';
-    return `<span class="ency-depth d${depth}" role="img" aria-label="깊이 ${name}까지"><i></i><i></i><i></i></span>`;
+    return `<span class="ency-depth d${depth}${pop ? ' is-pop' : ''}" role="img" aria-label="깊이 ${name}까지"><i></i><i></i><i></i></span>`;
   },
 
   _encyMatch(en, q) {
@@ -60,31 +72,43 @@ Object.assign(Mob, {
     const c = d.counts || { entries: 0, recalled: 0, mine: 0 };
     if (!c.entries) return '<p class="ency-empty">아직 펼칠 항목이 없어요. 오늘 지식 한줌을 읽으면 첫 표제어가 생겨요.</p>';
     const q = String(state.encyQuery || '').trim().toLowerCase();
+    const visible = [];
     const fields = (d.knowledge || []).map(f => {
       const branches = f.branches.map(b => ({ ...b, entries: b.entries.filter(en => (!state.encyMine || en.depth === 3) && this._encyMatch(en, q)) }))
         .filter(b => b.entries.length);
       if (!branches.length) return '';
+      const total = branches.reduce((n, b) => n + b.entries.length, 0);
+      visible.push({ id: f.id, label: f.label, count: total });
       const many = branches.length > 10 && !state.encyMore[f.id] && !q;
       const shown = many ? branches.slice(0, 5) : branches;
-      return `<section class="ency-field">
-          <h3 class="ency-field__t">${e(f.label)} <small>${branches.reduce((n, b) => n + b.entries.length, 0)}</small></h3>
+      return `<section class="ency-field" id="ency-f-${e(f.id)}">
+          <h3 class="ency-field__t">${e(f.label)} <small>${total}</small></h3>
           ${shown.map(b => `<div class="ency-branch">
             <h4 class="ency-branch__t">${e(b.label)} <small>${b.entries.length}</small></h4>
-            <ul class="ency-list">${b.entries.map(en => `<li><button type="button" class="ency-row" data-ency="${e(en.id)}" onclick="Mob.encyOpen(this.dataset.ency)">
+            <ul class="ency-list">${b.entries.map(en => `<li><button type="button" class="ency-row${en.depth === 3 ? ' is-mine' : ''}" data-ency="${e(en.id)}" onclick="Mob.encyOpen(this.dataset.ency)">
               <span class="ency-row__w">${e(en.word)}</span>${this._encyDepthHTML(en.depth)}</button></li>`).join('')}</ul>
           </div>`).join('')}
           ${many ? `<button type="button" class="ency-more" onclick="Mob.encyMoreBranches('${e(f.id)}')">갈래 ${branches.length - 5}개 더 보기</button>` : ''}
         </section>`;
     }).join('');
+    const idxBar = visible.length >= 2
+      ? `<nav class="ency-idx" aria-label="분야 바로가기">${visible.map(f =>
+          `<button type="button" onclick="Mob.encyJump('${e(f.id)}')">${e(f.label)}<small>${f.count}</small></button>`).join('')}</nav>`
+      : '';
     return `
-      <p class="ency-count">항목 ${c.entries}개 중 ${c.mine}개에 내 말을 남겼어요 <small>되새김 ${c.recalled}개</small></p>
+      <p class="ency-count" id="encyCount">${this._encyCountHTML(c)}</p>
+      <div class="ency-legend" aria-hidden="true">
+        <span><i></i>발견</span>
+        <span><i></i><i></i>되새김</span>
+        <span class="is-mine"><i></i><i></i><i class="is-brass"></i>내 언어</span>
+      </div>
       <div class="ency-find">
         <label class="ency-search"><span class="sr-only">표제어 찾기</span>
           <input type="search" placeholder="표제어 찾기" value="${e(state.encyQuery || '')}" oninput="Mob.encySearch(this.value)" enterkeyhint="search"/>
         </label>
-        <button type="button" class="ency-mine-btn" aria-pressed="${!!state.encyMine}" onclick="Mob.encyToggleMine()">${state.encyMine ? '내 언어만' : '전체'}</button>
+        <button type="button" class="ency-mine-btn" aria-pressed="${!!state.encyMine}" onclick="Mob.encyToggleMine()">내 언어만</button>
       </div>
-      <div id="encyFields">${fields || '<p class="ency-empty">찾는 표제어가 없어요.</p>'}</div>`;
+      <div id="encyFields">${idxBar}${fields || '<p class="ency-empty">찾는 표제어가 없어요.</p>'}</div>`;
   },
 
   _encyTravelHTML() {
@@ -114,6 +138,10 @@ Object.assign(Mob, {
   },
   encyToggleMine() { state.encyMine = !state.encyMine; this._encyRender(); },
   encyMoreBranches(fid) { state.encyMore[fid] = true; this._encyRender(); },
+  encyJump(fid) {
+    const sec = document.getElementById(`ency-f-${fid}`);
+    if (sec) sec.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  },
 
   _encyFind(id) {
     for (const f of state.ency?.knowledge || []) for (const b of f.branches) {
@@ -145,6 +173,7 @@ Object.assign(Mob, {
         ${en.core && !isCourse ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
         ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
         ${en.savedItemId ? `<button type="button" class="hm-link ency-saved" data-item="${e(en.savedItemId)}" onclick="Mob.encyOpenSaved(this.dataset.item)">담은 기록 보기</button>` : ''}
+        ${isCourse ? `<button type="button" class="hm-link ency-saved" data-course="${e(String(en.id).replace(/^course:/, ''))}" onclick="Mob.encyGuardOpen(this.dataset.course)">내 답 고치기</button>` : ''}
       </div>`, '백과사전 항목');
   },
 
@@ -177,19 +206,31 @@ Object.assign(Mob, {
     const hit = this._encyFind(id), core = el('encyCore'); if (!hit || !core) return;
     core.innerHTML = `<p class="ency-lbl">핵심 한 줄</p><p class="ency-core__t"><span class="hl-mark">${this._hmEsc(hit.en.core)}</span></p><p class="ency-done">다시 떠올렸어요.</p>`;
     /* 수문장 장면 카드 중 내 백과사전에 아직 없는 편(가입 전에 받은 편)은 기록 없이 답만 연다 */
-    if (hit.scene && !hit.en.mine) { el('encyRecallBtn')?.removeAttribute('hidden'); return; }
+    const inGuard = !!el('encyNextBtn');
+    const finishGuardBtns = () => {
+      if (inGuard) {
+        const nxt = el('encyNextBtn');
+        if (nxt) { nxt.classList.remove('hm-link'); nxt.classList.add('rd-save'); }
+      } else {
+        el('encyRecallBtn')?.removeAttribute('hidden');
+      }
+    };
+    if (hit.scene && !hit.en.mine) { finishGuardBtns(); return; }
     try {
       const r = await fetchJSON(`/api/encyclopedia/recall/${encodeURIComponent(id)}?mode=${this._modeEnum()}`, { method: 'POST' }, 15000);
       if (!r.success) throw new Error(r.error || '');
       const wasNew = !(hit.en.recalls > 0);   // 처음 떠올린 항목이면 되새김 수 +1
       hit.en.recalls = r.recall.count; hit.en.depth = r.depth;
-      if (wasNew && state.ency?.counts) state.ency.counts.recalled += 1;   // 수문장 장면에선 백과사전을 아직 안 불러왔을 수 있다
-      const dp = el('encyDepth'); if (dp) dp.innerHTML = `${this._encyDepthHTML(r.depth)} <span>${['', '발견', '되새김', '내 언어'][r.depth]}까지 왔어요</span>`;
-      document.querySelectorAll(`.ency-row[data-ency="${CSS.escape(id)}"] .ency-depth`).forEach(n => { n.outerHTML = this._encyDepthHTML(r.depth); });
+      if (wasNew && state.ency?.counts) {
+        state.ency.counts.recalled += 1;
+        const cnt = el('encyCount'); if (cnt) cnt.innerHTML = this._encyCountHTML(state.ency.counts);
+      }
+      const dp = el('encyDepth'); if (dp) dp.innerHTML = `${this._encyDepthHTML(r.depth, true)} <span>${['', '발견', '되새김', '내 언어'][r.depth]}까지 왔어요</span>`;
+      document.querySelectorAll(`.ency-row[data-ency="${CSS.escape(id)}"] .ency-depth`).forEach(n => { n.outerHTML = this._encyDepthHTML(r.depth, true); });
     } catch {
       toast('기록하지 못했어요. 다시 해 볼게요', 'err');
     }
-    el('encyRecallBtn')?.removeAttribute('hidden');
+    finishGuardBtns();
   },
 
   /* ── 여행권 ── */
@@ -236,7 +277,9 @@ Object.assign(Mob, {
       const d = await fetchJSON(`/api/encyclopedia/course/${encodeURIComponent(courseId)}?mode=${this._modeEnum()}`, {}, 20000);
       if (!d.success) throw new Error(d.error || '');
       this._encyStopTimer();
-      state.encyScene = { courseId, data: d, cards: d.cards || [], step: 0 };
+      const cards = d.cards || [];
+      /* 이미 답이 있으면('내 답 보기') 바로 물음·내 답 단계로, 처음이면 되새김 카드부터 */
+      state.encyScene = { courseId, data: d, cards, step: d.answer?.text ? cards.length : 0, inscribed: false };
       this._encyGuardRender();
     } catch { toast('수문장을 불러오지 못했어요', 'err'); }
   },
@@ -244,6 +287,26 @@ Object.assign(Mob, {
   _encyGuardRender() {
     const sc = state.encyScene; if (!sc) return;
     const d = sc.data, e = s => this._hmEsc(s), g = d.guardian || { kind: 'serpent', name: '수문장' };
+    /* 저장 직후 — 조용한 백과사전 각인 장면 */
+    if (sc.inscribed) {
+      const saved = d.answer?.text || '';
+      this._dySheet(`<div class="ency-sheet ency-inscribed">
+        <div class="ency-inscribed__seal">
+          ${this._kmArtSVG?.('guardian', g.kind, 'ency-inscribed__art') || ''}
+          <div>
+            <p class="ency-inscribed__kicker">나의 백과사전에 새겨졌어요</p>
+            <h3 class="ency-inscribed__title">${e(d.course.title)}</h3>
+          </div>
+        </div>
+        <blockquote class="ency-inscribed__quote">${e(saved)}</blockquote>
+        <p class="ency-inscribed__note">${e(d.course.title)} 갈래 맨 위에 깊이 3단계(내 언어)로 자리 잡았어요.</p>
+        <div class="ency-guard__btns">
+          <button type="button" class="rd-save" onclick="Mob.encyGotoBook()">백과사전에서 보기</button>
+          <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>
+        </div>
+      </div>`, '백과사전에 새겨짐');
+      return;
+    }
     const head = `<div class="ency-guard__head">${this._kmArtSVG?.('guardian', g.kind, 'ency-guard__art') || ''}
         <div><p class="ency-sheet__path">${e(g.name)}</p><h3 class="ency-sheet__w">${e(d.course.title)}</h3>
         <p class="ency-sheet__date">${d.course.total}편을 다 지나왔어요</p></div></div>`;
@@ -255,7 +318,7 @@ Object.assign(Mob, {
         <div class="ency-core" id="encyCore"><p class="ency-core__q">이 편의 핵심을 떠올려 보세요</p></div>
         <div class="ency-guard__btns">
           <button type="button" class="rd-save" id="encyRecallBtn" data-ency="${e(c.id)}" onclick="Mob.encyRecall(this.dataset.ency)">떠올리기</button>
-          <button type="button" class="hm-link" onclick="Mob.encyGuardNext()">${last ? '물음으로 가기' : '다음 카드'}</button>
+          <button type="button" class="hm-link" id="encyNextBtn" onclick="Mob.encyGuardNext()">${last ? '물음으로 가기' : '다음 카드'}</button>
         </div>`;
     } else {
       const prev = d.answer?.text || '';
@@ -264,7 +327,10 @@ Object.assign(Mob, {
         <label class="ency-guard__ans"><span class="sr-only">내 답</span>
           <textarea id="encyGuardText" maxlength="200" rows="3" placeholder="한 줄로 적어 보세요" oninput="Mob._encyGuardCount()">${e(prev)}</textarea></label>
         <p class="ency-sec"><span id="encyGuardLeft">${200 - prev.length}</span>자 남았어요</p>
-        <button type="button" class="rd-save" onclick="Mob.encyGuardSave(this)">${prev ? '고쳐 남기기' : '남기기'}</button>`;
+        <div class="ency-guard__btns">
+          <button type="button" class="rd-save" onclick="Mob.encyGuardSave(this)">${prev ? '고쳐 남기기' : '남기기'}</button>
+          ${prev && sc.cards.length ? '<button type="button" class="hm-link" onclick="Mob.encyGuardReview()">되새김 카드 다시 보기</button>' : ''}
+        </div>`;
     }
     this._dySheet(`<div class="ency-sheet ency-guard">${head}${body}</div>`, '수문장 앞에서');
   },
@@ -274,6 +340,19 @@ Object.assign(Mob, {
     this._encyStopTimer();
     state.encyScene.step += 1;
     this._encyGuardRender();
+  },
+  encyGuardReview() {
+    if (!state.encyScene) return;
+    this._encyStopTimer();
+    state.encyScene.step = 0;
+    state.encyScene.inscribed = false;
+    this._encyGuardRender();
+  },
+  encyGotoBook() {
+    this.dyClose?.();
+    state.encyVol = 'know';
+    try { localStorage.setItem('footTab', 'all'); } catch {}
+    this.switchView('summary', el('bnSummary'));
   },
   _encyGuardCount() {
     const t = el('encyGuardText'), n = el('encyGuardLeft');
@@ -289,12 +368,13 @@ Object.assign(Mob, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
       }, 15000);
       if (!r.success) throw new Error(r.error || '');
-      /* 지도 과정 줄의 버튼('내 답 보기')과 다음 백과사전 열람에 반영 */
+      /* 지도 과정 줄의 버튼('내 답 보기')과 백과사전에 반영 후 각인 장면 표시 */
       for (const f of state.courses?.fields || []) for (const g of f.groups) for (const c of g.courses) if (c.id === sc.courseId) c.answer = r.answer;
       sc.data.answer = r.answer;
-      toast('남겼어요. 백과사전에 들어갔어요', 'ok');
-      this.dyClose?.();
+      sc.inscribed = true;
       if (state.kmCont) this.renderKMap?.();
+      if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy();
+      this._encyGuardRender();
     } catch {
       toast('남기지 못했어요. 다시 해 주세요', 'err');
       if (btn) btn.disabled = false;

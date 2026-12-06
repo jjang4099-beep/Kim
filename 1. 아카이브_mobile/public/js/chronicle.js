@@ -281,10 +281,13 @@
     $('yearLabel').textContent = state.year;
     $('nextYear').disabled = state.year >= new Date().getFullYear();
 
-    /* 선택 기본값: 그 해에서 기록이 있는 가장 최근 날 */
+    /* 선택 기본값: 그 해에서 기록이 있는 가장 최근 날, 기록이 없고 올해면 오늘 */
     const keys = yearKeys().sort();
+    const today = new Date();
     if (!state.selected || !state.selected.startsWith(state.year + '-')) {
-      state.selected = keys.length ? keys[keys.length - 1] : `${state.year}-${pad2(state.month + 1)}-01`;
+      state.selected = keys.length
+        ? keys[keys.length - 1]
+        : (state.year === today.getFullYear() ? isoOf(today) : `${state.year}-${pad2(state.month + 1)}-01`);
       state.month = Number(state.selected.slice(5, 7)) - 1;
     }
 
@@ -898,7 +901,7 @@
     return `<section class="md__sec md__thought" data-id="${esc(it.id)}">
         <h4>💭 내 생각</h4>
         <div class="md__thought-view">${t ? `<p class="md__thought-text">${para(t)}</p>`
-          : '<p class="muted">이걸 읽고 떠오른 생각, 내 일·삶과 이어지는 점을 적어 두세요. 연말 총평이 이 글을 읽습니다.</p>'}
+          : '<p class="muted">이걸 읽고 떠오른 생각, 내 일·삶과 이어지는 점을 적어 두세요. 연말 총평이 이 글을 읽어요.</p>'}
           <button type="button" class="btn btn--sm md__thought-edit">${t ? '고치기' : '생각 적기'}</button></div>
         <div class="md__thought-form" hidden>
           <textarea rows="4" maxlength="4000" placeholder="예) 결국 정치가 종교를 이긴 이야기. 요즘 회사 조직 개편이랑 닮았다.">${esc(t)}</textarea>
@@ -970,7 +973,7 @@
     showModal(`<header class="md__head">
         <div class="md__kind">✍️ 기록하기</div>
         <h3 class="md__title">무엇을 남길까요?</h3>
-        <p class="md__sub">유튜브·기사 링크나, 오늘 배운 것·떠오른 생각을 그대로 붙여 넣으세요. 오늘 날짜로 연대기에 남습니다.</p>
+        <p class="md__sub">유튜브·기사 링크나, 오늘 배운 것·떠오른 생각을 그대로 붙여 넣으세요. 오늘 날짜로 연대기에 남아요.</p>
       </header>
       <form class="compose" id="composeForm">
         <label class="compose__label" for="cText">내용</label>
@@ -1484,7 +1487,7 @@
 
     let body;
     if (!filled.length) {
-      body = `<div class="empty">${state.scope === 'day' ? '이날은' : '이 기간에는'} ${catLabel ? `${esc(catLabel)} 기록이 없어요.` : '비워 두었습니다.'}</div>`;
+      body = `<div class="empty">${state.scope === 'day' ? '이날은' : '이 기간에는'} ${catLabel ? `${esc(catLabel)} 기록이 없어요.` : '비워 두었어요.'}</div>`;
     } else if (state.scope === 'day') {
       body = sectionsHTML(state.byDate[key]);
     } else {

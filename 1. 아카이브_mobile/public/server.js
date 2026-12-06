@@ -3006,7 +3006,8 @@ function generateLiberFeed(sub) {
 
 /* 오늘의 인사이트 피드 — 요일 카테고리 우선, 없으면 전체에서 미배달 회전 */
 function generateInsightFeed(sub) {
-  const all = loadWorkDB().daily_insights;
+  /* 12-06: 같은 개념이 두 번 들어간 12쌍은 한쪽을 retired로 — 배달에서만 빼고 지도·기록 조회용으로는 남긴다 */
+  const all = loadWorkDB().daily_insights.filter(i => !i.retired);
   if (!all.length) return null;
   /* 시드의 dayOfWeek는 월=1…일=7인데 getDay()는 일=0이라 일요일 항목(14개)이 일요일에 한 번도 안 골라졌다 */
   const dow  = new Date().getDay() || 7;
@@ -6664,7 +6665,7 @@ function _questIndex() {
   wdb.idiom_cards.forEach(c => { src[c.id] = { kind: 'idiom', title: `${c.idiom}${c.hanja ? ` ${c.hanja}` : ''}`, c }; });
   wdb.daily_insights.forEach(c => { src[c.id] = { kind: 'insight', title: c.topic || c.headline, c }; });
   (kdb.english_theme_packs || []).forEach(p => { src[p.id] = { kind: 'english', title: p.theme_title, p }; });
-  _questIdx = { src, packs: kdb.english_theme_packs || [], wisdom: { classic: wdb.classic_quotes.length, idiom: wdb.idiom_cards.length, insight: wdb.daily_insights.length } };
+  _questIdx = { src, packs: kdb.english_theme_packs || [], wisdom: { classic: wdb.classic_quotes.length, idiom: wdb.idiom_cards.length, insight: wdb.daily_insights.filter(i => !i.retired).length } };
   return _questIdx;
 }
 

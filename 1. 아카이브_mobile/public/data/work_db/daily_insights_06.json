@@ -158,7 +158,9 @@
     "행동경제학"
    ],
    "targetMode": "work",
-   "used": false
+   "used": false,
+   "retired": true,
+   "retiredNote": "12-06 중복 — INS_008와 같은 개념이라 배달에서 뺌(기록·지도 조회용으로 남김)"
   },
   {
    "id": "INS_051",

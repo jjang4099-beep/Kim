@@ -26,7 +26,9 @@
         "자기인식"
       ],
       "targetMode": "work",
-      "used": false
+      "used": false,
+      "retired": true,
+      "retiredNote": "12-06 중복 — INS_037와 같은 개념이라 배달에서 뺌(기록·지도 조회용으로 남김)"
     },
     {
       "id": "INS_002",
@@ -48,7 +50,9 @@
         "메타인지"
       ],
       "targetMode": "work",
-      "used": false
+      "used": false,
+      "retired": true,
+      "retiredNote": "12-06 중복 — INS_053와 같은 개념이라 배달에서 뺌(기록·지도 조회용으로 남김)"
     }
   ]
 }

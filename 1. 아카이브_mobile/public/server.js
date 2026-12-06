@@ -6331,7 +6331,9 @@ app.get('/api/letter/:period', async (req, res) => {
     buildQuest(req.userId, mode).categories.forEach(c => c.themes.forEach(t => t.stages.forEach(st => st.items.forEach(x => {
       if (x.id) where[x.id] = { cat: c.label, theme: t.label, stage: st.title };
     }))));
-    const facts = MonthlyLetter.letterFacts({ period: ym, items, got, stageOf: id => where[id] || where[aliases[id]] || null, englishRead: EnglishUserDB.readMap(req.userId) });
+    const _courseTitles = _encyCourses();
+    const extraQuotes = Object.entries(EncyDB.getState(req.userId).answers).map(([cid, a]) => ({ text: a.text, title: _courseTitles[cid]?.title || '', date: a.date }));
+    const facts = MonthlyLetter.letterFacts({ period: ym, items, got, stageOf: id => where[id] || where[aliases[id]] || null, englishRead: EnglishUserDB.readMap(req.userId), extraQuotes });
     const period = `${ym}@${MonthlyLetter.fingerprint(facts)}`;
     const cached = SummariesDB.getCachedSummary(req.userId, mode, 'letter-monthly', period);
     if (cached && req.query.force !== '1') return res.json(cached);
@@ -6700,16 +6702,76 @@ function _encySince(userId, items) {
   return ds[0] || '1970-01-01';
 }
 
+/** 과정(시리즈) id → { title, field, branchOrder, ask } — 과정 항목·장면용(2단계) */
+function _encyCourses() {
+  const { catalog } = loadCourseDB();
+  const out = {};
+  for (const f of _courseTree()) {
+    let bo = 0;
+    for (const g of f.groups) for (const c of g.courses) { out[c.id] = { title: c.title, field: f.id, branchOrder: bo, ask: catalog.courses[c.id]?.ask || '' }; bo++; }
+  }
+  return out;
+}
+
 /** 그 유저의 전체 항목(연도 거르기 전)과 일상 기록 */
 function _encyEntries(userId, mode) {
   const items = ItemsDB.getItemsByUser(userId, mode);
   const bank = EnglishUserDB.listBank(userId).map(b => ({ slug: b.slug, phrase: b.phrase, meaning: b.meaning, status: b.status, date: b.updatedAt ? toDateStr(new Date(b.updatedAt)) : '' }));
+  const st = EncyDB.getState(userId);
   const entries = EncyLib.collectEntries({
     sources: _encySources(), got: _questGot().got, since: _encySince(userId, items), today: toDateStr(),
-    items, recalls: EncyDB.getState(userId).recalls, bank,
+    items, recalls: st.recalls, bank, courses: _encyCourses(), answers: st.answers,
   });
   return { entries, life: items.filter(i => i.contentType === 'life') };
 }
+
+/** 과정 하나 찾기(지도와 같은 buildCourses 결과 — 완주 판정이 지도 화면과 어긋나지 않게) */
+function _encyCourseOf(courseId) {
+  for (const f of buildCourses().fields) for (const g of f.groups) {
+    const c = g.courses.find(x => x.id === courseId);
+    if (c) return { course: c, field: f };
+  }
+  return null;
+}
+
+/* 장면용 — 그 과정의 되새김 카드(핵심 한 줄이 있는 첫·가운데·끝) + 물음 + 내 답 */
+app.get('/api/encyclopedia/course/:courseId', (req, res) => {
+  try {
+    const id = String(req.params.courseId || '');
+    const hit = _encyCourseOf(id);
+    if (!hit) return res.status(404).json({ success: false, error: '없는 길이에요' });
+    const { course: c, field: f } = hit;
+    const src = _encySources();
+    const withCore = c.items.map(x => x.id).filter(x => src[x]?.core);
+    const pick = [...new Set([withCore[0], withCore[Math.floor((withCore.length - 1) / 2)], withCore[withCore.length - 1]].filter(Boolean))];
+    const mine = new Set(_encyEntries(req.userId, normalizeMode(req.query.mode)).entries.map(e => e.id));
+    res.json({
+      success: true,
+      course: { id: c.id, title: c.title, field: f.id, ask: loadCourseDB().catalog.courses[c.id]?.ask || '', done: c.done, total: c.total },
+      guardian: f.guardian ? { kind: f.guardian.kind, name: f.guardian.name } : null,
+      cards: pick.map(x => ({ id: x, word: src[x].word, core: src[x].core, mine: mine.has(x) })),
+      answer: EncyDB.getState(req.userId).answers[c.id] || null,
+    });
+  } catch (e) {
+    console.error('[백과사전] 과정 카드 실패:', e.message);
+    res.status(500).json({ success: false, error: '수문장을 불러오지 못했어요' });
+  }
+});
+
+app.post('/api/encyclopedia/answer/:courseId', (req, res) => {
+  try {
+    const id = String(req.params.courseId || '');
+    const hit = _encyCourseOf(id);
+    if (!hit) return res.status(404).json({ success: false, error: '없는 길이에요' });
+    if (!(hit.course.total > 0 && hit.course.done === hit.course.total)) return res.status(400).json({ success: false, error: '이 길을 다 읽으면 수문장을 만날 수 있어요' });
+    const answer = EncyDB.setAnswer(req.userId, id, req.body?.text, toDateStr());
+    if (!answer) return res.status(400).json({ success: false, error: '한 줄을 1~200자로 적어 주세요' });
+    res.json({ success: true, answer });
+  } catch (e) {
+    console.error('[백과사전] 수문장 답 저장 실패:', e.message);
+    res.status(500).json({ success: false, error: '남기지 못했어요' });
+  }
+});
 
 function buildEncyclopedia(userId, mode, year) {
   const { entries, life } = _encyEntries(userId, mode);
@@ -7080,7 +7142,11 @@ function buildCourses() {
 
 app.get('/api/courses', (req, res) => {
   try {
-    res.json(buildCourses());
+    /* 12-06 백과사전 2단계: 과정마다 수문장의 물음(ask)과 로그인한 유저의 답(answer)을 얹는다 */
+    const out = buildCourses();
+    const asks = loadCourseDB().catalog.courses, answers = EncyDB.getState(req.userId).answers;
+    out.fields.forEach(f => f.groups.forEach(g => g.courses.forEach(c => { c.ask = asks[c.id]?.ask || ''; c.answer = answers[c.id] || null; })));
+    res.json(out);
   } catch (e) {
     console.warn('[Courses] 실패:', e.message);
     res.status(500).json({ success: false, error: '지식 과정을 불러오지 못했어요' });

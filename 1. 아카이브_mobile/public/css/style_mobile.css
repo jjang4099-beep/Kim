@@ -7620,6 +7620,13 @@ html[data-theme="dark"] .mob-life-photo-slider img:active { filter: brightness(.
 .dy-yr__pass { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .dy-yr__pass span { font-size: 13px; color: var(--text-3); }
 .dy-yr__fill { min-height: 44px; padding: 0 8px; font-size: 13px; color: var(--text-2); }
+.dy-cnt {
+  margin-left: auto; flex: none; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  font: 700 11.5px var(--font-ui); color: var(--brass, var(--text-2));
+}
+.dy-quiet-note { margin: -4px 0 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-3); }
+.dy-soft-empty { margin: 8px 0 18px; font: 500 14.5px/1.7 var(--font-book); color: var(--text-2); word-break: keep-all; }
 html[data-theme="dark"] .dy-album__ph,
 html[data-theme="dark"] .dy-mem__ph {
   filter: brightness(.88) contrast(1.04) saturate(.95);

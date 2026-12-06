@@ -60,47 +60,33 @@ Object.assign(Mob, {
     setTimeout(() => el('daysManageBlock')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
   },
 
-  /* ── 발자취 > 소중한 날: 해마다의 추억 앨범 (등록·수정은 설정으로 분리) ── */
+  /* ── 발자취 > 소중한 날: 여럿 있어도 단정한 한 줄 목록(기록 있는 날만 조용히 표시, 압박 0) ── */
   async renderDays() {
     const box = el('footDays'); if (!box) return;
     box.innerHTML = '<p class="hm-quiet" style="padding:20px">불러오는 중이에요</p>';
     const [d] = await Promise.all([this._dyLoad(true), this._dyEnsurePool()]);
     const e = s => this._hmEsc(s);
     const list = d.days || [];
-    const cards = list.map(x => {
-      const tl = this._dyTimelineOf(x);
-      const withMem = tl.filter(y => y.items.length);
-      const latest = withMem[0];
-      const topItem = latest?.items[0];
-      const ph = topItem?.life?.photos?.[0] || '';
-      const snippet = topItem ? (topItem.contentType === 'life' ? String(topItem.text || '').trim() || '사진 기록' : this._hmItemLabel(topItem)) : '';
-      const preview = latest
-        ? `<div class="dy-album__mem">
-            ${ph ? `<span class="dy-album__frame"><img class="dy-album__ph" src="${e(ph)}" alt="" loading="lazy"/></span>` : ''}
-            <span class="dy-album__txt"><b>${e(latest.year)}년</b> ${e(snippet)}</span>
-          </div>`
-        : `<p class="dy-album__quiet">아직 남긴 기록이 없어요 · 눌러서 해마다의 자리를 살펴보세요</p>`;
-      return `<li class="dy-album">
-        <button type="button" class="dy-album__btn" onclick="Mob.dyOpen('${x.id}')">
-          <div class="dy-album__top">
-            <span class="dy-when${x.next.daysLeft <= 3 ? ' is-near' : ''}">${this._dyWhen(x.next.daysLeft)}</span>
-            <span class="dy-main"><b>${e(x.title)}</b><small>${e(this._dySub(x))}</small></span>
-            ${withMem.length ? `<span class="dy-album__cnt">${withMem.length}해 기록</span>` : ''}
-          </div>
-          ${preview}
+    const rows = list.map(x => {
+      const withMem = this._dyTimelineOf(x).filter(y => y.items.length);
+      return `<li>
+        <button type="button" class="dy-row" onclick="Mob.dyOpen('${x.id}')">
+          <span class="dy-when${x.next.daysLeft <= 3 ? ' is-near' : ''}">${this._dyWhen(x.next.daysLeft)}</span>
+          <span class="dy-main"><b>${e(x.title)}</b><small>${e(this._dySub(x))}</small></span>
+          ${withMem.length ? `<span class="dy-cnt">${withMem.length}해</span>` : ''}
         </button>
       </li>`;
     }).join('');
     box.innerHTML = `<div class="dy">
       <header class="dy-album-head">
         <p class="ency-cover__kicker">SPECIAL DAYS</p>
-        <p class="dy-lede">소중한 날마다 그해 무엇을 했는지 해마다 쌓아 두었어요.</p>
+        <p class="dy-lede">다가오는 소중한 날과, 남겨 둔 해의 기억을 조용히 모아 두었어요.</p>
       </header>
-      ${cards
-        ? `<ul class="dy-albums">${cards}</ul>
+      ${rows
+        ? `<ul class="dy-list">${rows}</ul>
            <p class="dy-album-foot"><button type="button" class="hm-link" onclick="Mob._dyGotoManage()">설정에서 소중한 날 관리하기</button></p>`
         : `<div class="dy-empty-box">
-             <p class="dy-empty">아직 적어 둔 소중한 날이 없어요.<br>설정에서 생일이나 기념일을 적어 두면 해마다의 추억이 여기에 쌓여요.</p>
+             <p class="dy-empty">아직 적어 둔 소중한 날이 없어요.<br>설정에서 가족이나 소중한 사람의 날을 적어 둘 수 있어요.</p>
              <button type="button" class="rd-save" onclick="Mob._dyGotoManage()">설정에서 소중한 날 적기</button>
            </div>`}
     </div>`;
@@ -150,47 +136,45 @@ Object.assign(Mob, {
     setTimeout(() => { sheet.hidden = true; }, 200);
   },
 
-  /** 한 날 — 해마다의 기록(있었던 해는 사진+문장, 그냥 넘어간 해는 조용한 한 줄 + 채우기) */
+  /** 한 날 — 기록이 남아 있는 해만 따뜻하게 보여 주고, 비어 있는 해는 압박 없이 조용히 */
   dyOpen(id) {
     const x = (state.days?.days || []).find(d => d.id === id); if (!x) return;
     const e = s => this._hmEsc(s);
     const tl = this._dyTimelineOf(x);
-    const rows = tl.map(y => {
+    const filled = tl.filter(y => y.items.length);
+    const quietYears = tl.filter(y => !y.items.length).map(y => `${y.year}년`);
+    const rows = filled.map(y => {
       const dateLbl = this._dyDate(y.date);
-      if (y.items.length) {
-        const cards = y.items.slice(0, 3).map(it => {
-          const isLife = it.contentType === 'life';
-          const ph = it.life?.photos?.[0] || '';
-          const txt = isLife ? (String(it.text || '').trim() || '사진 기록') : this._hmItemLabel(it);
-          const fn = isLife ? `Mob.dyClose();Mob.hmOpenDiary('${e(it.id)}')` : `Mob.dyClose();Mob.encyOpenSaved('${e(it.id)}')`;
-          return `<button type="button" class="dy-mem" onclick="${fn}">
-            ${ph ? `<img class="dy-mem__ph" src="${e(ph)}" alt="" loading="lazy"/>` : ''}
-            <span class="dy-mem__t">${e(txt)}</span>
-          </button>`;
-        }).join('');
-        return `<li class="dy-yr is-has">
-          <div class="dy-yr__head"><b>${e(y.year)}년${y.isToday ? ' · 오늘' : ''}</b><small>${e(dateLbl)}</small></div>
-          <div class="dy-yr__mems">${cards}</div>
-        </li>`;
-      }
-      return `<li class="dy-yr is-quiet">
+      const cards = y.items.slice(0, 3).map(it => {
+        const isLife = it.contentType === 'life';
+        const ph = it.life?.photos?.[0] || '';
+        const txt = isLife ? (String(it.text || '').trim() || '사진 기록') : this._hmItemLabel(it);
+        const fn = isLife ? `Mob.dyClose();Mob.hmOpenDiary('${e(it.id)}')` : `Mob.dyClose();Mob.encyOpenSaved('${e(it.id)}')`;
+        return `<button type="button" class="dy-mem" onclick="${fn}">
+          ${ph ? `<img class="dy-mem__ph" src="${e(ph)}" alt="" loading="lazy"/>` : ''}
+          <span class="dy-mem__t">${e(txt)}</span>
+        </button>`;
+      }).join('');
+      return `<li class="dy-yr is-has">
         <div class="dy-yr__head"><b>${e(y.year)}년${y.isToday ? ' · 오늘' : ''}</b><small>${e(dateLbl)}</small></div>
-        <div class="dy-yr__pass">
-          <span>${y.isToday ? '아직 오늘의 기록이 없어요' : '조용히 지나간 해'}</span>
-          <button type="button" class="hm-link dy-yr__fill" onclick="Mob.dyClose();Mob.openAdd('diary','${e(y.date)}')">${y.isToday ? '오늘 남기기' : '기록 채우기'}</button>
-        </div>
+        <div class="dy-yr__mems">${cards}</div>
       </li>`;
     }).join('');
-    const primaryDate = x.next.daysLeft === 0 ? toLocalDateStr(new Date()) : (tl[0]?.date || '');
+    const primaryDate = x.next.daysLeft === 0 ? toLocalDateStr(new Date()) : '';
+    const quietNote = filled.length && quietYears.length
+      ? `<p class="dy-quiet-note">${e(quietYears.slice(0, 3).join(' · '))}은 조용히 지나갔어요.</p>`
+      : '';
     this._dySheet(`
       <p class="rd-kicker">${e(state.days.kinds?.[x.kind] || '')}</p>
       <h3 class="dy-title">${e(x.title)}</h3>
       <p class="dy-next">${e(this._dyWhen(x.next.daysLeft))}, ${e(this._dySub(x))}</p>
-      <p class="en-card-lbl">해마다의 발자취</p>
-      ${rows ? `<ol class="dy-tl">${rows}</ol>` : '<p class="hm-quiet">올해부터 이 날의 기록을 쌓아 보세요.</p>'}
+      <p class="en-card-lbl">남아 있는 그날의 기억</p>
+      ${rows
+        ? `<ol class="dy-tl">${rows}</ol>${quietNote}`
+        : '<p class="dy-soft-empty">아직 남겨 둔 기억은 없어요. 마음 내키는 해에 사진이나 짧은 한 줄을 남기면 이곳에 차곡차곡 모일 거예요.</p>'}
       <div class="en-card-actions">
         ${x.phone ? `<a class="rd-save is-on dy-callbtn" href="tel:${e(x.phone.replace(/[^0-9+]/g, ''))}">전화하기</a>` : ''}
-        <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.openAdd('diary','${e(primaryDate)}')">이 날 남기기</button>
+        <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.openAdd('diary','${e(primaryDate)}')">${x.next.daysLeft === 0 ? '오늘 한 줄 남기기' : '기억 남기기'}</button>
       </div>
       <div class="dy-edit">
         <button type="button" class="hm-link" onclick="Mob._dyGotoManage()">설정에서 관리하기</button>

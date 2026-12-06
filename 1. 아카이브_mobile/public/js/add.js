@@ -9,11 +9,16 @@
 
 Object.assign(Mob, {
 
-  openAdd(initialTab = 'diary') {
+  openAdd(initialTab = 'diary', presetDate = '') {
     const modal = el('mobAddModal');
     if (!modal) return;
     const tab = (initialTab === 'book' || initialTab === 'work') ? 'book' : 'diary';
-    this._hydrateDiaryPage();
+    if (presetDate && /^\d{4}-\d{2}-\d{2}$/.test(presetDate) && el('lifeDateInput')) {
+      el('lifeDateInput').value = presetDate;
+      this._updateLifeOptSummary();
+    } else {
+      this._hydrateDiaryPage();
+    }
     this._selectWorkKind(state.workKind || 'book');
     this.setAddType(tab, tab === 'book' ? el('mobAddTabBook') : el('mobAddTabLife'));
     modal.hidden = false;
@@ -24,9 +29,14 @@ Object.assign(Mob, {
   _hydrateDiaryPage() {
     const dtEl = el('diaryPageDate'), prEl = el('diaryPrompt');
     const rawDate = el('lifeDateInput')?.value;
+    const isPast = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate !== toLocalDateStr(new Date());
     const d = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? new Date(rawDate + 'T12:00:00') : new Date();
-    if (dtEl) dtEl.textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${dayLabel(d)}요일`;
+    if (dtEl) dtEl.textContent = `${isPast ? `${d.getFullYear()}년 ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일 ${dayLabel(d)}요일`;
     if (!prEl) return;
+    if (isPast) {
+      prEl.textContent = '그날의 사진이나 짧은 기억을 지금이라도 천천히 채워 둘 수 있어요.';
+      return;
+    }
     const feeds = state.feedItems || [];
     const wis = feeds.find(f => f.subId === 'daily_wisdom');
     const his = feeds.find(f => f.subId === 'daily_knowledge');
@@ -256,6 +266,7 @@ Object.assign(Mob, {
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);
       if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy?.();
+      if (state.currentView === 'summary' && el('viewSummary')?.classList.contains('is-days')) this.renderDays?.();
       if (!el('lifeLibrary')?.hidden) this._loadLifeLibrary();
     } catch (e) {
       toast('저장하지 못했어요 — ' + (e.message || '잠시 뒤 다시 시도해 주세요'), 'err');

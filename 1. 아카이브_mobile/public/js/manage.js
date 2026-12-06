@@ -19,6 +19,8 @@ Object.assign(Mob, {
       const settingsResp = await fetchJSON('/api/user/settings', {}, 10000);
       this._renderDeliverySettings(settingsResp);
       this._initLifeOnHomeToggle();
+      /* 소중한 날 관리(설정) */
+      this.renderDaysManage?.().catch?.(() => {});
       /* 카테고리 칩 (실패해도 무시) */
       this._renderCategoryChips().catch(() => {});
     } catch {

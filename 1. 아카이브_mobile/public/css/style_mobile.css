@@ -7996,12 +7996,13 @@ html[data-theme="dark"] .pt-glass-rim { stroke: #E6B97A; }
   margin-right: 6px; font: 700 12px var(--font-book); color: var(--brass, var(--text-1));
 }
 
-/* 서재 시트 2탭 전환 (세라의 서재 | 동반자 꾸미기) */
+/* 서재 시트 탭 전환 (3탭: 미니 방 | 일러스트 | 동반자) */
 .st-tabs {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
   margin: 12px 0 12px; padding: 4px;
   border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
 }
+.st-tabs.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-tab {
   min-height: 44px; min-width: 44px; padding: 0 10px;
   border: 0; border-radius: 9px; background: transparent;
@@ -8053,5 +8054,202 @@ html[data-theme="dark"] .pt-glass-rim { stroke: #E6B97A; }
 @media (prefers-reduced-motion: reduce) {
   .st-diorama__img, .st-fx-lamp, .st-fx-candle, .st-mote, .st-diorama__dot, .st-dialogue.is-pop {
     animation: none !important;
+  }
+}
+
+/* ══ 미니 서재 방 (프메3 SD 세라 & 녹스 자율 이동 프로토타입) ══ */
+.rm-stage {
+  position: relative; width: 100%; aspect-ratio: 340 / 190;
+  margin: 6px 0 12px; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); background: #EFE6D5;
+}
+html[data-theme="dark"] .rm-stage { background: #231D18; }
+.rm-bg-svg { display: block; width: 100%; height: 100%; }
+.rm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+
+/* 방 배경 색 토큰 (라이트: 낮의 창가 방 / 다크: 밤의 서재) */
+.rm-wall { fill: #F5EDE0; }
+.rm-wainscot { fill: #E7D8C0; }
+.rm-trim { stroke: #C6AE8D; stroke-width: 1.5; }
+.rm-floor { fill: #DEC199; }
+.rm-floor-line { stroke: #9E7C56; stroke-width: 1.4; }
+.rm-plank { stroke: #C9A97E; stroke-width: 1; opacity: .65; }
+.rm-win-sky { fill: #CDE2F0; }
+.rm-win-night { display: none; }
+.rm-wood-frame { fill: none; stroke: #7C5C3E; stroke-width: 2.2; stroke-linejoin: round; }
+.rm-wood-fill { fill: #A67E56; stroke: #4C3827; stroke-width: 1.2; }
+.rm-shelf-in { fill: #7E5D40; }
+.rm-card { fill: #FAF5EB; stroke: #4C3827; stroke-width: 1; }
+.rm-card-pic { fill: #C8D9CE; }
+.rm-rug { fill: #8CA186; stroke: #5A6E57; stroke-width: 1.2; }
+.rm-rug-in { fill: none; stroke: #E9DEC9; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.rm-cushion { fill: #D9C4A7; stroke: #6C5642; stroke-width: 1.1; }
+.rm-brass-obj { fill: #DFB060; stroke: #6E4F22; stroke-width: .9; }
+.rm-lamp-cone { fill: #FFE79B; opacity: .28; }
+.rm-candle-flame { fill: #FFD571; animation: rm-flame 2.4s ease-in-out infinite; }
+
+html[data-theme="dark"] .rm-wall { fill: #26201B; }
+html[data-theme="dark"] .rm-wainscot { fill: #312821; }
+html[data-theme="dark"] .rm-trim { stroke: #4D3F33; }
+html[data-theme="dark"] .rm-floor { fill: #3B2E24; }
+html[data-theme="dark"] .rm-floor-line { stroke: #5E4A39; }
+html[data-theme="dark"] .rm-plank { stroke: #4D3D2F; opacity: .7; }
+html[data-theme="dark"] .rm-win-sky { fill: #1A263D; }
+html[data-theme="dark"] .rm-win-day { display: none; }
+html[data-theme="dark"] .rm-win-night { display: inline; }
+html[data-theme="dark"] .rm-wood-frame { stroke: #624A36; }
+html[data-theme="dark"] .rm-wood-fill { fill: #5E4531; stroke: #231A13; }
+html[data-theme="dark"] .rm-shelf-in { fill: #3E2D20; }
+html[data-theme="dark"] .rm-card { fill: #D9CEBC; stroke: #2B211A; }
+html[data-theme="dark"] .rm-card-pic { fill: #62726B; }
+html[data-theme="dark"] .rm-rug { fill: #4E5E4B; stroke: #2B3429; }
+html[data-theme="dark"] .rm-cushion { fill: #5E4D3E; stroke: #2B211A; }
+html[data-theme="dark"] .rm-lamp-cone { fill: #F5D46C; opacity: .22; }
+
+/* SD 세라 & 녹스 액터 레이어 */
+.rm-actor {
+  position: absolute; bottom: 7%; z-index: 3;
+  transform: translateX(-50%);
+  transition: left 1.2s linear;
+  pointer-events: none; will-change: left;
+}
+.rm-sera { width: 17.5%; z-index: 4; }
+.rm-nox  { width: 11.8%; bottom: 8%; z-index: 3; }
+.rm-flip { transition: transform .18s ease; }
+.rm-sera-svg, .rm-nox-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* 말풍선 (방 양쪽 끝 잘림 방지) */
+.rm-bubble {
+  position: absolute; left: 50%; bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  max-width: 162px; width: max-content; padding: 4px 8px;
+  border-radius: 999px; border: 1px solid rgba(154, 91, 52, .35);
+  background: rgba(252, 249, 242, .94); color: #2E2620;
+  font: 600 10.5px/1.35 var(--font-ui); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+.rm-bubble.is-left  { left: 0; transform: translateX(-8%); }
+.rm-bubble.is-right { left: auto; right: 0; transform: translateX(8%); }
+html[data-theme="dark"] .rm-bubble {
+  background: rgba(34, 30, 26, .92); color: #F2E8D8;
+  border-color: rgba(230, 185, 122, .45);
+}
+
+/* SD 세라 컬러 토큰 */
+.rm-shadow { fill: rgba(36, 26, 18, .18); }
+.rm-ink { stroke: #3B2E25; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rm-ink-thin { stroke: #3B2E25; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.rm-hair { fill: #9D6242; }
+.rm-hair-hl { fill: none; stroke: #C9916B; stroke-width: 1.4; stroke-linecap: round; opacity: .7; }
+.rm-ribbon { fill: #C88388; }
+.rm-skin { fill: #FCE4D2; }
+.rm-blouse { fill: #FAF2E4; }
+.rm-dress { fill: #7E8C5A; }
+.rm-dress-fold { fill: none; stroke: #5E6B3F; stroke-width: 1; stroke-linecap: round; opacity: .6; }
+.rm-shoe { fill: #5E4030; }
+.rm-blush { fill: #EA9895; opacity: .55; }
+.rm-eye { fill: #32241C; }
+.rm-glint { fill: #FFFFFF; }
+.rm-smile-eye { fill: none; stroke: #3B2E25; stroke-width: 1.6; stroke-linecap: round; }
+.rm-mouth { fill: none; stroke: #6C4A3B; stroke-width: 1.25; stroke-linecap: round; }
+.rm-book-cover { fill: #8E5840; }
+.rm-book-page { fill: #FAF1DF; }
+.rm-pen-body { stroke: #2B303A; stroke-width: 2; stroke-linecap: round; }
+.rm-pen-nib { stroke: #E2B466; stroke-width: 1.5; stroke-linecap: round; }
+.rm-sparkle { fill: #E6B97A; }
+.rm-heart { fill: #E07A74; }
+
+/* SD 녹스 컬러 토큰 */
+.rm-nox-fur { fill: #2E2A28; }
+.rm-nox-ink { stroke: #1D1A18; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="dark"] .rm-nox-ink { stroke: #635B53; }
+.rm-nox-cream { fill: #FAF0DC; }
+.rm-nox-amber { fill: #E8BA63; }
+.rm-nox-gold { fill: #E4B766; stroke: #6B4D20; stroke-width: .7; }
+.rm-nox-quill { fill: #E6BF73; stroke: #7C5B27; stroke-width: .9; }
+.rm-nox-ribbon { fill: none; stroke: #9E3B42; stroke-width: 2.2; stroke-linecap: round; }
+.rm-nox-smile { fill: none; stroke: #E8BA63; stroke-width: 1.5; stroke-linecap: round; }
+
+/* 상태별 표정 & 소품 표시 */
+.rm-actor .rm-eye-happy { opacity: 0; }
+.rm-actor .rm-eye-open { transform-box: fill-box; transform-origin: 50% 50%; animation: pt-blink 4.6s ease-in-out infinite; }
+.rm-actor .rm-prop { opacity: 0; pointer-events: none; }
+.rm-actor.is-read  .rm-prop-book  { opacity: 1; }
+.rm-actor.is-study .rm-prop-pen   { opacity: 1; animation: rm-write .9s ease-in-out infinite; }
+.rm-actor.is-pet   .rm-prop-heart { opacity: 1; animation: rm-heart-pop 1.5s ease-in-out infinite; }
+.rm-actor.is-pet   .rm-eye-open   { opacity: 0; animation: none; }
+.rm-actor.is-pet   .rm-eye-happy  { opacity: 1; }
+
+/* 움직임 애니메이션 (걷기 · 호흡 · 독서 · 필기 · 녹스 꼬리 — rm-flip은 좌우반전 전용) */
+.rm-sera.is-walk .rm-sera-svg { animation: rm-bob .38s ease-in-out infinite; }
+.rm-sera.is-walk .rm-leg-l { transform-box: fill-box; transform-origin: 50% 0%; animation: rm-step-l .38s ease-in-out infinite; }
+.rm-sera.is-walk .rm-leg-r { transform-box: fill-box; transform-origin: 50% 0%; animation: rm-step-r .38s ease-in-out infinite; }
+.rm-sera.is-study .rm-head, .rm-sera.is-read .rm-head { transform-box: fill-box; transform-origin: 50% 90%; animation: rm-nod 3.4s ease-in-out infinite; }
+.rm-sera.is-window .rm-sera-svg { animation: rm-breathe 4s ease-in-out infinite; }
+.rm-nox.is-walk .rm-nox-svg { animation: rm-bob .32s ease-in-out infinite; }
+.rm-nox .rm-nox-tail { transform-box: fill-box; transform-origin: 20% 80%; animation: pt-wag 3s ease-in-out infinite; }
+
+/* 인터랙티브 핫스팟 & 시트 하단 4행동 버튼 */
+.rm-hotspots { position: absolute; inset: 0; z-index: 5; }
+.rm-hot {
+  position: absolute; top: 0; bottom: 0; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rm-tip {
+  margin: 0 0 10px; font: 600 13px/1.5 var(--font-ui); color: var(--text-2);
+  text-align: center; word-break: keep-all;
+}
+.rm-acts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  margin: 0 0 16px;
+}
+.rm-act-btn {
+  min-height: 44px; min-width: 44px; padding: 0 10px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2);
+  font: 600 13px var(--font-ui); cursor: pointer;
+}
+.rm-act-btn.is-on {
+  border-color: var(--brass, var(--text-1));
+  background: var(--hl); color: var(--text-1); font-weight: 700;
+}
+
+@keyframes rm-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes rm-step-l {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes rm-step-r {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes rm-nod {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3.5deg); }
+}
+@keyframes rm-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+@keyframes rm-write {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2.5px, 1px) rotate(-6deg); }
+}
+@keyframes rm-heart-pop {
+  0%, 100% { transform: translateY(0) scale(.92); opacity: .75; }
+  50% { transform: translateY(-4px) scale(1.08); opacity: 1; }
+}
+@keyframes rm-flame {
+  0%, 100% { opacity: .82; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-actor, .rm-flip, .rm-sera-svg, .rm-nox-svg, .rm-leg-l, .rm-leg-r, .rm-head, .rm-prop, .rm-nox-tail, .rm-candle-flame {
+    animation: none !important; transition: none !important;
   }
 }

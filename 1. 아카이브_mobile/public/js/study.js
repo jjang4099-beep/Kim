@@ -189,6 +189,116 @@ Object.assign(Mob, {
 
   _petTapIdx: 0,
   _petTapTimer: null,
+  _sceneTapIdx: 0,
+  _sceneTapTimer: null,
+  _studySheetTab: 'scene',
+
+  /* ── 세라와 녹스의 살아있는 서재 장면 레지스트리 (1단계 일러스트 + 2단계 루프 영상 슬롯) ──
+     2단계 루프 영상(.mp4/.webm)을 public/img/study/ 에 넣고 video 경로를 채우면 자동 루프 재생됩니다. */
+  _STUDY_SCENES: {
+    night:     { poster: 'img/study/sera_night.jpg', video: '', status: '밤의 서재에서 필기 중', alt: '달빛 창가 밤의 서재에서 만년필로 수첩을 쓰는 세라와 곁을 지키는 검은 고양이 녹스' },
+    reading:   { poster: 'img/study/sera_night.jpg', video: '', status: '작품의 여운을 정리하는 중', alt: '서재에서 읽은 책과 감상을 정리하는 세라와 녹스' },
+    travel:    { poster: 'img/study/sera_night.jpg', video: '', status: '여행과 하루를 접어 두는 중', alt: '서재에서 여행과 하루의 기억을 적는 세라와 녹스' },
+    celebrate: { poster: 'img/study/sera_night.jpg', video: '', status: '완주의 보물을 기록하는 중', alt: '완주 보물과 함께 서재에서 미소 짓는 세라와 녹스' },
+  },
+
+  /* 현재 기록과 시간대에 맞춰 세라의 서재 장면·상태·대사 선택 */
+  _studyCurrentScene(st) {
+    const base = st.relics.length >= 1
+      ? this._STUDY_SCENES.celebrate
+      : (st.diaries >= 2 && st.entries <= 2)
+        ? this._STUDY_SCENES.travel
+        : (st.books >= 1)
+          ? this._STUDY_SCENES.reading
+          : this._STUDY_SCENES.night;
+
+    const petName = this._studyPetName('bcat') || '녹스';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const lines = [
+      { who: '세라', text: st.mine > 0
+          ? `남겨 주신 내 문장 ${st.mine}줄을 천천히 수첩에 옮겨 적고 있어요.`
+          : '오늘 읽은 이야기를 만년필로 차분히 정리하고 있어요.' },
+      { who: petName, text: isDark
+          ? '밤이 깊었네. 오늘 한 줄만 더 남기고 같이 쉴까?'
+          : '램프 켜 두고 기다렸어. 오늘은 어떤 이야기를 펼쳐 볼까?' },
+      { who: '세라', text: st.entries > 0
+          ? `벌써 백과사전에 ${st.entries}개의 이야기가 차곡차곡 모였네요.`
+          : '첫 페이지를 열 때의 두근거림이 제일 좋아요.' },
+      { who: petName, text: st.diaries > 0
+          ? `벽에 걸어 둔 하루 기록이 ${st.diaries}장이야. 제법 근사한 서재가 됐네.`
+          : '가끔은 공부 쉬어 가며 오늘 하루 일기만 살짝 남겨도 좋아.' },
+      { who: '세라', text: '서두르지 않아도 괜찮아요. 매일 조금씩 쌓인 문장은 오래 남으니까요.' },
+    ];
+    return { ...base, lines, petName };
+  },
+
+  /* 1단계(살아있는 수채화 + 촛불·램프 숨결 + 황금 먼지) + 2단계(<video> 루프) 디오라마 HTML */
+  _studyDioramaHTML(st, interactive) {
+    const e = s => this._hmEsc(s);
+    const sc = this._studyCurrentScene(st);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const media = (sc.video && !reduce)
+      ? `<video class="st-diorama__vid" autoplay loop muted playsinline preload="auto" poster="${e(sc.poster)}" onerror="this.hidden=true">
+           <source src="${e(sc.video)}" type="${sc.video.endsWith('.webm') ? 'video/webm' : 'video/mp4'}"/>
+         </video>
+         <img class="st-diorama__img" src="${e(sc.poster)}" alt="${e(sc.alt)}" loading="eager" decoding="async"/>`
+      : `<img class="st-diorama__img" src="${e(sc.poster)}" alt="${e(sc.alt)}" loading="eager" decoding="async"/>`;
+
+    const motes = [1, 2, 3, 4, 5, 6, 7].map(n => `<span class="st-mote st-mote--${n}" aria-hidden="true"></span>`).join('');
+    const inner = `
+      <div class="st-diorama__media">
+        ${media}
+        <div class="st-diorama__fx" aria-hidden="true">
+          <span class="st-fx-lamp"></span>
+          <span class="st-fx-candle st-fx-candle--r"></span>
+          <span class="st-fx-candle st-fx-candle--l"></span>
+          ${motes}
+        </div>
+        <span class="st-diorama__badge"><i class="st-diorama__dot" aria-hidden="true"></i>세라 · ${e(sc.status)}</span>
+      </div>`;
+
+    if (interactive) {
+      return `<button type="button" class="st-diorama is-interactive" id="stDioramaBtn" onclick="Mob.studySceneTap(this)" aria-label="세라와 ${e(sc.petName)}에게 말 걸기">${inner}</button>`;
+    }
+    return `<div class="st-diorama">${inner}</div>`;
+  },
+
+  studySceneTap(btn) {
+    const box = btn || el('stDioramaBtn');
+    const sc = this._studyCurrentScene(this._studyStats());
+    this._sceneTapIdx = (this._sceneTapIdx + 1) % sc.lines.length;
+    const cur = sc.lines[this._sceneTapIdx];
+    const whoEl = el('stSceneWho');
+    const txtEl = el('stSceneTxt');
+    const sayBox = el('stSceneSay');
+    if (whoEl) whoEl.textContent = cur.who;
+    if (txtEl) txtEl.textContent = cur.text;
+    if (sayBox) {
+      sayBox.classList.remove('is-pop');
+      void sayBox.offsetWidth;
+      sayBox.classList.add('is-pop');
+    }
+    if (box) {
+      box.classList.remove('is-spoken');
+      void box.offsetWidth;
+      box.classList.add('is-spoken');
+      clearTimeout(this._sceneTapTimer);
+      this._sceneTapTimer = setTimeout(() => box.classList.remove('is-spoken'), 1400);
+    }
+  },
+
+  studySwitchTab(tab) {
+    this._studySheetTab = tab === 'pet' ? 'pet' : 'scene';
+    const pScene = el('stTabScene');
+    const pPet = el('stTabPet');
+    if (pScene) pScene.hidden = this._studySheetTab !== 'scene';
+    if (pPet) pPet.hidden = this._studySheetTab !== 'pet';
+    document.querySelectorAll('[data-st-tab]').forEach(b => {
+      const on = b.getAttribute('data-st-tab') === this._studySheetTab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+  },
 
   _studyJosa(word, withB, withoutB) {
     const s = String(word || '').trim();
@@ -796,13 +906,16 @@ Object.assign(Mob, {
       st.diaries ? `일기 ${st.diaries}` : '',
       st.relics.length ? `보물 ${st.relics.length}` : '',
     ].filter(Boolean);
+    const sc = this._studyCurrentScene(st);
+    const quote = sc.lines[0];
     return `<section class="hm-study" id="hmStudySlot">
       <button type="button" class="hm-study__card" onclick="Mob.studyInspect()">
         <div class="hm-study__head">
           <span class="ency-cover__kicker">나의 작은 서재</span>
           <span class="hm-study__hint">서재 들여다보기 ›</span>
         </div>
-        <div class="hm-study__art">${this._studySVG(st)}</div>
+        ${this._studyDioramaHTML(st, false)}
+        <p class="hm-study__quote"><b>${e(quote.who)}</b>${e(quote.text)}</p>
         <p class="hm-study__title">${e(p.title)}</p>
         <p class="hm-study__sub">${e(p.sub)}</p>
         ${chips.length ? `<p class="hm-study__chips">${e(chips.join(' · '))}</p>` : ''}
@@ -859,49 +972,67 @@ Object.assign(Mob, {
       { name: '선반의 보물', desc: st.relics.length ? st.relics.map(r => r.name).join(', ') + '이 놓여 있어요.' : '지식 지도에서 길 하나를 끝까지 걸으면 첫 보물이 올라와요.' },
     ];
 
+    const sc = this._studyCurrentScene(st);
+    const firstLine = sc.lines[this._sceneTapIdx % sc.lines.length];
+    const isPet = this._studySheetTab === 'pet';
+
     this._dySheet(`
       <p class="ency-cover__kicker">나의 작은 서재</p>
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
 
-      <!-- 인터랙티브 서재 펫 무대 (톡 눌러 쓰다듬기 + 이름 지어주기) -->
-      <div class="st-stage">
-        <button type="button" class="st-stage__pet" id="stPetStageBtn" onclick="Mob.studyPetTap(this)" aria-label="서재 동반자 쓰다듬기">
-          <svg class="st-stage__svg" id="stStageSvg" viewBox="0 0 180 138" role="img" aria-label="서재 동반자 일러스트">
-            ${this._studyPetStageInner(cur, gear)}
-          </svg>
+      <div class="st-tabs" role="tablist" aria-label="서재 보기 전환">
+        <button type="button" class="st-tab${!isPet ? ' is-on' : ''}" role="tab" data-st-tab="scene" aria-selected="${!isPet}" onclick="Mob.studySwitchTab('scene')">세라의 서재</button>
+        <button type="button" class="st-tab${isPet ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${isPet}" onclick="Mob.studySwitchTab('pet')">동반자 꾸미기</button>
+      </div>
+
+      <!-- 탭 1: 세라와 녹스의 살아있는 서재 (1단계 수채화 연출 + 2단계 루프 영상 슬롯) -->
+      <div id="stTabScene"${isPet ? ' hidden' : ''}>
+        ${this._studyDioramaHTML(st, true)}
+        <button type="button" class="st-dialogue" id="stSceneSay" onclick="Mob.studySceneTap(el('stDioramaBtn'))">
+          <span class="st-dialogue__who" id="stSceneWho">${e(firstLine.who)}</span>
+          <span class="st-dialogue__txt" id="stSceneTxt">${e(firstLine.text)}</span>
+          <span class="st-dialogue__hint">톡 눌러 다음 이야기 듣기</span>
         </button>
-        <div class="st-name-bar" id="stNameBar">
-          <span class="st-name-tag" id="stPetNameLbl">${e(customName || curMeta.label)}</span>
-          <button type="button" class="st-name-edit" onclick="Mob.studyToggleNameEdit(true)">
-            <i class="ti ti-pencil" aria-hidden="true"></i>
-            <span id="stPetNameAct">${customName ? '이름 바꾸기' : '이름 지어주기'}</span>
+        <div class="hm-study__art is-sheet" id="stSheetDesk">${this._studySVG(st)}</div>
+        <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
+      </div>
+
+      <!-- 탭 2: 서재 동반자 쓰다듬기 · 이름 짓기 · 꾸미기 -->
+      <div id="stTabPet"${!isPet ? ' hidden' : ''}>
+        <div class="st-stage">
+          <button type="button" class="st-stage__pet" id="stPetStageBtn" onclick="Mob.studyPetTap(this)" aria-label="서재 동반자 쓰다듬기">
+            <svg class="st-stage__svg" id="stStageSvg" viewBox="0 0 180 138" role="img" aria-label="서재 동반자 일러스트">
+              ${this._studyPetStageInner(cur, gear)}
+            </svg>
           </button>
+          <div class="st-name-bar" id="stNameBar">
+            <span class="st-name-tag" id="stPetNameLbl">${e(customName || curMeta.label)}</span>
+            <button type="button" class="st-name-edit" onclick="Mob.studyToggleNameEdit(true)">
+              <i class="ti ti-pencil" aria-hidden="true"></i>
+              <span id="stPetNameAct">${customName ? '이름 바꾸기' : '이름 지어주기'}</span>
+            </button>
+          </div>
+          <form class="st-name-form" id="stNameForm" onsubmit="Mob.studySaveName(event)" hidden>
+            <input type="text" id="stNameInput" class="st-name-input" maxlength="12" value="${e(customName)}" placeholder="예: 모찌, 녹스, 별이" aria-label="서재 동반자 이름"/>
+            <button type="submit" class="st-name-save">저장</button>
+            <button type="button" class="st-name-cancel" onclick="Mob.studyToggleNameEdit(false)" aria-label="취소"><i class="ti ti-x"></i></button>
+          </form>
+          <p class="st-stage__say" id="stPetSay" aria-live="polite">${e(this._studyIdleHint(cur))}</p>
         </div>
-        <form class="st-name-form" id="stNameForm" onsubmit="Mob.studySaveName(event)" hidden>
-          <input type="text" id="stNameInput" class="st-name-input" maxlength="12" value="${e(customName)}" placeholder="예: 모찌, 코코, 별이" aria-label="서재 동반자 이름"/>
-          <button type="submit" class="st-name-save">저장</button>
-          <button type="button" class="st-name-cancel" onclick="Mob.studyToggleNameEdit(false)" aria-label="취소"><i class="ti ti-x"></i></button>
-        </form>
-        <p class="st-stage__say" id="stPetSay" aria-live="polite">${e(this._studyIdleHint(cur))}</p>
+
+        <div class="st-pick">
+          <p class="en-card-lbl">친구 고르기</p>
+          <div class="work-kinds" role="radiogroup" aria-label="서재 동반자 고르기">${picks}</div>
+          <p class="st-pick__note" id="stPetNote">${e(curMeta.note)}</p>
+        </div>
+
+        <div class="st-gear">
+          <p class="en-card-lbl">작은 꾸미기</p>
+          ${gearRows}
+        </div>
       </div>
 
-      <!-- 친구 고르기 -->
-      <div class="st-pick">
-        <p class="en-card-lbl">친구 고르기</p>
-        <div class="work-kinds" role="radiogroup" aria-label="서재 동반자 고르기">${picks}</div>
-        <p class="st-pick__note" id="stPetNote">${e(curMeta.note)}</p>
-      </div>
-
-      <!-- 꾸미기 (머리 · 안경 · 목) -->
-      <div class="st-gear">
-        <p class="en-card-lbl">작은 꾸미기</p>
-        ${gearRows}
-      </div>
-
-      <!-- 서재 풍경 미리보기 + 오브제 안내 -->
-      <div class="hm-study__art is-sheet" id="stSheetDesk">${this._studySVG(st)}</div>
-      <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       <div class="en-card-actions">
         <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('all')">백과사전 펼치기</button>
         <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>

@@ -7918,3 +7918,140 @@ html[data-theme="dark"] .pt-glass-rim { stroke: #E6B97A; }
   background: var(--hl); color: var(--text-1); font-weight: 700;
 }
 .en-card-actions .hm-link { min-width: 44px; min-height: 44px; padding: 0 10px; }
+
+/* ══ 세라와 녹스의 살아있는 서재 디오라마 (1단계 수채화 연출 + 2단계 루프 영상) ══ */
+.st-diorama {
+  display: block; width: 100%; margin: 6px 0 12px; padding: 0;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  background: #221B15; text-align: left;
+}
+.st-diorama.is-interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-diorama__media {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+}
+.st-diorama__img, .st-diorama__vid {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%; display: block;
+}
+.st-diorama__img { animation: st-ken-breath 18s ease-in-out infinite; will-change: transform; }
+.st-diorama__vid { z-index: 1; }
+.st-diorama__fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.st-diorama::after { content: none; }
+
+/* 황동 램프 & 촛불 숨결 일렁임 */
+.st-fx-lamp {
+  position: absolute; left: 81%; top: 44%; width: 58%; height: 78%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 145, .36) 0%, rgba(242, 186, 98, .14) 44%, transparent 72%);
+  mix-blend-mode: screen; animation: st-lamp-pulse 5.2s ease-in-out infinite;
+}
+.st-fx-candle {
+  position: absolute; width: 22%; height: 34%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 175, .48) 0%, rgba(245, 178, 86, .16) 45%, transparent 75%);
+  mix-blend-mode: screen; animation: st-candle-flicker 2.8s ease-in-out infinite;
+}
+.st-fx-candle--r { left: 80.5%; top: 72%; }
+.st-fx-candle--l { left: 6%; top: 53%; width: 16%; height: 26%; animation-delay: -1.1s; animation-duration: 3.3s; }
+
+/* 밤의 서재 황금빛 먼지 입자 */
+.st-mote {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, #FFF5CF 0%, rgba(235, 195, 118, .75) 55%, transparent 100%);
+  opacity: 0; animation: st-mote-rise 7.5s ease-in-out infinite;
+}
+.st-mote--1 { left: 46%; top: 58%; width: 4px; height: 4px; animation-delay: 0s; }
+.st-mote--2 { left: 53%; top: 42%; width: 3px; height: 3px; animation-delay: -1.4s; animation-duration: 6.4s; }
+.st-mote--3 { left: 68%; top: 64%; width: 4.5px; height: 4.5px; animation-delay: -2.8s; animation-duration: 8.2s; }
+.st-mote--4 { left: 76%; top: 48%; width: 3px; height: 3px; animation-delay: -4.1s; animation-duration: 6.8s; }
+.st-mote--5 { left: 26%; top: 52%; width: 3.5px; height: 3.5px; animation-delay: -5.3s; animation-duration: 7.9s; }
+.st-mote--6 { left: 58%; top: 70%; width: 3px; height: 3px; animation-delay: -2.1s; animation-duration: 7.1s; }
+.st-mote--7 { left: 84%; top: 58%; width: 3.5px; height: 3.5px; animation-delay: -3.6s; animation-duration: 6.2s; }
+
+.st-diorama.is-spoken .st-fx-lamp { animation-duration: 1.2s; }
+.st-diorama.is-spoken .st-mote { filter: brightness(1.35); }
+
+/* 디오라마 좌측 하단 조용한 활동 배지 (세라 머리·달빛 창문 가림 방지) */
+.st-diorama__badge {
+  position: absolute; left: 8px; bottom: 8px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(24, 20, 17, .70); backdrop-filter: blur(4px);
+  border: 1px solid rgba(230, 185, 122, .38);
+  font: 600 11px/1.3 var(--font-ui); color: #F7EFE2;
+}
+.st-diorama__dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #E6B97A; box-shadow: 0 0 6px rgba(230, 185, 122, .85);
+  animation: st-lamp-pulse 2.6s ease-in-out infinite;
+}
+
+/* 홈 카드 안 세라·녹스 한 줄 인용 */
+.hm-study__quote {
+  margin: 0 0 10px; padding: 8px 11px;
+  border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+  font: 500 12.5px/1.55 var(--font-ui); color: var(--text-2); word-break: keep-all;
+}
+.hm-study__quote b {
+  margin-right: 6px; font: 700 12px var(--font-book); color: var(--brass, var(--text-1));
+}
+
+/* 서재 시트 2탭 전환 (세라의 서재 | 동반자 꾸미기) */
+.st-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  margin: 12px 0 12px; padding: 4px;
+  border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+}
+.st-tab {
+  min-height: 44px; min-width: 44px; padding: 0 10px;
+  border: 0; border-radius: 9px; background: transparent;
+  font: 600 13.5px var(--font-ui); color: var(--text-2); cursor: pointer;
+}
+.st-tab.is-on {
+  background: var(--surface); color: var(--text-1); font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  border: 1px solid var(--border);
+}
+
+/* 시트 내부 세라·녹스 대화창 */
+.st-dialogue {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  width: 100%; min-height: 64px; margin: 0 0 14px; padding: 12px 14px;
+  border-radius: 12px; border: 1px solid var(--brass, var(--border));
+  background: var(--bg); color: var(--text-1); text-align: left; cursor: pointer;
+}
+.st-dialogue__who { font: 800 13px var(--font-book); color: var(--brass, var(--text-1)); }
+.st-dialogue__txt { font: 500 14px/1.6 var(--font-ui); color: var(--text-1); word-break: keep-all; }
+.st-dialogue__hint { margin-top: 2px; font: 600 11.5px var(--font-ui); color: var(--text-3); }
+.st-dialogue.is-pop { animation: st-pop .32s ease-out; }
+
+@keyframes st-ken-breath {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.028) translate3d(-0.6%, -0.4%, 0); }
+}
+@keyframes st-lamp-pulse {
+  0%, 100% { opacity: .68; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes st-candle-flicker {
+  0%, 100% { opacity: .72; transform: translate(-50%, -50%) scale(.96); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); }
+  62% { opacity: .8; transform: translate(-50%, -50%) scale(.99); }
+  82% { opacity: .96; transform: translate(-50%, -50%) scale(1.04); }
+}
+@keyframes st-mote-rise {
+  0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(.7); }
+  25%  { opacity: .88; }
+  75%  { opacity: .65; }
+  100% { opacity: 0; transform: translate3d(6px, -28px, 0) scale(1.1); }
+}
+@keyframes st-pop {
+  0%   { transform: scale(.985); }
+  55%  { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-diorama__img, .st-fx-lamp, .st-fx-candle, .st-mote, .st-diorama__dot, .st-dialogue.is-pop {
+    animation: none !important;
+  }
+}

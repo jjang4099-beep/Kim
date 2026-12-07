@@ -190,6 +190,81 @@ Object.assign(Mob, {
   _petTapIdx: 0,
   _petTapTimer: null,
 
+  _studyJosa(word, withB, withoutB) {
+    const s = String(word || '').trim();
+    if (!s) return withoutB;
+    const code = s.charCodeAt(s.length - 1);
+    if (code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28) ? withB : withoutB;
+    return withoutB;
+  },
+
+  _studyPetNames() {
+    try {
+      const raw = localStorage.getItem('study-pet-names');
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch { return {}; }
+  },
+
+  _studyPetName(kind) {
+    const id = kind || this._studyCompanion();
+    const map = this._studyPetNames();
+    const custom = typeof map[id] === 'string' ? map[id].trim() : '';
+    return custom.slice(0, 12);
+  },
+
+  _studyIdleHint(kind) {
+    const custom = this._studyPetName(kind);
+    if (!custom) return '톡 눌러 쓰다듬어 보세요';
+    return `${custom}${this._studyJosa(custom, '을', '를')} 톡 눌러 쓰다듬어 보세요`;
+  },
+
+  studyToggleNameEdit(open) {
+    const form = el('stNameForm');
+    const bar = el('stNameBar');
+    if (!form || !bar) return;
+    const show = typeof open === 'boolean' ? open : form.hidden;
+    form.hidden = !show;
+    bar.hidden = show;
+    if (show) {
+      const inp = el('stNameInput');
+      if (inp) {
+        inp.value = this._studyPetName();
+        inp.focus();
+        inp.select();
+      }
+    }
+  },
+
+  studySaveName(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const inp = el('stNameInput');
+    if (!inp) return;
+    const kind = this._studyCompanion();
+    const cleaned = String(inp.value || '').replace(/[\r\n\t]/g, '').trim().slice(0, 12);
+    const map = this._studyPetNames();
+    if (cleaned) map[kind] = cleaned;
+    else delete map[kind];
+    try { localStorage.setItem('study-pet-names', JSON.stringify(map)); } catch {}
+    this.studyToggleNameEdit(false);
+    this._studySyncLive();
+    if (cleaned) {
+      const stage = el('stPetStageBtn');
+      const sayEl = el('stPetSay');
+      if (stage) {
+        stage.classList.remove('is-petted');
+        void stage.offsetWidth;
+        stage.classList.add('is-petted');
+        clearTimeout(this._petTapTimer);
+        this._petTapTimer = setTimeout(() => stage.classList.remove('is-petted'), 1900);
+      }
+      if (sayEl) {
+        sayEl.textContent = `${cleaned}! 앞으로 서재에서 잘 부탁해요.`;
+        sayEl.classList.add('is-warm');
+      }
+    }
+  },
+
   _studyCompanion() {
     try {
       const v = localStorage.getItem('study-companion');
@@ -237,9 +312,20 @@ Object.assign(Mob, {
     const noteEl = el('stPetNote');
     if (noteEl) noteEl.textContent = meta.note;
 
+    const customName = this._studyPetName(kind);
+    const nameLbl = el('stPetNameLbl');
+    if (nameLbl) nameLbl.textContent = customName || meta.label;
+    const nameAct = el('stPetNameAct');
+    if (nameAct) nameAct.textContent = customName ? '이름 바꾸기' : '이름 지어주기';
+    const nameForm = el('stNameForm');
+    if (nameForm && !nameForm.hidden) {
+      const inp = el('stNameInput');
+      if (inp) inp.value = customName;
+    }
+
     const sayEl = el('stPetSay');
     if (sayEl) {
-      sayEl.textContent = '톡 눌러 쓰다듬어 보세요';
+      sayEl.textContent = this._studyIdleHint(kind);
       sayEl.classList.remove('is-warm');
     }
 
@@ -289,7 +375,8 @@ Object.assign(Mob, {
 
     const sayEl = el('stPetSay');
     if (sayEl) {
-      sayEl.textContent = line;
+      const custom = this._studyPetName(kind);
+      sayEl.textContent = custom ? `${custom} · ${line}` : line;
       sayEl.classList.add('is-warm');
     }
 
@@ -700,7 +787,9 @@ Object.assign(Mob, {
     const e = s => this._hmEsc(s);
     const st = this._studyStats();
     const p = this._studyPersona(st);
+    const customName = this._studyPetName();
     const chips = [
+      customName ? `${customName}${this._studyJosa(customName, '과', '와')} 함께` : '',
       st.entries ? `표제어 ${st.entries}` : '',
       st.mine ? `내 언어 ${st.mine}` : '',
       st.books ? `작품 ${st.books}` : '',
@@ -746,6 +835,7 @@ Object.assign(Mob, {
     const cur = this._studyCompanion();
     const gear = this._studyGear();
     const curMeta = this._COMPANIONS.find(c => c.id === cur) || this._COMPANIONS[0];
+    const customName = this._studyPetName(cur);
 
     const picks = this._COMPANIONS.map(c =>
       `<button type="button" class="work-kind${c.id === cur ? ' is-on' : ''}" data-pet-kind="${c.id}" aria-pressed="${c.id === cur}" onclick="Mob.studySetCompanion('${c.id}')">${e(c.label)}</button>`
@@ -774,14 +864,26 @@ Object.assign(Mob, {
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
 
-      <!-- 인터랙티브 서재 펫 무대 (톡 눌러 쓰다듬기) -->
+      <!-- 인터랙티브 서재 펫 무대 (톡 눌러 쓰다듬기 + 이름 지어주기) -->
       <div class="st-stage">
         <button type="button" class="st-stage__pet" id="stPetStageBtn" onclick="Mob.studyPetTap(this)" aria-label="서재 동반자 쓰다듬기">
           <svg class="st-stage__svg" id="stStageSvg" viewBox="0 0 180 138" role="img" aria-label="서재 동반자 일러스트">
             ${this._studyPetStageInner(cur, gear)}
           </svg>
         </button>
-        <p class="st-stage__say" id="stPetSay" aria-live="polite">톡 눌러 쓰다듬어 보세요</p>
+        <div class="st-name-bar" id="stNameBar">
+          <span class="st-name-tag" id="stPetNameLbl">${e(customName || curMeta.label)}</span>
+          <button type="button" class="st-name-edit" onclick="Mob.studyToggleNameEdit(true)">
+            <i class="ti ti-pencil" aria-hidden="true"></i>
+            <span id="stPetNameAct">${customName ? '이름 바꾸기' : '이름 지어주기'}</span>
+          </button>
+        </div>
+        <form class="st-name-form" id="stNameForm" onsubmit="Mob.studySaveName(event)" hidden>
+          <input type="text" id="stNameInput" class="st-name-input" maxlength="12" value="${e(customName)}" placeholder="예: 모찌, 코코, 별이" aria-label="서재 동반자 이름"/>
+          <button type="submit" class="st-name-save">저장</button>
+          <button type="button" class="st-name-cancel" onclick="Mob.studyToggleNameEdit(false)" aria-label="취소"><i class="ti ti-x"></i></button>
+        </form>
+        <p class="st-stage__say" id="stPetSay" aria-live="polite">${e(this._studyIdleHint(cur))}</p>
       </div>
 
       <!-- 친구 고르기 -->

@@ -8249,7 +8249,67 @@ html[data-theme="dark"] .rm-nox-ink { stroke: #635B53; }
   50% { opacity: 1; transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rm-actor, .rm-flip, .rm-sera-svg, .rm-nox-svg, .rm-leg-l, .rm-leg-r, .rm-head, .rm-prop, .rm-nox-tail, .rm-candle-flame {
+  .rm-actor, .rm-flip, .rm-sera-svg, .rm-nox-svg, .rm-leg-l, .rm-leg-r, .rm-head, .rm-prop, .rm-nox-tail, .rm-candle-flame,
+  .rm-sprite-img, .rm-fx-lamp, .rm-fx-candle, .rm-heart-badge {
     animation: none !important; transition: none !important;
   }
+}
+
+/* ══ 수채화 미니 서재 방 (예쁜 5등신 세라 4포즈 + 오리지널 수채화 녹스) ══ */
+.rm-stage.is-art { background: #1E1813; aspect-ratio: 746 / 406; }
+.rm-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+html[data-theme="light"] .rm-bg-img { filter: brightness(1.06) saturate(1.02); }
+.rm-fx-lamp {
+  position: absolute; left: 91%; top: 44%; width: 46%; height: 68%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 145, .34) 0%, rgba(242, 186, 98, .12) 45%, transparent 72%);
+  mix-blend-mode: screen; animation: st-lamp-pulse 5.2s ease-in-out infinite;
+}
+.rm-fx-candle {
+  position: absolute; left: 6%; top: 58%; width: 18%; height: 28%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 170, .42) 0%, rgba(245, 178, 86, .14) 46%, transparent 74%);
+  mix-blend-mode: screen; animation: st-candle-flicker 3s ease-in-out infinite;
+}
+.rm-stage.is-art .rm-sera { width: auto; height: 69%; bottom: 4.5%; }
+.rm-stage.is-art .rm-nox  { width: auto; height: 28%; bottom: 5.5%; }
+.rm-stage.is-art .rm-flip { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+
+/* 투명 수채화 스프라이트 + 발밑 접지 그림자 */
+.rm-sprite-img {
+  display: block; height: 100%; width: auto; max-width: none;
+  filter: drop-shadow(0 2px 4px rgba(18, 12, 8, .34));
+  user-select: none; -webkit-user-drag: none;
+}
+.rm-pose { display: none; }
+.rm-sera.is-walk   .rm-pose--walk  { display: block; animation: rm-bob .42s ease-in-out infinite; }
+.rm-sera.is-read   .rm-pose--read  { display: block; animation: rm-breathe 3.8s ease-in-out infinite; }
+.rm-sera.is-study  .rm-pose--study { display: block; animation: rm-study-sway 2.6s ease-in-out infinite; }
+.rm-sera.is-window .rm-pose--idle  { display: block; animation: rm-breathe 4.2s ease-in-out infinite; }
+.rm-sera.is-pet    .rm-pose--idle  { display: block; animation: rm-breathe 2.4s ease-in-out infinite; }
+.rm-nox.is-walk    .rm-nox-img     { animation: rm-bob .34s ease-in-out infinite; }
+.rm-nox.is-idle    .rm-nox-img     { animation: rm-breathe 4.4s ease-in-out infinite; }
+.rm-nox.is-pet     .rm-nox-img     { animation: rm-bob .9s ease-in-out infinite; }
+
+.rm-floor-shadow {
+  position: absolute; left: 50%; bottom: -1px;
+  width: 44px; height: 9px; transform: translateX(-50%);
+  border-radius: 50%; background: rgba(16, 11, 7, .38); filter: blur(2px);
+}
+.rm-floor-shadow--nox { width: 28px; height: 6px; }
+.rm-heart-badge {
+  position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
+  font-size: 13px; line-height: 1; color: #EA8580;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  opacity: 0; pointer-events: none;
+}
+.rm-actor.is-pet .rm-heart-badge { opacity: 1; animation: rm-heart-pop 1.4s ease-in-out infinite; }
+.rm-stage.is-art .rm-bubble { bottom: calc(100% + 4px); }
+
+@keyframes rm-study-sway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-1px) rotate(-.8deg); }
 }

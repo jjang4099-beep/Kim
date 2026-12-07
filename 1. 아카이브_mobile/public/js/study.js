@@ -193,16 +193,16 @@ Object.assign(Mob, {
   _sceneTapTimer: null,
   _studySheetTab: 'room',
 
-  /* ── 미니 서재 방(프메3 SD 자율 이동 프로토타입) 상태 & 좌표 ── */
+  /* ── 미니 서재 방(프메3 수채화 5등신 세라 & 오리지널 녹스 자율 이동) 상태 & 좌표 ── */
   _ROOM_SPOTS: {
-    window:    { x: 20, face: -1, action: 'window', noxX: 31, noxFace: -1, label: '창가 휴식' },
-    bookshelf: { x: 42, face:  1, action: 'read',   noxX: 53, noxFace: -1, label: '책장 읽기' },
-    rug:       { x: 58, face:  1, action: 'pet',    noxX: 68, noxFace: -1, label: '녹스 쓰다듬기' },
-    desk:      { x: 77, face:  1, action: 'study',  noxX: 66, noxFace:  1, label: '책상에서 공부' },
+    window:    { x: 20, face:  1, action: 'window', noxX: 32, noxFace: -1, label: '창가 휴식' },
+    bookshelf: { x: 37, face:  1, action: 'read',   noxX: 49, noxFace:  1, label: '책장 읽기' },
+    rug:       { x: 52, face: -1, action: 'pet',    noxX: 63, noxFace:  1, label: '녹스 쓰다듬기' },
+    desk:      { x: 69, face: -1, action: 'study',  noxX: 57, noxFace: -1, label: '책상에서 공부' },
   },
   _roomState: {
-    spot: 'desk', x: 77, face: 1, action: 'study',
-    noxX: 66, noxFace: 1, noxAction: 'idle',
+    spot: 'desk', x: 69, face: -1, action: 'study',
+    noxX: 57, noxFace: -1, noxAction: 'idle',
     bubble: '사각사각… 오늘 이야기 정리 중',
     autoTimer: null, walkTimer: null, seq: 0,
   },
@@ -451,30 +451,45 @@ Object.assign(Mob, {
     </svg>`;
   },
 
-  /* 움직이는 미니 서재 방 HTML (홈 카드 & 시트 공용) */
+  /* 움직이는 수채화 미니 서재 방 HTML (예쁜 5등신 세라 4포즈 + 오리지널 녹스 + 수채화 밤 방) */
   _studyMiniRoomHTML(st, interactive) {
     const e = s => this._hmEsc(s);
     const rs = this._roomState;
     const spots = interactive ? `
       <div class="rm-hotspots">
-        <button type="button" class="rm-hot" style="left:4%;width:24%" onclick="Mob.studyRoomGo('window',true)" aria-label="창가로 이동"></button>
-        <button type="button" class="rm-hot" style="left:29%;width:21%" onclick="Mob.studyRoomGo('bookshelf',true)" aria-label="책장으로 이동"></button>
-        <button type="button" class="rm-hot" style="left:51%;width:20%" onclick="Mob.studyRoomGo('rug',true)" aria-label="녹스에게 이동"></button>
-        <button type="button" class="rm-hot" style="left:72%;width:26%" onclick="Mob.studyRoomGo('desk',true)" aria-label="책상으로 이동"></button>
+        <button type="button" class="rm-hot" style="left:2%;width:22%" onclick="Mob.studyRoomGo('window',true)" aria-label="창가로 이동"></button>
+        <button type="button" class="rm-hot" style="left:25%;width:22%" onclick="Mob.studyRoomGo('bookshelf',true)" aria-label="책장으로 이동"></button>
+        <button type="button" class="rm-hot" style="left:48%;width:20%" onclick="Mob.studyRoomGo('rug',true)" aria-label="녹스에게 이동"></button>
+        <button type="button" class="rm-hot" style="left:69%;width:29%" onclick="Mob.studyRoomGo('desk',true)" aria-label="책상으로 이동"></button>
       </div>` : '';
 
     const motes = [1, 2, 3, 4, 5].map(n => `<span class="st-mote st-mote--${n}" aria-hidden="true"></span>`).join('');
-    return `<div class="rm-stage${interactive ? ' is-interactive' : ''}" data-study-room="1">
-      ${this._roomBgSVG(st)}
-      <div class="rm-fx" aria-hidden="true">${motes}</div>
-      <!-- SD 녹스 -->
-      <div class="rm-actor rm-nox is-${rs.noxAction}" data-rm-nox style="left:${rs.noxX}%">
-        <div class="rm-flip" style="transform:scaleX(${rs.noxFace})">${this._roomNoxSVG()}</div>
+    return `<div class="rm-stage is-art${interactive ? ' is-interactive' : ''}" data-study-room="1">
+      <img class="rm-bg-img" src="img/study/room_night.jpg" alt="달빛 창가와 책장, 황동 램프 책상이 놓인 수채화 서재 방" loading="eager" decoding="async"/>
+      <div class="rm-fx" aria-hidden="true">
+        <span class="rm-fx-lamp"></span>
+        <span class="rm-fx-candle"></span>
+        ${motes}
       </div>
-      <!-- SD 세라 -->
+      <!-- 오리지널 수채화 녹스 -->
+      <div class="rm-actor rm-nox is-${rs.noxAction}" data-rm-nox style="left:${rs.noxX}%">
+        <span class="rm-floor-shadow rm-floor-shadow--nox" aria-hidden="true"></span>
+        <div class="rm-flip" style="transform:scaleX(${rs.noxFace})">
+          <img class="rm-sprite-img rm-nox-img" src="img/study/nox_idle.png" alt="수호 고양이 녹스" decoding="async"/>
+        </div>
+        <span class="rm-heart-badge" aria-hidden="true">♥</span>
+      </div>
+      <!-- 예쁜 5등신 수채화 세라 (걷기 · 책 읽기 · 만년필 필기 · 미소 4포즈) -->
       <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%">
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
-        <div class="rm-flip" style="transform:scaleX(${rs.face})">${this._roomSeraSVG()}</div>
+        <span class="rm-floor-shadow" aria-hidden="true"></span>
+        <div class="rm-flip" style="transform:scaleX(${rs.face})">
+          <img class="rm-sprite-img rm-pose rm-pose--walk"  src="img/study/sera_walk.png"  alt="걷고 있는 세라" decoding="async"/>
+          <img class="rm-sprite-img rm-pose rm-pose--read"  src="img/study/sera_read.png"  alt="책을 읽는 세라" decoding="async"/>
+          <img class="rm-sprite-img rm-pose rm-pose--study" src="img/study/sera_study.png" alt="만년필로 필기하는 세라" decoding="async"/>
+          <img class="rm-sprite-img rm-pose rm-pose--idle"  src="img/study/sera_idle.png"  alt="미소 짓는 세라" decoding="async"/>
+        </div>
+        <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>
       ${spots}
     </div>`;

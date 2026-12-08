@@ -1,0 +1,54 @@
+'use strict';
+/* 움직이는 원리 도식(public/js/diagrams.js) — 도식이 엉뚱한 글에 붙지 않게 지키는 테스트.
+   규칙: 도식은 글 번호(lesson id)로만 붙는다. 제목 낱말로 짐작해 붙이지 않는다. */
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..', '..');
+const ctx = { Mob: {}, state: {}, el: () => null };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/js/diagrams.js'), 'utf8'), ctx);
+const M = ctx.Mob;
+
+/* 과정 본문(course_db)의 모든 편 → 그 편이 속한 연재(deep_layers series) id */
+function lessonIndex() {
+  const ids = new Set();
+  for (const f of fs.readdirSync(path.join(ROOT, 'public/data/course_db'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/course_db', f), 'utf8'));
+    for (const l of j.lessons || []) ids.add(l.id);
+  }
+  const seriesOf = {};
+  for (const f of fs.readdirSync(path.join(ROOT, 'public/data/deep_layers'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/deep_layers', f), 'utf8'));
+    for (const s of j.series || []) for (const id of s.items || []) seriesOf[id] = s.id;
+  }
+  return { ids, seriesOf };
+}
+
+test('도식 목록: 키 = 글 번호, 그 글이 실제로 있고, course는 그 글이 속한 과정', () => {
+  const { ids, seriesOf } = lessonIndex();
+  const keys = Object.keys(M._DIAGRAMS);
+  assert.ok(keys.length > 0);
+  for (const k of keys) {
+    const d = M._DIAGRAMS[k];
+    assert.strictEqual(d.id, k, `${k}: id와 키가 다름`);
+    assert.ok(ids.has(k), `${k}: course_db에 없는 글 번호`);
+    assert.strictEqual(d.course, seriesOf[k], `${k}: course(${d.course})가 실제 과정(${seriesOf[k]})과 다름`);
+    assert.ok(Array.isArray(d.modes) && d.modes.length >= 1 && d.modes.every(m => m.id && m.label && m.caption), `${k}: modes`);
+  }
+});
+
+test('찾기: 배달 카드(item_id)·저장한 글(feedData.item_id)·백과사전(id)으로 찾는다', () => {
+  assert.strictEqual(M._diagramFind({ id: '2026-12-08::daily_knowledge', item_id: 'HM_002' })?.id, 'HM_002');
+  assert.strictEqual(M._diagramFind({ id: 'x1', feedData: { item_id: 'HM_003' } })?.id, 'HM_003');
+  assert.strictEqual(M._diagramFind({ id: 'HM_001', title: '전자레인지' })?.id, 'HM_001');
+  assert.strictEqual(M._diagramFind('HM_001')?.id, 'HM_001');
+});
+
+test('찾기: 제목 낱말만 같은 다른 글에는 붙지 않는다', () => {
+  assert.strictEqual(M._diagramFind({ id: 'q', item_id: 'XX_009', title: '냉장고 — 김치냉장고는 왜 따로 있을까?' }), null);
+  assert.strictEqual(M._diagramFind({ title: '인덕션 레인지의 역사' }), null);
+});

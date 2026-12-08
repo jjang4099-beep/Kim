@@ -403,6 +403,7 @@ Object.assign(Mob, {
         <div class="mob-hum-lesson">
           <span>${frontLesson}</span>
         </div>` : ''}
+        ${this.diagramHTML?.(item) || ''}
         ${bodyText ? `<div class="mob-hum-behind-txt" style="padding:10px 0 0">${bodyText}</div>` : ''}
       </div>
       ${hasExpand ? `
@@ -1778,6 +1779,7 @@ Object.assign(Mob, {
         <div class="rd-chips">${chips}</div>
       </header>
       ${lesson ? `<p class="rd-lead"><span class="rd-lead-lbl">오늘의 한 줄</span><span class="hl-mark">${e(lesson)}</span></p>` : ''}
+      ${this.diagramHTML?.(k) || ''}
       <div class="rd-body">${this._rdParas(k.summary, 2)}</div>
       ${sec('그 뒤 이야기', this._rdParas(k.behindStory, 2))}
       ${dp.talk ? `<blockquote class="rd-talk"><span>써먹는 한마디</span>${e(dp.talk)}</blockquote>` : ''}

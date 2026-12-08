@@ -193,294 +193,225 @@ Object.assign(Mob, {
   _sceneTapTimer: null,
   _studySheetTab: 'room',
 
-  /* ── 미니 서재 방(프메3 수채화 5등신 세라 & 오리지널 녹스 자율 이동) 상태 & 좌표 ── */
+  /* ── 4:3 쿼터뷰(아이소메트릭) 미니 서재 방: 2D 앞뒤좌우 이동 + 펫 독립 산책 + 3종 배경 + 6표정 + 60개+ 대사 ── */
+  _ROOM_THEMES: [
+    { id: 'auto',  label: '자동' },
+    { id: 'night', label: '밤 서재',  img: 'img/study/iso_night.jpg', alt: '달빛 아치 창문과 세이지 카펫, 황동 램프 책상이 놓인 넓은 밤의 서재 쿼터뷰 방' },
+    { id: 'day',   label: '낮 서재',  img: 'img/study/iso_day.jpg',   alt: '햇살이 카펫 위로 스며드는 밝은 아침 서재 쿼터뷰 방' },
+    { id: 'cafe',  label: '북카페',   img: 'img/study/iso_cafe.jpg',  alt: '창밖으로 빗방울이 흐르는 아늑한 유럽 북카페 쿼터뷰 방' },
+  ],
+
+  /* 세라 2D 이동 구역 (발끝 좌표 left%, top%) */
   _ROOM_SPOTS: {
-    window:    { x: 20, face:  1, action: 'window', noxX: 32, noxFace: -1, label: '창가 휴식' },
-    bookshelf: { x: 37, face:  1, action: 'read',   noxX: 49, noxFace:  1, label: '책장 읽기' },
-    rug:       { x: 52, face: -1, action: 'pet',    noxX: 63, noxFace:  1, label: '녹스 쓰다듬기' },
-    desk:      { x: 69, face: -1, action: 'study',  noxX: 57, noxFace: -1, label: '책상에서 공부' },
+    desk:      { x: 67, y: 69, face: -1, action: 'study',  expr: 'focus',   label: '책상 공부' },
+    bookshelf: { x: 56, y: 56, face:  1, action: 'read',   expr: 'sparkle', label: '책장 독서' },
+    tea:       { x: 32, y: 67, face:  1, action: 'window', expr: 'smile',   label: '창가 휴식' },
+    center:    { x: 48, y: 76, face:  1, action: 'pet',    expr: 'proud',   label: '펫과 놀기' },
   },
+
+  /* 녹스·보리(강아지) 각자 독립 2D 순찰 좌표 */
+  _NOX_WAYPOINTS: [
+    { x: 37, y: 61, face:  1 }, { x: 60, y: 59, face: -1 }, { x: 65, y: 75, face: -1 },
+    { x: 44, y: 82, face:  1 }, { x: 30, y: 73, face:  1 }, { x: 52, y: 68, face: -1 },
+  ],
+  _DOG_WAYPOINTS: [
+    { x: 54, y: 80, face: -1 }, { x: 38, y: 76, face:  1 }, { x: 63, y: 65, face: -1 },
+    { x: 47, y: 58, face:  1 }, { x: 28, y: 70, face:  1 }, { x: 58, y: 74, face: -1 },
+  ],
+
   _roomState: {
-    spot: 'desk', x: 69, face: -1, action: 'study',
-    noxX: 57, noxFace: -1, noxAction: 'idle',
-    bubble: '사각사각… 오늘 이야기 정리 중',
+    spot: 'desk', x: 67, y: 69, face: -1, action: 'study', expr: 'focus',
+    bubble: '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.',
+    nox: { x: 38, y: 74, face: 1, action: 'idle', idx: 0, timer: null, walkTimer: null },
+    dog: { x: 53, y: 80, face: -1, action: 'idle', idx: 0, timer: null, walkTimer: null },
     autoTimer: null, walkTimer: null, seq: 0,
   },
 
-  _roomBubbleFor(spot, st) {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  _studyRoomThemePref() {
+    try {
+      const v = localStorage.getItem('study-room-theme');
+      return ['auto', 'night', 'day', 'cafe'].includes(v) ? v : 'auto';
+    } catch { return 'auto'; }
+  },
+
+  _studyRoomThemeActual() {
+    const pref = this._studyRoomThemePref();
+    if (pref !== 'auto') return pref;
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'night' : 'day';
+  },
+
+  studySetRoomTheme(id) {
+    if (!['auto', 'night', 'day', 'cafe'].includes(id)) return;
+    try { localStorage.setItem('study-room-theme', id); } catch {}
+    const actual = this._studyRoomThemeActual();
+    const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
+    document.querySelectorAll('[data-study-room]').forEach(room => {
+      room.setAttribute('data-rm-theme', actual);
+      const img = room.querySelector('.rm-bg-img');
+      if (img) { img.src = meta.img; img.alt = meta.alt; }
+    });
+    document.querySelectorAll('[data-rm-theme-btn]').forEach(b => {
+      const on = b.getAttribute('data-rm-theme-btn') === id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    /* 배경 전환 시 그 공간에 어울리는 새 대사와 표정 즉시 반영 */
+    const pick = this._roomPickLine(this._roomState.spot, this._studyStats());
+    this._roomState.bubble = pick.text;
+    this._roomState.expr = pick.expr;
+    this._studyRoomApplyDOM(0);
+  },
+
+  /* 60개+ 상황·시간·기록·배경 연동 대사 풀 + 세라 표정 6종(smile/focus/sparkle/shy/sleepy/proud) */
+  _roomPickLine(spot, st) {
+    const hr = new Date().getHours();
+    const isLate = hr >= 23 || hr < 5;
+    const isMorning = hr >= 5 && hr < 11;
+    const theme = this._studyRoomThemeActual();
     const nox = this._studyPetName('bcat') || '녹스';
-    if (spot === 'desk') {
-      const pool = [
-        st.mine > 0 ? `내 문장 ${st.mine}줄을 정성껏 옮겨 적는 중…` : '사각사각… 오늘 읽은 이야기 정리 중!',
-        '만년필 소리가 참 좋네요.',
-        `${nox}, 램프 불빛이 참 따뜻하다 그치?`,
-      ];
-      return pool[this._roomState.seq % pool.length];
-    }
-    if (spot === 'bookshelf') {
-      const pool = [
-        st.bookCount > 0 ? `책장에 벌써 ${st.bookCount}권이 꽂혀 있어요!` : '오늘은 어떤 책을 펼쳐 볼까요?',
-        st.entries > 0 ? `백과사전 ${st.entries}개 항목을 다시 훑어보는 중…` : '읽고 싶은 이야기가 가득하네요.',
-        '음, 이 구절 정말 흥미로워요!',
-      ];
-      return pool[this._roomState.seq % pool.length];
-    }
-    if (spot === 'window') {
-      const pool = isDark
-        ? ['달빛이 서재 창가로 곱게 들어오네요…', '별이 반짝여요. 잠깐 숨 좀 돌릴까요?', '밤의 서재는 언제나 고요해서 좋아요.']
-        : ['창밖 햇살이 정말 포근하네요!', '잠깐 스트레칭하고 다시 읽어 볼까요?', '바람이 선선해요. 기분 좋은 하루예요!'];
-      return pool[this._roomState.seq % pool.length];
-    }
-    const pool = [
-      `${nox}${this._studyJosa(nox, '아', '야')}, 오늘도 곁에 있어 줘서 고마워!`,
-      `${nox}: 골골… 오늘도 아주 잘했어.`,
-      `${nox} 털이 햇살처럼 보들보들해요!`,
+    const dog = this._studyPetName('shiba') || '보리';
+    const recentItem = (state.items || []).find(i => i && i.title && i.contentType !== 'life');
+    const recentTitle = recentItem ? String(recentItem.title).split('—')[0].trim().slice(0, 18) : '';
+
+    const cafeLines = [
+      { expr: 'smile',   text: '빗소리 들으면서 읽는 책은 왜 이렇게 더 좋을까요?' },
+      { expr: 'sparkle', text: '갓 구운 크루아상 냄새가 솔솔 나요! 잠깐 한 입만요.' },
+      { expr: 'focus',   text: '에스프레소 향 덕분에 머리가 맑아지는 기분이에요.' },
+      { expr: 'smile',   text: '창밖 가로등에 빗방울이 맺혔어요. 참 운치 있죠?' },
+      { expr: 'shy',     text: '북카페 구석 자리는 우리만의 비밀 아지트 같아요.' },
+      { expr: 'proud',   text: '비 오는 날에도 빼먹지 않고 들러 주셨네요!' },
+      { expr: 'focus',   text: '카페 배경음처럼 조용히 문장을 음미해 볼까요?' },
+      { expr: 'smile',   text: `${dog}${this._studyJosa(dog, '이', '가')} 빗소리를 신기한 듯 귀 기울이고 있어요.` },
+      { expr: 'sparkle', text: '유럽 골목 작은 서점에 여행 온 것만 같아요!' },
+      { expr: 'sleepy',  text: '따뜻한 라떼 한 잔 마시면 나른하게 행복해져요.' },
     ];
-    return pool[this._roomState.seq % pool.length];
+
+    const deskLines = [
+      { expr: 'focus',   text: st.mine > 0 ? `내 문장 ${st.mine}줄을 정성껏 수첩에 옮겨 적고 있어요.` : '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.' },
+      { expr: 'sparkle', text: recentTitle ? `방금 본 '${recentTitle}' 이야기, 정말 인상 깊었어요!` : '오늘 새로 알게 된 사실에 형광펜을 꾹 그었어요!' },
+      { expr: 'focus',   text: '만년필 촉이 종이 위를 스치는 소리가 참 좋아요.' },
+      { expr: 'proud',   text: st.entries > 0 ? `벌써 백과사전에 ${st.entries}개 표제어가 쌓였네요!` : '첫 페이지를 채워 가는 순간이 제일 설레요.' },
+      { expr: 'smile',   text: '짧은 한 줄이라도 내 말로 적어 두면 오래 기억에 남아요.' },
+      { expr: 'focus',   text: '오늘의 문장 하나를 조용히 되새겨 보는 중이에요.' },
+      { expr: 'shy',     text: '열심히 적다 보니 손끝에 잉크가 살짝 묻어 버렸네요.' },
+      { expr: 'proud',   text: st.streak >= 2 ? `${st.streak}일째 이어진 기록! 정말 대단하세요.` : '오늘도 서재 책상에 앉아 주셔서 기뻐요.' },
+      { expr: 'sparkle', text: '어제 읽은 내용과 오늘 이야기가 신기하게 이어지네요!' },
+      { expr: 'smile',   text: `${nox}${this._studyJosa(nox, '이', '가')} 책상 옆에서 제 글씨를 감독하는 중이에요.` },
+      { expr: 'focus',   text: '책상 램프 불빛 아래에선 생각이 더 또렷해져요.' },
+      { expr: 'proud',   text: '서두르지 않아도 돼요. 매일 쌓인 한 줄이 나를 만드니까요.' },
+      { expr: isLate ? 'sleepy' : 'smile', text: isLate ? '후암… 밤이 깊었네요. 오늘 한 줄만 마무리하고 쉴까요?' : '필기가 술술 잘 써지는 날이에요!' },
+      { expr: 'sparkle', text: st.relics.length ? `선반에 보물 ${st.relics.length}점이 반짝여서 힘이 나요!` : '언젠가 이 책상 위가 나만의 백과사전으로 가득 차겠죠?' },
+    ];
+
+    const shelfLines = [
+      { expr: 'sparkle', text: st.bookCount > 0 ? `책장에 벌써 ${st.bookCount}권의 이야기가 꽂혀 있어요!` : '오늘은 어떤 분야의 문을 열어 볼까요?' },
+      { expr: 'focus',   text: '이 책등 색깔이 참 곱네요. 한 번 꺼내 읽어 볼까요?' },
+      { expr: 'smile',   text: st.books > 0 ? `남겨 주신 작품 감상 ${st.books}편을 다시 펼쳐 봤어요.` : '좋아하는 책이나 영화 감상도 여기 꽂아 둘 수 있어요.' },
+      { expr: 'sparkle', text: '오! 전에 밑줄 쳐 두었던 멋진 구절을 다시 찾았어요!' },
+      { expr: 'focus',   text: '역사와 과학은 알고 보면 다 하나의 이야기로 이어져 있대요.' },
+      { expr: 'shy',     text: '맨 윗칸 책은 까치발을 들어야 겨우 손이 닿아요…!' },
+      { expr: 'smile',   text: '종이책 특유의 은은한 향기가 서재에 가득해요.' },
+      { expr: 'proud',   text: '읽은 책이 한 권씩 늘어날 때마다 방이 더 풍성해져요.' },
+      { expr: 'focus',   text: '지식 지도에서 아직 안 가 본 대륙이 손짓하고 있어요.' },
+      { expr: 'sparkle', text: '우와, 이 두루마리엔 어떤 옛날 이야기가 적혀 있을까요?' },
+      { expr: 'smile',   text: `${nox}: "어이, 그 책은 저번에도 읽었잖아—그래도 좋지?"` },
+      { expr: 'focus',   text: '잠시 멈춰 서서 지난달의 내 기록을 훑어보는 중이에요.' },
+      { expr: 'proud',   text: '하루 5분씩만 읽어도 일 년이면 거대한 서재가 된답니다!' },
+      { expr: 'smile',   text: '책장을 정리해 두니 마음까지 차분하게 정돈돼요.' },
+    ];
+
+    const teaLines = [
+      { expr: isLate ? 'sleepy' : 'smile', text: isLate ? '하암… 달빛이 너무 포근해서 살짝 졸음이 와요.' : '창가로 들어오는 바람이 참 기분 좋네요.' },
+      { expr: 'smile',   text: isMorning ? '상쾌한 아침 햇살이에요! 따뜻한 차 한 잔 하실래요?' : '잠깐 눈을 쉬게 해 주세요. 차 향기가 참 좋네요.' },
+      { expr: 'sparkle', text: st.diaries > 0 ? `벽에 걸린 하루 엽서 ${st.diaries}장을 보며 미소 짓고 있어요.` : '오늘 있었던 소소한 하루를 한 장 남겨 보실래요?' },
+      { expr: 'smile',   text: st.countries > 0 ? `다녀온 나라 ${st.countries}곳의 추억이 창밖 풍경과 겹쳐요.` : '언젠가 가 보고 싶은 여행지를 떠올려 보고 있어요.' },
+      { expr: 'shy',     text: '가끔은 공부 쉬어 가며 멍하니 창밖을 보는 것도 좋죠.' },
+      { expr: 'sleepy',  text: '따뜻한 홍차 한 모금 마시니 어깨 힘이 스르르 풀려요.' },
+      { expr: 'smile',   text: '잠깐 기지개 한 번 쭉 켜고 다시 힘내 볼까요?' },
+      { expr: 'sparkle', text: '창밖 별빛이 오늘따라 유난히 반짝이는 것 같아요!' },
+      { expr: 'proud',   text: '오늘 하루도 정말 고생 많으셨어요. 여기서 편히 쉬어요.' },
+      { expr: 'smile',   text: '촛불이 살랑살랑 흔들리는 걸 보고 있으면 마음이 놓여요.' },
+      { expr: 'shy',     text: '이렇게 나란히 서재에 머무는 시간이 제일 소중해요.' },
+      { expr: 'sleepy',  text: '조금 피곤한 날엔 일기 한 줄만 적고 일찍 주무세요.' },
+    ];
+
+    const petLines = [
+      { expr: 'proud',   text: `${dog}${this._studyJosa(dog, '이', '가')} 오늘의 편지 두루마리를 가방에 꼭 챙겨 왔어요!` },
+      { expr: 'smile',   text: `${nox}${this._studyJosa(nox, '이랑', '랑')} ${dog}${this._studyJosa(dog, '이', '가')} 카펫 위에서 사이좋게 산책 중이에요.` },
+      { expr: 'sparkle', text: `${dog}: "멍! 오늘도 멋진 이야기 배달 왔어요!"` },
+      { expr: 'smile',   text: `${nox}: "골골… 오늘 공부도 꽤 진지하게 했군. 칭찬해 주지."` },
+      { expr: 'shy',     text: `${dog}${this._studyJosa(dog, '이', '가')} 꼬리를 너무 세게 흔들어서 치맛자락이 살랑거려요!` },
+      { expr: 'proud',   text: `${nox} 귀 뒤 황동 깃펜, 오늘따라 더 멋져 보이지 않나요?` },
+      { expr: 'smile',   text: `${dog} 목에 맨 숲색 손수건을 예쁘게 다시 묶어 줬어요.` },
+      { expr: 'sparkle', text: '방이 넓어져서 친구들이 앞뒤로 신나게 뛰어다니네요!' },
+      { expr: 'smile',   text: `${nox}: "밤이 깊었어. 한 편만 더 읽고 같이 쉬자고."` },
+      { expr: 'proud',   text: `${dog}${this._studyJosa(dog, '을', '를')} 쓰다듬어 주니 기분이 좋아서 배를 보여 줘요!` },
+      { expr: 'shy',     text: '두 친구가 번갈아 눈을 맞추니까 공부할 맛이 절로 나요.' },
+      { expr: 'smile',   text: `${nox}${this._studyJosa(nox, '은', '는')} 조용히 지켜보고, ${dog}${this._studyJosa(dog, '은', '는')} 반갑게 달려와 줘요.` },
+      { expr: 'sparkle', text: '세 식구가 함께 채워 가는 서재라 외롭지 않아요!' },
+      { expr: 'proud',   text: '카펫 위를 톡 누르면 제가 그 자리로 걸어가 드릴게요!' },
+    ];
+
+    let pool = spot === 'desk' ? deskLines
+      : spot === 'bookshelf' ? shelfLines
+      : spot === 'tea' ? teaLines
+      : petLines;
+    if (theme === 'cafe' && this._roomState.seq % 2 === 1) pool = cafeLines;
+
+    const idx = (this._roomState.seq * 3 + hr) % pool.length;
+    return pool[idx];
   },
 
-  /* SD 2.5등신 세라 SVG (체스트넛 웨이브 + 로즈 리본 + 크림 레이스 + 올리브 원피스) */
-  _roomSeraSVG() {
-    return `<svg class="rm-sera-svg" viewBox="0 0 64 80" aria-hidden="true">
-      <!-- 바닥 그림자 -->
-      <ellipse class="rm-shadow" cx="32" cy="75.5" rx="14" ry="3.4"/>
-      <!-- 뒷머리 웨이브 -->
-      <path class="rm-hair rm-ink" d="M16 30 C12 40 13 54 19 60 Q24 63 32 62 Q40 63 45 60 C51 54 52 40 48 30 Z"/>
-      <!-- 말린 장미 리본 (뒤쪽 포인트) -->
-      <path class="rm-ribbon rm-ink-thin" d="M17 24 L11 21 Q10 26 14 28 Z M17 25 L12 31 L16 32 Z"/>
-      <!-- 걷는 다리 & 구두 -->
-      <g class="rm-leg rm-leg-l">
-        <rect class="rm-skin rm-ink-thin" x="24.5" y="61" width="5" height="10" rx="2"/>
-        <ellipse class="rm-shoe rm-ink-thin" cx="27" cy="72.5" rx="4.2" ry="2.6"/>
-      </g>
-      <g class="rm-leg rm-leg-r">
-        <rect class="rm-skin rm-ink-thin" x="34.5" y="61" width="5" height="10" rx="2"/>
-        <ellipse class="rm-shoe rm-ink-thin" cx="37" cy="72.5" rx="4.2" ry="2.6"/>
-      </g>
-      <!-- 몸통: 크림 블라우스 + 올리브 원피스 -->
-      <g class="rm-torso">
-        <path class="rm-blouse rm-ink" d="M21 43 Q32 39 43 43 L46 53 L18 53 Z"/>
-        <path class="rm-dress rm-ink" d="M23 44 H41 L46 65 Q32 68 18 65 Z"/>
-        <path class="rm-blouse rm-ink-thin" d="M25 43 Q32 49 39 43 Q36 46 32 47 Q28 46 25 43 Z"/>
-        <path class="rm-dress-fold" d="M27 54 L25.5 64 M32 54 V65 M37 54 L38.5 64"/>
-        <!-- 왼팔·오른팔 -->
-        <path class="rm-blouse rm-ink-thin rm-arm-l" d="M22 45 Q17 50 20 56 Q23 57 24 53 Z"/>
-        <path class="rm-blouse rm-ink-thin rm-arm-r" d="M42 45 Q47 50 44 56 Q41 57 40 53 Z"/>
-      </g>
-      <!-- 머리 (2.5등신 동화 비율) -->
-      <g class="rm-head">
-        <ellipse class="rm-skin rm-ink" cx="32" cy="28.5" rx="15" ry="14.2"/>
-        <!-- 앞머리 & 옆머리 -->
-        <path class="rm-hair rm-ink" d="M16.5 27 C16 14 24 10 32 10 C40 10 48 14 47.5 27 C45 22 42 19 38 19 C36 22 33 23 30 20 C26 22 22 21 16.5 27 Z"/>
-        <path class="rm-hair-hl" d="M24 15 Q32 13 40 16"/>
-        <!-- 볼터치 -->
-        <ellipse class="rm-blush" cx="22.5" cy="33" rx="3" ry="1.8"/>
-        <ellipse class="rm-blush" cx="41.5" cy="33" rx="3" ry="1.8"/>
-        <!-- 눈 (평소 깜빡임 / 쓰다듬기 반달웃음) -->
-        <g class="rm-eye-open">
-          <ellipse class="rm-eye" cx="26.5" cy="29.5" rx="2.2" ry="2.7"/>
-          <ellipse class="rm-eye" cx="37.5" cy="29.5" rx="2.2" ry="2.7"/>
-          <circle class="rm-glint" cx="25.8" cy="28.5" r=".95"/>
-          <circle class="rm-glint" cx="36.8" cy="28.5" r=".95"/>
-        </g>
-        <g class="rm-eye-happy">
-          <path class="rm-smile-eye" d="M23.8 30 Q26.5 27 29.2 30"/>
-          <path class="rm-smile-eye" d="M34.8 30 Q37.5 27 40.2 30"/>
-        </g>
-        <path class="rm-mouth" d="M30 35 Q32 36.8 34 35"/>
-      </g>
-      <!-- 활동 소품: 책 읽기 -->
-      <g class="rm-prop rm-prop-book">
-        <path class="rm-book-cover rm-ink-thin" d="M21 51 L32 54 L43 51 L43 61 L32 64 L21 61 Z"/>
-        <path class="rm-book-page" d="M23 52.5 L31.5 55 L31.5 62 L23 59.8 Z M41 52.5 L32.5 55 L32.5 62 L41 59.8 Z"/>
-      </g>
-      <!-- 활동 소품: 만년필 필기 -->
-      <g class="rm-prop rm-prop-pen">
-        <path class="rm-pen-body" d="M39 54 L49 46"/>
-        <path class="rm-pen-nib" d="M39 54 L36.5 56"/>
-        <path class="rm-sparkle" d="M48 41 L49 38.5 L50 41 L52.5 42 L50 43 L49 45.5 L48 43 L45.5 42 Z"/>
-      </g>
-      <!-- 활동 소품: 쓰다듬기 하트 -->
-      <g class="rm-prop rm-prop-heart">
-        <path class="rm-heart" d="M51 22 C51 20 48.5 19.2 47.7 21 C46.9 19.2 44.4 20 44.4 22 C44.4 24.3 47.7 26.6 47.7 26.6 C47.7 26.6 51 24.3 51 22 Z"/>
-      </g>
-    </svg>`;
+  /* 4:3 아이소메트릭 보행 가능 바닥 다이아몬드 안으로 좌표 클램프 */
+  _roomClampFloor(rawX, rawY) {
+    const cx = 50, cy = 69, rx = 25, ry = 18.5;
+    let dx = (rawX - cx) / rx;
+    let dy = (rawY - cy) / ry;
+    const man = Math.abs(dx) + Math.abs(dy);
+    if (man > 1) { dx /= man; dy /= man; }
+    return {
+      x: Math.round(cx + dx * rx),
+      y: Math.round(cy + dy * ry),
+    };
   },
 
-  /* SD 오리지널 녹스 SVG (귀 뒤 황동 깃펜 + 버건디 리본 & 미니 책 메달 + 금빛 꼬리 끝) */
-  _roomNoxSVG() {
-    return `<svg class="rm-nox-svg" viewBox="0 0 48 44" aria-hidden="true">
-      <ellipse class="rm-shadow" cx="23" cy="40.5" rx="11" ry="2.6"/>
-      <!-- 금빛 끝 꼬리 -->
-      <g class="rm-nox-tail">
-        <path class="rm-nox-fur rm-nox-ink" d="M31 36 C41 36 44 26 40 20 C38 17 34 19 36 22 C37.5 25 35 30 30 31 Z"/>
-        <circle class="rm-nox-gold" cx="38.2" cy="19.8" r="2.6"/>
-      </g>
-      <!-- 몸 & 크림 가슴 다이아 -->
-      <path class="rm-nox-fur rm-nox-ink" d="M13 38 C12 29 16 23 23 23 C30 23 34 29 33 38 Q32 40 28 40 H18 Q14 40 13 38 Z"/>
-      <path class="rm-nox-cream" d="M23 25 L26.5 30 L23 35 L19.5 30 Z"/>
-      <!-- 귀 뒤 작은 황동 깃펜 -->
-      <path class="rm-nox-quill" d="M30 13 Q37 7 39 5 Q37 11 32 15 Z"/>
-      <!-- 귀 & 머리 -->
-      <path class="rm-nox-fur rm-nox-ink" d="M13 17 L12 7 L20 12 Z M33 17 L34 7 L26 12 Z"/>
-      <ellipse class="rm-nox-fur rm-nox-ink" cx="23" cy="18" rx="11.5" ry="9.5"/>
-      <!-- 호박색 눈 / 행복한 눈 -->
-      <g class="rm-eye-open">
-        <circle class="rm-nox-amber" cx="18.5" cy="18" r="2.2"/>
-        <circle class="rm-nox-amber" cx="27.5" cy="18" r="2.2"/>
-        <circle class="rm-eye" cx="18.6" cy="18" r="1.1"/>
-        <circle class="rm-eye" cx="27.6" cy="18" r="1.1"/>
-        <circle class="rm-glint" cx="17.8" cy="17.2" r=".7"/>
-        <circle class="rm-glint" cx="26.8" cy="17.2" r=".7"/>
-      </g>
-      <g class="rm-eye-happy">
-        <path class="rm-nox-smile" d="M16 18.5 Q18.5 16 21 18.5 M25 18.5 Q27.5 16 30 18.5"/>
-      </g>
-      <!-- 버건디 리본 & 미니 열린 책 메달 -->
-      <path class="rm-nox-ribbon" d="M15 24 Q23 27 31 24"/>
-      <rect class="rm-nox-gold" x="20.6" y="25.2" width="4.8" height="3.6" rx=".7"/>
-      <g class="rm-prop rm-prop-heart">
-        <path class="rm-heart" d="M26 5 C26 3.5 24 2.8 23.2 4.2 C22.4 2.8 20.4 3.5 20.4 5 C20.4 6.8 23.2 8.5 23.2 8.5 C23.2 8.5 26 6.8 26 5 Z"/>
-      </g>
-    </svg>`;
-  },
-
-  /* 인형의 집 미니 서재 방 배경 SVG (실제 기록 수치 연동: 책장·보물·엽서·램프) */
-  _roomBgSVG(st) {
-    const bookColors = ['#8E5B4C', '#6D8268', '#B8894B', '#5E6B84', '#A66A5E', '#7B8A72', '#C59A5B', '#6A5B52'];
-    const shownBooks = Math.max(3, Math.min(8, st.bookCount + 2));
-    const shelfBooksTop = bookColors.slice(0, Math.min(4, shownBooks)).map((c, i) => {
-      const x = 110 + i * 11;
-      const h = 18 + (i % 2) * 4;
-      return `<rect x="${x}" y="${80 - h}" width="9" height="${h}" rx="1.2" fill="${c}" stroke="#3B2E25" stroke-width="1"/>`;
-    }).join('');
-    const shelfBooksBot = bookColors.slice(4, shownBooks).map((c, i) => {
-      const x = 112 + i * 11;
-      const h = 17 + ((i + 1) % 2) * 4;
-      return `<rect x="${x}" y="${110 - h}" width="9" height="${h}" rx="1.2" fill="${c}" stroke="#3B2E25" stroke-width="1"/>`;
-    }).join('');
-
-    const relicIcons = st.relics.length
-      ? st.relics.slice(0, 3).map((r, i) => `<circle cx="${120 + i * 16}" cy="44" r="4.5" class="rm-brass-obj"/>`).join('')
-      : `<circle cx="136" cy="44" r="5" class="rm-brass-obj"/><path d="M136 41 v3 l2 1.2" stroke="#3B2E25" stroke-width="1" fill="none"/>`;
-
-    const cardCount = Math.max(1, Math.min(3, st.postcardCount));
-    const cardPos = [{ x: 184, y: 34, r: -4 }, { x: 206, y: 40, r: 4 }, { x: 194, y: 62, r: -2 }];
-    const wallCards = cardPos.slice(0, cardCount).map(p => `
-      <g transform="rotate(${p.r} ${p.x + 9} ${p.y + 11})">
-        <rect class="rm-card" x="${p.x}" y="${p.y}" width="18" height="22" rx="1.5"/>
-        <rect class="rm-card-pic" x="${p.x + 2.5}" y="${p.y + 2.5}" width="13" height="12" rx="1"/>
-        <circle class="rm-brass-obj" cx="${p.x + 9}" cy="${p.y + 1.2}" r="1.4"/>
-      </g>`).join('');
-
-    return `<svg class="rm-bg-svg" viewBox="0 0 340 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <!-- 벽면 & 하단 원목 몰딩 -->
-      <rect class="rm-wall" x="0" y="0" width="340" height="148"/>
-      <rect class="rm-wainscot" x="0" y="114" width="340" height="34"/>
-      <line class="rm-trim" x1="0" y1="114" x2="340" y2="114"/>
-      <!-- 원목 마루 바닥 -->
-      <rect class="rm-floor" x="0" y="148" width="340" height="42"/>
-      <line class="rm-floor-line" x1="0" y1="148" x2="340" y2="148"/>
-      <line class="rm-plank" x1="0" y1="162" x2="340" y2="162"/>
-      <line class="rm-plank" x1="0" y1="176" x2="340" y2="176"/>
-
-      <!-- 1) 왼쪽 아치형 창문 (낮: 햇살 / 밤: 보름달과 별) -->
-      <g class="rm-win">
-        <path class="rm-win-sky" d="M22 106 V44 A31 31 0 0 1 84 44 V106 Z"/>
-        <g class="rm-win-day">
-          <circle cx="40" cy="36" r="8" fill="#FFF3C8" opacity=".9"/>
-          <polygon points="24,106 82,42 116,148 34,148" fill="#FFF2BE" opacity=".18"/>
-        </g>
-        <g class="rm-win-night">
-          <circle cx="48" cy="38" r="11" fill="#FBEAC0" opacity=".95"/>
-          <circle cx="68" cy="34" r="1.4" fill="#FFF5D6"/>
-          <circle cx="32" cy="54" r="1.1" fill="#FFF5D6"/>
-          <circle cx="72" cy="58" r="1.2" fill="#FFF5D6"/>
-        </g>
-        <path class="rm-wood-frame" d="M22 106 V44 A31 31 0 0 1 84 44 V106 Z"/>
-        <line class="rm-wood-frame" x1="53" y1="13" x2="53" y2="106"/>
-        <line class="rm-wood-frame" x1="22" y1="68" x2="84" y2="68"/>
-        <rect class="rm-wood-fill" x="18" y="106" width="70" height="5" rx="2"/>
-        <!-- 창가 작은 촛불 테이블 -->
-        <rect class="rm-wood-fill" x="26" y="124" width="32" height="24" rx="2"/>
-        <rect x="38" y="114" width="4" height="10" rx="1" fill="#FAF0DC" stroke="#3B2E25" stroke-width="1"/>
-        <circle class="rm-candle-flame" cx="40" cy="111.5" r="2.6"/>
-      </g>
-
-      <!-- 2) 가운데 원목 책장 (선반 보물 + 읽은 책들) -->
-      <g class="rm-shelf">
-        <rect class="rm-wood-fill" x="104" y="24" width="64" height="124" rx="3"/>
-        <rect class="rm-shelf-in" x="108" y="30" width="56" height="22" rx="1.5"/>
-        <rect class="rm-shelf-in" x="108" y="56" width="56" height="25" rx="1.5"/>
-        <rect class="rm-shelf-in" x="108" y="86" width="56" height="25" rx="1.5"/>
-        <rect class="rm-shelf-in" x="108" y="116" width="56" height="26" rx="1.5"/>
-        ${relicIcons}
-        ${shelfBooksTop}
-        ${shelfBooksBot}
-        <!-- 아래칸 작은 화분 -->
-        <path d="M128 134 h16 l-2 8 h-12 z" fill="#C47B56" stroke="#3B2E25" stroke-width="1"/>
-        <path d="M136 134 q-5 -7 -8 -4 q3 4 8 4 M136 134 q5 -8 8 -4 q-3 4 -8 4" fill="#708E6B" stroke="#3B2E25" stroke-width="1"/>
-      </g>
-
-      <!-- 3) 중앙 엽서 벽 & 러그 · 녹스 방석 -->
-      <line x1="180" y1="30" x2="234" y2="30" stroke="#9B8773" stroke-width="1" stroke-dasharray="2 3"/>
-      ${wallCards}
-      <ellipse class="rm-rug" cx="206" cy="166" rx="46" ry="11"/>
-      <ellipse class="rm-rug-in" cx="206" cy="166" rx="37" ry="7.5"/>
-      <ellipse class="rm-cushion" cx="229" cy="158" rx="13" ry="4.5"/>
-
-      <!-- 4) 오른쪽 책상 · 의자 · 수첩 · 황동 스탠드 -->
-      <g class="rm-desk">
-        <!-- 의자 등받이 -->
-        <rect class="rm-wood-fill" x="256" y="102" width="22" height="32" rx="4"/>
-        <!-- 황동 램프 빛 원뿔 -->
-        ${st.lampOn ? '<polygon class="rm-lamp-cone" points="298,94 318,94 334,148 256,148"/>' : ''}
-        <!-- 책상 본체 -->
-        <rect class="rm-wood-fill" x="248" y="116" width="80" height="7" rx="2"/>
-        <rect class="rm-wood-fill" x="254" y="123" width="6" height="25" rx="1"/>
-        <rect class="rm-wood-fill" x="316" y="123" width="6" height="25" rx="1"/>
-        <!-- 책상 위 열린 수첩 & 잉크병 -->
-        <path d="M262 116 Q273 113 284 116 L282 110 Q273 108 264 110 Z" fill="#FAF0DC" stroke="#3B2E25" stroke-width="1"/>
-        <rect x="288" y="111" width="5" height="5" rx="1" fill="#3B4256" stroke="#3B2E25" stroke-width=".9"/>
-        <!-- 황동 뱅커스 램프 -->
-        <path d="M308 116 v-16 l-3 -6" stroke="#8C6730" stroke-width="2" fill="none"/>
-        <rect x="302" y="114" width="12" height="2.5" rx="1" fill="#C99A52" stroke="#3B2E25" stroke-width=".9"/>
-        <path d="M297 94 L302 86 H314 L319 94 Z" fill="#DFB262" stroke="#3B2E25" stroke-width="1"/>
-      </g>
-    </svg>`;
-  },
-
-  /* 움직이는 수채화 미니 서재 방 HTML (예쁜 5등신 세라 4포즈 + 오리지널 녹스 + 수채화 밤 방) */
+  /* 4:3 쿼터뷰 미니 서재 방 HTML (세라 + 독립 산책 녹스 + 아침 배달부 강아지 보리) */
   _studyMiniRoomHTML(st, interactive) {
     const e = s => this._hmEsc(s);
     const rs = this._roomState;
-    const spots = interactive ? `
-      <div class="rm-hotspots">
-        <button type="button" class="rm-hot" style="left:2%;width:22%" onclick="Mob.studyRoomGo('window',true)" aria-label="창가로 이동"></button>
-        <button type="button" class="rm-hot" style="left:25%;width:22%" onclick="Mob.studyRoomGo('bookshelf',true)" aria-label="책장으로 이동"></button>
-        <button type="button" class="rm-hot" style="left:48%;width:20%" onclick="Mob.studyRoomGo('rug',true)" aria-label="녹스에게 이동"></button>
-        <button type="button" class="rm-hot" style="left:69%;width:29%" onclick="Mob.studyRoomGo('desk',true)" aria-label="책상으로 이동"></button>
-      </div>` : '';
-
+    const actual = this._studyRoomThemeActual();
+    const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
+    const noxName = this._studyPetName('bcat') || '녹스';
+    const dogName = this._studyPetName('shiba') || '보리';
     const motes = [1, 2, 3, 4, 5].map(n => `<span class="st-mote st-mote--${n}" aria-hidden="true"></span>`).join('');
-    return `<div class="rm-stage is-art${interactive ? ' is-interactive' : ''}" data-study-room="1">
-      <img class="rm-bg-img" src="img/study/room_night.jpg" alt="달빛 창가와 책장, 황동 램프 책상이 놓인 수채화 서재 방" loading="eager" decoding="async"/>
+    const tapAttr = interactive ? ' onclick="Mob.studyRoomFloorTap(event, this)"' : '';
+
+    return `<div class="rm-stage is-iso${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
+      <img class="rm-bg-img" src="${meta.img}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
       <div class="rm-fx" aria-hidden="true">
         <span class="rm-fx-lamp"></span>
         <span class="rm-fx-candle"></span>
         ${motes}
       </div>
-      <!-- 오리지널 수채화 녹스 -->
-      <div class="rm-actor rm-nox is-${rs.noxAction}" data-rm-nox style="left:${rs.noxX}%">
+      <!-- 독립 산책 펫 1: 오리지널 수채화 녹스 -->
+      <div class="rm-actor rm-nox is-${rs.nox.action}" data-rm-nox style="left:${rs.nox.x}%;top:${rs.nox.y}%;z-index:${Math.round(rs.nox.y * 10)}">
         <span class="rm-floor-shadow rm-floor-shadow--nox" aria-hidden="true"></span>
-        <div class="rm-flip" style="transform:scaleX(${rs.noxFace})">
-          <img class="rm-sprite-img rm-nox-img" src="img/study/nox_idle.png" alt="수호 고양이 녹스" decoding="async"/>
+        <div class="rm-flip" style="transform:scaleX(${rs.nox.face})">
+          <img class="rm-sprite-img rm-nox-img" src="img/study/nox_idle.png" alt="${e(noxName)}" decoding="async"/>
         </div>
         <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>
-      <!-- 예쁜 5등신 수채화 세라 (걷기 · 책 읽기 · 만년필 필기 · 미소 4포즈) -->
-      <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%">
+      <!-- 독립 산책 펫 2: 아침 배달부 수호 강아지 보리 -->
+      <div class="rm-actor rm-dog is-${rs.dog.action}" data-rm-dog style="left:${rs.dog.x}%;top:${rs.dog.y}%;z-index:${Math.round(rs.dog.y * 10)}">
+        <span class="rm-floor-shadow rm-floor-shadow--dog" aria-hidden="true"></span>
+        <div class="rm-flip" style="transform:scaleX(${rs.dog.face})">
+          <img class="rm-sprite-img rm-dog-pose rm-dog-pose--walk" src="img/study/dog_walk.png" alt="걷는 ${e(dogName)}" decoding="async"/>
+          <img class="rm-sprite-img rm-dog-pose rm-dog-pose--idle" src="img/study/dog_idle.png" alt="앉아 있는 ${e(dogName)}" decoding="async"/>
+        </div>
+        <span class="rm-heart-badge" aria-hidden="true">♥</span>
+      </div>
+      <!-- 예쁜 5등신 수채화 세라 (방 높이 39% 황금 비율) -->
+      <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)}">
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
         <span class="rm-floor-shadow" aria-hidden="true"></span>
         <div class="rm-flip" style="transform:scaleX(${rs.face})">
@@ -491,23 +422,79 @@ Object.assign(Mob, {
         </div>
         <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>
-      ${spots}
     </div>`;
   },
 
-  /* 미니 방 자율 루프 시작 (마운트된 방이 있을 때만 가볍게 동작) */
+  /* 세라 6표정 초상화 연동 대화 카드 (프린세스 메이커 3 스타일) */
+  _studyPortraitBarHTML(compact) {
+    const e = s => this._hmEsc(s);
+    const rs = this._roomState;
+    const expr = rs.expr || 'smile';
+    if (compact) {
+      return `<div class="rm-dialog is-compact">
+        <img class="rm-dialog__av" data-rm-expr-img src="img/study/sera_expr_${expr}.jpg" alt="세라 표정" decoding="async"/>
+        <div class="rm-dialog__body">
+          <span class="rm-dialog__who">세라</span>
+          <p class="rm-dialog__txt" data-rm-dialog-txt>${e(rs.bubble)}</p>
+        </div>
+      </div>`;
+    }
+    return `<button type="button" class="rm-dialog" id="stRoomDialog" onclick="Mob.studyRoomTalk()">
+      <img class="rm-dialog__av" data-rm-expr-img src="img/study/sera_expr_${expr}.jpg" alt="세라 표정" decoding="async"/>
+      <div class="rm-dialog__body">
+        <span class="rm-dialog__who">세라 <small>· 톡 눌러 다른 이야기 듣기</small></span>
+        <p class="rm-dialog__txt" id="stRoomStatus" data-rm-dialog-txt>${e(rs.bubble)}</p>
+      </div>
+    </button>`;
+  },
+
+  /* 방 바닥 어디든 톡 누르면 세라가 2D 앞뒤좌우로 직접 걸어감 */
+  studyRoomFloorTap(ev, elRoom) {
+    if (!ev || !elRoom) return;
+    const rect = elRoom.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const rawX = ((ev.clientX - rect.left) / rect.width) * 100;
+    const rawY = ((ev.clientY - rect.top) / rect.height) * 100;
+    const pt = this._roomClampFloor(rawX, rawY);
+    /* 가장 가까운 구역 성격을 판별해 도착 포즈·표정 선택 */
+    let nearest = 'center', bestD = 999;
+    Object.entries(this._ROOM_SPOTS).forEach(([id, sp]) => {
+      const d = Math.hypot(pt.x - sp.x, pt.y - sp.y);
+      if (d < bestD) { bestD = d; nearest = id; }
+    });
+    this.studyRoomGo(nearest, true, pt);
+  },
+
+  /* 세라 대화창 탭 시 표정 + 새로운 대사 즉시 전환 */
+  studyRoomTalk() {
+    const rs = this._roomState;
+    rs.seq += 1;
+    const pick = this._roomPickLine(rs.spot, this._studyStats());
+    rs.bubble = pick.text;
+    rs.expr = pick.expr;
+    this._studyRoomApplyDOM(0);
+    const box = el('stRoomDialog');
+    if (box) {
+      box.classList.remove('is-pop');
+      void box.offsetWidth;
+      box.classList.add('is-pop');
+    }
+  },
+
+  /* 미니 방 자율 루프 시작 (세라 + 녹스 + 보리 3인 독립 스케줄러) */
   _studyRoomEnsure() {
     const rs = this._roomState;
     if (!document.querySelector('[data-study-room]')) {
-      clearTimeout(rs.autoTimer);
-      clearTimeout(rs.walkTimer);
-      rs.autoTimer = null;
+      clearTimeout(rs.autoTimer); clearTimeout(rs.walkTimer);
+      clearTimeout(rs.nox.timer); clearTimeout(rs.nox.walkTimer);
+      clearTimeout(rs.dog.timer); clearTimeout(rs.dog.walkTimer);
+      rs.autoTimer = rs.nox.timer = rs.dog.timer = null;
       return;
     }
     this._studyRoomApplyDOM(0);
-    if (!rs.autoTimer) {
-      rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4200);
-    }
+    if (!rs.autoTimer) rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4800);
+    if (!rs.nox.timer) rs.nox.timer = setTimeout(() => this._studyPetRoam('nox'), 3100);
+    if (!rs.dog.timer) rs.dog.timer = setTimeout(() => this._studyPetRoam('dog'), 2300);
   },
 
   _studyRoomAutoStep() {
@@ -519,49 +506,106 @@ Object.assign(Mob, {
       rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 6000);
       return;
     }
-    const order = ['desk', 'bookshelf', 'rug', 'window'];
+    const order = ['desk', 'bookshelf', 'center', 'tea'];
     const choices = order.filter(k => k !== rs.spot);
     const next = choices[rs.seq % choices.length];
     this.studyRoomGo(next, false);
   },
 
+  /* 녹스 & 보리 완전 독립 2D 자율 산책 AI */
+  _studyPetRoam(who) {
+    const rs = this._roomState;
+    const pet = rs[who];
+    if (!pet) return;
+    pet.timer = null;
+    if (!document.querySelector('[data-study-room]')) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.hidden || reduce) {
+      pet.timer = setTimeout(() => this._studyPetRoam(who), 6000);
+      return;
+    }
+    const pts = who === 'nox' ? this._NOX_WAYPOINTS : this._DOG_WAYPOINTS;
+    pet.idx = (pet.idx + 1) % pts.length;
+    let wp = pts[pet.idx];
+    /* 보리는 3번에 1번 세라 근처로 반갑게 달려와 인사 */
+    if (who === 'dog' && pet.idx % 3 === 0) {
+      wp = this._roomClampFloor(rs.x + (rs.x > 50 ? -11 : 11), rs.y + 5);
+    }
+    const dist = Math.hypot(wp.x - pet.x, wp.y - pet.y);
+    const durMs = Math.max(700, Math.min(2400, Math.round(dist * (who === 'dog' ? 42 : 52))));
+    /* dog_walk는 오른쪽을 보므로 오른쪽 이동=1, 왼쪽=-1; nox는 살짝 왼쪽/정면 */
+    pet.face = wp.x >= pet.x ? 1 : -1;
+    pet.action = 'walk';
+    pet.x = wp.x;
+    pet.y = wp.y;
+    this._studyApplyPetDOM(who, durMs);
+
+    clearTimeout(pet.walkTimer);
+    pet.walkTimer = setTimeout(() => {
+      pet.action = (Math.hypot(pet.x - rs.x, pet.y - rs.y) < 15 && rs.spot === 'center') ? 'pet' : 'idle';
+      this._studyApplyPetDOM(who, 0);
+      const nextDelay = who === 'dog' ? (3600 + (pet.idx % 3) * 900) : (4800 + (pet.idx % 3) * 1100);
+      pet.timer = setTimeout(() => this._studyPetRoam(who), nextDelay);
+    }, durMs + 40);
+  },
+
+  _studyApplyPetDOM(who, durMs) {
+    const pet = this._roomState[who];
+    if (!pet) return;
+    const sel = who === 'nox' ? '[data-rm-nox]' : '[data-rm-dog]';
+    const cls = who === 'nox' ? 'rm-nox' : 'rm-dog';
+    const dur = durMs > 0 ? `${durMs}ms` : '0ms';
+    const scale = (0.88 + (pet.y - 48) * 0.0042).toFixed(3);
+    document.querySelectorAll('[data-study-room]').forEach(room => {
+      const elP = room.querySelector(sel);
+      if (!elP) return;
+      elP.style.transitionDuration = dur;
+      elP.style.left = `${pet.x}%`;
+      elP.style.top = `${pet.y}%`;
+      elP.style.zIndex = String(Math.round(pet.y * 10));
+      elP.style.setProperty('--rm-scale', scale);
+      elP.className = `rm-actor ${cls} is-${pet.action}`;
+      const f = elP.querySelector('.rm-flip');
+      if (f) f.style.transform = `scaleX(${pet.face})`;
+    });
+  },
+
   _studyRoomApplyDOM(durMs) {
     const rs = this._roomState;
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
+    const scale = (0.88 + (rs.y - 48) * 0.0042).toFixed(3);
+    const exprSrc = `img/study/sera_expr_${rs.expr || 'smile'}.jpg`;
     document.querySelectorAll('[data-study-room]').forEach(room => {
       const sera = room.querySelector('[data-rm-sera]');
-      const nox  = room.querySelector('[data-rm-nox]');
       const bub  = room.querySelector('[data-rm-bubble]');
       if (sera) {
         sera.style.transitionDuration = dur;
         sera.style.left = `${rs.x}%`;
+        sera.style.top = `${rs.y}%`;
+        sera.style.zIndex = String(Math.round(rs.y * 10));
+        sera.style.setProperty('--rm-scale', scale);
         sera.className = `rm-actor rm-sera is-${rs.action}`;
         const f = sera.querySelector('.rm-flip');
         if (f) f.style.transform = `scaleX(${rs.face})`;
       }
-      if (nox) {
-        nox.style.transitionDuration = durMs > 0 ? `${Math.round(durMs * 1.08)}ms` : '0ms';
-        nox.style.left = `${rs.noxX}%`;
-        nox.className = `rm-actor rm-nox is-${rs.noxAction}`;
-        const f = nox.querySelector('.rm-flip');
-        if (f) f.style.transform = `scaleX(${rs.noxFace})`;
-      }
       if (bub) {
         bub.textContent = rs.bubble;
-        bub.classList.toggle('is-left', rs.x < 30);
-        bub.classList.toggle('is-right', rs.x > 68);
+        bub.classList.toggle('is-left', rs.x < 34);
+        bub.classList.toggle('is-right', rs.x > 66);
       }
     });
+    this._studyApplyPetDOM('nox', 0);
+    this._studyApplyPetDOM('dog', 0);
+    document.querySelectorAll('[data-rm-expr-img]').forEach(img => { img.src = exprSrc; });
+    document.querySelectorAll('[data-rm-dialog-txt]').forEach(elT => { elT.textContent = rs.bubble; });
     document.querySelectorAll('[data-rm-go]').forEach(b => {
       const on = b.getAttribute('data-rm-go') === rs.spot;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    const statusEl = el('stRoomStatus');
-    if (statusEl) statusEl.textContent = rs.bubble;
   },
 
-  studyRoomGo(spotId, manual) {
+  studyRoomGo(spotId, manual, customPt) {
     const target = this._ROOM_SPOTS[spotId];
     if (!target) return;
     const rs = this._roomState;
@@ -569,43 +613,51 @@ Object.assign(Mob, {
     clearTimeout(rs.autoTimer);
     rs.autoTimer = null;
 
-    const dist = Math.abs(target.x - rs.x);
+    const tx = customPt ? customPt.x : target.x;
+    const ty = customPt ? customPt.y : target.y;
+    const dist = Math.hypot(tx - rs.x, ty - rs.y);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const durMs = (reduce || dist < 2) ? 0 : Math.max(550, Math.min(2200, Math.round(dist * 34)));
+    const durMs = (reduce || dist < 2) ? 0 : Math.max(520, Math.min(2200, Math.round(dist * 38)));
 
     rs.spot = spotId;
     rs.seq += 1;
+    const nextLine = this._roomPickLine(spotId, this._studyStats());
 
     if (durMs > 0) {
-      rs.face = target.x < rs.x ? -1 : 1;
-      rs.noxFace = target.noxX < rs.noxX ? -1 : 1;
+      rs.face = tx < rs.x ? -1 : 1;
       rs.action = 'walk';
-      rs.noxAction = 'walk';
-      rs.x = target.x;
-      rs.noxX = target.noxX;
+      rs.expr = 'smile';
+      rs.x = tx;
+      rs.y = ty;
       rs.bubble = spotId === 'desk' ? '책상으로 걸어가는 중…'
         : spotId === 'bookshelf' ? '책장으로 총총…'
-        : spotId === 'window' ? '창가로 걸어가는 중…'
-        : `${this._studyPetName('bcat') || '녹스'}한테 가는 중!`;
+        : spotId === 'tea' ? '창가 찻잔 옆으로 가는 중…'
+        : '친구들 곁으로 걸어가는 중!';
       this._studyRoomApplyDOM(durMs);
 
       rs.walkTimer = setTimeout(() => {
         rs.face = target.face;
-        rs.noxFace = target.noxFace;
         rs.action = target.action;
-        rs.noxAction = spotId === 'rug' ? 'pet' : 'idle';
-        rs.bubble = this._roomBubbleFor(spotId, this._studyStats());
+        rs.expr = nextLine.expr;
+        rs.bubble = nextLine.text;
+        if (spotId === 'center') {
+          rs.nox.action = 'pet';
+          rs.dog.action = 'pet';
+        }
         this._studyRoomApplyDOM(0);
         rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), manual ? 8500 : 6200);
-      }, durMs + 30);
+      }, durMs + 35);
     } else {
-      rs.x = target.x;
-      rs.noxX = target.noxX;
+      rs.x = tx;
+      rs.y = ty;
       rs.face = target.face;
-      rs.noxFace = target.noxFace;
       rs.action = target.action;
-      rs.noxAction = spotId === 'rug' ? 'pet' : 'idle';
-      rs.bubble = this._roomBubbleFor(spotId, this._studyStats());
+      rs.expr = nextLine.expr;
+      rs.bubble = nextLine.text;
+      if (spotId === 'center') {
+        rs.nox.action = 'pet';
+        rs.dog.action = 'pet';
+      }
       this._studyRoomApplyDOM(0);
       rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), manual ? 8500 : 6200);
     }
@@ -1335,6 +1387,7 @@ Object.assign(Mob, {
           <span class="hm-study__hint">서재 들여다보기 ›</span>
         </div>
         ${this._studyMiniRoomHTML(st, false)}
+        ${this._studyPortraitBarHTML(true)}
         <p class="hm-study__title">${e(p.title)}</p>
         <p class="hm-study__sub">${e(p.sub)}</p>
         ${chips.length ? `<p class="hm-study__chips">${e(chips.join(' · '))}</p>` : ''}
@@ -1394,12 +1447,15 @@ Object.assign(Mob, {
     const sc = this._studyCurrentScene(st);
     const firstLine = sc.lines[this._sceneTapIdx % sc.lines.length];
     const tab = this._studySheetTab;
-    const noxName = this._studyPetName('bcat') || '녹스';
+    const themePref = this._studyRoomThemePref();
+    const themeBtns = this._ROOM_THEMES.map(t =>
+      `<button type="button" class="rm-theme-chip${themePref === t.id ? ' is-on' : ''}" data-rm-theme-btn="${t.id}" aria-pressed="${themePref === t.id}" onclick="Mob.studySetRoomTheme('${t.id}')">${e(t.label)}</button>`
+    ).join('');
     const roomBtns = [
-      { id: 'desk',      label: '책상에서 공부' },
-      { id: 'bookshelf', label: '책장 읽기' },
-      { id: 'window',    label: '창가 휴식' },
-      { id: 'rug',       label: `${noxName} 쓰다듬기` },
+      { id: 'desk',      label: '책상 공부' },
+      { id: 'bookshelf', label: '책장 독서' },
+      { id: 'tea',       label: '창가 휴식' },
+      { id: 'center',    label: '펫과 놀기' },
     ].map(b => `<button type="button" class="rm-act-btn${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="Mob.studyRoomGo('${b.id}',true)">${e(b.label)}</button>`).join('');
 
     this._dySheet(`
@@ -1413,10 +1469,11 @@ Object.assign(Mob, {
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
 
-      <!-- 탭 1: 세라와 녹스가 직접 돌아다니는 미니 서재 방 -->
+      <!-- 탭 1: 넓은 4:3 쿼터뷰 미니 방 (2D 앞뒤좌우 이동 + 녹스·보리 독립 산책 + 6표정 대화) -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
+        <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기">${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
-        <p class="rm-tip" id="stRoomStatus">${e(this._roomState.bubble)}</p>
+        ${this._studyPortraitBarHTML(false)}
         <div class="rm-acts" role="group" aria-label="세라 행동 고르기">${roomBtns}</div>
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>

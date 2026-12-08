@@ -6497,6 +6497,11 @@ app.get('/api/chronicle/review/:year', async (req, res) => {
     const base = { success: true, year, mode, days, photos, threads, counts,
                    lifeCount: lifes.length, generatedAt: new Date().toISOString() };
 
+    /* 연말 특별호(stable=1): 기록이 하나 늘 때마다 Opus로 다시 쓰지 않고 그해 마지막 글을 쓴다(숫자는 새로) */
+    const latest = SummariesDB.getCachedSummary(req.userId, mode, 'chronicle', `${year}@latest`);
+    if (req.query.stable === '1' && latest && latest.aiReview && req.query.force !== '1')
+      return res.json({ ...base, aiReview: latest.aiReview, generatedAt: latest.generatedAt });
+
     if (!items.length) return res.json({ ...base, aiReview: '' });
 
     /* 모델 입력 — 사진에 붙인 글은 전부(최대 60), 배운 것은 갈래별 표본 */
@@ -6533,7 +6538,10 @@ app.get('/api/chronicle/review/:year', async (req, res) => {
     });
 
     const result = { ...base, aiReview: raw || '' };
-    if (raw) SummariesDB.setCachedSummary(req.userId, mode, 'chronicle', period, result);
+    if (raw) {
+      SummariesDB.setCachedSummary(req.userId, mode, 'chronicle', period, result);
+      SummariesDB.setCachedSummary(req.userId, mode, 'chronicle', `${year}@latest`, result);
+    }
     res.json(result);
   } catch (e) {
     console.error('[연대기 회고] 실패:', e.message);

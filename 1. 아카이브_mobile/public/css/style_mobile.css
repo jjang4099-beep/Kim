@@ -8162,3 +8162,62 @@ html[data-theme="dark"] .st-stage__halo {
     animation: none !important; transition: none !important;
   }
 }
+/* ── 연말 특별호 "나의 2026" (yearissue.js, 12-08) — 편지 겹창(#letterView)을 빌려 쓴다 ── */
+.yi-banner { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text-1); text-align: left; cursor: pointer; }
+.yi-banner__year { flex: none; font-family: var(--font-book); font-size: 26px; font-weight: 700; color: var(--accent); letter-spacing: -.01em; }
+.yi-banner__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.yi-banner__text b { font-family: var(--font-book); font-size: 16px; font-weight: 700; word-break: keep-all; }
+.yi-banner__text small { font-size: 12.5px; color: var(--text-2); }
+.ml-yi { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; margin-top: 10px; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text-1); text-align: left; cursor: pointer; }
+.ml-yi b { font-family: var(--font-book); font-size: 16px; font-weight: 700; }
+.ml-yi small { flex: none; font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+
+.yi { clear: both; padding-bottom: 24px; }
+.yi-cover { padding: 8px 0 24px; text-align: center; border-bottom: 1px solid var(--border); }
+.yi-cover__kicker { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.yi-cover__title { margin: 6px 0 8px; font-family: var(--font-book); font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--text-1); }
+.yi-cover__days { margin: 0; font-size: 15px; color: var(--text-2); }
+.yi-cover__days b { font-family: var(--font-book); font-size: 20px; color: var(--accent); }
+.yi-cover__sera { margin: 18px auto 0; }
+.yi-cover__sera img { display: block; height: 180px; width: auto; margin: 0 auto; }
+.yi-cover__sera figcaption { margin-top: 10px; font-family: var(--font-book); font-size: 16px; color: var(--text-1); }
+
+.yi-ch { padding: 26px 0 6px; border-bottom: 1px solid var(--border); }
+.yi-ch:last-of-type { border-bottom: 0; }
+.yi-ch__head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; font-family: var(--font-book); font-size: 21px; font-weight: 700; color: var(--text-1); }
+.yi-ch__n { font-size: 14px; font-weight: 700; color: var(--accent); }
+.yi-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.yi-nums div { display: flex; flex-direction: column; gap: 2px; }
+.yi-nums b { font-family: var(--font-book); font-size: 28px; font-weight: 700; color: var(--text-1); }
+.yi-nums span { font-size: 12.5px; color: var(--text-2); }
+.yi-depth { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--border); }
+.yi-depth__seg--1 { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.yi-depth__seg--2 { background: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.yi-depth__seg--3 { background: var(--accent); }
+.yi-depth__legend { display: flex; gap: 14px; margin: 8px 0 18px; font-size: 12px; color: var(--text-2); }
+.yi-label { margin: 18px 0 8px; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.yi-fields { margin: 0; padding: 0; list-style: none; }
+.yi-fields li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--border); font-size: 15px; color: var(--text-1); }
+.yi-fields b { font-weight: 700; color: var(--text-2); }
+.yi-relics { display: flex; flex-wrap: wrap; gap: 14px; }
+.yi-relics figure { margin: 0; text-align: center; color: var(--text-1); }
+.yi-relic { width: 44px; height: 44px; }
+.yi-relics figcaption { margin-top: 4px; font-size: 12px; color: var(--text-2); }
+.yi-places { margin: 0 0 8px; font-family: var(--font-book); font-size: 17px; color: var(--text-1); word-break: keep-all; }
+.yi-scenes { margin: 0; padding: 0; list-style: none; }
+.yi-scenes li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; color: var(--text-1); }
+.yi-scenes time { flex: none; min-width: 40px; font-weight: 700; color: var(--text-3); }
+.yi-quote { margin: 0 0 16px; }
+.yi-quote p { margin: 0; font-family: var(--font-book); font-size: 18px; line-height: 1.7; color: var(--text-1); word-break: keep-all; }
+.yi-quote mark { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 24%, transparent) 58%); color: inherit; }
+.yi-quote cite { display: block; margin-top: 4px; font-size: 12.5px; font-style: normal; color: var(--text-3); }
+.yi-letter p { margin: 0 0 14px; font-family: var(--font-book); font-size: 17px; line-height: 1.8; color: var(--text-1); word-break: keep-all; }
+.yi-invite { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.yi-note { margin: 0 0 12px; font-size: 13px; color: var(--text-2); }
+.yi-card { max-width: 300px; margin: 0 auto; }
+.yi-card img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); animation: yi-rise .6s ease-out both; }
+.yi-actions { display: flex; flex-direction: column; gap: 8px; max-width: 300px; margin: 16px auto 8px; }
+.yi-btn { min-height: 48px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-1); font-size: 15px; font-weight: 700; cursor: pointer; }
+.yi-btn--main { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+@keyframes yi-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .yi-card img { animation: none; } }

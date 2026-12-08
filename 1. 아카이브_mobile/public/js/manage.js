@@ -468,7 +468,8 @@ Object.assign(Mob, {
     box.innerHTML = `<button type="button" class="ml-now" onclick="Mob.openLetter('${y0}-Q${q0}')">
         <b>${y0}년 ${q0}분기 편지</b><small>이번 분기</small></button>
       ${pastOpen.length ? `<div class="ml-past"><span>지난 편지</span>${pastOpen.map(([yy, qq]) =>
-        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>` : ''}`;
+        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>` : ''}
+      ${this._yiSettingsHTML ? this._yiSettingsHTML() : ''}`;
   },
   async openLetter(ym) {
     const view = el('letterView'), body = el('letterBody'); if (!view || !body) return;

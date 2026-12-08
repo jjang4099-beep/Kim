@@ -698,6 +698,7 @@ Object.assign(Mob, {
     const s = r.sentence;
     const m = r.milestone;
     return `
+      ${this._yiBannerHTML ? this._yiBannerHTML() : ''}
       ${this._studyCardHTML ? this._studyCardHTML() : ''}
       <div class="hm-block">
         <p class="hm-label">이정표</p>

@@ -43,7 +43,8 @@ Object.assign(Mob, {
       ['enSheet', 'enOpenCard', 'enCloseSheet', () => el('enSheet') && !el('enSheet').hidden],
       ['dySheet', '_dySheet', 'dyClose', () => el('dySheet') && !el('dySheet').hidden],
       ['kmCont', 'kmOpenCont', 'kmCloseCont', () => !!state.kmCont],   /* 지식의 대륙 — 대륙 화면에서 뒤로 = 세계 해도 */
-      ['letter', 'openLetter', 'closeLetter', () => el('letterView') && !el('letterView').hidden],
+      ['letter', 'openLetter', 'closeLetter', () => el('letterView') && !el('letterView').hidden && !state.yiOpen],
+      ['yearIssue', 'openYearIssue', 'closeYearIssue', () => el('letterView') && !el('letterView').hidden && state.yiOpen],   /* 연말 특별호 — 편지 겹창을 빌려 쓴다 */
       ['add', 'openAdd', 'closeAdd', () => el('mobAddModal') && !el('mobAddModal').hidden],
       ['search', 'openSearch', 'closeSearch', () => el('mobSearchOverlay')?.getAttribute('aria-hidden') === 'false'],
     ];

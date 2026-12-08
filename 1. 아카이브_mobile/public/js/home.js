@@ -1415,7 +1415,7 @@ Object.assign(Mob, {
           </div>`;
         }
         if (item.summary) {
-          body += `<div class="mob-detail-section">
+          body += `${this.diagramHTML?.(item) || ''}<div class="mob-detail-section">
             <div class="mob-detail-sec-label">전체 내용</div>
             <div class="mob-detail-full-text">${item.summary}</div>
           </div>`;

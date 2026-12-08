@@ -212,12 +212,15 @@ Object.assign(Mob, {
   _sceneTapTimer: null,
   _studySheetTab: 'room',
 
-  /* ── 4:3 쿼터뷰(아이소메트릭) 미니 방: 3종 배경 + 2D 앞뒤좌우 이동 + 선택 펫 2마리 독립 산책 ── */
+  /* ── 4:3 쿼터뷰(아이소메트릭) 미니 방: 6종 배경 + 2D 앞뒤좌우 이동 + 선택 펫 2마리 독립 산책 ── */
   _ROOM_THEMES: [
-    { id: 'auto',  label: '자동' },
-    { id: 'night', label: '밤 서재', img: 'img/study/iso_night.jpg', alt: '달빛 아치 창문과 세이지 카펫, 황동 램프 책상이 놓인 넓은 밤의 서재 쿼터뷰 방' },
-    { id: 'day',   label: '낮 서재', img: 'img/study/iso_day.jpg',   alt: '햇살이 카펫 위로 스며드는 밝은 아침 서재 쿼터뷰 방' },
-    { id: 'cafe',  label: '북카페',  img: 'img/study/iso_cafe.jpg',  alt: '창밖으로 빗방울이 흐르는 아늑한 유럽 북카페 쿼터뷰 방' },
+    { id: 'auto',        label: '자동' },
+    { id: 'night',       label: '밤 서재',   img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 세이지 카펫, 황동 램프 책상이 놓인 넓은 밤의 서재 쿼터뷰 방' },
+    { id: 'day',         label: '낮 서재',   img: 'img/study/iso_day.jpg',         alt: '햇살이 카펫 위로 스며드는 밝은 아침 서재 쿼터뷰 방' },
+    { id: 'cafe',        label: '북카페',    img: 'img/study/iso_cafe.jpg',        alt: '창밖으로 빗방울이 흐르는 아늑한 유럽 북카페 쿼터뷰 방' },
+    { id: 'classroom',   label: '교실',      img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 창가로 스며드는 복고풍 나무 교실 쿼터뷰 방' },
+    { id: 'supermarket', label: '슈퍼마켓',  img: 'img/study/iso_supermarket.jpg', alt: '과일 바구니와 빵, 우유가 진열된 아기자기한 동네 슈퍼마켓 쿼터뷰 방' },
+    { id: 'park',        label: '공원 산책', img: 'img/study/iso_park.jpg',        alt: '노을빛 호수와 가로등이 어우러진 공원 벽돌 산책로 배경' },
   ],
 
   _ROOM_SPOTS: {
@@ -245,12 +248,22 @@ Object.assign(Mob, {
   },
 
   /* ── 1단계 수채화 일러스트 + 2단계 루프 영상 슬롯 레지스트리 ── */
+  _SCENE_PICKS: [
+    { id: 'night',    label: '밤의 서재' },
+    { id: 'park_evt', label: '공원 이벤트' },
+    { id: 'hayoon',   label: '하윤과 루멘' },
+  ],
+
   _STUDY_SCENES: {
-    night:     { poster: 'img/study/sera_night.jpg', video: '', status: '밤의 서재에서 필기 중', alt: '달빛 창가 밤의 서재에서 만년필로 수첩을 쓰는 세라와 곁을 지키는 수호 고양이 녹스' },
-    reading:   { poster: 'img/study/sera_night.jpg', video: '', status: '작품의 여운을 정리하는 중', alt: '서재에서 읽은 책과 감상을 정리하는 세라와 녹스' },
-    travel:    { poster: 'img/study/sera_night.jpg', video: '', status: '여행과 하루를 접어 두는 중', alt: '서재에서 여행과 하루의 기억을 적는 세라와 녹스' },
-    celebrate: { poster: 'img/study/sera_night.jpg', video: '', status: '완주의 보물을 기록하는 중', alt: '완주 보물과 함께 서재에서 미소 짓는 세라와 녹스' },
+    night:     { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '밤의 서재에서 필기 중', alt: '달빛 창가 밤의 서재에서 만년필로 수첩을 쓰는 세라와 곁을 지키는 수호 고양이 녹스' },
+    reading:   { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '작품의 여운을 정리하는 중', alt: '서재에서 읽은 책과 감상을 정리하는 세라와 녹스' },
+    travel:    { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '여행과 하루를 접어 두는 중', alt: '서재에서 여행과 하루의 기억을 적는 세라와 녹스' },
+    celebrate: { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '완주의 보물을 기록하는 중', alt: '완주 보물과 함께 서재에서 미소 짓는 세라와 녹스' },
+    park_evt:  { id: 'park_evt', is43: true,  who: '세라', poster: 'img/study/evt_sera_park_number.jpg', video: '', status: '희귀 이벤트 · 공원 산책 중', alt: '노을 지는 공원 산책로에서 수줍게 번호를 묻는 남자 앞에서 책 안고 당황한 세라와 경계하는 시바 강아지 보리' },
+    hayoon:    { id: 'hayoon',   is43: true,  who: '하윤', poster: 'img/study/hayoon_train.jpg',         video: '', status: '비 오는 해안 기차 여행 중', alt: '테라코타 베레모를 쓴 하윤이 비 오는 기차 창가에서 여행 수첩을 적고 여우 루멘이 곁을 지키는 수채화 일러스트' },
   },
+
+  _studyScenePick: 'night',
 
   _studyJosa(word, withB, withoutB) {
     const s = String(word || '').trim();
@@ -470,7 +483,7 @@ Object.assign(Mob, {
   _studyRoomThemePref() {
     try {
       const v = localStorage.getItem('study-room-theme');
-      return ['auto', 'night', 'day', 'cafe'].includes(v) ? v : 'auto';
+      return this._ROOM_THEMES.some(t => t.id === v) ? v : 'auto';
     } catch { return 'auto'; }
   },
 
@@ -481,7 +494,7 @@ Object.assign(Mob, {
   },
 
   studySetRoomTheme(id) {
-    if (!['auto', 'night', 'day', 'cafe'].includes(id)) return;
+    if (!this._ROOM_THEMES.some(t => t.id === id)) return;
     try { localStorage.setItem('study-room-theme', id); } catch {}
     const actual = this._studyRoomThemeActual();
     const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
@@ -495,6 +508,7 @@ Object.assign(Mob, {
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    this._roomState.seq += 1;
     const pick = this._roomPickLine(this._roomState.spot, this._studyStats());
     this._roomState.bubble = pick.text;
     this._roomState.expr = pick.expr;
@@ -587,11 +601,41 @@ Object.assign(Mob, {
       { expr: 'smile',   text: '두 친구가 번갈아 눈을 맞추니까 공부할 맛이 절로 나요.' },
     ];
 
+    const classroomLines = [
+      { expr: 'focus',   text: '오후 햇살이 드는 교실 창가 자리예요. 오늘 배운 내용을 정리해 볼까요?' },
+      { expr: 'sparkle', text: recentTitle ? `칠판에 '${recentTitle}' 핵심 원리를 적어 봤어요!` : '칠판 앞에서 복습하니까 머리에 쏙쏙 들어와요!' },
+      { expr: 'smile',   text: '방과 후 빈 교실은 조용해서 혼자 사색하기 참 좋아요.' },
+      { expr: 'shy',     text: `${p0Name}${this._studyJosa(p0Name, '이', '가')} 교실 바닥을 몰래 탐험하고 있어요. 조용히!` },
+      { expr: 'proud',   text: st.entries > 0 ? `오늘 수업 끝! 벌써 ${st.entries}개 표제어가 쌓였어요.` : '오늘 첫 수업을 시작해 볼까요? 수첩은 준비 완료예요!' },
+      { expr: 'sleepy',  text: '따뜻한 오후 햇살 때문에 창가에서 살짝 졸릴 뻔했어요.' },
+    ];
+
+    const marketLines = [
+      { expr: 'sparkle', text: '오늘 부엌의 과학 생각나네요! 저녁에 데워 먹을 만두 고르는 중이에요.' },
+      { expr: 'proud',   text: '오! 딸기 케이크 마감 세일 시간인가 봐요. 오늘 운이 좋은데요?' },
+      { expr: 'smile',   text: '갓 구운 빵이랑 신선한 사과 향기가 가게 안에 가득해요.' },
+      { expr: 'shy',     text: `${p1Name}${this._studyJosa(p1Name, '이', '가')} 간식 진열대 앞에서 발걸음을 못 떼고 있어요!` },
+      { expr: 'focus',   text: '우유 하나, 딸기잼 하나… 장바구니 목록을 꼼꼼히 확인 중이에요.' },
+      { expr: 'smile',   text: '공부 쉬어 가는 오후 장보기도 하루의 작은 즐거움이죠!' },
+    ];
+
+    const parkLines = [
+      { expr: 'smile',   text: '노을빛 호수가 참 예쁘네요. 바람 쐬니까 머리가 맑아져요!' },
+      { expr: 'sparkle', text: `${p1Name}${this._studyJosa(p1Name, '이', '가')} 산책로를 신나서 앞장서 걷고 있어요!` },
+      { expr: 'shy',     text: '어, 저기… 방금 지나가던 분이 자꾸 이쪽을 보시는 것 같은데?!' },
+      { expr: 'proud',   text: st.streak >= 2 ? `${st.streak}일째 이어진 기록 기념으로 노을 산책 나왔어요!` : '하루 5분 읽고 이렇게 산책하니 기분이 정말 좋아요.' },
+      { expr: 'smile',   text: '벤치에 잠깐 앉아서 오늘 읽은 문장 하나를 떠올려 볼까요?' },
+      { expr: 'shy',     text: '혹시 일러스트 탭의 공원 이벤트 보셨나요? 아, 부끄러워요…!' },
+    ];
+
     let pool = spot === 'desk' ? deskLines
       : spot === 'bookshelf' ? shelfLines
       : spot === 'tea' ? teaLines
       : petLines;
     if (theme === 'cafe' && this._roomState.seq % 2 === 1) pool = cafeLines;
+    else if (theme === 'classroom') pool = classroomLines;
+    else if (theme === 'supermarket') pool = marketLines;
+    else if (theme === 'park') pool = parkLines;
 
     const idx = (this._roomState.seq * 3 + hr) % pool.length;
     return pool[idx];
@@ -897,8 +941,35 @@ Object.assign(Mob, {
     }
   },
 
-  /* ── 탭 2 [일러스트] 디오라마 & 세라 6표정 앨범 ── */
+  /* ── 탭 2 [일러스트] 3종 수채화 스냅샷(밤 서재 · 공원 희귀 이벤트 · 하윤과 루멘) & 세라 6표정 앨범 ── */
   _studyCurrentScene(st) {
+    const pick = this._studyScenePick || 'night';
+    const boriName = this._studyPetDisplayName('shiba');
+    const noxName  = this._studyPetDisplayName('bcat');
+    const lumenName = this._studyPetDisplayName('fox');
+
+    if (pick === 'park_evt') {
+      const base = this._STUDY_SCENES.park_evt;
+      const lines = [
+        { who: '낯선 대학생', text: '저, 저기요… 혹시 아까부터 너무 분위기 있으셔서… 연락처 여쭤봐도 될까요?' },
+        { who: '세라', text: '어, 저기요!! 저는 오늘 아카이브 정리하러 가야 해서요!! (볼이 새빨개짐)' },
+        { who: boriName, text: '킁! 누구냐 멍! 세라한테 함부로 다가오지 마라 멍!' },
+        { who: '세라', text: `${boriName}${this._studyJosa(boriName, '야', '아')}, 진정해… 어휴, 산책 나왔다가 심장 떨어질 뻔했네!` },
+      ];
+      return { ...base, lines, petName: boriName };
+    }
+
+    if (pick === 'hayoon') {
+      const base = this._STUDY_SCENES.hayoon;
+      const lines = [
+        { who: '하윤', text: '비 오는 해안 마을을 지나가는 기차 안이에요. 창밖 풍경이 꼭 수채화 같죠?' },
+        { who: lumenName, text: '나침반 바늘이 바다 쪽을 가리켜! 다음 역에 내리면 분명 멋진 이야기가 있을 거야!' },
+        { who: '하윤', text: st.countries > 0 ? `지금까지 모인 ${st.countries}개 나라의 기억처럼, 오늘 여행도 수첩에 꾹꾹 담아 둘게요.` : '오늘 떠난 작은 여행 한 장면을 만년필로 천천히 적어 두고 있어요.' },
+        { who: '하윤', text: '세라의 서재도 좋지만, 가끔은 저랑 같이 기차 타고 바람 쐬러 나와요!' },
+      ];
+      return { ...base, lines, petName: lumenName };
+    }
+
     const base = st.relics.length >= 1
       ? this._STUDY_SCENES.celebrate
       : (st.diaries >= 2 && st.entries <= 2)
@@ -907,16 +978,32 @@ Object.assign(Mob, {
           ? this._STUDY_SCENES.reading
           : this._STUDY_SCENES.night;
 
-    const petName = this._studyPetDisplayName('bcat');
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const lines = [
       { who: '세라', text: st.mine > 0 ? `남겨 주신 내 문장 ${st.mine}줄을 천천히 수첩에 옮겨 적고 있어요.` : '오늘 읽은 이야기를 만년필로 차분히 정리하고 있어요.' },
-      { who: petName, text: isDark ? '밤이 깊었네. 오늘 한 줄만 더 남기고 같이 쉴까?' : '램프 켜 두고 기다렸어. 오늘은 어떤 이야기를 펼쳐 볼까?' },
+      { who: noxName, text: isDark ? '밤이 깊었네. 오늘 한 줄만 더 남기고 같이 쉴까?' : '램프 켜 두고 기다렸어. 오늘은 어떤 이야기를 펼쳐 볼까?' },
       { who: '세라', text: st.entries > 0 ? `벌써 백과사전에 ${st.entries}개의 이야기가 차곡차곡 모였네요.` : '첫 페이지를 열 때의 두근거림이 제일 좋아요.' },
-      { who: petName, text: st.diaries > 0 ? `벽에 걸어 둔 하루 기록이 ${st.diaries}장이야. 제법 근사한 서재가 됐네.` : '가끔은 공부 쉬어 가며 오늘 하루 일기만 살짝 남겨도 좋아.' },
+      { who: noxName, text: st.diaries > 0 ? `벽에 걸어 둔 하루 기록이 ${st.diaries}장이야. 제법 근사한 서재가 됐네.` : '가끔은 공부 쉬어 가며 오늘 하루 일기만 살짝 남겨도 좋아.' },
       { who: '세라', text: '서두르지 않아도 괜찮아요. 매일 조금씩 쌓인 문장은 오래 남으니까요.' },
     ];
-    return { ...base, lines, petName };
+    return { ...base, lines, petName: noxName };
+  },
+
+  studySetScene(id) {
+    if (!this._SCENE_PICKS.some(s => s.id === id)) return;
+    this._studyScenePick = id;
+    this._sceneTapIdx = 0;
+    const st = this._studyStats();
+    const sc = this._studyCurrentScene(st);
+    const wrap = el('stDioramaWrap');
+    if (wrap) wrap.innerHTML = this._studyDioramaHTML(st, true);
+    const first = sc.lines[0];
+    this._studySetSceneSay(first.who, first.text, el('stDioramaBtn'));
+    document.querySelectorAll('[data-scene-pick]').forEach(b => {
+      const on = b.getAttribute('data-scene-pick') === id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   },
 
   _studyDioramaHTML(st, interactive) {
@@ -931,22 +1018,26 @@ Object.assign(Mob, {
       : `<img class="st-diorama__img" src="${e(sc.poster)}" alt="${e(sc.alt)}" loading="eager" decoding="async"/>`;
 
     const motes = [1, 2, 3, 4, 5, 6, 7].map(n => `<span class="st-mote st-mote--${n}" aria-hidden="true"></span>`).join('');
-    const inner = `
-      <div class="st-diorama__media">
-        ${media}
-        <div class="st-diorama__fx" aria-hidden="true">
+    const fxHtml = sc.is43
+      ? `<div class="st-diorama__fx is-soft" aria-hidden="true">${motes}</div>`
+      : `<div class="st-diorama__fx" aria-hidden="true">
           <span class="st-fx-lamp"></span>
           <span class="st-fx-candle st-fx-candle--r"></span>
           <span class="st-fx-candle st-fx-candle--l"></span>
           ${motes}
-        </div>
-        <span class="st-diorama__badge"><i class="st-diorama__dot" aria-hidden="true"></i>세라 · ${e(sc.status)}</span>
+        </div>`;
+    const inner = `
+      <div class="st-diorama__media">
+        ${media}
+        ${fxHtml}
+        <span class="st-diorama__badge"><i class="st-diorama__dot" aria-hidden="true"></i>${e(sc.who || '세라')} · ${e(sc.status)}</span>
       </div>`;
 
+    const cls = `st-diorama${sc.is43 ? ' is-scene-43' : ''}${interactive ? ' is-interactive' : ''}`;
     if (interactive) {
-      return `<button type="button" class="st-diorama is-interactive" id="stDioramaBtn" onclick="Mob.studySceneTap(this)" aria-label="세라와 ${e(sc.petName)}에게 말 걸기">${inner}</button>`;
+      return `<button type="button" class="${cls}" id="stDioramaBtn" onclick="Mob.studySceneTap(this)" aria-label="${e(sc.who || '세라')}와 ${e(sc.petName)}에게 말 걸기">${inner}</button>`;
     }
-    return `<div class="st-diorama">${inner}</div>`;
+    return `<div class="${cls}">${inner}</div>`;
   },
 
   studySceneTap(btn) {
@@ -1094,6 +1185,10 @@ Object.assign(Mob, {
     const themeBtns = this._ROOM_THEMES.map(t =>
       `<button type="button" class="rm-theme-chip${themePref === t.id ? ' is-on' : ''}" data-rm-theme-btn="${t.id}" aria-pressed="${themePref === t.id}" onclick="Mob.studySetRoomTheme('${t.id}')">${e(t.label)}</button>`
     ).join('');
+    const scenePick = this._studyScenePick || 'night';
+    const sceneBtns = this._SCENE_PICKS.map(sp =>
+      `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
+    ).join('');
     const roomBtns = [
       { id: 'desk',      label: '책상 공부' },
       { id: 'bookshelf', label: '책장 독서' },
@@ -1121,9 +1216,10 @@ Object.assign(Mob, {
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>
 
-      <!-- 탭 2: 수채화 일러스트 + 세라 6표정 앨범 (구형 SVG 방 제거) -->
+      <!-- 탭 2: 수채화 일러스트(밤 서재 · 공원 이벤트 · 하윤과 루멘) + 세라 6표정 앨범 -->
       <div id="stTabScene"${tab !== 'scene' ? ' hidden' : ''}>
-        ${this._studyDioramaHTML(st, true)}
+        <div class="st-scene-picks" role="radiogroup" aria-label="일러스트 장면 고르기">${sceneBtns}</div>
+        <div id="stDioramaWrap">${this._studyDioramaHTML(st, true)}</div>
         <button type="button" class="st-dialogue" id="stSceneSay" onclick="Mob.studySceneTap(el('stDioramaBtn'))">
           <span class="st-dialogue__who" id="stSceneWho">${e(firstLine.who)}</span>
           <span class="st-dialogue__txt" id="stSceneTxt">${e(firstLine.text)}</span>

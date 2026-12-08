@@ -96,7 +96,7 @@ test('voyage: 모르는 분야는 마지막 대륙(더 넓은 세계)으로', ()
 /* ── 콘텐츠: catalog의 괴수·보물이 그림 세트 안에 있고 빠짐없이 채워졌는가 ── */
 const CATALOG = require('../../public/data/course_db/catalog.json');
 const GUARDIANS = ['serpent', 'siren', 'kraken', 'golem', 'eel', 'griffin', 'sphinx', 'hydra'];
-const GLYPHS = ['laurel', 'crown', 'lily', 'scroll', 'coin', 'compass', 'seal', 'lamp', 'key', 'anchor', 'vase', 'bell', 'flag', 'rose', 'gear', 'bulb', 'flask', 'antenna', 'stethoscope', 'prism'];
+const GLYPHS = ['laurel', 'crown', 'lily', 'scroll', 'coin', 'compass', 'seal', 'lamp', 'key', 'anchor', 'vase', 'bell', 'flag', 'rose', 'gear', 'bulb', 'flask', 'antenna', 'stethoscope', 'prism', 'bearing'];
 
 test('catalog: 모든 분야에 괴수(종류는 8종 안, 이름·노래 있음)', () => {
   for (const f of CATALOG.fields) {
@@ -105,7 +105,7 @@ test('catalog: 모든 분야에 괴수(종류는 8종 안, 이름·노래 있음
     assert.ok(f.guardian.name && f.guardian.song, `${f.id} 이름·노래`);
   }
 });
-test('catalog: 카탈로그에 놓인 모든 길에 보물(그림은 20종 안)', () => {
+test('catalog: 카탈로그에 놓인 모든 길에 보물(그림은 21종 안)', () => {
   const ids = CATALOG.fields.flatMap(f => (f.groups || []).flatMap(g => g.courses));
   for (const id of ids) {
     const r = CATALOG.courses[id]?.relic;

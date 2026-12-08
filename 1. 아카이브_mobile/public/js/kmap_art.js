@@ -65,6 +65,7 @@ Object.assign(Mob, {
       antenna: `<path d="M20 15 V36 M13 36 H27"/><path d="M20 22 L14 36 M20 22 L26 36 M16.5 29 H23.5"/><circle cx="20" cy="12" r="2.4"/><path d="M14 7 C11 10 11 14 14 17 M26 7 C29 10 29 14 26 17 M10 4 C5 9 5 15 10 20 M30 4 C35 9 35 15 30 20"/>`,
       stethoscope: `<path d="M10 5 H14 M26 5 H30"/><path d="M12 5 V13 C12 19 15.5 22 20 22 C24.5 22 28 19 28 13 V5"/><path d="M20 22 V27 C20 32 23.5 34.5 27.2 32.8"/><circle cx="30" cy="30" r="4"/><circle cx="30" cy="30" r="1.3"/>`,
       prism: `<path d="M20 7 L33 31 H7 Z"/><path d="M3 22 L13.5 19 H26.5"/><path d="M26.5 19 L37 13.5 M26.5 19 L37 19.5 M26.5 19 L37 25.5"/>`,
+      bearing: `<circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="5"/><circle cx="31" cy="20" r="1.9"/><circle cx="27.78" cy="27.78" r="1.9"/><circle cx="20" cy="31" r="1.9"/><circle cx="12.22" cy="27.78" r="1.9"/><circle cx="9" cy="20" r="1.9"/><circle cx="12.22" cy="12.22" r="1.9"/><circle cx="20" cy="9" r="1.9"/><circle cx="27.78" cy="12.22" r="1.9"/>`,
     },
   },
 });

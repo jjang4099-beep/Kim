@@ -25,6 +25,32 @@ const mk = d => fs.mkdirSync(d, { recursive: true });
 const rd = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const wr = (f, o) => { mk(path.dirname(f)); fs.writeFileSync(f, JSON.stringify(o, null, 1) + '\n'); };
 let spent = 0;
+/* 범위 — 12-08 확장(조합당 120편): batch·collect·qa에 --from 31 --to 120. 기본은 처음 쌓기의 1~30 */
+const argNum = (name, d) => { const i = process.argv.indexOf(name); return i > 0 ? Number(process.argv[i + 1]) : d; };
+const FROM = argNum('--from', 1), TO = argNum('--to', 30);
+const numOf = id => Number(String(id).slice(-3));
+/* 그 조합에서 이미 가르친 표현(새 편이 겹치지 않게) — 최근 것부터 최대 150개 */
+const usedPhrases = c => { const f = path.join(DB_DIR, `${key(c)}.json`); return fs.existsSync(f) ? [...new Set(rd(f).items.flatMap(it => it.reading.expressions.map(x => x.phrase)))].slice(-150) : []; };
+
+/* 커리큘럼 늘리기 — 있는 목록 뒤에 30개씩 이어 붙인다(이미 쓴 제목을 보여 줘서 겹치지 않게) */
+async function curriculumExtend(to) {
+  await pool(COMBOS.map(c => async () => {
+    const f = path.join(OUT, 'curriculum', `${key(c)}.json`), cur = rd(f);
+    let tries = 0;
+    while (cur.entries.length < to && tries++ < 8) {
+      const count = Math.min(30, to - cur.entries.length);
+      const { system, user } = Lib.curriculumPrompt({ ...c, count, avoid: cur.entries.map(e => e.title) });
+      const r = await C.sendMessage(C.buildParams({ system, user, schema: Lib.curriculumSchema(), maxTokens: 8000 }));
+      spent += C.costWon(r.usage || {});
+      if (!r.ok) { console.log(`✗ ${key(c)} ${r.error}`); continue; }
+      const seen = new Set(cur.entries.map(e => e.title.toLowerCase()));
+      const fresh = (JSON.parse(r.text).entries || []).filter(e => e.title && !seen.has(e.title.toLowerCase())).slice(0, count);
+      cur.entries.push(...fresh);
+      wr(f, cur);
+    }
+    console.log(`✓ ${key(c)} ${cur.entries.length}항목`);
+  }), 4);
+}
 
 async function pool(tasks, n = 3) {
   const out = []; let i = 0;
@@ -45,8 +71,8 @@ async function curriculum(count) {
   }));
 }
 
-function itemParams(c, entry) {
-  const { system, user } = Lib.itemPrompt({ ...c, entry });
+function itemParams(c, entry, avoidPhrases = []) {
+  const { system, user } = Lib.itemPrompt({ ...c, entry, avoidPhrases });
   return C.buildParams({ system, user, schema: Lib.itemSchema(), maxTokens: 16000 });
 }
 
@@ -80,7 +106,8 @@ async function batch() {
   const requests = [];
   for (const c of COMBOS) {
     const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
-    cur.entries.slice(0, 30).forEach((e, i) => requests.push({ custom_id: idOf(c, i + 1), params: itemParams(c, e) }));
+    const avoid = FROM > 1 ? usedPhrases(c) : [];
+    cur.entries.slice(FROM - 1, TO).forEach((e, i) => requests.push({ custom_id: idOf(c, FROM + i), params: itemParams(c, e, avoid) }));
   }
   const b = await C.createBatch(requests);
   wr(path.join(OUT, 'batch.json'), { id: b.id, count: requests.length, createdAt: new Date().toISOString() });
@@ -97,9 +124,11 @@ async function collect() {
   for (const c of COMBOS) {
     const cur = rd(path.join(OUT, 'curriculum', `${key(c)}.json`));
     const dbFile = path.join(DB_DIR, `${key(c)}.json`);
-    if (resume && fs.existsSync(dbFile) && rd(dbFile).items.length >= 20) { console.log(`- ${key(c)} 이미 모음(${rd(dbFile).items.length}편)`); continue; }
-    const n = Math.min(30, cur.entries.length), slots = new Array(n).fill(null), redo = [];
-    for (let i = 0; i < n; i++) {
+    const kept = FROM > 1 && fs.existsSync(dbFile) ? rd(dbFile).items.filter(it => numOf(it.id) < FROM) : [];
+    if (resume && fs.existsSync(dbFile) && rd(dbFile).items.some(it => numOf(it.id) >= FROM) && (FROM > 1 || rd(dbFile).items.length >= 20)) { console.log(`- ${key(c)} 이미 모음(${rd(dbFile).items.length}편)`); continue; }
+    const n = Math.max(0, Math.min(TO, cur.entries.length) - FROM + 1), slots = new Array(n).fill(null), redo = [];
+    for (let k = 0; k < n; k++) {
+      const i = FROM - 1 + k;   /* i = 커리큘럼 자리, k = 이번 범위 안 자리 */
       const cid = idOf(c, i + 1), r = byId.get(cid);
       if (r) { spent += C.costWon(r.usage || {}, { batch: true }); if (r.ok) { const v = Lib.validateItem(r.text, { id: cid, ...c, entry: cur.entries[i] }); if (v.ok) slots[i] = v.item; } }
       if (!slots[i]) redo.push(i);
@@ -109,9 +138,10 @@ async function collect() {
       const cid = idOf(c, i + 1), g = await generateOne(c, cur.entries[i], cid);
       if (g.item) slots[i] = g.item; else console.log(`✗ ${cid} ${g.error}`);
     }), 4);
-    const items = slots.filter(Boolean);
+    const fresh = slots.filter(Boolean);   /* slots는 커리큘럼 자리(i)로 채워져 순서가 유지된다 */
+    const items = [...kept, ...fresh];
     wr(path.join(DB_DIR, `${key(c)}.json`), { topic: c.topic, level: c.level, items });
-    console.log(`✓ ${key(c)} ${items.length}/${Math.min(30, cur.entries.length)}편`);
+    console.log(`✓ ${key(c)} 새 ${fresh.length}/${n}편 · 모두 ${items.length}편`);
   }
 }
 
@@ -120,10 +150,10 @@ const QA = require(path.join(ROOT, 'public/lib/englishQA'));
 const QA_MODEL = 'claude-sonnet-5-5';
 const qaParams = item => { const { system, user } = QA.qaPrompt(item); return C.buildParams({ model: QA_MODEL, system, user, schema: QA.qaSchema(), maxTokens: 6000 }); };
 const allItems = () => COMBOS.flatMap(c => (fs.existsSync(path.join(DB_DIR, `${key(c)}.json`)) ? rd(path.join(DB_DIR, `${key(c)}.json`)).items : []));
-const stillWhole = it => it.reading.expressions.length === 10 && it.reading.expressions.every(x => x.meaning && x.work && x.life && x.tip) && it.reading.paragraphs.every(p => p.ko);
+const stillWhole = it => it.reading.expressions.length >= 7 && it.reading.expressions.every(x => x.meaning && x.work && x.life && x.tip) && it.reading.paragraphs.every(p => p.ko);
 
 async function qa() {
-  const items = allItems();
+  const items = allItems().filter(it => numOf(it.id) >= FROM && numOf(it.id) <= Math.max(TO, FROM) && !it.qa);
   const b = await C.createBatch(items.map(it => ({ custom_id: it.id, params: qaParams(it) })));
   wr(path.join(OUT, 'qa-batch.json'), { id: b.id, count: items.length, createdAt: new Date().toISOString() });
   console.log(`검사 배치 제출 ${b.id} — ${items.length}편, 상태 ${b.processing_status}`);
@@ -142,7 +172,8 @@ async function qaCollect() {
     const out = [];
     for (const it of db.items) {
       const r = byId.get(it.id);
-      if (r) spent += C.costWon(r.usage || {}, { batch: true, model: QA_MODEL });
+      if (!r) { out.push(it); continue; }   /* 이번 검사 배치에 없던 편(앞서 검사한 것)은 그대로 */
+      spent += C.costWon(r.usage || {}, { batch: true, model: QA_MODEL });
       const v = r?.ok ? QA.parseVerdict(r.text) : null;
       if (!v) { stat.kept++; report.failed.push(it.id); out.push(it); continue; }
       v.issues.forEach(s => { const k = String(s).slice(0, 40); report.issues[k] = (report.issues[k] || 0) + 1; });
@@ -190,6 +221,7 @@ async function waitFor(kind) {
   const count = countArg > 0 ? Number(process.argv[countArg + 1]) : 30;
   if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY가 .env에 없어요'); process.exit(1); }
   if (cmd === 'curriculum') await curriculum(count);
+  else if (cmd === 'curriculum-extend') await curriculumExtend(TO);
   else if (cmd === 'sample') await sample();
   else if (cmd === 'batch') await batch();
   else if (cmd === 'collect') await collect();

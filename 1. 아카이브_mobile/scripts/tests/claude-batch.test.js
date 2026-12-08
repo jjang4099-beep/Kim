@@ -29,3 +29,8 @@ test('costWon: Haiku 배치 입력·출력 백만 토큰씩 = 420원', () => {
   assert.strictEqual(C.costWon({ input_tokens: 1e6, output_tokens: 1e6 }, { batch: true }), 420);
   assert.strictEqual(C.costWon({ input_tokens: 1e6, output_tokens: 1e6 }), 840);
 });
+
+test('buildParams: adaptive=true면 생각을 켠다(Opus 5.5 지식 과정 생성용)', () => {
+  const p = C.buildParams({ model: 'claude-opus-5-5', user: 'u', adaptive: true });
+  assert.deepStrictEqual(p.thinking, { type: 'adaptive' });
+});

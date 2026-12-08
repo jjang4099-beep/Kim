@@ -270,6 +270,44 @@ Object.assign(Mob, {
     },
   },
 
+  /* ── 인물 초상화 · 미술 원화 · 실물 사진 레지스트리 (퍼블릭 도메인/CC0 · 글 번호 1:1 매칭) ──
+   * 항목 모양:
+   *   AR_003: {
+   *     id: 'AR_003', course: 'art_paintings', kicker: '원화 보기 · 미술',
+   *     title: '모나리자', img: 'img/know/AR_003.jpg', alt: '레오나르도 다 빈치의 모나리자',
+   *     caption: '입꼬리와 눈가의 경계를 흐린 스푸마토 기법이 표정을 모호하게 만들어요.',
+   *     credit: '레오나르도 다 빈치, 약 1503~1519 · Wikimedia Commons (Public Domain)',
+   *   }
+   */
+  _VISUALS: {},
+
+  _visualFind(item) {
+    if (!item) return null;
+    if (typeof item === 'string') return this._VISUALS[item] || null;
+    const keys = [item.item_id, item.feedData?.item_id, item.id].filter(Boolean);
+    for (const k of keys) {
+      if (this._VISUALS[k]) return this._VISUALS[k];
+    }
+    return null;
+  },
+
+  visualHTML(item) {
+    const v = this._visualFind(item);
+    if (!v) return '';
+    const e = s => this._hmEsc(s);
+    return `<figure class="dg-card dg-photo-card" data-dg-visual="${e(v.id)}">
+      ${(v.kicker || v.title) ? `<div class="dg-head">
+        ${v.kicker ? `<span class="dg-kicker">${e(v.kicker)}</span>` : ''}
+        ${v.title ? `<strong class="dg-title">${e(v.title)}</strong>` : ''}
+      </div>` : ''}
+      <div class="dg-photo-frame">
+        <img class="dg-photo-img" src="${e(v.img)}" alt="${e(v.alt || v.title || '')}" loading="lazy" decoding="async"/>
+      </div>
+      ${v.caption ? `<figcaption class="dg-cap">${e(v.caption)}</figcaption>` : ''}
+      ${v.credit ? `<p class="dg-credit">${e(v.credit)}</p>` : ''}
+    </figure>`;
+  },
+
   /* 항목(피드·아카이브·백과사전)에서 매칭되는 원리 도식 찾기 */
   _diagramFind(item) {
     if (!item) return null;
@@ -287,17 +325,18 @@ Object.assign(Mob, {
     return Object.values(this._DIAGRAMS).filter(d => d.course === courseId).length;
   },
 
-  /* 본문/카드 안에 바로 삽입되는 움직이는 수첩 도식 카드 HTML */
+  /* 본문/카드 안에 바로 삽입되는 수첩 시각 자료(원화·초상화 사진 + 움직이는 원리 도식) HTML */
   diagramHTML(item, opts = {}) {
+    const photoHtml = opts.noVisual ? '' : this.visualHTML(item);
     const d = this._diagramFind(item);
-    if (!d) return '';
+    if (!d) return photoHtml;
     const e = s => this._hmEsc(s);
     const mode = opts.mode || 'a';
     const curMode = d.modes.find(m => m.id === mode) || d.modes[0];
     const btns = d.modes.map(m =>
       `<button type="button" class="dg-mode-btn${m.id === curMode.id ? ' is-on' : ''}" data-dg-mode="${m.id}" aria-pressed="${m.id === curMode.id}" onclick="event.stopPropagation();Mob.diagramSetMode(this,'${d.id}','${m.id}')">${e(m.label)}</button>`
     ).join('');
-    return `<figure class="dg-card is-mode-${curMode.id}" data-dg-id="${d.id}">
+    return `${photoHtml}<figure class="dg-card is-mode-${curMode.id}" data-dg-id="${d.id}">
       <div class="dg-head">
         <span class="dg-kicker">${e(d.kicker)}</span>
         <strong class="dg-title">${e(d.title)}</strong>

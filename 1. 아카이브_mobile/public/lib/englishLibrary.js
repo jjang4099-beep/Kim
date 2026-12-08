@@ -38,7 +38,9 @@ function curriculumSchema() {
 
 function itemSchema() {
   return obj({
-    title: str, titleKo: str, intro: str,
+    title: str, titleKo: str,
+    targetPhrases: { type: 'array', items: str },   /* 표현 10개를 먼저 정하게 — 구조화 출력은 속성 순서대로 쓴다 */
+    intro: str,
     paragraphs: { type: 'array', items: pair('en', 'ko') },
     expressions: { type: 'array', items: obj({
       phrase: str, match: str, meaning: str, quote: str, quoteKo: str,
@@ -93,8 +95,16 @@ function curriculumPrompt({ topic, level, count = 30, avoid = [] }) {
 function itemPrompt({ topic, level, entry, avoidPhrases = [] }) {
   const t = TOPICS[topic], L = LEVELS[level];
   const genreKo = topic === 'culture' ? entry.subtopic : t.ko;
+  /* 초급은 글이 짧아(250~320단어) 표현 10개를 다 넣지 못한다 → 8개(12-08 시험: B1이 10개 중 5개만 넣음) */
+  const N = level === 'B1' ? 8 : 10;
+  const n10 = s => N === 10 ? s : s.replace(/10개/g, `${N}개`).replace(/정확히 10곳/g, `정확히 ${N}곳`);
   const system = '너는 한국인 성인을 위한 영어 코치이자 작가다. 하루치 영어 학습 한 편(읽기 글 + 같은 상황의 듣기 대화)을 만든다.\n' +
     '원칙:\n' + PRINCIPLES.map((p, i) => `${i + 1}. ${p}`).join('\n') + '\n' +
+    '쓰는 순서(꼭 지킬 것):\n' +
+    '- 먼저 targetPhrases에 오늘 가르칠 표현 10개(사전형)를 정한다. 그다음 본문을 쓰면서 10개를 모두 실제로 넣는다. expressions는 targetPhrases와 같은 10개, 같은 순서.\n' +
+    '- 본문 en에서 그 10개가 쓰인 자리를 [[ ]]로 감싼다(예: She [[came across]] an old map.). 표현마다 한 번씩, 정확히 10곳. 번역(ko)에는 표시하지 않는다. match는 [[ ]] 안의 글자 그대로.\n' +
+    '- look at·check out·go to·get up·pick up·look like·go on·come from·figure out처럼 누구나 아는 기초 동사구는 고르지 않는다. 그 수준에서 새로 배울 가치가 있는 덩어리 표현을 고른다.\n' +
+    '- 내기 전에 표현마다 점검: match가 본문에 글자 그대로 있는가, quote가 그 match가 든 본문 문장 그대로인가, work·life·speak가 meaning과 같은 뜻인가, intro에 든 표현이 본문에 있는가.\n' +
     '형식 규칙:\n' +
     `- paragraphs: 영어 본문 ${L.words[0]}~${L.words[1]}단어(넘기지 말 것), ${L.paras[0]}~${L.paras[1]}문단, 문단당 약 ${Math.round((L.words[0] + L.words[1]) / (L.paras[0] + L.paras[1]))}단어. 문단마다 한국어 번역.\n` +
     '- expressions: 정확히 10개, 10개 모두 본문에 실제로 쓰여 있어야 한다. phrase는 사전형(예: be on the same page), match는 본문에 나온 그대로의 글자(활용형 포함, 본문에서 한 글자도 바꾸지 말고 복사). ' +
@@ -115,7 +125,7 @@ function itemPrompt({ topic, level, entry, avoidPhrases = [] }) {
     `이야기 각도: ${entry.angle}`,
     avoidPhrases.length ? `최근에 이미 가르친 표현(다시 고르지 말 것): ${avoidPhrases.join(', ')}` : '',
   ].filter(Boolean).join('\n');
-  return { system, user };
+  return { system: n10(system), user };
 }
 
 /* ── 검증 ── */
@@ -139,7 +149,53 @@ function resolveMatch(paragraphs, x) {
   const ph = String(x.phrase || '');
   const cands = [x.match, ph, ph.replace(/^(be|to)\s+/i, ''), ph.replace(/\s+(sb|sth|someone|something|one's)\b.*$/i, '')];
   for (const c of cands) if (String(c || '').trim().length >= 3 && sharesWord(c, ph) && findMatch(paragraphs, c)) return String(c).trim();
+  return inflectedMatch(paragraphs, ph) || inflectedMatch(paragraphs, x.match);
+}
+/* 활용형·끼어든 말까지 — come across → came across, keep track of → kept careful track of, take sb up on → took her up on.
+   본문 원래 글자를 돌려준다(형광은 본문 글자 그대로여야 하므로) */
+const IRREG = { be: 'am|is|are|was|were|been|being', come: 'came', go: 'went|gone', take: 'took|taken', get: 'got|gotten', make: 'made', give: 'gave|given',
+  keep: 'kept', hold: 'held', bring: 'brought', think: 'thought', find: 'found', run: 'ran', put: 'put', set: 'set', break: 'broke|broken',
+  fall: 'fell|fallen', feel: 'felt', leave: 'left', tell: 'told', stand: 'stood', see: 'saw|seen', know: 'knew|known', grow: 'grew|grown',
+  throw: 'threw|thrown', catch: 'caught', buy: 'bought', pay: 'paid', say: 'said', lose: 'lost', mean: 'meant', speak: 'spoke|spoken',
+  write: 'wrote|written', drive: 'drove|driven', ride: 'rode|ridden', rise: 'rose|risen', shake: 'shook|shaken', wear: 'wore|worn',
+  tear: 'tore|torn', draw: 'drew|drawn', fight: 'fought', seek: 'sought', teach: 'taught', sell: 'sold', send: 'sent', spend: 'spent',
+  build: 'built', lend: 'lent', sit: 'sat', win: 'won', hang: 'hung', stick: 'stuck', strike: 'struck', sink: 'sank|sunk', swim: 'swam|swum',
+  do: 'did|done|does', have: 'had|has', let: 'let', cut: 'cut', shut: 'shut', hit: 'hit', lay: 'laid', lie: 'lay|lain', light: 'lit', meet: 'met' };
+const PLACE = /^(sb|sth|someone|somebody|something|one's|a|b|it)$/i;
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function verbForms(w) {
+  const v = w.toLowerCase(), forms = [v, v + 's', v + 'es', v + 'ed', v + 'd', v + 'ing', v.replace(/e$/, '') + 'ing', v.replace(/y$/, 'ied'), v.replace(/y$/, 'ies'), v + v.slice(-1) + 'ed', v + v.slice(-1) + 'ing'];
+  if (IRREG[v]) forms.push(...IRREG[v].split('|'));
+  return [...new Set(forms)].map(esc).join('|');
+}
+function inflectedMatch(paragraphs, phrase) {
+  const words = normQuote(phrase).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean)
+    .filter((w, i, a) => !(i === 0 && /^(be|to)$/.test(w) && a.length > 2));
+  const core = words.filter(w => !PLACE.test(w));
+  if (core.length < 2) return '';
+  const gap = `(?:[\\s,]+[\\w'’-]+){0,${core.length > 2 ? 3 : 2}}?[\\s,]+`;   /* 사이에 낀 말 — 두 낱말 표현은 2개까지(오탐 줄이기) */
+  const parts = core.map((w, i) => i === 0 ? `(?:${verbForms(w)})` : esc(w));
+  const re = new RegExp(`\\b${parts.join(gap)}\\b`, 'i');
+  for (const p of paragraphs || []) { const m = String(p.en || '').replace(/[‘’ʼ]/g, "'").match(re); if (m) return m[0]; }
   return '';
+}
+/* match가 든 본문 문장 하나 — 마침표·물음표·느낌표(닫는 따옴표 포함) 뒤에서 끊는다 */
+function sentenceWith(paragraphs, match) {
+  const m = normQuote(match);
+  if (!m) return '';
+  for (const p of paragraphs || []) {
+    const parts = String(p.en || '').match(/[^.!?]+[.!?]+["'”’)]*\s*|[^.!?]+$/g) || [];
+    const hit = parts.find(x => normQuote(x).includes(m));
+    if (hit) return hit.trim();
+  }
+  return '';
+}
+/* 본문 인용 — 모델의 quote가 match를 품은 본문 글자면 그대로, 아니면 본문 문장으로 바꾸고 번역은 비운다(검사가 채운다) */
+function fixQuote(paragraphs, match, quote, quoteKo) {
+  const q = normQuote(quote);
+  const inText = q && (paragraphs || []).some(p => normQuote(p.en).includes(q));
+  if (match && inText && q.includes(normQuote(match))) return { quote: String(quote).trim(), quoteKo: quoteKo || '' };
+  return { quote: match ? sentenceWith(paragraphs, match) : '', quoteKo: '' };
 }
 function slugify(phrase) {
   return normQuote(phrase).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -157,22 +213,27 @@ function validateItem(raw, { id, topic, level, entry = {} }) {
   if (typeof raw === 'string') { try { d = JSON.parse(raw); } catch { return { ok: false, errors: ['JSON 형식이 아니에요'] }; } }
   if (!d || typeof d !== 'object') return { ok: false, errors: ['빈 결과'] };
   const L = LEVELS[level];
-  const paragraphs = (d.paragraphs || []).filter(p => filled(p, ['en', 'ko']));
+  /* 본문의 [[ ]] — 모델이 표현을 넣은 자리. 표시를 모으고 본문에서는 괄호를 지운다 */
+  const marked = [];
+  const paragraphs = (d.paragraphs || []).filter(p => filled(p, ['en', 'ko']))
+    .map(p => ({ ...p, en: String(p.en).replace(/\[\[([^\[\]]{2,60})\]\]/g, (_, m) => { marked.push(m.trim()); return m; }).replace(/\[\[|\]\]/g, '') }));
   if (paragraphs.length < L.paras[0] - 1 || paragraphs.length > L.paras[1] + 2) errors.push(`문단 수 ${paragraphs.length}(범위 ${L.paras.join('~')})`);
   const words = wordCount(paragraphs);
   if (words < L.words[0] * 0.85 || words > L.words[1] * 1.3) errors.push(`단어 수 ${words}(범위 ${L.words.join('~')})`);
 
   const exprs = (d.expressions || []).filter(x => filled(x, ['phrase', 'meaning', 'work', 'life', 'tip'])).slice(0, 10);
-  if (exprs.length < 10) errors.push(`표현 ${exprs.length}개(10개 필요)`);
+  if (exprs.length < 7) errors.push(`표현 ${exprs.length}개(7개 이상 필요)`);
   let found = 0;
   const expressions = exprs.map(x => {
-    const m = resolveMatch(paragraphs, x);
+    /* 표시한 자리 중 이 표현과 같은 낱말을 품은 것(한 번 쓴 자리는 다시 쓰지 않음) → 없으면 글자 찾기 */
+    const mi = marked.findIndex(s => s && sharesWord(s, x.phrase) && findMatch(paragraphs, s));
+    const m = mi >= 0 ? marked.splice(mi, 1, '')[0] : resolveMatch(paragraphs, x);
     if (m) found++;
-    return { phrase: x.phrase, match: m, meaning: x.meaning, quote: x.quote || '', quoteKo: x.quoteKo || '',
+    return { phrase: x.phrase, match: m, meaning: x.meaning, ...fixQuote(paragraphs, m, x.quote, x.quoteKo),
       work: x.work, workKo: x.workKo || '', life: x.life, lifeKo: x.lifeKo || '', tip: x.tip,
       speak: (x.speak || []).filter(s => filled(s, ['en', 'ko'])).slice(0, 3) };
-  });
-  if (found < 8) errors.push(`형광 표현이 본문에서 ${found}개만 찾아짐(8개 이상 필요)`);
+  }).filter(x => x.match);   /* 12-08: 본문에 없는 표현 카드는 뺀다 — 모든 카드가 본문 형광이 되게(검사에서 가장 많이 걸리던 것) */
+  if (found < 7) errors.push(`형광 표현이 본문에서 ${found}개만 찾아짐(7개 이상 필요)`);
 
   const questions = (d.questions || []).filter(q => filled(q, ['q', 'a'])).slice(0, 3);
   const challenge = (d.challenge || []).filter(c => filled(c, ['ko', 'en'])).slice(0, 5);

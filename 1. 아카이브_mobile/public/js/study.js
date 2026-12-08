@@ -606,6 +606,28 @@ Object.assign(Mob, {
     return { x: Math.round(cx + dx * rx), y: Math.round(cy + dy * ry) };
   },
 
+  _seraPoseImg(action) {
+    if (action === 'walk') return 'img/study/sera_walk.png';
+    if (action === 'read') return 'img/study/sera_read.png';
+    if (action === 'study') return 'img/study/sera_study.png';
+    return 'img/study/sera_idle.png';
+  },
+
+  _studyRoomPreload() {
+    if (this._roomPreloaded) return;
+    this._roomPreloaded = true;
+    const urls = [
+      'img/study/sera_walk.png',
+      'img/study/sera_read.png',
+      'img/study/sera_study.png',
+      'img/study/sera_idle.png',
+      'img/study/dog_walk.png',
+    ];
+    const run = () => urls.forEach(u => { const im = new Image(); im.decoding = 'async'; im.src = u; });
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 3000 });
+    else setTimeout(run, 2600);
+  },
+
   _studyMiniRoomHTML(st, interactive) {
     const e = s => this._hmEsc(s);
     const rs = this._roomState;
@@ -620,14 +642,12 @@ Object.assign(Mob, {
       const pName = this._studyPetDisplayName(pid);
       const slotKey = idx === 0 ? 'p0' : 'p1';
       const ps = rs[slotKey];
-      const hasWalk = pm.walkImg && pm.walkImg !== pm.img;
-      const imgs = hasWalk
-        ? `<img class="rm-sprite-img rm-pet-pose rm-pet-pose--walk" src="${pm.walkImg}" alt="걷는 ${e(pName)}" decoding="async"/>
-           <img class="rm-sprite-img rm-pet-pose rm-pet-pose--idle" src="${pm.img}" alt="앉아 있는 ${e(pName)}" decoding="async"/>`
-        : `<img class="rm-sprite-img rm-pet-solo" src="${pm.img}" alt="${e(pName)}" decoding="async"/>`;
-      return `<div class="rm-actor rm-pet is-${ps.action}${hasWalk ? ' has-walk' : ''}" data-rm-pet="${slotKey}" style="left:${ps.x}%;top:${ps.y}%;z-index:${Math.round(ps.y * 10)}">
+      const curSrc = (ps.action === 'walk' && pm.walkImg) ? pm.walkImg : pm.img;
+      return `<div class="rm-actor rm-pet is-${ps.action}" data-rm-pet="${slotKey}" data-pet-id="${pid}" style="left:${ps.x}%;top:${ps.y}%;z-index:${Math.round(ps.y * 10)}">
         <span class="rm-floor-shadow rm-floor-shadow--pet" aria-hidden="true"></span>
-        <div class="rm-flip" style="transform:scaleX(${ps.face})">${imgs}</div>
+        <div class="rm-flip" style="transform:scaleX(${ps.face})">
+          <img class="rm-sprite-img rm-pet-img" src="${curSrc}" alt="${e(pName)}" decoding="async"/>
+        </div>
         <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>`;
     }).join('');
@@ -644,10 +664,7 @@ Object.assign(Mob, {
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
         <span class="rm-floor-shadow" aria-hidden="true"></span>
         <div class="rm-flip" style="transform:scaleX(${rs.face})">
-          <img class="rm-sprite-img rm-pose rm-pose--walk"  src="img/study/sera_walk.png"  alt="걷고 있는 세라" decoding="async"/>
-          <img class="rm-sprite-img rm-pose rm-pose--read"  src="img/study/sera_read.png"  alt="책을 읽는 세라" decoding="async"/>
-          <img class="rm-sprite-img rm-pose rm-pose--study" src="img/study/sera_study.png" alt="만년필로 필기하는 세라" decoding="async"/>
-          <img class="rm-sprite-img rm-pose rm-pose--idle"  src="img/study/sera_idle.png"  alt="미소 짓는 세라" decoding="async"/>
+          <img class="rm-sprite-img rm-sera-img" src="${this._seraPoseImg(rs.action)}" alt="서재의 세라" decoding="async"/>
         </div>
         <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>
@@ -716,6 +733,7 @@ Object.assign(Mob, {
       return;
     }
     this._studyRoomApplyDOM(0);
+    this._studyRoomPreload();
     if (!rs.autoTimer) rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4800);
     if (!rs.p0.timer)  rs.p0.timer  = setTimeout(() => this._studyPetRoam('p0'), 3100);
     if (!rs.p1.timer)  rs.p1.timer  = setTimeout(() => this._studyPetRoam('p1'), 2300);
@@ -776,15 +794,19 @@ Object.assign(Mob, {
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
     const scale = (0.88 + (pet.y - 48) * 0.0042).toFixed(3);
     document.querySelectorAll(`[data-study-room] [data-rm-pet="${slotKey}"]`).forEach(elP => {
-      const hasWalk = elP.classList.contains('has-walk');
+      const pid = elP.getAttribute('data-pet-id');
+      const pm = this._studyPetMeta(pid);
+      const wantSrc = (pet.action === 'walk' && pm.walkImg) ? pm.walkImg : pm.img;
       elP.style.transitionDuration = dur;
       elP.style.left = `${pet.x}%`;
       elP.style.top = `${pet.y}%`;
       elP.style.zIndex = String(Math.round(pet.y * 10));
       elP.style.setProperty('--rm-scale', scale);
-      elP.className = `rm-actor rm-pet is-${pet.action}${hasWalk ? ' has-walk' : ''}`;
+      elP.className = `rm-actor rm-pet is-${pet.action}`;
       const f = elP.querySelector('.rm-flip');
       if (f) f.style.transform = `scaleX(${pet.face})`;
+      const img = elP.querySelector('.rm-pet-img');
+      if (img && img.getAttribute('src') !== wantSrc) img.setAttribute('src', wantSrc);
     });
   },
 
@@ -793,6 +815,7 @@ Object.assign(Mob, {
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
     const scale = (0.88 + (rs.y - 48) * 0.0042).toFixed(3);
     const exprSrc = `img/study/sera_expr_${rs.expr || 'smile'}.jpg`;
+    const seraSrc = this._seraPoseImg(rs.action);
     document.querySelectorAll('[data-study-room]').forEach(room => {
       const sera = room.querySelector('[data-rm-sera]');
       const bub  = room.querySelector('[data-rm-bubble]');
@@ -805,6 +828,8 @@ Object.assign(Mob, {
         sera.className = `rm-actor rm-sera is-${rs.action}`;
         const f = sera.querySelector('.rm-flip');
         if (f) f.style.transform = `scaleX(${rs.face})`;
+        const img = sera.querySelector('.rm-sera-img');
+        if (img && img.getAttribute('src') !== seraSrc) img.setAttribute('src', seraSrc);
       }
       if (bub) {
         bub.textContent = rs.bubble;

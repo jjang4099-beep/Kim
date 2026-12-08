@@ -7792,19 +7792,14 @@ html[data-theme="dark"] .dy-mem__ph {
   filter: drop-shadow(0 2px 4px rgba(18, 12, 8, .32));
   user-select: none; -webkit-user-drag: none;
 }
-.rm-pose, .rm-pet-pose { display: none; }
-.rm-sera.is-walk   .rm-pose--walk  { display: block; animation: rm-bob .42s ease-in-out infinite; }
-.rm-sera.is-read   .rm-pose--read  { display: block; animation: rm-breathe 3.8s ease-in-out infinite; }
-.rm-sera.is-study  .rm-pose--study { display: block; animation: rm-study-sway 2.6s ease-in-out infinite; }
-.rm-sera.is-window .rm-pose--idle  { display: block; animation: rm-breathe 4.2s ease-in-out infinite; }
-.rm-sera.is-pet    .rm-pose--idle  { display: block; animation: rm-breathe 2.4s ease-in-out infinite; }
-
-.rm-pet.has-walk.is-walk .rm-pet-pose--walk { display: block; animation: rm-bob .30s ease-in-out infinite; }
-.rm-pet.has-walk.is-idle .rm-pet-pose--idle { display: block; animation: rm-breathe 3.8s ease-in-out infinite; }
-.rm-pet.has-walk.is-pet  .rm-pet-pose--idle { display: block; animation: rm-bob .75s ease-in-out infinite; }
-.rm-pet.is-walk .rm-pet-solo { animation: rm-bob .34s ease-in-out infinite; }
-.rm-pet.is-idle .rm-pet-solo { animation: rm-breathe 4.2s ease-in-out infinite; }
-.rm-pet.is-pet  .rm-pet-solo { animation: rm-bob .85s ease-in-out infinite; }
+.rm-sera.is-walk   .rm-sera-img { animation: rm-bob .42s ease-in-out infinite; }
+.rm-sera.is-read   .rm-sera-img { animation: rm-breathe 3.8s ease-in-out infinite; }
+.rm-sera.is-study  .rm-sera-img { animation: rm-study-sway 2.6s ease-in-out infinite; }
+.rm-sera.is-window .rm-sera-img { animation: rm-breathe 4.2s ease-in-out infinite; }
+.rm-sera.is-pet    .rm-sera-img { animation: rm-breathe 2.4s ease-in-out infinite; }
+.rm-pet.is-walk    .rm-pet-img  { animation: rm-bob .32s ease-in-out infinite; }
+.rm-pet.is-idle    .rm-pet-img  { animation: rm-breathe 4.0s ease-in-out infinite; }
+.rm-pet.is-pet     .rm-pet-img  { animation: rm-bob .82s ease-in-out infinite; }
 
 .rm-floor-shadow {
   position: absolute; left: 50%; bottom: -1px;

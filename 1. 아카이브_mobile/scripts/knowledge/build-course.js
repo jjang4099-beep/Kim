@@ -119,12 +119,13 @@ async function collectGen(results) {
 function collectCheck(results) {
   const gens = rd(F.gens), checked = gens.map(g => g && JSON.parse(JSON.stringify(g)));
   const lines = [`# ${spec.title} 검사 결과`, ''];
+  const c0 = rd(F.cost, {}); delete c0.check; wr(F.cost, c0);   // 다시 거둘 때 검사 비용이 두 번 더해지지 않게
   for (const r of results) {
     const i = Number(String(r.custom_id).slice(1));
     addCost('check', C.costWon(r.usage, { model: SONNET, batch: true }));
     const c = r.ok && parse(r.text);
     if (!c) { lines.push(`## ${i + 1}. 검사 실패: ${r.error}`, ''); continue; }
-    const fixed = G.applyFixes(checked[i], c.fixes);
+    const { gen: fixed } = G.applyFixes(checked[i], c.fixes);
     const errs = G.validateLesson(fixed).errors;
     checked[i] = errs.length ? checked[i] : fixed;   // 고친 글이 기계 검사에 걸리면 원래 글 유지(review에 남김)
     checked[i]._check = { verdict: c.verdict, issues: c.issues, doubtful: c.doubtful, fixedFields: c.fixes.map(f => f.field), fixRejected: errs };

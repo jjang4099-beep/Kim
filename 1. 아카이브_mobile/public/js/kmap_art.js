@@ -66,6 +66,7 @@ Object.assign(Mob, {
       stethoscope: `<path d="M10 5 H14 M26 5 H30"/><path d="M12 5 V13 C12 19 15.5 22 20 22 C24.5 22 28 19 28 13 V5"/><path d="M20 22 V27 C20 32 23.5 34.5 27.2 32.8"/><circle cx="30" cy="30" r="4"/><circle cx="30" cy="30" r="1.3"/>`,
       prism: `<path d="M20 7 L33 31 H7 Z"/><path d="M3 22 L13.5 19 H26.5"/><path d="M26.5 19 L37 13.5 M26.5 19 L37 19.5 M26.5 19 L37 25.5"/>`,
       bearing: `<circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="5"/><circle cx="31" cy="20" r="1.9"/><circle cx="27.78" cy="27.78" r="1.9"/><circle cx="20" cy="31" r="1.9"/><circle cx="12.22" cy="27.78" r="1.9"/><circle cx="9" cy="20" r="1.9"/><circle cx="12.22" cy="12.22" r="1.9"/><circle cx="20" cy="9" r="1.9"/><circle cx="27.78" cy="12.22" r="1.9"/>`,
+      palette: `<path d="M20 6 C29.5 6 36 11.5 36 18.5 C36 23 32.5 24.5 29.5 23.5 C26.5 22.5 24.5 24.5 25.5 27.5 C26.5 31 24 34 19.5 34 C11 34 4.5 28 4.5 20 C4.5 12 11 6 20 6 Z"/><circle cx="12.5" cy="15" r="2.3"/><circle cx="19.5" cy="11" r="2.3"/><circle cx="27" cy="13" r="2.3"/><circle cx="11.5" cy="23" r="2.3"/><circle cx="18.5" cy="27" r="2.6"/>`,
     },
   },
 });

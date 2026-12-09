@@ -93,6 +93,7 @@ async function cmdBatch(p) {
 /* 본문 거두기 — 기계 검사에 걸린 편은 오류를 알려 주고 직접 다시 쓰게 한다(최대 2번) */
 async function collectGen(results) {
   const entries = outline(), gens = new Array(entries.length).fill(null);
+  const c0 = rd(F.cost, {}); delete c0.gen; delete c0["gen-retry"]; wr(F.cost, c0);   // 다시 거둘 때 두 번 더해지지 않게
   for (const r of results) {
     const i = Number(String(r.custom_id).slice(1));
     addCost('gen', C.costWon(r.usage, { model: OPUS, batch: true }));

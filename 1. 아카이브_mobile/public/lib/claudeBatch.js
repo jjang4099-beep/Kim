@@ -22,7 +22,8 @@ function buildParams({ model = HAIKU, system, user, schema, maxTokens = 16000, a
   return p;
 }
 
-function costWon(usage = {}, { batch = false, model = HAIKU } = {}) {
+function costWon(usage, { batch = false, model = HAIKU } = {}) {
+  usage = usage || {};
   const pr = PRICE[model] || PRICE[HAIKU];
   const usd = ((usage.input_tokens || 0) * pr.in + (usage.output_tokens || 0) * pr.out) / 1e6;
   return Math.round(usd * WON_PER_USD * (batch ? 0.5 : 1) * 100) / 100;

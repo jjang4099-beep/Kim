@@ -51,6 +51,7 @@ function outlinePrompt(spec, existing = []) {
     `소개: ${spec.desc}`,
     spec.seeds?.length ? `꼭 넣을 씨앗 주제(순서·표현은 다듬어도 됨): ${spec.seeds.join(' / ')}` : '',
     spec.avoid?.length ? `피할 것: ${spec.avoid.join(' / ')}` : '',
+    spec.style ? `쓰는 방식(제목 질문도 이 결에 맞춰): ${spec.style}` : '',
     existing.length ? `앱에 이미 있는 편 제목(겹치는 원리·인물 피하기): ${existing.join(' / ')}` : '',
     '항목 10개. title은 "표제어 — 질문?" 모양, concept는 그 편의 원리를 짧게, angle은 한국어 한 문장(누가·어디서·무슨 일), people은 주로 등장할 인물(없으면 빈 문자열).',
   ].filter(Boolean).join('\n');
@@ -66,6 +67,7 @@ function lessonPrompt(spec, entry, { example = '', neighbors = [] } = {}) {
     `원리: ${entry.concept}`,
     `각도: ${entry.angle}`,
     entry.people ? `등장 인물: ${entry.people}` : '',
+    spec.style ? `이 과정의 쓰는 방식: ${spec.style}` : '',
     neighbors.length ? `같은 과정의 다른 편(내용이 겹치지 않게): ${neighbors.join(' / ')}` : '',
     'period는 시대·연도 칩 한 줄, region은 장소 칩 한 줄.',
   ].filter(Boolean).join('\n');

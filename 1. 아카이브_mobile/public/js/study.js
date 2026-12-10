@@ -373,6 +373,246 @@ Object.assign(Mob, {
     autoTimer: null, walkTimer: null, seq: 0,
   },
 
+  /* ── 1인칭 CG 일러스트 앨범 (5인 × 9~10테마 = 47장, 워터마크 제거 완료 · 지연 로드) ── */
+  _CG_THEMES: [
+    { id: 'dolphin',  label: '돌핀팬츠' },
+    { id: 'window',   label: '창가 오후' },
+    { id: 'ballroom', label: '무도회' },
+    { id: 'qipao',    label: '치파오' },
+    { id: 'office',   label: '오피스룩' },
+    { id: 'shirt',    label: '화이트 셔츠' },
+    { id: 'slip',     label: '실크 슬립' },
+    { id: 'homewear', label: '여름 홈웨어' },
+    { id: 'beach',    label: '지중해 바캉스' },
+    { id: 'sports',   label: '스포츠웨어' },
+  ],
+  _CG_LINES: {
+    sera: {
+      dolphin:  '정원 벤치에서 레모네이드 마시며 기다리고 있었어요. 여기 옆에 앉을래요?',
+      window:   '오후 햇살이 딱 좋아요. 오늘 읽은 이야기, 여기서 천천히 나눠 볼까요?',
+      ballroom: '달빛 아래 테라스예요. 오늘 밤엔 기록 잠시 접어 두고 저랑 한 곡 추실래요?',
+      qipao:    '고운 비단 치파오로 갈아입어 봤어요. 따뜻한 차 한 잔 준비해 두었어요.',
+      office:   '단정하게 차려입고 책상 앞에 앉았어요. 오늘 계획, 저랑 같이 정리해 봐요!',
+      shirt:    '아침 커피가 방금 내려졌어요. 빵 한 조각이랑 오늘의 지식 한 편 어때요?',
+      slip:     '촛불 켜 두고 조용히 하루를 정리하고 있었어요. 오늘 하루도 정말 수고 많으셨어요.',
+      homewear: '달빛 드는 방에 쿠션 깔고 책 펼쳤어요. 편하게 옆에 기대셔도 돼요.',
+      beach:    '지중해 바람이 정말 시원해요! 파라솔 아래서 책 한 권 읽으니 천국이 따로 없네요.',
+      sports:   '가볍게 스트레칭하고 땀 식히는 중이에요. 몸이 가벼워지니까 머리도 맑아지죠?',
+    },
+    lina: {
+      dolphin:  '산책하다가 잠깐 정자에 들렀어. 시원한 물 챙겨 뒀으니까 이리 와서 좀 쉬어!',
+      window:   '망원경 옆에 앉아서 계산 좀 하고 있었어. 마침 잘 왔네, 이것 좀 같이 볼래?',
+      ballroom: '별빛이 수놓인 드레스라니 좀 어색한데… 그래도 오늘 밤 첫 춤은 네가 춰 줘야 해.',
+      qipao:    '남색 비단에 별 문양이라 딱 내 취향이지? 차 마시면서 별자리 이야기 좀 할까.',
+      office:   '오늘 기록할 자료를 미리 정리해 뒀어. 자, 펜 잡고 바로 시작해 볼까?',
+      shirt:    '일찍 일어났네? 토스트랑 커피 준비해 뒀으니까 아침부터 같이 먹자.',
+      slip:     '밤하늘이 유난히 맑아서 잠이 안 와. 촛불 아래서 조금만 더 이야기하다 잘래?',
+      homewear: '창밖에 초승달 떴어. 편하게 앉아서 오늘 배운 과학 원리 복습해 보자.',
+      beach:    '바다에서도 나침반이랑 책은 필수지! 파도 소리 들으니까 집중이 더 잘 되네.',
+    },
+    hayoon: {
+      dolphin:  '바닷바람 맞으며 걷는데 기분 최고야! 손 잡아, 저쪽 언덕까지 같이 뛰어가자!',
+      window:   '햇살 좋은 창가에서 여행 사진 고르고 있었어. 다음엔 우리 어디로 떠나 볼까?',
+      ballroom: '노을빛 드레스 어때? 오늘만큼은 여행자 말고 무도회 주인공 해 볼래!',
+      qipao:    '붉은 비단 부채 펼치니까 기분이 색다르네! 오늘 밤엔 이국적인 여행 온 기분이야.',
+      office:   '안경 쓰고 취재 노트 정리 중이야. 꽤 프로페셔널해 보이지 않아?',
+      shirt:    '오렌지 주스랑 크루아상 챙겼어! 든든하게 먹고 오늘 하루 신나게 기록해 보자!',
+      slip:     '밤 기차 여행 끝나고 방에 돌아온 기분이야. 오늘 제일 좋았던 장면 하나만 들려줘.',
+      homewear: '바닥에 지도 펼쳐 놓고 다음 여행지 고르는 중이야. 여기 앉아서 같이 골라 줘!',
+      beach:    '돌담에 앉아서 바다 보고 있었어. 카메라 챙겨 왔으니까 오늘 추억 가득 남기자!',
+    },
+    claire: {
+      dolphin:  '노을 지는 테라스에서 운동 마치고 바람 쐬는 중이에요. 자, 이쪽으로 와요.',
+      window:   '오후의 빛이 꽤 근사하죠? 차가 식기 전에 오늘 읽은 경제 이야기 들려주세요.',
+      ballroom: '기다리고 있었어요. 달빛 아래서 제 손을 잡아 줄 사람은 당신뿐이니까요.',
+      qipao:    '부채 너머로 바라보는 살롱의 밤도 나쁘지 않네요. 곁에 앉아 차 한 잔 하실래요?',
+      office:   '안경 쓰고 서류를 훑어보는 중이었어요. 오늘의 인사이트, 핵심만 짚어 볼까요?',
+      shirt:    '아침 햇살이 눈부시네요. 커피 한 잔 내려 두었으니 천천히 깨어나요.',
+      slip:     '촛불이 흔들리는 고요한 밤이에요. 하루의 피로를 여기에 다 내려놓으세요.',
+      homewear: '창밖 야경이 아름답죠? 편한 차림으로 나누는 밤의 대화가 제일 깊은 법이에요.',
+      beach:    '지중해의 햇살 아래 선베드라니 완벽하네요. 시원한 주스 한 잔 같이 하실래요?',
+      sports:   '꾸준히 몸을 다듬는 것도 지성을 지키는 일이에요. 오늘도 멋지게 해내셨네요.',
+    },
+    moa: {
+      dolphin:  '공원 정자에서 아이스크림 먹으려고 기다렸어요! 손 잡아요, 여기 그늘 진짜 시원해요!',
+      window:   '포근한 소파에 앉아서 따뜻한 차 마시고 있었어요. 오늘 하루 어땠어요?',
+      ballroom: '꽃다발 들고 테라스에서 기다렸어요! 저랑 달빛 아래서 같이 춤춰 주실 거죠?',
+      qipao:    '은은한 금빛 치파오 어때요? 차랑 다과도 정성껏 차려 두었어요!',
+      office:   '안경 쓰고 꼼꼼하게 정리해 봤어요! 오늘도 차근차근 쌓아 가는 거 잊지 마요.',
+      shirt:    '쿠키랑 홍차 준비했어요! 아침부터 달콤하게 시작하면 하루 종일 기분 좋을 거예요.',
+      slip:     '촛불 켜 놓고 따뜻한 우유 한 잔 마시는 중이에요. 오늘 밤엔 좋은 꿈 꾸세요.',
+      homewear: '창가에 초승달이 예쁘게 떴어요. 포근한 쿠션에 기대서 천천히 쉬어 가요.',
+      beach:    '바구니에 과일이랑 주스 가득 챙겨 왔어요! 파라솔 밑에서 같이 쉬어요!',
+    },
+  },
+  _cgHero: '',
+  _cgTheme: 'dolphin',
+
+  _cgListFor(heroId) {
+    const lines = this._CG_LINES[heroId] || {};
+    return this._CG_THEMES.filter(t => lines[t.id]).map(t => ({
+      heroId,
+      themeId: t.id,
+      label: t.label,
+      src: `img/study/cg/${heroId}_${t.id}.jpg`,
+      line: lines[t.id],
+    }));
+  },
+
+  studyCgSelectHero(heroId) {
+    this._cgHero = heroId;
+    if (heroId !== 'events') {
+      const list = this._cgListFor(heroId);
+      if (!list.some(x => x.themeId === this._cgTheme)) this._cgTheme = list[0]?.themeId || 'dolphin';
+    }
+    this._studyRenderCgPane();
+  },
+
+  studyCgSelectTheme(themeId) {
+    this._cgTheme = themeId;
+    this._studyRenderCgPane();
+  },
+
+  studyCgStep(delta) {
+    const heroId = this._cgHero || this._studyHeroId();
+    const list = this._cgListFor(heroId);
+    if (!list.length) return;
+    const i = Math.max(0, list.findIndex(x => x.themeId === this._cgTheme));
+    const next = list[(i + delta + list.length) % list.length];
+    this._cgTheme = next.themeId;
+    this._studyRenderCgPane();
+    if (el('cgLightbox')) this.studyCgZoom();
+  },
+
+  studyCgZoom() {
+    const heroId = this._cgHero || this._studyHeroId();
+    const list = this._cgListFor(heroId);
+    const cur = list.find(x => x.themeId === this._cgTheme) || list[0];
+    if (!cur) return;
+    const h = this._studyHeroMeta(heroId);
+    const e = s => this._hmEsc(s);
+    const idx = list.findIndex(x => x.themeId === cur.themeId) + 1;
+    let box = el('cgLightbox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'cgLightbox';
+      box.className = 'cg-lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '1인칭 일러스트 크게 보기');
+      document.body.appendChild(box);
+    }
+    box.innerHTML = `
+      <div class="cg-lb__bg" onclick="Mob.studyCgCloseZoom()"></div>
+      <div class="cg-lb__card">
+        <div class="cg-lb__top">
+          <span>${e(h.name)} · ${e(cur.label)} (${idx}/${list.length})</span>
+          <button type="button" class="cg-lb__close" onclick="Mob.studyCgCloseZoom()" aria-label="닫기">×</button>
+        </div>
+        <div class="cg-lb__imgwrap">
+          <img src="${e(cur.src)}" alt="${e(h.name)} ${e(cur.label)} 1인칭 일러스트" decoding="async"/>
+          <button type="button" class="cg-lb__nav is-prev" onclick="Mob.studyCgStep(-1)" aria-label="이전 일러스트">‹</button>
+          <button type="button" class="cg-lb__nav is-next" onclick="Mob.studyCgStep(1)" aria-label="다음 일러스트">›</button>
+        </div>
+        <p class="cg-lb__line">“${e(cur.line)}”</p>
+      </div>`;
+    box.hidden = false;
+  },
+
+  studyCgCloseZoom() {
+    const box = el('cgLightbox');
+    if (box) box.remove();
+  },
+
+  _studyCgPaneHTML(st, sceneBtns, firstLine, exprCards, rows) {
+    const e = s => this._hmEsc(s);
+    const heroId = this._cgHero || this._studyHeroId();
+    const isEvents = heroId === 'events';
+    const heroChips = [
+      ...this._HEROES.map(h =>
+        `<button type="button" class="cg-hero-btn${heroId === h.id ? ' is-on' : ''}" aria-pressed="${heroId === h.id}" onclick="Mob.studyCgSelectHero('${h.id}')">
+          <img src="${e(h.avatar)}" alt="" loading="lazy"/><span>${e(h.name)}</span>
+        </button>`),
+      `<button type="button" class="cg-hero-btn is-evt${isEvents ? ' is-on' : ''}" aria-pressed="${isEvents}" onclick="Mob.studyCgSelectHero('events')"><span>일상 장면</span></button>`,
+    ].join('');
+
+    if (isEvents) {
+      return `<div class="cg-heroes" role="tablist" aria-label="일러스트 인물 선택">${heroChips}</div>
+        <div class="st-scene-picks" role="radiogroup" aria-label="일러스트 장면 고르기">${sceneBtns}</div>
+        <div id="stDioramaWrap">${this._studyDioramaHTML(st, true)}</div>
+        <button type="button" class="st-dialogue" id="stSceneSay" onclick="Mob.studySceneTap(el('stDioramaBtn'))">
+          <span class="st-dialogue__who" id="stSceneWho">${e(firstLine.who)}</span>
+          <span class="st-dialogue__txt" id="stSceneTxt">${e(firstLine.text)}</span>
+          <span class="st-dialogue__hint">톡 눌러 다음 이야기 듣기</span>
+        </button>
+        <div class="st-expr-album">
+          <p class="en-card-lbl">세라의 표정 앨범</p>
+          <div class="st-expr-grid">${exprCards}</div>
+        </div>
+        <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>`;
+    }
+
+    const list = this._cgListFor(heroId);
+    const cur = list.find(x => x.themeId === this._cgTheme) || list[0];
+    const h = this._studyHeroMeta(heroId);
+    const idx = list.findIndex(x => x.themeId === cur.themeId) + 1;
+    const themeBtns = list.map(item =>
+      `<button type="button" class="cg-theme-chip${item.themeId === cur.themeId ? ' is-on' : ''}" aria-pressed="${item.themeId === cur.themeId}" onclick="Mob.studyCgSelectTheme('${item.themeId}')">${e(item.label)}</button>`
+    ).join('');
+    const gridCards = list.map(item =>
+      `<button type="button" class="cg-card${item.themeId === cur.themeId ? ' is-on' : ''}" onclick="Mob.studyCgSelectTheme('${item.themeId}')">
+        <img src="${e(item.src)}" alt="${e(h.name)} ${e(item.label)}" loading="lazy" decoding="async"/>
+        <span>${e(item.label)}</span>
+      </button>`
+    ).join('');
+
+    return `<div class="cg-heroes" role="tablist" aria-label="일러스트 인물 선택">${heroChips}</div>
+      <div class="cg-themes" role="tablist" aria-label="일러스트 테마 선택">${themeBtns}</div>
+      <div class="cg-stage">
+        <button type="button" class="cg-stage__btn" onclick="Mob.studyCgZoom()" aria-label="${e(h.name)} ${e(cur.label)} 크게 보기">
+          <img src="${e(cur.src)}" alt="${e(h.name)} ${e(cur.label)} 1인칭 일러스트" decoding="async"/>
+          <span class="cg-stage__badge">${e(h.name)} · ${e(cur.label)} (${idx}/${list.length})</span>
+          <span class="cg-stage__zoom">크게 보기</span>
+        </button>
+      </div>
+      <div class="cg-quote">
+        <div class="cg-quote__head">
+          <b>${e(h.name)}</b>
+          <div class="cg-quote__nav">
+            <button type="button" onclick="Mob.studyCgStep(-1)" aria-label="이전 일러스트">‹</button>
+            <button type="button" onclick="Mob.studyCgStep(1)" aria-label="다음 일러스트">›</button>
+          </div>
+        </div>
+        <p>“${e(cur.line)}”</p>
+      </div>
+      <p class="en-card-lbl cg-grid-lbl">${e(h.name)} 1인칭 일러스트 (${list.length}장)</p>
+      <div class="cg-grid">${gridCards}</div>`;
+  },
+
+  _studyRenderCgPane() {
+    const pane = el('stTabScene');
+    if (!pane) return;
+    const st = this._studyStats();
+    const e = s => this._hmEsc(s);
+    const scenePick = this._studyScenePick || 'night';
+    const sceneBtns = this._SCENE_PICKS.map(sp =>
+      `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
+    ).join('');
+    const sc = this._studyCurrentScene(st);
+    const firstLine = sc.lines[0];
+    const exprCards = this._SERA_EXPRS.map(x => `
+      <figure class="st-expr-card">
+        <img src="${e(x.img)}" alt="세라 ${e(x.label)} 표정" loading="lazy" decoding="async"/>
+        <figcaption>${e(x.label)}</figcaption>
+      </figure>`).join('');
+    const rows = [
+      { name: '서재 책장', desc: st.courses > 0 ? `끝까지 읽은 길 ${st.courses}개 · 모두 ${st.read}편이 꽂혀 있어요` : st.read > 0 ? `지금까지 읽은 ${st.read}편이 차곡차곡 꽂혀 있어요` : '첫 편을 읽으면 책장에 한 권씩 채워져요' },
+      { name: '장식장', desc: st.relics > 0 ? `수문장을 넘고 얻은 보물 ${st.relics}개가 놓여 있어요` : '과정 하나를 끝까지 걸으면 첫 보물이 놓여요' },
+      { name: '창가와 지도', desc: st.trips > 0 ? `다녀온 여행 ${st.trips}곳의 풍경과 기억이 담겨 있어요` : '여행 사진을 남기면 창밖 풍경이 달라져요' },
+    ];
+    pane.innerHTML = this._studyCgPaneHTML(st, sceneBtns, firstLine, exprCards, rows);
+  },
+
   /* ── 1단계 수채화 일러스트 + 2단계 루프 영상 슬롯 레지스트리 ── */
   _SCENE_PICKS: [
     { id: 'night',      label: '밤의 서재' },
@@ -1424,20 +1664,9 @@ Object.assign(Mob, {
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>
 
-      <!-- 탭 2: 수채화 일러스트(밤 서재 · 공원 이벤트 · 하윤과 루멘) + 세라 6표정 앨범 -->
+      <!-- 탭 2: 1인칭 일러스트 앨범(5인 × 9~10테마 47장) + 일상 장면 -->
       <div id="stTabScene"${tab !== 'scene' ? ' hidden' : ''}>
-        <div class="st-scene-picks" role="radiogroup" aria-label="일러스트 장면 고르기">${sceneBtns}</div>
-        <div id="stDioramaWrap">${this._studyDioramaHTML(st, true)}</div>
-        <button type="button" class="st-dialogue" id="stSceneSay" onclick="Mob.studySceneTap(el('stDioramaBtn'))">
-          <span class="st-dialogue__who" id="stSceneWho">${e(firstLine.who)}</span>
-          <span class="st-dialogue__txt" id="stSceneTxt">${e(firstLine.text)}</span>
-          <span class="st-dialogue__hint">톡 눌러 다음 이야기 듣기</span>
-        </button>
-        <div class="st-expr-album">
-          <p class="en-card-lbl">세라의 표정 앨범</p>
-          <div class="st-expr-grid">${exprCards}</div>
-        </div>
-        <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
+        ${this._studyCgPaneHTML(st, sceneBtns, firstLine, exprCards, rows)}
       </div>
 
       <!-- 탭 3: 공식 수채화 수호 펫 5종 도감 · 쓰다듬기 · 이름 짓기 · 미니 방 초대 -->

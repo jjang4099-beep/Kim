@@ -101,10 +101,10 @@ img { display: block; max-width: 100%; }
 .aep-logo {
   width : 196px;
   height: auto;
-  --logo-ink: #F3F5F2;
-  --logo-brass: #C99573;
-  --logo-bg: #1E2B3A;
-  --logo-hl: rgba(237, 227, 106, .30);
+  --logo-ink: var(--text-1);
+  --logo-brass: var(--brass);
+  --logo-bg: var(--bg);
+  --logo-hl: var(--hl);
   filter: none;
 }
 .aep-wordmark {
@@ -6796,11 +6796,11 @@ html[data-theme="dark"] .mob-card, html[data-theme="dark"] .mob-card-v { backgro
 html[data-theme="dark"] .mvw-lib-ai-toggle { background: var(--surface) !important; color: var(--text-1) !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
 .mvw-lib-ai-toggle .mvw-lib-ai-toggle-text, .mvw-lib-ai-toggle .mvw-lib-ai-chevron { color: var(--text-1) !important; }
 
-/* ── 첫 화면 — 금색 그라데이션 대신 잉크 남색 한 장, 글씨는 종이색 함렛(11-29 재구성 5단계). 신전 로고는 앱의 얼굴이라 둔다 ── */
-.app-entrance { background: #1E2B3A !important; }
+/* ── 첫 화면 스플래시(12-10 테마 연동) — 낮·라이트에서는 밝은 종이색 바탕+잉크 로고, 밤·다크에서는 먹색 서재 바탕+아이보리 로고 ── */
+.app-entrance { background: var(--bg) !important; }
 .aep-wordmark { font-family: var(--font-book) !important; font-weight: 800 !important; letter-spacing: -.01em !important; text-transform: none !important;
-  background: none !important; -webkit-text-fill-color: #F3F5F2 !important; color: #F3F5F2 !important; text-shadow: none !important; }
-.aep-tagline { color: #A9B4BF !important; letter-spacing: 0 !important; text-transform: none !important; }
+  background: none !important; -webkit-text-fill-color: var(--text-1) !important; color: var(--text-1) !important; text-shadow: none !important; }
+.aep-tagline { color: var(--text-2) !important; letter-spacing: 0 !important; text-transform: none !important; }
 
 /* ── 설정 — 카드 대신 괘선으로 나눈 수첩 칸(5단계) ── */
 #viewManage .mvw-content, #viewManage { background: var(--bg); }

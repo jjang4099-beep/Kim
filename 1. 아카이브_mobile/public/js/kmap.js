@@ -209,23 +209,8 @@ Object.assign(Mob, {
       </g>`;
     }).join('');
 
-    /* 항로 — 중앙 바다 수로(channelY)를 따라 발견한 대륙 항구로 연결(대륙 글자 위 통과 방지) */
-    const visitedConts = [];
-    for (const fid of v.route) {
-      const cid = byField[fid]?.cont;
-      if (cid && !visitedConts.includes(cid)) visitedConts.push(cid);
-    }
-    let route = '';
-    if (visitedConts.length) {
-      let dStr = `M12 ${L.channelY}`;
-      const docks = [];
-      for (const cid of visitedConts) {
-        const dk = dockOfCont[cid]; if (!dk) continue;
-        dStr += ` Q${(dk[0] * 0.55).toFixed(1)} ${L.channelY} ${dk[0].toFixed(1)} ${dk[1].toFixed(1)}`;
-        docks.push(dk);
-      }
-      route = `<path class="km-route" d="${dStr}"/>${docks.map(p => `<circle class="km-harbor" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.8"/>`).join('')}`;
-    }
+    /* 대륙 간 점선 항로는 시각적 복잡도를 줄이기 위해 생략(12-10 정리) */
+    const route = '';
 
     const ship = shipXY ? `<g class="km-ship" transform="translate(${shipXY[0].toFixed(1)},${shipXY[1].toFixed(1)})"><path d="M-9,7 H9 L6,12 H-6 Z"/><path class="km-ship-sail" d="M0,-8 V7 M0,-8 L8,4 H0"/></g>` : '';
 

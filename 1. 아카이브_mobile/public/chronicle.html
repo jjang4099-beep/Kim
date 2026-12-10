@@ -1286,29 +1286,45 @@ html[data-embed="learn"] .wrap > *:not(#kmap){display:none!important}
 html[data-embed="learn"] #kmap{margin-top:0}
 html[data-embed="learn"] #kmap > h2{display:none}
 html[data-embed="learn"] #kmap > .lede{margin-top:4px;font-size:13.5px}
-/* 12-02 지식의 대륙(항해와 미지의 땅)과 같은 종이 해도 톤 — 분야 고르기·레벨 이름·접기는 빼고 역사 연표만.
-   칩은 해도 위 지명표처럼(투명 바탕, 얇은 잉크 테두리, 세리프 이름), 지금 시대는 벽돌 점선, 다 읽은 시대는 잉크 */
+/* 12-10 역사 연표 정돈 — 모눈 격자 배경과 과한 테두리를 걷어내고 수첩형 카드 연표로 깔끔하게 통일 */
+html[data-embed="learn"] .wrap{padding:6px 14px 48px}
 html[data-embed="learn"] #kmap > .lede, html[data-embed="learn"] #kqTabs, html[data-embed="learn"] .kqm__fold{display:none!important}
-html[data-embed="learn"] #kmap{--kq-c:#9A5B34; --kq-gold:#3F4A55; --kq-c-soft:rgba(154,91,52,.07)}
+html[data-embed="learn"] #kmap{--kq-c:#9A5B34; --kq-gold:#3F4A55; --kq-c-soft:rgba(154,91,52,.08)}
 html[data-embed="learn"][data-theme="dark"] #kmap{--kq-c:#E6B97A; --kq-gold:#DFD9CE; --kq-c-soft:rgba(230,185,122,.14)}
 html[data-embed="learn"] .ktl{background:transparent; border:0; box-shadow:none; padding:0}
-html[data-embed="learn"] .ktl__head h3{font-size:20px}
-html[data-embed="learn"] .ktl__map{padding:12px 10px 14px; border:1px solid #D3DAD7; border-radius:14px;
-  background-color:#E6EDEC; background-image:linear-gradient(#D3DCDB 1px, transparent 1px), linear-gradient(90deg, #D3DCDB 1px, transparent 1px); background-size:40px 40px}
-html[data-embed="learn"][data-theme="dark"] .ktl__map{border-color:#38342E; background-color:#1B1916; background-image:linear-gradient(#292622 1px, transparent 1px), linear-gradient(90deg, #292622 1px, transparent 1px)}
-html[data-embed="learn"] .ktl-chip{background:rgba(250,251,249,.88); border:1px solid #97A4B1; border-radius:10px; box-shadow:none}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip{background:rgba(36,33,29,.92); border-color:#443F38}
-html[data-embed="learn"] .ktl-chip b{font-family:var(--serif); font-weight:800}
-html[data-embed="learn"] .ktl-chip.is-prog{border-color:var(--text-1)}
-html[data-embed="learn"] .ktl-chip.is-cur{border:1.5px dashed var(--kq-c); background:rgba(250,251,249,.96); padding:6px 11px 8px}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-cur{background:rgba(38,35,30,.96)}
-html[data-embed="learn"] .ktl-chip.is-clr{border-color:var(--text-1); background:rgba(250,251,249,.96)}
-html[data-embed="learn"][data-theme="dark"] .ktl-chip.is-clr{background:rgba(38,35,30,.96)}
-html[data-embed="learn"] .ktl-chip.is-clr b::after{content:" ★"; font-size:11px; color:var(--text-1)}
-html[data-embed="learn"] .ktl-chip__pg{height:2px}
-html[data-embed="learn"] .ktl-era{border-radius:10px; background:transparent}
-html[data-embed="learn"] .ktl-era[aria-pressed="true"]{border-color:var(--text-1); background:rgba(250,251,249,.9)}
-html[data-embed="learn"][data-theme="dark"] .ktl-era[aria-pressed="true"]{background:rgba(38,35,30,.9)}
+html[data-embed="learn"] .ktl__head{margin-bottom:10px}
+html[data-embed="learn"] .ktl__head h3{font-size:20px; margin:0}
+html[data-embed="learn"] .ktl__head p{margin:4px 0 0; font-size:13px; color:var(--text-2)}
+html[data-embed="learn"] .ktl__map{padding:0; border:0; border-radius:0; background:transparent}
+html[data-embed="learn"] .ktl-v__strip{background:var(--bg); padding:4px 0 10px; gap:6px}
+html[data-embed="learn"] .ktl-era{min-height:46px; padding:6px 4px; gap:5px; border-radius:11px; border:1px solid var(--border); background:var(--surface)}
+html[data-embed="learn"] .ktl-era b{font-size:13.5px; font-weight:700}
+html[data-embed="learn"] .ktl-era small{display:none}
+html[data-embed="learn"] .ktl-era__bar{width:64%; height:2.5px}
+html[data-embed="learn"] .ktl-era[aria-pressed="true"]{border:1.5px solid var(--text-1); background:var(--text-1); color:var(--bg)}
+html[data-embed="learn"] .ktl-era[aria-pressed="true"] .ktl-era__bar{background:rgba(255,255,255,.25)}
+html[data-embed="learn"] .ktl-era[aria-pressed="true"] .ktl-era__bar i{background:var(--bg)}
+html[data-embed="learn"][data-theme="dark"] .ktl-era[aria-pressed="true"] .ktl-era__bar{background:rgba(22,21,19,.25)}
+html[data-embed="learn"] .ktl-v__head{margin:6px 2px 4px; padding-bottom:8px; border-bottom:1px solid var(--border-soft)}
+html[data-embed="learn"] .ktl-v__head b{font-size:18px}
+html[data-embed="learn"] .ktl-v__lane{margin-top:12px; padding-top:0; border-top:0}
+html[data-embed="learn"] .ktl-v__ln{margin:0 2px 6px}
+html[data-embed="learn"] .ktl-v__ln b{font-size:13px; font-weight:700; color:var(--text-2)}
+html[data-embed="learn"] .ktl-v__row{padding:0 0 4px; gap:8px}
+html[data-embed="learn"] .ktl-v__cell .ktl-tag{display:none}
+html[data-embed="learn"] .ktl-chip{display:flex; flex-direction:column; gap:3px; padding:11px 12px 10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:none; text-align:left}
+html[data-embed="learn"] .ktl-chip b{font-family:var(--serif); font-size:14px; font-weight:800; line-height:1.35; color:var(--text-1)}
+html[data-embed="learn"] .ktl-chip small{font-size:11.5px; color:var(--text-2)}
+html[data-embed="learn"] .ktl-chip.is-prog{border-color:var(--text-2)}
+html[data-embed="learn"] .ktl-chip.is-cur{border:1.5px solid var(--kq-c); background:var(--surface)}
+html[data-embed="learn"] .ktl-chip.is-sel{border:1.5px solid var(--text-1); background:var(--surface)}
+html[data-embed="learn"] .ktl-chip.is-clr{border-color:var(--text-1); background:var(--surface)}
+html[data-embed="learn"] .ktl-chip.is-clr b::after{content:" · 완료"; font-family:var(--sans); font-size:11px; font-weight:700; color:var(--kq-c)}
+html[data-embed="learn"] .ktl-chip.is-cur b::after{content:" · 걷는 중"; font-family:var(--sans); font-size:11px; font-weight:700; color:var(--kq-c)}
+html[data-embed="learn"] .ktl-chip__pg{height:2.5px; margin-top:4px; border-radius:999px}
+html[data-embed="learn"] .ktl-nav{margin-top:16px}
+html[data-embed="learn"] .ktl-nav button{min-height:40px; padding:0 14px; background:var(--surface); color:var(--text-1)}
+html[data-embed="learn"] .ktl-panel{margin:14px -14px -48px; border-radius:16px 16px 0 0; border-top:1px solid var(--border)}
 /* 분야 색 — 앱의 분야 구분색(영어 잉크 파랑·역사 황동·지혜 이끼)으로 */
 html[data-embed]{--d-language:#2F5D8A;--d-humanities:#9A5B34;--d-life:#5E7D5A}
 html[data-embed][data-theme="dark"]{--d-language:#9BC4EC;--d-humanities:#E6B97A;--d-life:#A6C89E}
@@ -1556,6 +1572,6 @@ html[data-embed="foot"].show-review .aireview{margin-top:28px;padding:18px 18px}
   </article>
 </div>
 
-<script src="js/chronicle.js?v=58"></script>
+<script src="js/chronicle.js?v=59"></script>
 </body>
 </html>

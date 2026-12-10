@@ -1056,20 +1056,21 @@ Object.assign(Mob, {
     };
   },
 
-  /* 지식 한줌은 두 장(역사 + 오늘의 지혜)이지만 칩·필터에서는 한 묶음으로 본다 */
+  /* 지식 한줌(다중 지식 슬롯 포함)과 오늘의 지혜는 칩·필터에서 한 묶음으로 본다 */
   _feedGroupOf(item) {
     const subId = item.subId || '';
-    return subId === 'daily_wisdom' ? 'daily_knowledge' : subId;
+    if (subId === 'daily_wisdom' || subId.startsWith('daily_knowledge_')) return 'daily_knowledge';
+    return subId;
   },
 
-  /* 배달 카드 순서 — 오늘의 지혜는 항상 역사 바로 뒤에 온다(서버 캐시는 생성 완료 순서라 뒤섞일 수 있음) */
+  /* 배달 카드 순서 — 지식 슬롯(1, 2, 3…)을 번호순으로 묶고 오늘의 지혜는 그 바로 뒤에 배치 */
   _orderFeeds(items) {
-    const out = items.filter(i => i.subId !== 'daily_wisdom');
+    const isKnow = i => i.subId === 'daily_knowledge' || String(i.subId || '').startsWith('daily_knowledge_');
+    const slotNo = i => (i.subId === 'daily_knowledge' ? 1 : Number(String(i.subId || '').split('_').pop()) || 99);
+    const knows  = items.filter(isKnow).sort((a, b) => slotNo(a) - slotNo(b));
     const wisdom = items.filter(i => i.subId === 'daily_wisdom');
-    if (!wisdom.length) return out;
-    const at = out.findIndex(i => i.subId === 'daily_knowledge');
-    out.splice(at < 0 ? out.length : at + 1, 0, ...wisdom);
-    return out;
+    const others = items.filter(i => !isKnow(i) && i.subId !== 'daily_wisdom');
+    return [...others, ...knows, ...wisdom];
   },
 
   /* 배달탭 필터 칩 HTML 빌드 */
@@ -1683,10 +1684,12 @@ Object.assign(Mob, {
      오늘의 한 편 — 지식 한줌 읽기 화면(11-30, 수첩과 형광펜)
      홈 [오늘]에서 누르면 옛 배달 카드 대신 이 화면이 열린다. 역사 한 편 + 오늘의 지혜.
   ══════════════════════════════════════════ */
-  /** kind: 'knowledge'(역사 한 편) | 'wisdom'(오늘의 지혜) — 12-01: 홈에서 따로 열린다 */
-  openReader(kind = 'knowledge') {
+  /** kind: 'knowledge'(지식 한 편) | 'wisdom'(오늘의 지혜) — subId 지정 시 해당 다중 지식 슬롯을 연다 */
+  openReader(kind = 'knowledge', subId = '') {
     const feeds = state.feedItems || [];
-    const f = feeds.find(x => x.subId === (kind === 'wisdom' ? 'daily_wisdom' : 'daily_knowledge'));
+    const targetSub = subId || (kind === 'wisdom' ? 'daily_wisdom' : 'daily_knowledge');
+    const f = feeds.find(x => x.subId === targetSub)
+      || feeds.find(x => x.subId === (kind === 'wisdom' ? 'daily_wisdom' : 'daily_knowledge'));
     if (!f) { this._goToFeedFiltered('daily_knowledge'); return; }
     this.openReaderWith(f, kind);
   },

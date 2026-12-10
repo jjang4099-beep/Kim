@@ -20,8 +20,174 @@ Object.assign(Mob, {
     try {
       const settingsResp = await fetchJSON('/api/user/settings', {}, 10000);
       this._renderDeliverySettings(settingsResp);
+      this._renderHomePrefs(settingsResp);
     } catch {
       toast('설정을 불러오지 못했어요', 'err');
+    }
+  },
+
+  /* ══════════════════════════════════════════
+     오늘의 지식 구성(개수·분야) & 메인 [오늘] 순서 설정(12-10)
+  ══════════════════════════════════════════ */
+  _HP_FIELDS: [
+    { id: 'history', label: '역사',     group: '인문' },
+    { id: 'art',     label: '미술',     group: '인문' },
+    { id: 'economy', label: '경제',     group: '사회' },
+    { id: 'science', label: '과학',     group: '과학기술' },
+    { id: 'mech',    label: '기계공학', group: '과학기술' },
+    { id: 'elec',    label: '전기공학', group: '과학기술' },
+  ],
+  _HP_BLOCKS: {
+    english:   { label: '오늘의 영어',     sub: '짧은 영어 읽기 한 편' },
+    knowledge: { label: '오늘의 지식',     sub: '선택한 분야·개수만큼 순서대로' },
+    wisdom:    { label: '오늘의 지혜',     sub: '고전 · 고사성어 · 인사이트' },
+    diary:     { label: '오늘의 한 페이지', sub: '사진 한 장과 하루 기록' },
+  },
+
+  _renderHomePrefs(resp) {
+    const box = el('homePrefsBody'); if (!box) return;
+    const u = resp?.user || {};
+    const kp = u.knowledge_prefs || { count: 1, fields: [] };
+    const order = Array.isArray(u.home_order) ? [...u.home_order] : this._hmHomeOrder();
+    state.homePrefs = {
+      count: Math.max(1, Math.min(5, Number(kp.count) || 1)),
+      fields: Array.isArray(kp.fields) ? [...kp.fields] : [],
+      order,
+    };
+    this._drawHomePrefs();
+  },
+
+  _drawHomePrefs() {
+    const box = el('homePrefsBody');
+    const hp = state.homePrefs;
+    if (!box || !hp) return;
+    const e = s => this._hmEsc ? this._hmEsc(s) : String(s || '');
+
+    const countBtns = [1, 2, 3, 4, 5].map(n =>
+      `<button type="button" class="hp-cnt-btn${hp.count === n ? ' is-on' : ''}" aria-pressed="${hp.count === n}" onclick="Mob._hpSetCount(${n})">${n}편</button>`
+    ).join('');
+
+    const fieldBtns = this._HP_FIELDS.map(f => {
+      const idx = hp.fields.indexOf(f.id);
+      const on = idx >= 0;
+      return `<button type="button" class="hp-field-btn${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="Mob._hpToggleField('${f.id}')">
+        <span>${e(f.label)}</span>${on ? `<em class="hp-ord">${idx + 1}</em>` : ''}
+      </button>`;
+    }).join('');
+
+    const pickedLine = hp.fields.length
+      ? `<div class="hp-picked">
+          <span class="hp-picked-lbl">배달 순서</span>
+          <div class="hp-picked-list">${hp.fields.map((fid, i) => {
+            const fm = this._HP_FIELDS.find(x => x.id === fid);
+            return `<span class="hp-picked-pill">
+              <b>${i + 1}. ${e(fm?.label || fid)}</b>
+              ${i > 0 ? `<button type="button" class="hp-mv" aria-label="${e(fm?.label || fid)} 앞으로" onclick="Mob._hpMoveField('${fid}',-1)">‹</button>` : ''}
+              ${i < hp.fields.length - 1 ? `<button type="button" class="hp-mv" aria-label="${e(fm?.label || fid)} 뒤로" onclick="Mob._hpMoveField('${fid}',1)">›</button>` : ''}
+            </span>`;
+          }).join('')}</div>
+        </div>`
+      : '<p class="hp-hint">분야를 고르지 않으면 배우기에서 걷고 있는 길 위주로 받아 봐요.</p>';
+
+    const orderRows = hp.order.map((k, i) => {
+      const m = this._HP_BLOCKS[k] || { label: k, sub: '' };
+      const sub = k === 'knowledge'
+        ? (hp.fields.length ? `${hp.fields.map(f => this._HP_FIELDS.find(x => x.id === f)?.label || f).join(' · ')} (${hp.count}편)` : `하루 ${hp.count}편`)
+        : m.sub;
+      return `<li class="hp-order-row">
+        <span class="hp-order-num">${i + 1}</span>
+        <div class="hp-order-txt"><b>${e(m.label)}</b><small>${e(sub)}</small></div>
+        <div class="hp-order-acts">
+          <button type="button" class="hp-step-btn" ${i === 0 ? 'disabled' : ''} aria-label="${e(m.label)} 위로" onclick="Mob._hpMoveBlock('${k}',-1)">↑</button>
+          <button type="button" class="hp-step-btn" ${i === hp.order.length - 1 ? 'disabled' : ''} aria-label="${e(m.label)} 아래로" onclick="Mob._hpMoveBlock('${k}',1)">↓</button>
+        </div>
+      </li>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="hp-group">
+        <p class="hp-sub-lbl">하루에 받을 지식 편 수</p>
+        <div class="hp-cnt-row" role="group" aria-label="하루 지식 편 수">${countBtns}</div>
+      </div>
+      <div class="hp-group">
+        <p class="hp-sub-lbl">받을 지식 분야 (여러 개 선택 가능)</p>
+        <div class="hp-field-grid" role="group" aria-label="지식 분야 선택">${fieldBtns}</div>
+        ${pickedLine}
+      </div>
+      <div class="hp-group">
+        <p class="hp-sub-lbl">홈 [오늘] 화면 순서</p>
+        <ol class="hp-order-list">${orderRows}</ol>
+      </div>
+      <button type="button" class="hp-save-btn" id="hpSaveBtn" onclick="Mob._hpSave(this)">저장하고 오늘 화면에 바로 반영</button>
+    `;
+  },
+
+  _hpSetCount(n) {
+    if (!state.homePrefs) return;
+    state.homePrefs.count = Math.max(1, Math.min(5, Number(n) || 1));
+    this._drawHomePrefs();
+  },
+
+  _hpToggleField(fid) {
+    if (!state.homePrefs) return;
+    const arr = state.homePrefs.fields;
+    const idx = arr.indexOf(fid);
+    if (idx >= 0) {
+      arr.splice(idx, 1);
+    } else {
+      arr.push(fid);
+      if (arr.length > state.homePrefs.count && arr.length <= 5) {
+        state.homePrefs.count = arr.length;
+      }
+    }
+    this._drawHomePrefs();
+  },
+
+  _hpMoveField(fid, dir) {
+    if (!state.homePrefs) return;
+    const arr = state.homePrefs.fields;
+    const i = arr.indexOf(fid), j = i + dir;
+    if (i < 0 || j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    this._drawHomePrefs();
+  },
+
+  _hpMoveBlock(key, dir) {
+    if (!state.homePrefs) return;
+    const arr = state.homePrefs.order;
+    const i = arr.indexOf(key), j = i + dir;
+    if (i < 0 || j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    this._drawHomePrefs();
+  },
+
+  async _hpSave(btn) {
+    const hp = state.homePrefs; if (!hp) return;
+    if (btn) { btn.disabled = true; btn.textContent = '반영하는 중…'; }
+    try {
+      const r = await fetchJSON('/api/home-preferences', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ count: hp.count, fields: hp.fields, home_order: hp.order }),
+      }, 15000);
+      if (!r?.success) throw new Error(r?.error || '저장 실패');
+      state.homeOrder = r.home_order || hp.order;
+      try { localStorage.setItem('home-today-order', JSON.stringify(state.homeOrder)); } catch {}
+      // 오늘 피드 즉시 다시 불러오기
+      try {
+        const fd = await fetchJSON('/api/daily-feed', {}, 20000);
+        if (fd?.success && fd.feeds) state.feedItems = Object.values(fd.feeds);
+      } catch {}
+      const box = el('hmToday');
+      if (box) {
+        box.innerHTML = this._hmTodayHTML(state.items || []);
+        if (state.record) this._hmMarkToday(state.record);
+      }
+      toast('저장했어요! 홈 [오늘]에 바로 반영됐어요.', 'ok');
+    } catch (err) {
+      toast('저장하지 못했어요: ' + (err.message || ''), 'err');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '저장하고 오늘 화면에 바로 반영'; }
     }
   },
 

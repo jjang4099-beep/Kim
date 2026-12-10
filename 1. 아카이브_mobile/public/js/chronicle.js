@@ -2315,7 +2315,7 @@
   function ktlDraw(c) {
     const map = $('ktlMap'); if (!map) return;
     const W = map.clientWidth;
-    if (W >= 760) ktlDrawH(c, map, W); else ktlDrawV(c, map);
+    if (W >= 760 && EMBED !== 'learn') ktlDrawH(c, map, W); else ktlDrawV(c, map);
   }
 
   /* 가로 — 시대 폭은 가중치(근세가 가장 넓다), 칩은 시작 연도 자리에 놓고 같은 갈래에서 겹치면 아래 줄로 */
@@ -2368,11 +2368,15 @@
         ${j === curEra ? '<i class="ktl-era__here" aria-hidden="true"></i>' : ''}<b>${x[0]}</b><span class="ktl-era__bar" aria-hidden="true"><i style="width:${n ? Math.round(g / n * 100) : 0}%"></i></span><small>${g}/${n}</small></button>`;
     }).join('');
     const os = inEra(k), [g, n] = tally(os);
-    const lanes = c.themes.map(t => {
-      const row = os.filter(o => o.t.id === t.id).sort((a, b) => a.s.years[0] - b.s.years[0]);
-      return `<section class="ktl-v__lane"><div class="ktl-v__ln"><b>${esc(ktlLaneName(t))}</b><span>${row.length ? `테마 ${row.length}` : ''}</span></div>
-        ${row.length ? `<div class="ktl-v__row">${row.map(o => `<div class="ktl-v__cell">${ktlTag(ktlState(c, o.s))}${ktlChip(c, o.s, o.t)}</div>`).join('')}</div>` : '<p class="ktl-v__empty">이 시대 이야기는 아직 없어요</p>'}</section>`;
-    }).join('');
+    const activeLanes = c.themes
+      .map(t => ({ t, row: os.filter(o => o.t.id === t.id).sort((a, b) => a.s.years[0] - b.s.years[0]) }))
+      .filter(x => x.row.length > 0);
+    const lanes = activeLanes.length
+      ? activeLanes.map(({ t, row }) =>
+          `<section class="ktl-v__lane"><div class="ktl-v__ln"><b>${esc(ktlLaneName(t))}</b><span>${row.length}개</span></div>
+            <div class="ktl-v__row">${row.map(o => `<div class="ktl-v__cell">${ktlTag(ktlState(c, o.s))}${ktlChip(c, o.s, o.t)}</div>`).join('')}</div></section>`
+        ).join('')
+      : '<p class="ktl-v__empty">이 시대 이야기는 아직 준비 중이에요.</p>';
     map.innerHTML = `<div class="ktl-v__strip" role="group" aria-label="시대 고르기">${strip}</div>
       <div class="ktl-v__head"><b>${e[0]}</b><span>${k ? ktlYr(e[1]) : 'BC 650'} – ${k < KTL_ERA.length - 1 ? ktlYr(e[2]) : '지금'} · 테마 ${os.length}개 · ${g}/${n}편</span></div>${lanes}
       <div class="ktl-nav">${k ? `<button type="button" data-ktl-era="${k - 1}">‹ ${KTL_ERA[k - 1][0]}</button>` : '<span></span>'}${k < KTL_ERA.length - 1 ? `<button type="button" data-ktl-era="${k + 1}">${KTL_ERA[k + 1][0]} ›</button>` : '<span></span>'}</div>`;

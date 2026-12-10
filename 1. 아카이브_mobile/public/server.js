@@ -1292,17 +1292,56 @@ function getDefaultUser() {
 //  Subscriptions (data/subscriptions.json)
 // ──────────────────────────────────────────────────
 
+const VALID_KNOWLEDGE_FIELDS = ['history', 'economy', 'science', 'mech', 'elec', 'art'];
+const DEFAULT_HOME_ORDER     = ['english', 'knowledge', 'wisdom', 'diary'];
+
+function _knowledgePrefs(user) {
+  const dk = user?.feed_settings?.daily_knowledge || {};
+  const rawFields = Array.isArray(dk.fields) ? dk.fields.filter(f => VALID_KNOWLEDGE_FIELDS.includes(f)) : [];
+  const fields = [...new Set(rawFields)];
+  const count = Math.max(1, Math.min(5, Number(dk.count) || (fields.length > 1 ? Math.min(5, fields.length) : 1)));
+  return { count, fields };
+}
+
+function _homeOrder(user) {
+  const raw = Array.isArray(user?.home_order) ? user.home_order.filter(k => DEFAULT_HOME_ORDER.includes(k)) : [];
+  const uniq = [...new Set(raw)];
+  DEFAULT_HOME_ORDER.forEach(k => { if (!uniq.includes(k)) uniq.push(k); });
+  return uniq;
+}
+
+function _extraKnowledgeSubs(user) {
+  const { count } = _knowledgePrefs(user);
+  const out = [];
+  for (let i = 2; i <= count; i++) {
+    out.push({
+      id: `daily_knowledge_${i}`,
+      label: `오늘의 지식 ${i}`,
+      type: 'humanities',
+      subType: 'knowledge_extra',
+      category: 'history',
+      slotIndex: i - 1,
+      enabled: true,
+    });
+  }
+  return out;
+}
+
 function getEnabledSubscriptions(user) {
   /* 11-29: 없앤 구독(시황)은 구독 목록에서부터 뺀다 — 이미 구독 중인 유저도 만들지 않는다 */
   const subs      = readJSON(SUBSCRIPTIONS_PATH, []).filter(s => activeFeeds([s.id]).length);
   const enabled   = new Set(activeFeeds(user.enabled_feeds));
   // user.enabled_feeds 가 없으면 subscriptions.json의 enabled 플래그를 따름
-  if (enabled.size === 0) {
-    return subs.filter(s => s.enabled);
+  let list = enabled.size === 0 ? subs.filter(s => s.enabled) : null;
+  if (!list) {
+    /* 오늘의 지혜는 지식 한줌의 두 번째 카드 — 지식 한줌이 켜져 있으면 함께 배달한다 */
+    if (enabled.has('daily_knowledge')) enabled.add('daily_wisdom');
+    list = subs.filter(s => enabled.has(s.id));
   }
-  /* 오늘의 지혜는 지식 한줌의 두 번째 카드 — 지식 한줌이 켜져 있으면 함께 배달한다 */
-  if (enabled.has('daily_knowledge')) enabled.add('daily_wisdom');
-  return subs.filter(s => enabled.has(s.id));
+  if (list.some(s => s.id === 'daily_knowledge')) {
+    list = [...list, ..._extraKnowledgeSubs(user)];
+  }
+  return list;
 }
 
 // ══════════════════════════════════════════════════
@@ -2891,16 +2930,109 @@ function _pickKnowledgePool(sub) {
   };
 }
 
-async function generateHumanitiesFeed(sub, user) {
+/* 분야 ID에 해당하는 오늘의 지식 1편을 고른다(다중 지식 배달용, 오늘 이미 나간 id 제외) */
+function _pickFieldKnowledgeFeed(sub, user, fieldId, excludeIds = new Set()) {
+  const kdb = loadKnowledgeDB();
+  const { catalog, lessons } = loadCourseDB();
+  const { series } = loadDeepLayers();
+  const fMeta = (catalog.fields || []).find(f => f.id === fieldId);
+  if (!fMeta) return null;
+
+  const fieldCourseIds = new Set((fMeta.groups || []).flatMap(g => g.courses || []));
+  const allItems = fieldId === 'history' ? [...kdb.history_facts, ...lessons] : [...lessons];
+  const byId = new Map(allItems.map(i => [i.id, i]));
+  const fieldSeries = series.filter(s => fieldCourseIds.has(s.id));
+  const fieldItemIds = new Set(fieldSeries.flatMap(s => s.items || []));
+  const fieldPool = allItems.filter(i => {
+    if (excludeIds.has(i.id)) return false;
+    if (fieldItemIds.has(i.id)) return true;
+    if (fieldId === 'history' && (!i.field || i.field === '역사')) return true;
+    return i.field === fMeta.label;
+  });
+  if (!fieldPool.length) return null;
+
+  const dedupKeys = ['daily_knowledge', 'hist_daily', 'daily_knowledge_2', 'daily_knowledge_3', 'daily_knowledge_4', 'daily_knowledge_5'];
+  const longIds = [...getRecentDeliveredIDs(dedupKeys, DEEP_SEEN_DAYS), ...excludeIds];
+  const recentIds = [...getRecentDeliveredIDs(dedupKeys, 180), ...excludeIds];
+
+  // 이 분야 안에서 현재 고른 과정이 있으면 우선, 아니면 아직 안 끝난 첫 연재
+  const chosenCourse = _chosenCourse(user);
+  const preferCourse = chosenCourse && fieldCourseIds.has(chosenCourse) ? chosenCourse : '';
+  let seriesPick = null;
+  const openIn = s => (s.items || []).filter(id => byId.has(id) && !longIds.includes(id));
+  const targetSeries = (preferCourse ? fieldSeries.find(s => s.id === preferCourse && openIn(s).length) : null)
+    || fieldSeries.find(s => openIn(s).length);
+  if (targetSeries) {
+    const open = openIn(targetSeries);
+    const nextId = open[0];
+    const no = targetSeries.items.indexOf(nextId) + 1;
+    seriesPick = {
+      item: byId.get(nextId),
+      series: { id: targetSeries.id, title: targetSeries.title, no, total: targetSeries.items.length }
+    };
+  }
+
+  const item = seriesPick?.item
+    || pickUnseenItems(fieldPool.filter(i => !longIds.includes(i.id)), recentIds, 1)[0]
+    || pickUnseenItems(fieldPool, recentIds, 1)[0]
+    || fieldPool[0];
+  if (!item) return null;
+
+  console.log(`[KnowledgeDB] 다중지식(${sub.id} · ${fieldId}) DB 서빙 (${item.id}${seriesPick ? ` · 연재 ${seriesPick.series.id} ${seriesPick.series.no}/${seriesPick.series.total}` : ''})`);
+  return {
+    type:        'humanities',
+    subType:     'history',
+    subId:       sub.id,
+    label:       sub.label || fMeta.label,
+    category:    COURSE_FIELD_CATEGORY[item.field] || COURSE_FIELD_CATEGORY[fMeta.label] || 'history',
+    item_id:     item.id,
+    field:       item.field || fMeta.label || '역사',
+    fieldId,
+    concept:     item.concept || '',
+    era:         (item.field && item.field !== '역사') ? item.field : (fieldId === 'history' ? _historyEra(item) : fMeta.label),
+    period:      item.period       || '',
+    region:      item.region       || '',
+    title:       item.title        || `오늘의 ${fMeta.label}`,
+    summary:     item.summary      || '',
+    summary3:    item.summary3     || '',
+    behindStory: item.behind_story || '',
+    lesson:      item.lesson       || _deepOf(item.id)?.lesson || '',
+    deep:        _deepOf(item.id),
+    series:      seriesPick?.series || null,
+    aiGenerated: false
+  };
+}
+
+async function generateHumanitiesFeed(sub, user, excludeIds = new Set()) {
   const subType = sub.subType || '';
   const kdb     = loadKnowledgeDB();
+
+  /* ── 다중 지식 배달(daily_knowledge_2..5 또는 분야 지정된 daily_knowledge) ── */
+  const kPrefs = _knowledgePrefs(user);
+  if (sub.id === 'daily_knowledge' && kPrefs.fields.length > 0) {
+    const picked = _pickFieldKnowledgeFeed(sub, user, kPrefs.fields[0], excludeIds);
+    if (picked) return picked;
+  }
+  if (sub.id && sub.id.startsWith('daily_knowledge_')) {
+    const slotIdx = Math.max(1, Number(sub.slotIndex) || (Number(sub.id.split('_').pop()) - 1) || 1);
+    const poolFields = kPrefs.fields.length > 0 ? kPrefs.fields : VALID_KNOWLEDGE_FIELDS;
+    const fieldId = poolFields[slotIdx % poolFields.length];
+    const picked = _pickFieldKnowledgeFeed(sub, user, fieldId, excludeIds);
+    if (picked) return picked;
+    // 고른 분야에 남은 편이 없으면 다른 분야로 폴백
+    for (const alt of VALID_KNOWLEDGE_FIELDS) {
+      const fb = _pickFieldKnowledgeFeed(sub, user, alt, excludeIds);
+      if (fb) return fb;
+    }
+    return null;
+  }
 
   /* ── 지식 한줌(통합) ── 역사·고사성어·고전·인사이트를 하루 하나씩 돌려 배달한다.
      피드 수를 6개에서 3개로 줄이면서 네 갈래를 한 슬롯에 합친 것 —
      기존 생성기를 그대로 재사용하고 subId만 daily_knowledge로 통일한다. */
   if (subType === 'mixed' || subType === 'wisdom' || sub.id === 'daily_knowledge' || sub.id === 'daily_wisdom') {
     const shim = _pickKnowledgePool(sub);
-    const feed = await generateHumanitiesFeed(shim, user);
+    const feed = await generateHumanitiesFeed(shim, user, excludeIds);
     return feed ? { ...feed, subId: sub.id } : feed;
   }
 
@@ -3110,7 +3242,7 @@ function generateMockIdiomFeed(sub) {
 /**
  * 구독 타입을 보고 적합한 생성 함수 호출
  */
-async function generateFeedForSubscription(sub, user) {
+async function generateFeedForSubscription(sub, user, excludeIds = new Set()) {
   const now = new Date();
   const base = {
     id:        `${toDateStr()}::${sub.id}`,
@@ -3127,7 +3259,7 @@ async function generateFeedForSubscription(sub, user) {
   } else if (sub.type === 'market') {
     content = await generateMarketFeed(sub, user);
   } else if (sub.type === 'humanities') {
-    content = await generateHumanitiesFeed(sub, user);
+    content = await generateHumanitiesFeed(sub, user, excludeIds);
   } else {
     // 알 수 없는 타입 → 기본 텍스트 리포트
     content = {
@@ -3239,18 +3371,38 @@ async function buildDailyFeeds(user, force = false) {
   const startedAt = Date.now();
   const results   = {};
 
-  /* 병렬 생성 — 순차(O(n×t)) → 병렬(O(t)) */
-  await Promise.allSettled(subs.map(async sub => {
-    try {
-      console.log(`  → [${sub.id}] 생성 중…`);
-      const feed = await generateFeedForSubscription(sub, user);
-      results[sub.id] = feed;
-      saveTodayFeed(today, sub.id, feed);
-      console.log(`  ✓ [${sub.id}] 생성 완료 (${feed.vocabEntries?.length || 0}개 항목)`);
-    } catch (e) {
-      console.error(`  ✗ [${sub.id}] 생성 실패:`, e.message);
-    }
-  }));
+  /* 지식 슬롯(daily_knowledge*)은 오늘 중복 item_id 방지를 위해 순차 처리(로컬 DB라 수 ms), 나머지는 병렬 */
+  const knowSubs  = subs.filter(s => s.id === 'daily_knowledge' || s.id.startsWith('daily_knowledge_'));
+  const otherSubs = subs.filter(s => !(s.id === 'daily_knowledge' || s.id.startsWith('daily_knowledge_')));
+  const usedIds   = new Set();
+
+  await Promise.allSettled([
+    (async () => {
+      for (const sub of knowSubs) {
+        try {
+          console.log(`  → [${sub.id}] 생성 중…`);
+          const feed = await generateFeedForSubscription(sub, user, usedIds);
+          if (feed?.item_id) usedIds.add(feed.item_id);
+          results[sub.id] = feed;
+          saveTodayFeed(today, sub.id, feed);
+          console.log(`  ✓ [${sub.id}] 생성 완료`);
+        } catch (e) {
+          console.error(`  ✗ [${sub.id}] 생성 실패:`, e.message);
+        }
+      }
+    })(),
+    ...otherSubs.map(async sub => {
+      try {
+        console.log(`  → [${sub.id}] 생성 중…`);
+        const feed = await generateFeedForSubscription(sub, user);
+        results[sub.id] = feed;
+        saveTodayFeed(today, sub.id, feed);
+        console.log(`  ✓ [${sub.id}] 생성 완료 (${feed.vocabEntries?.length || 0}개 항목)`);
+      } catch (e) {
+        console.error(`  ✗ [${sub.id}] 생성 실패:`, e.message);
+      }
+    })
+  ]);
 
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
   console.log(`[스케줄러] 피드 생성 완료 — ${Object.keys(results).length}개, ${elapsed}초 소요`);
@@ -3958,18 +4110,82 @@ app.get('/api/user/settings', (req, res) => {
   res.json({
     success: true,
     user: {
-      id:             user.id,
-      name:           user.name,
-      delivery_time:  user.delivery_time,
-      timezone:       user.timezone,
-      enabled_feeds:  [...enabled],
-      feed_settings:  user.feed_settings || {}
+      id:              user.id,
+      name:            user.name,
+      delivery_time:   user.delivery_time,
+      timezone:        user.timezone,
+      enabled_feeds:   [...enabled],
+      feed_settings:   user.feed_settings || {},
+      knowledge_prefs: _knowledgePrefs(user),
+      home_order:      _homeOrder(user)
     },
     available_feeds: subs.map(s => ({
       id: s.id, label: s.label, type: s.type,
       category: s.category, desc: s.desc, icon: s.icon,
       enabled: enabled.has(s.id)
     }))
+  });
+});
+
+/**
+ * PATCH /api/home-preferences
+ * Body: { count?: 1..5, fields?: string[], home_order?: string[] }
+ * 매일 받을 지식 개수·분야(순서 포함)와 홈 [오늘] 표시 순서를 저장하고,
+ * 분야/개수가 바뀌면 오늘 daily_knowledge* 캐시를 비워 즉시 반영한다.
+ */
+app.patch('/api/home-preferences', (req, res) => {
+  const users = readUsers();
+  if (!users.length) return res.status(404).json({ success: false, error: '유저 없음' });
+  const user = users[0];
+  if (!user.feed_settings) user.feed_settings = {};
+  const prev = _knowledgePrefs(user);
+  const dk = { ...(user.feed_settings.daily_knowledge || {}) };
+
+  let changedKnowledge = false;
+  if (req.body.fields !== undefined) {
+    const cleanFields = Array.isArray(req.body.fields)
+      ? [...new Set(req.body.fields.filter(f => VALID_KNOWLEDGE_FIELDS.includes(f)))]
+      : [];
+    if (JSON.stringify(cleanFields) !== JSON.stringify(prev.fields)) changedKnowledge = true;
+    dk.fields = cleanFields;
+  }
+  if (req.body.count !== undefined) {
+    const c = Math.max(1, Math.min(5, Number(req.body.count) || 1));
+    if (c !== prev.count) changedKnowledge = true;
+    dk.count = c;
+  }
+  user.feed_settings.daily_knowledge = dk;
+
+  if (Array.isArray(req.body.home_order)) {
+    const raw = req.body.home_order.filter(k => DEFAULT_HOME_ORDER.includes(k));
+    const uniq = [...new Set(raw)];
+    DEFAULT_HOME_ORDER.forEach(k => { if (!uniq.includes(k)) uniq.push(k); });
+    user.home_order = uniq;
+  }
+
+  user.updated_at = new Date().toISOString();
+  writeUsers(users);
+
+  if (changedKnowledge) {
+    try {
+      const todayKey = toDateStr();
+      const allFeeds = readDailyFeeds();
+      if (allFeeds[todayKey]) {
+        Object.keys(allFeeds[todayKey]).forEach(k => {
+          if (k === 'daily_knowledge' || k.startsWith('daily_knowledge_')) delete allFeeds[todayKey][k];
+        });
+        writeDailyFeeds(allFeeds);
+      }
+    } catch (e) {
+      console.warn('[홈설정] 오늘 지식 캐시 삭제 실패(무시):', e.message);
+    }
+  }
+
+  res.json({
+    success: true,
+    knowledge_prefs: _knowledgePrefs(user),
+    home_order: _homeOrder(user),
+    changedKnowledge
   });
 });
 
@@ -4035,11 +4251,11 @@ app.patch('/api/delivery-settings/all', (req, res) => {
     };
   } else if (feedId === 'hist_daily' || feedId === 'daily_knowledge') {
     /* 역사 피드 — 시대 선호 */
-    /* 고른 과정(course)은 /api/courses/select 가 따로 저장한다 — 시대만 바꿀 때 지워지면 안 된다 */
-    const prevCourse = user.feed_settings[feedId]?.course;
+    /* 고른 과정(course)·다중 지식(count/fields)은 따로 저장한다 — 시대만 바꿀 때 지워지면 안 된다 */
+    const prevDk = user.feed_settings[feedId] || {};
     user.feed_settings[feedId] = {
+      ...prevDk,
       era: ['한국사', '세계사', '상관없음'].includes(settings.era) ? settings.era : '상관없음',
-      ...(prevCourse ? { course: prevCourse } : {})
     };
   } else {
     /* quote_daily, idiom_daily — 별도 상세 설정 없음 */
@@ -4098,11 +4314,14 @@ app.get('/api/daily-feed', async (req, res) => {
     const enabledSubs = getEnabledSubscriptions(user);
 
     if (cached && Object.keys(cached).length > 0) {
+      const enabledIds  = new Set(enabledSubs.map(s => s.id));
       const missingSubs = enabledSubs.filter(s => !cached[s.id]);
 
       if (!missingSubs.length) {
-        // 모든 활성화된 피드 캐시됨 → 즉시 반환
-        const feeds = Object.values(cached).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
+        // 모든 활성화된 피드 캐시됨 → 현재 활성화된 피드만 즉시 반환
+        const feeds = Object.values(cached)
+          .filter(f => enabledIds.has(f.subId || f.id) && activeFeeds([f.subId || f.id]).length)
+          .map(f => withSaveState(f, req.userId));
         console.log(`[피드API] ✅ 캐시 완전 히트 — ${today} (${feeds.length}개 즉시 반환)`);
         return res.json({
           success: true, date: today, cached: true,
@@ -4110,20 +4329,36 @@ app.get('/api/daily-feed', async (req, res) => {
         });
       }
 
-      // 새로 활성화된 피드가 캐시에 없음 → 누락분 병렬 생성
-      console.log(`[피드API] ⚡ 누락 피드 감지: [${missingSubs.map(s => s.id).join(', ')}] — 병렬 생성 시작`);
-      await Promise.allSettled(missingSubs.map(async sub => {
-        try {
-          console.log(`  → [${sub.id}] 누락 피드 생성 중…`);
-          const feed = await generateFeedForSubscription(sub, user);
-          saveTodayFeed(today, sub.id, feed);
-          console.log(`  ✓ [${sub.id}] 누락 피드 생성 완료`);
-        } catch (e) {
-          console.error(`  ✗ [${sub.id}] 누락 피드 생성 실패:`, e.message);
-        }
-      }));
-      // 전체 캐시(기존 + 새로 생성) 반환
-      const allCached = Object.values(getTodayFeeds(today) || {}).filter(f => activeFeeds([f.subId || f.id]).length).map(f => withSaveState(f, req.userId));
+      // 새로 활성화된 피드가 캐시에 없음 → 누락분 생성(지식 슬롯은 중복 방지 순차, 나머지 병렬)
+      console.log(`[피드API] ⚡ 누락 피드 감지: [${missingSubs.map(s => s.id).join(', ')}] — 생성 시작`);
+      const usedIds = new Set(Object.values(cached).map(f => f?.item_id).filter(Boolean));
+      const missKnow = missingSubs.filter(s => s.id === 'daily_knowledge' || s.id.startsWith('daily_knowledge_'));
+      const missRest = missingSubs.filter(s => !(s.id === 'daily_knowledge' || s.id.startsWith('daily_knowledge_')));
+      await Promise.allSettled([
+        (async () => {
+          for (const sub of missKnow) {
+            try {
+              const feed = await generateFeedForSubscription(sub, user, usedIds);
+              if (feed?.item_id) usedIds.add(feed.item_id);
+              saveTodayFeed(today, sub.id, feed);
+            } catch (e) {
+              console.error(`  ✗ [${sub.id}] 누락 피드 생성 실패:`, e.message);
+            }
+          }
+        })(),
+        ...missRest.map(async sub => {
+          try {
+            const feed = await generateFeedForSubscription(sub, user);
+            saveTodayFeed(today, sub.id, feed);
+          } catch (e) {
+            console.error(`  ✗ [${sub.id}] 누락 피드 생성 실패:`, e.message);
+          }
+        })
+      ]);
+      // 전체 캐시(활성 피드만) 반환
+      const allCached = Object.values(getTodayFeeds(today) || {})
+        .filter(f => enabledIds.has(f.subId || f.id) && activeFeeds([f.subId || f.id]).length)
+        .map(f => withSaveState(f, req.userId));
       return res.json({
         success: true, date: today, cached: false,
         feeds:   Object.fromEntries(allCached.map((f, i) => [i, f]))

@@ -539,25 +539,68 @@ Object.assign(Mob, {
     el('hmTabRecord')?.setAttribute('aria-selected', tab === 'record');
   },
 
-  /* 오늘 할 것 — 배달 묶음당 한 줄. part = 끝냄 기록 이름(db/dailyDone PARTS) */
+  /* 홈 [오늘] 카드 표시 순서 — 기본: 영어 · 지식 · 지혜 · 오늘의 한 페이지 */
+  _hmHomeOrder() {
+    const DEF = ['english', 'knowledge', 'wisdom', 'diary'];
+    let raw = state.homeOrder;
+    if (!Array.isArray(raw)) {
+      try { raw = JSON.parse(localStorage.getItem('home-today-order') || 'null'); } catch { raw = null; }
+    }
+    const clean = Array.isArray(raw) ? [...new Set(raw.filter(k => DEF.includes(k)))] : [];
+    DEF.forEach(k => { if (!clean.includes(k)) clean.push(k); });
+    return clean;
+  },
+
+  _hmSlotDoneMap() {
+    const key = `today-done-slots-${toLocalDateStr(new Date())}`;
+    try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { return {}; }
+  },
+  _hmMarkSlotDone(group) {
+    if (!group) return;
+    const key = `today-done-slots-${toLocalDateStr(new Date())}`;
+    const map = this._hmSlotDoneMap();
+    map[group] = true;
+    try { localStorage.setItem(key, JSON.stringify(map)); } catch {}
+  },
+
+  _hmSyncHomeOrder() {
+    if (state._homeOrderSynced) return;
+    state._homeOrderSynced = true;
+    fetchJSON('/api/user/settings', {}, 8000).then(r => {
+      if (Array.isArray(r?.user?.home_order)) {
+        state.homeOrder = r.user.home_order;
+        try { localStorage.setItem('home-today-order', JSON.stringify(r.user.home_order)); } catch {}
+        const box = el('hmToday');
+        if (box) {
+          box.innerHTML = this._hmTodayHTML(state.items || []);
+          if (state.record) this._hmMarkToday(state.record);
+        }
+      }
+    }).catch(() => {});
+  },
+
+  hmOpenHomePrefs() {
+    this.switchView('manage', el('bnManage'));
+    setTimeout(() => { el('homePrefsBlock')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); }, 160);
+  },
+
+  /* 오늘 할 것 — 배달 묶음당 한 줄(다중 지식 슬롯 지원). part = 끝냄 기록 이름(db/dailyDone PARTS) */
   _hmTasks() {
     const feeds = this._orderFeeds(state.feedItems || []);
-    const wisdom = feeds.find(f => f.subId === 'daily_wisdom');
     const tasks = [];
-    const en = this._enTask?.(); if (en) tasks.push(en);   /* 11-30: 영어는 오늘의 영어 한 편(표현 7개 배달은 없앰) */
+    const en = this._enTask?.(); if (en) tasks.push(en);   /* 11-30: 영어는 오늘의 영어 한 편 */
     for (const f of feeds) {
       if (f.subId === 'en_expr') {
         const n = f.vocabEntries?.length || 0;
         tasks.push({ part: 'english', group: 'en_expr', kicker: n ? `영어 표현 ${n}개` : '영어 표현',
           title: String(f.title || '오늘의 영어 표현').replace(/^\[[^\]]+\]\s*/, ''), sub: f.summary || '' });
-      } else if (f.subId === 'daily_knowledge') {
+      } else if (f.subId === 'daily_knowledge' || String(f.subId || '').startsWith('daily_knowledge_')) {
         const sr = f.series;
         const subParts = [f.period, f.region && !String(f.period || '').includes(f.region) ? f.region : ''].filter(Boolean);
-        tasks.push({ part: 'knowledge', group: 'daily_knowledge',
-          kicker: sr ? `${f.field || '역사'}, ${sr.title} 연재 ${sr.no}편째` : (f.field || '역사'),   /* 12-06: 역사 밖 과정(경제·공학·과학·생활의 문)은 분야 이름으로 */
-          title: f.title || '오늘의 역사', sub: subParts.join(', ') });
-      } else if (f.subId === 'daily_wisdom') {   /* 12-01: 역사와 따로 — 홈 세 줄(영어 · 역사 · 오늘의 지혜) */
-        /* 12-02: 갈래마다 칸이 다르다 — 고사성어는 뜻, 인사이트는 한 줄 머리말을 아래에 */
+        tasks.push({ part: 'knowledge', group: f.subId,
+          kicker: sr ? `${f.field || '역사'}, ${sr.title} 연재 ${sr.no}편째` : (f.field || '역사'),
+          title: f.title || '오늘의 지식', sub: subParts.join(', ') });
+      } else if (f.subId === 'daily_wisdom') {
         const w = f.subType === 'idiom'   ? { k: '오늘의 지혜, 고사성어', t: f.idiom || f.title, s: f.meaning }
                 : f.subType === 'insight' ? { k: '오늘의 지혜', t: f.topic || f.title, s: f.headline }
                 : { k: '오늘의 지혜', t: f.quote || f.title, s: [f.book, f.author && f.author !== f.book ? f.author : ''].filter(Boolean).join(', ') };
@@ -568,26 +611,62 @@ Object.assign(Mob, {
   },
 
   _hmTodayHTML(items) {
+    this._hmSyncHomeOrder();
     const e = s => this._hmEsc(s);
     const done = state.record?.done || {};
+    const slotDone = this._hmSlotDoneMap();
     const tasks = this._hmTasks();
     const todayKey = toLocalDateStr(new Date());
     const diariesToday = (items || [])
       .filter(i => i && i.contentType === 'life' && (i.date ? String(i.date).slice(0, 10) : toLocalDateStr(new Date(i.createdAt))) === todayKey)
       .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
     const savedToday = (items || []).filter(i => i && i.type !== 'daily_delivery' && i.contentType !== 'life' && toLocalDateStr(new Date(i.createdAt)) === todayKey);
-    const rows = tasks.map(t => `<li>
-        <button type="button" class="hm-task${done[t.part] ? ' is-done' : ''}" onclick="Mob.hmOpen('${t.part}','${t.group}')">
+
+    const isTaskDone = t => {
+      if (String(t.group || '').startsWith('daily_knowledge_')) return !!slotDone[t.group];
+      return !!(done[t.part] || slotDone[t.group]);
+    };
+    const renderTaskItem = t => {
+      const ok = isTaskDone(t);
+      return `<li>
+        <button type="button" class="hm-task${ok ? ' is-done' : ''}" data-part="${e(t.part)}" data-group="${e(t.group)}" onclick="Mob.hmOpen('${e(t.part)}','${e(t.group)}')">
           <span class="hm-kicker">${e(t.kicker)}</span>
-          <span class="hm-title"><span class="${done[t.part] ? 'hl-mark' : ''}">${e(t.title)}</span></span>
+          <span class="hm-title"><span class="${ok ? 'hl-mark' : ''}">${e(t.title)}</span></span>
           ${t.sub ? `<span class="hm-sub">${e(t.sub.length > 70 ? t.sub.slice(0, 68) + '…' : t.sub)}</span>` : ''}
-        </button></li>`).join('');
-    const empty = !tasks.length ? `<p class="hm-quiet">오늘 받을 것을 준비하고 있어요. 잠시 뒤에 다시 열어 주세요.</p>` : '';
-    /* 12-06 오늘의 일기 — 홈 메인 장의 4번째 자리(안 썼으면 조용한 빈 칸, 쓰면 사진+일기가 채워짐) */
+        </button></li>`;
+    };
+
+    const bySec = {
+      english:   tasks.filter(t => t.part === 'english'),
+      knowledge: tasks.filter(t => t.part === 'knowledge'),
+      wisdom:    tasks.filter(t => t.part === 'wisdom'),
+    };
     const diary = this._hmDiaryHTML(diariesToday);
+    const order = this._hmHomeOrder();
+
+    /* 사용자가 지정한 순서대로 블록 조립(연속된 오늘 할 일 줄은 하나의 <ul>로 묶어 괘선을 매끄럽게 유지) */
+    let mainHTML = '';
+    let listBuf = [];
+    const flushList = () => {
+      if (!listBuf.length) return;
+      mainHTML += `<ul class="hm-list">${listBuf.map(renderTaskItem).join('')}</ul>`;
+      listBuf = [];
+    };
+    for (const sec of order) {
+      if (sec === 'diary') {
+        flushList();
+        mainHTML += diary;
+      } else if (bySec[sec]?.length) {
+        listBuf.push(...bySec[sec]);
+      }
+    }
+    flushList();
+
+    const empty = !tasks.length ? `<p class="hm-quiet">오늘 받을 것을 준비하고 있어요. 잠시 뒤에 다시 열어 주세요.</p>` : '';
     const saved = savedToday.length ? `<div class="hm-block"><p class="hm-label">오늘 담은 것</p><ul class="hm-mini">${savedToday.slice(0, 4).map(i =>
         `<li>${e(this._hmItemLabel(i))}</li>`).join('')}</ul></div>` : '';
-    return `<ul class="hm-list">${rows}</ul>${empty}${diary}<p class="hm-note" id="hmNote"></p>${saved}${this._onThisDayHTML()}`;
+    const orderLink = `<div class="hm-order-bar"><button type="button" class="hm-link hm-order-btn" onclick="Mob.hmOpenHomePrefs()">받을 지식 개수 · 화면 순서 바꾸기</button></div>`;
+    return `${mainHTML}${empty}<p class="hm-note" id="hmNote"></p>${orderLink}${saved}${this._onThisDayHTML()}`;
   },
 
   _hmDiaryHTML(diaries) {
@@ -640,6 +719,7 @@ Object.assign(Mob, {
   /* 오늘 할 것을 열면 끝낸 것으로 적고(형광펜) 그 배달 화면으로 */
   async hmOpen(part, group) {
     if (group === 'english-setup') { this.switchView('courses', el('bnLearn')); this.learnTab('list'); return; }
+    this._hmMarkSlotDone(group);
     const was = state.record?.done?.[part];
     if (!was) {
       state.record = { ...(state.record || {}), done: { ...(state.record?.done || {}), [part]: true } };
@@ -647,8 +727,10 @@ Object.assign(Mob, {
       fetchJSON('/api/today/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ part }) }, 10000)
         .then(() => this._hmLoadRecord())
         .catch(() => {});
+    } else if (state.record) {
+      this._hmMarkToday(state.record);
     }
-    if (group === 'daily_knowledge') return this.openReader('knowledge');   /* 한 편 읽기 화면 */
+    if (group === 'daily_knowledge' || String(group || '').startsWith('daily_knowledge_')) return this.openReader('knowledge', group);
     if (group === 'daily_wisdom') return this.openReader('wisdom');
     if (group === 'english') return this.openEnglish();
     this._goToFeedFiltered(group);
@@ -669,25 +751,29 @@ Object.assign(Mob, {
     }
   },
 
-  /* [오늘]의 형광펜·한 줄 메모를 실제 기록으로 맞춘다 */
+  /* [오늘]의 형광펜·한 줄 메모를 실제 기록으로 맞춘다(커스텀 순서·다중 지식 슬롯 대응) */
   _hmMarkToday(r) {
-    {
-      const today = el('hmToday');
-      if (today) {
-        const tasks = this._hmTasks();
-        today.querySelectorAll('.hm-task').forEach((b, i) => {
-          const t = tasks[i]; if (!t || !r.done?.[t.part]) return;
-          b.classList.add('is-done'); b.querySelector('.hm-title > span')?.classList.add('hl-mark');
-        });
-        const countable = tasks.filter(t => t.group !== 'english-setup');
-        const left = countable.filter(t => !r.done?.[t.part]).length;
-        const note = el('hmNote');
-        const streak = r.streak || 0;
-        if (note) note.textContent = !countable.length ? '' : left === 0
-          ? `오늘 몫을 다 했어요. ${Math.max(1, streak)}일째 이어 가고 있어요.`
-          : `${left === countable.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${Math.max(1, streak)}일째예요.` : `마치면 ${streak + 1}일째 이어 가요.`}`;
-      }
-    }
+    const today = el('hmToday');
+    if (!today) return;
+    const slotDone = this._hmSlotDoneMap();
+    const tasks = this._hmTasks();
+    const isDoneTask = (part, group) => {
+      if (String(group || '').startsWith('daily_knowledge_')) return !!slotDone[group];
+      return !!(r.done?.[part] || slotDone[group]);
+    };
+    today.querySelectorAll('.hm-task').forEach(b => {
+      const part = b.dataset.part || '', group = b.dataset.group || '';
+      if (!isDoneTask(part, group)) return;
+      b.classList.add('is-done');
+      b.querySelector('.hm-title > span')?.classList.add('hl-mark');
+    });
+    const countable = tasks.filter(t => t.group !== 'english-setup');
+    const left = countable.filter(t => !isDoneTask(t.part, t.group)).length;
+    const note = el('hmNote');
+    const streak = r.streak || 0;
+    if (note) note.textContent = !countable.length ? '' : left === 0
+      ? `오늘 몫을 다 했어요. ${Math.max(1, streak)}일째 이어 가고 있어요.`
+      : `${left === countable.length ? '' : `${left}개 남았어요. `}${r.done && Object.values(r.done).some(Boolean) ? `오늘로 ${Math.max(1, streak)}일째예요.` : `마치면 ${streak + 1}일째 이어 가요.`}`;
   },
 
   _hmRecordHTML(r) {

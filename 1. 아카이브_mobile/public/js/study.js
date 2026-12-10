@@ -291,21 +291,58 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* ── 4:3 프메3 무광 수채화 미니 방: 12종 공간 + 2.5등신 5인 미니어처 + 5종 수호 펫 ── */
+  _OUTFITS: [
+    { id: 'default',  label: '기본 서재복',  line: '익숙하고 단정한 기본 서재복으로 갈아입었어요!' },
+    { id: 'office',   label: '오피스룩',     line: '단정한 오피스룩이에요! 오늘도 야무지게 기록해 볼까요?' },
+    { id: 'ballroom', label: '무도회 드레스', line: '달빛 아래 무도회 드레스 어때요? 오늘만큼은 특별하게!' },
+    { id: 'sports',   label: '스포츠웨어',   line: '가볍게 스트레칭하고 상쾌하게 하루를 시작해 봐요!' },
+    { id: 'homewear', label: '여름 홈웨어',  line: '편한 홈웨어로 갈아입으니까 서재가 한결 포근해졌어요.' },
+    { id: 'beach',    label: '바캉스',       line: '지중해 해변으로 바캉스 떠날 준비 끝! 바람이 시원해요!' },
+  ],
+
+  _studyOutfitId() {
+    try {
+      const v = localStorage.getItem('study-outfit');
+      return this._OUTFITS.some(o => o.id === v) ? v : 'default';
+    } catch { return 'default'; }
+  },
+
+  studySetOutfit(id) {
+    if (!this._OUTFITS.some(o => o.id === id)) return;
+    try { localStorage.setItem('study-outfit', id); } catch {}
+    const om = this._OUTFITS.find(o => o.id === id) || this._OUTFITS[0];
+    this._roomState.seq += 1;
+    this._roomState.bubble = om.line;
+    this._roomState.expr = 'sparkle';
+    this._roomPreloaded = false;
+    this._studyRoomApplyDOM(0);
+    this._studyRoomPreload();
+    document.querySelectorAll('[data-outfit-pick]').forEach(b => {
+      const on = b.getAttribute('data-outfit-pick') === id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const slot = el('hmStudySlot');
+    if (slot) slot.outerHTML = this._studyCardHTML();
+  },
+
+  /* ── 4:3 프메3 무광 수채화 미니 방: 14종 공간 + 2.5등신 5인 미니어처(6종 의상) + 5종 수호 펫 ── */
   _ROOM_THEMES: [
     { id: 'auto',        label: '자동' },
-    { id: 'night',       label: '밤 서재',   img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
-    { id: 'day',         label: '봄 서재',   img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
-    { id: 'autumn',      label: '가을 서재', img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
-    { id: 'winter',      label: '겨울 서재', img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
-    { id: 'cafe',        label: '북카페',    img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
-    { id: 'observatory', label: '천문대',    img: 'img/study/iso_observatory.jpg', alt: '황동 망원경과 별자리 지도가 놓인 별빛 천문대 서재' },
-    { id: 'bookstore',   label: '헌책방',    img: 'img/study/iso_bookstore.jpg',   alt: '나무 계단과 2층 서가가 어우러진 고풍스러운 헌책방' },
-    { id: 'classroom',   label: '강의실',    img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 드는 복고풍 나무 대학교 강의실' },
-    { id: 'cinema',      label: '영화관',    img: 'img/study/iso_cinema.jpg',      alt: '빨간 벨벳 좌석과 스크린 조명이 따뜻한 복고풍 소극장' },
-    { id: 'park',        label: '호수 공원', img: 'img/study/iso_park.jpg',        alt: '가을 노을과 호수가 어우러진 공원 산책로' },
-    { id: 'street',      label: '유럽 거리', img: 'img/study/iso_street.jpg',      alt: '시계탑과 빵집·서점이 늘어선 봄날 유럽 마을 거리' },
-    { id: 'salon',       label: '장미 살롱', img: 'img/study/iso_salon.jpg',       alt: '벽난로와 버건디 커튼이 우아한 장미 살롱 응접실' },
+    { id: 'night',       label: '밤 서재',     img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
+    { id: 'day',         label: '봄 서재',     img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
+    { id: 'autumn',      label: '가을 서재',   img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
+    { id: 'winter',      label: '겨울 서재',   img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
+    { id: 'cafe',        label: '북카페',      img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
+    { id: 'observatory', label: '천문대',      img: 'img/study/iso_observatory.jpg', alt: '황동 망원경과 별자리 지도가 놓인 별빛 천문대 서재' },
+    { id: 'bookstore',   label: '헌책방',      img: 'img/study/iso_bookstore.jpg',   alt: '나무 계단과 2층 서가가 어우러진 고풍스러운 헌책방' },
+    { id: 'classroom',   label: '강의실',      img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 드는 복고풍 나무 대학교 강의실' },
+    { id: 'cinema',      label: '영화관',      img: 'img/study/iso_cinema.jpg',      alt: '빨간 벨벳 좌석과 스크린 조명이 따뜻한 복고풍 소극장' },
+    { id: 'park',        label: '호수 공원',   img: 'img/study/iso_park.jpg',        alt: '가을 노을과 호수가 어우러진 공원 산책로' },
+    { id: 'street',      label: '유럽 거리',   img: 'img/study/iso_street.jpg',      alt: '시계탑과 빵집·서점이 늘어선 봄날 유럽 마을 거리' },
+    { id: 'salon',       label: '장미 살롱',   img: 'img/study/iso_salon.jpg',       alt: '벽난로와 버건디 커튼이 우아한 장미 살롱 응접실' },
+    { id: 'terrace',     label: '달빛 테라스', img: 'img/study/iso_terrace.jpg',     alt: '초승달과 장미 난간이 어우러진 달빛 무도회 테라스' },
+    { id: 'beach',       label: '지중해 해변', img: 'img/study/iso_beach.jpg',       alt: '에메랄드빛 바다와 파라솔이 펼쳐진 여름 지중해 해변' },
   ],
 
   _ROOM_SPOTS: {
@@ -727,6 +764,8 @@ Object.assign(Mob, {
       cinema:      [{ expr: 'sparkle', text: '영화 시작 전 팝콘 향기! 오늘 본 작품 감상도 꼭 남겨요.' }, { expr: 'smile', text: '빨간 벨벳 좌석에 앉으니 마음이 설레네요.' }],
       street:      [{ expr: 'smile', text: '시계탑 광장에 봄바람이 살랑 불어요. 잠깐 산책하고 들어갈까요?' }, { expr: 'sparkle', text: '골목 빵집에서 갓 구운 크루아상 냄새가 솔솔 나요!' }],
       salon:       [{ expr: 'proud', text: '벽난로 불빛이 은은한 장미 살롱이에요. 우아하게 독서해 볼까요?' }, { expr: 'smile', text: '홍차 한 잔과 함께 오늘의 이야기를 음미하는 중이에요.' }],
+      terrace:     [{ expr: 'sparkle', text: '초승달이 뜬 무도회 테라스예요! 밤바람이 기분 좋게 불어오네요.' }, { expr: 'proud', text: '무도회 드레스랑 제일 잘 어울리는 공간이에요!' }],
+      beach:       [{ expr: 'sparkle', text: '파도 소리가 시원하게 들리는 지중해 해변이에요! 잠깐 바캉스 기분 내 볼까요?' }, { expr: 'smile', text: '바닷바람 맞으며 가볍게 한 편 읽으니까 휴가 온 것 같아요.' }],
     };
 
     const hero = this._studyHeroMeta();
@@ -756,11 +795,10 @@ Object.assign(Mob, {
 
   _seraPoseImg(action) {
     const h = this._studyHeroId();
-    if (action === 'walk') return `img/study/mini_${h}_walk.png`;
-    if (action === 'back') return `img/study/mini_${h}_back.png`;
-    if (action === 'read') return `img/study/mini_${h}_read.png`;
-    if (action === 'study') return `img/study/mini_${h}_study.png`;
-    return `img/study/mini_${h}_idle.png`;
+    const o = this._studyOutfitId();
+    const pose = (action === 'walk' || action === 'back' || action === 'read' || action === 'study') ? action : 'idle';
+    if (o !== 'default') return `img/study/outfits/${o}/${h}_${pose}.png`;
+    return `img/study/mini_${h}_${pose}.png`;
   },
 
   _miniPetImg(pid, action) {
@@ -772,14 +810,13 @@ Object.assign(Mob, {
   _studyRoomPreload() {
     if (this._roomPreloaded) return;
     this._roomPreloaded = true;
-    const h = this._studyHeroId();
     const pets = this._studyRoomPets();
     const urls = [
-      `img/study/mini_${h}_walk.png`,
-      `img/study/mini_${h}_back.png`,
-      `img/study/mini_${h}_read.png`,
-      `img/study/mini_${h}_study.png`,
-      `img/study/mini_${h}_idle.png`,
+      this._seraPoseImg('walk'),
+      this._seraPoseImg('back'),
+      this._seraPoseImg('read'),
+      this._seraPoseImg('study'),
+      this._seraPoseImg('idle'),
       ...pets.flatMap(pid => [
         `img/study/mpet_${pid}_walk.png`,
         `img/study/mpet_${pid}_idle.png`,
@@ -1346,6 +1383,10 @@ Object.assign(Mob, {
         <span>${e(h.name)}</span>
       </button>`
     ).join('');
+    const curOutfit = this._studyOutfitId();
+    const outfitBtns = this._OUTFITS.map(o =>
+      `<button type="button" class="rm-outfit-chip${curOutfit === o.id ? ' is-on' : ''}" data-outfit-pick="${o.id}" aria-pressed="${curOutfit === o.id}" onclick="Mob.studySetOutfit('${o.id}')">${e(o.label)}</button>`
+    ).join('');
     const scenePick = this._studyScenePick || 'night';
     const sceneBtns = this._SCENE_PICKS.map(sp =>
       `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
@@ -1368,10 +1409,11 @@ Object.assign(Mob, {
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
 
-      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 5인 2.5등신 미니어처 -->
+      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 5인 2.5등신 미니어처 + 옷장 -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
         <div class="rm-heroes" role="radiogroup" aria-label="서재 캐릭터 고르기">${heroBtns}</div>
-        <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기">${themeBtns}</div>
+        <div class="rm-outfits" role="radiogroup" aria-label="옷장 의상 갈아입기"><span class="rm-rail-lbl">옷장</span>${outfitBtns}</div>
+        <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기"><span class="rm-rail-lbl">공간</span>${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
         ${this._studyPortraitBarHTML(false)}
         <div class="rm-acts" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>

@@ -7744,18 +7744,26 @@ html[data-theme="dark"] .dy-mem__ph {
 .rm-hero-chip.is-on {
   border-color: var(--brass, var(--accent)); background: var(--hl); color: var(--text-1); font-weight: 700;
 }
+.rm-outfits,
 .rm-themes {
-  display: flex; flex-wrap: nowrap; gap: 6px;
-  overflow-x: auto; padding-bottom: 3px; margin: 0 0 8px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+  overflow-x: auto; padding-bottom: 3px; margin: 0 0 7px;
   -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
+.rm-outfits::-webkit-scrollbar,
 .rm-themes::-webkit-scrollbar { display: none; }
+.rm-rail-lbl {
+  flex: 0 0 auto; font: 700 11px/1 var(--font-ui); color: var(--text-3);
+  padding: 0 3px 0 1px; white-space: nowrap;
+}
+.rm-outfit-chip,
 .rm-theme-chip {
   flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 11px;
   border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text-2);
   font: 600 12.5px var(--font-ui); white-space: nowrap; cursor: pointer;
 }
+.rm-outfit-chip.is-on,
 .rm-theme-chip.is-on {
   border-color: var(--brass, var(--text-1));
   background: var(--hl); color: var(--text-1); font-weight: 700;
@@ -7778,6 +7786,8 @@ html[data-theme="dark"] .dy-mem__ph {
 .rm-stage[data-rm-theme="park"]        { background: #C8B092; }
 .rm-stage[data-rm-theme="street"]      { background: #D7CEBE; }
 .rm-stage[data-rm-theme="salon"]       { background: #58352E; }
+.rm-stage[data-rm-theme="terrace"]     { background: #262E43; }
+.rm-stage[data-rm-theme="beach"]       { background: #B8D5DF; }
 .rm-bg-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; display: block; pointer-events: none;

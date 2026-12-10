@@ -1345,10 +1345,32 @@ html[data-embed="foot"]:not(.show-filters) .filters,
 html[data-embed="foot"]:not(.show-filters) .cats,
 html[data-embed="foot"]:not(.show-filters) .calendar__bar .scope,
 html[data-embed="foot"]:not(.show-filters) .day__tools{display:none!important}
-html[data-embed="foot"] .calendar__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html[data-embed="foot"] .wrap{padding:8px 16px 56px}
+html[data-embed="foot"] .calendar{padding:14px 14px 12px}
+html[data-embed="foot"] .calendar__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+html[data-embed="foot"] .day{margin-top:22px}
+html[data-embed="foot"] .day__head{padding-bottom:10px}
+html[data-embed="foot"] .entries{margin-top:16px;gap:14px}
+html[data-embed="foot"] .empty{padding:36px 16px}
 .embed-filter-btn{display:none}
-html[data-embed="foot"] .embed-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 13px var(--sans);cursor:pointer}
+html[data-embed="foot"] .embed-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;margin-left:auto;padding:0 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12.5px var(--sans);cursor:pointer}
 html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);border-color:var(--text-1)}
+/* 12-10 발자취(연대기) 보기 분리 — 날짜별 기록 아래 '올해를 돌아보며'가 매번 길게 붙지 않게 별도 탭으로 분리 */
+.embed-foot-nav{display:none}
+html[data-embed="foot"] .embed-foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 12px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+html[data-embed="foot"] .embed-foot-nav button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--text-2);font:700 13.5px var(--sans);cursor:pointer;transition:background .15s,color .15s}
+html[data-embed="foot"] .embed-foot-nav button[aria-selected="true"]{background:var(--text-1);color:var(--bg)}
+html[data-embed="foot"]:not(.show-review) .review{display:none!important}
+html[data-embed="foot"].show-review .calendar,
+html[data-embed="foot"].show-review .day,
+html[data-embed="foot"].show-review .filters,
+html[data-embed="foot"].show-review .cats{display:none!important}
+html[data-embed="foot"].show-review .masthead{display:flex!important;padding:8px 2px 12px}
+html[data-embed="foot"].show-review .review{margin-top:4px;padding-top:14px;border-top:1px solid var(--border-soft)}
+html[data-embed="foot"].show-review .review h2{font-size:22px}
+html[data-embed="foot"].show-review .review .lede{margin-bottom:16px}
+html[data-embed="foot"].show-review .months-review{margin-top:28px}
+html[data-embed="foot"].show-review .aireview{margin-top:28px;padding:18px 18px}
 </style>
 <style id="msStyle">
 /* 12-01 올해의 이정표 — 큰 숫자 칸 대신 한 문장, 다녀온 곳은 이정표 안, 올해/모든 해 */
@@ -1534,6 +1556,6 @@ html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);borde
   </article>
 </div>
 
-<script src="js/chronicle.js?v=57"></script>
+<script src="js/chronicle.js?v=58"></script>
 </body>
 </html>

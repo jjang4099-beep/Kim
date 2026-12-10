@@ -53,8 +53,28 @@
   /* 앱 속 보기(11-29) — 앱의 배우기(learn)·발자취(foot)가 iframe으로 띄울 때. 모양은 chronicle.html의 #embedStyle이 맡는다 */
   const EMBED = ['learn', 'foot'].includes(new URLSearchParams(location.search).get('embed')) ? new URLSearchParams(location.search).get('embed') : '';
   if (EMBED) document.documentElement.dataset.embed = EMBED;
-  /* 발자취 속 연대기(결정 1-A) — 월 이동+날짜 줄만 남기고 연도·통계·거르기·보기 전환은 "더 보기" 하나로 접는다 */
+  /* 발자취 속 연대기(결정 1-A + 12-10 분리) — '날짜별'과 '올해 돌아보기'를 분리해 일자마다 전체 연간 회고가 따라붙지 않게 정리 */
+  let setFootPane = () => {};
   if (EMBED === 'foot') document.addEventListener('DOMContentLoaded', () => {
+    const wrap = $('wrap');
+    if (wrap) {
+      const nav = document.createElement('div');
+      nav.className = 'embed-foot-nav';
+      nav.setAttribute('role', 'tablist');
+      nav.setAttribute('aria-label', '연대기 보기');
+      nav.innerHTML = '<button type="button" role="tab" data-pane="day" aria-selected="true">날짜별</button>'
+        + '<button type="button" role="tab" data-pane="review" aria-selected="false">올해 돌아보기</button>';
+      setFootPane = pane => {
+        const rev = pane === 'review';
+        document.documentElement.classList.toggle('show-review', rev);
+        nav.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-selected', String((btn.dataset.pane === 'review') === rev)));
+      };
+      nav.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-pane]');
+        if (btn) setFootPane(btn.dataset.pane);
+      });
+      wrap.prepend(nav);
+    }
     const bar = document.querySelector('.calendar__bar'); if (!bar) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'embed-filter-btn'; b.textContent = '더 보기';
@@ -1641,6 +1661,7 @@
       </button>`;
     }).join('');
     box.querySelectorAll('.scene').forEach(b => b.addEventListener('click', () => {
+      setFootPane('day');
       setScope(true);
       select(b.dataset.key);
       $('day').scrollIntoView({ behavior: 'smooth', block: 'start' });

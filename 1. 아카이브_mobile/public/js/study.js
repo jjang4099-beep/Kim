@@ -212,15 +212,100 @@ Object.assign(Mob, {
   _sceneTapTimer: null,
   _studySheetTab: 'room',
 
-  /* ── 4:3 쿼터뷰(아이소메트릭) 미니 방: 6종 배경 + 2D 앞뒤좌우 이동 + 선택 펫 2마리 독립 산책 ── */
+  /* ── 아카이브 공식 2.5등신 미니어처 주인공 5인 (프린세스 메이커 3 수채화) ── */
+  _HEROES: [
+    {
+      id: 'sera', name: '세라', role: '고전 서재의 아가씨', avatar: 'img/study/av_sera.jpg', hasExpr: true,
+      lines: [
+        '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.',
+        '서두르지 않아도 돼요. 매일 쌓인 한 줄이 나를 만드니까요.',
+        '바닥을 톡 누르면 제가 총총 걸어가 드릴게요!',
+        '책장 사이에서 전에 밑줄 쳐 둔 구절을 다시 찾았어요!',
+      ],
+    },
+    {
+      id: 'lina', name: '리나', role: '별빛 천문대의 탐구자', avatar: 'img/study/av_lina.jpg', hasExpr: false,
+      lines: [
+        '잠깐만요, 혼천의 각도를 재고 있었어요! 오늘 원리 진짜 흥미롭죠?',
+        '안경 너머로 보니 어제 읽은 과학이랑 오늘 이야기가 딱 이어져요!',
+        '별빛 천문대 배경으로 바꾸면 밤하늘이 훨씬 잘 보여요.',
+        '메모는 꼼꼼할수록 좋죠! 오늘 핵심 한 줄도 얼른 적어 뒀어요.',
+      ],
+    },
+    {
+      id: 'hayoon', name: '하윤', role: '비 오는 카페의 산책가', avatar: 'img/study/av_hayoon.jpg', hasExpr: false,
+      lines: [
+        '오늘 하루도 작은 여행처럼 수첩에 접어 두는 중이에요!',
+        '유럽 거리나 기차 객실에 오면 당장이라도 떠나고 싶어져요.',
+        '창밖 바람이 참 좋네요. 잠깐 차 한 잔 마시며 쉬었다 가요!',
+        '사진이나 한 줄 일기가 쌓이면 그게 제일 멋진 여행 책이 되더라고요.',
+      ],
+    },
+    {
+      id: 'claire', name: '클레어', role: '장미 살롱의 뮤즈', avatar: 'img/study/av_claire.jpg', hasExpr: false,
+      lines: [
+        '어머, 오늘도 빼먹지 않고 들러 주셨네요. 역시 멋지세요.',
+        '장미 살롱이나 미술관 배경은 역시 저랑 제일 잘 어울리지 않나요?',
+        '우아하게 찻잔 하나 내려두고, 오늘의 예술과 교양을 음미해 봐요.',
+        '하루 5분의 품격이 쌓이면 어느새 남다른 깊이가 생기는 법이죠.',
+      ],
+    },
+    {
+      id: 'moa', name: '모아', role: '새벽 서재의 낭만 한량', avatar: 'img/study/av_moa.jpg', hasExpr: false,
+      lines: [
+        '음~ 인생 뭐 있나요, 따뜻한 차 한 잔 마시면서 천천히 읽어요!',
+        '오늘은 바빴죠? 한 줄만 읽고 카펫에 앉아 멍 때려도 대성공이에요.',
+        '겨울 눈 오는 밤 서재에서 이불 덮고 책 보는 게 세상 제일 행복해요.',
+        '친구들이랑 나란히 앉아 있으니 공부할 맛도 살살 나네요~',
+      ],
+    },
+  ],
+
+  _studyHeroId() {
+    try {
+      const v = localStorage.getItem('study-hero');
+      return this._HEROES.some(h => h.id === v) ? v : 'sera';
+    } catch { return 'sera'; }
+  },
+
+  _studyHeroMeta(id) {
+    const k = id || this._studyHeroId();
+    return this._HEROES.find(h => h.id === k) || this._HEROES[0];
+  },
+
+  studySetHero(id) {
+    if (!this._HEROES.some(h => h.id === id)) return;
+    try { localStorage.setItem('study-hero', id); } catch {}
+    const hero = this._studyHeroMeta(id);
+    this._roomState.seq += 1;
+    this._roomState.bubble = hero.lines[this._roomState.seq % hero.lines.length];
+    this._roomState.expr = 'smile';
+    this._roomPreloaded = false;
+    this._studyRoomApplyDOM(0);
+    document.querySelectorAll('[data-hero-pick]').forEach(b => {
+      const on = b.getAttribute('data-hero-pick') === id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const slot = el('hmStudySlot');
+    if (slot) slot.outerHTML = this._studyCardHTML();
+  },
+
+  /* ── 4:3 프메3 무광 수채화 미니 방: 12종 공간 + 2.5등신 5인 미니어처 + 5종 수호 펫 ── */
   _ROOM_THEMES: [
     { id: 'auto',        label: '자동' },
-    { id: 'night',       label: '밤 서재',   img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 세이지 카펫, 황동 램프 책상이 놓인 넓은 밤의 서재 쿼터뷰 방' },
-    { id: 'day',         label: '낮 서재',   img: 'img/study/iso_day.jpg',         alt: '햇살이 카펫 위로 스며드는 밝은 아침 서재 쿼터뷰 방' },
-    { id: 'cafe',        label: '북카페',    img: 'img/study/iso_cafe.jpg',        alt: '창밖으로 빗방울이 흐르는 아늑한 유럽 북카페 쿼터뷰 방' },
-    { id: 'classroom',   label: '교실',      img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 창가로 스며드는 복고풍 나무 교실 쿼터뷰 방' },
-    { id: 'supermarket', label: '슈퍼마켓',  img: 'img/study/iso_supermarket.jpg', alt: '과일 바구니와 빵, 우유가 진열된 아기자기한 동네 슈퍼마켓 쿼터뷰 방' },
-    { id: 'park',        label: '공원 산책', img: 'img/study/iso_park.jpg',        alt: '노을빛 호수와 가로등이 어우러진 공원 벽돌 산책로 배경' },
+    { id: 'night',       label: '밤 서재',   img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
+    { id: 'day',         label: '봄 서재',   img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
+    { id: 'autumn',      label: '가을 서재', img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
+    { id: 'winter',      label: '겨울 서재', img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
+    { id: 'cafe',        label: '북카페',    img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
+    { id: 'observatory', label: '천문대',    img: 'img/study/iso_observatory.jpg', alt: '황동 망원경과 별자리 지도가 놓인 별빛 천문대 서재' },
+    { id: 'bookstore',   label: '헌책방',    img: 'img/study/iso_bookstore.jpg',   alt: '나무 계단과 2층 서가가 어우러진 고풍스러운 헌책방' },
+    { id: 'classroom',   label: '강의실',    img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 드는 복고풍 나무 대학교 강의실' },
+    { id: 'cinema',      label: '영화관',    img: 'img/study/iso_cinema.jpg',      alt: '빨간 벨벳 좌석과 스크린 조명이 따뜻한 복고풍 소극장' },
+    { id: 'park',        label: '호수 공원', img: 'img/study/iso_park.jpg',        alt: '가을 노을과 호수가 어우러진 공원 산책로' },
+    { id: 'street',      label: '유럽 거리', img: 'img/study/iso_street.jpg',      alt: '시계탑과 빵집·서점이 늘어선 봄날 유럽 마을 거리' },
+    { id: 'salon',       label: '장미 살롱', img: 'img/study/iso_salon.jpg',       alt: '벽난로와 버건디 커튼이 우아한 장미 살롱 응접실' },
   ],
 
   _ROOM_SPOTS: {
@@ -249,18 +334,24 @@ Object.assign(Mob, {
 
   /* ── 1단계 수채화 일러스트 + 2단계 루프 영상 슬롯 레지스트리 ── */
   _SCENE_PICKS: [
-    { id: 'night',    label: '밤의 서재' },
-    { id: 'park_evt', label: '공원 이벤트' },
-    { id: 'hayoon',   label: '하윤과 루멘' },
+    { id: 'night',      label: '밤의 서재' },
+    { id: 'classroom',  label: '세라 교실' },
+    { id: 'cinema',     label: '세라 영화관' },
+    { id: 'park_evt',   label: '공원 이벤트' },
+    { id: 'lina_obs',   label: '리나 천문대' },
+    { id: 'hayoon',     label: '하윤 기차' },
   ],
 
   _STUDY_SCENES: {
-    night:     { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '밤의 서재에서 필기 중', alt: '달빛 창가 밤의 서재에서 만년필로 수첩을 쓰는 세라와 곁을 지키는 수호 고양이 녹스' },
-    reading:   { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '작품의 여운을 정리하는 중', alt: '서재에서 읽은 책과 감상을 정리하는 세라와 녹스' },
-    travel:    { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '여행과 하루를 접어 두는 중', alt: '서재에서 여행과 하루의 기억을 적는 세라와 녹스' },
-    celebrate: { id: 'night',    is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '완주의 보물을 기록하는 중', alt: '완주 보물과 함께 서재에서 미소 짓는 세라와 녹스' },
-    park_evt:  { id: 'park_evt', is43: true,  who: '세라', poster: 'img/study/evt_sera_park_number.jpg', video: '', status: '희귀 이벤트 · 공원 산책 중', alt: '노을 지는 공원 산책로에서 수줍게 번호를 묻는 남자 앞에서 책 안고 당황한 세라와 경계하는 시바 강아지 보리' },
-    hayoon:    { id: 'hayoon',   is43: true,  who: '하윤', poster: 'img/study/hayoon_train.jpg',         video: '', status: '비 오는 해안 기차 여행 중', alt: '테라코타 베레모를 쓴 하윤이 비 오는 기차 창가에서 여행 수첩을 적고 여우 루멘이 곁을 지키는 수채화 일러스트' },
+    night:     { id: 'night',     is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '밤의 서재에서 필기 중', alt: '달빛 창가 밤의 서재에서 만년필로 수첩을 쓰는 세라와 곁을 지키는 수호 고양이 녹스' },
+    reading:   { id: 'night',     is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '작품의 여운을 정리하는 중', alt: '서재에서 읽은 책과 감상을 정리하는 세라와 녹스' },
+    travel:    { id: 'night',     is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '여행과 하루를 접어 두는 중', alt: '서재에서 여행과 하루의 기억을 적는 세라와 녹스' },
+    celebrate: { id: 'night',     is43: false, who: '세라', poster: 'img/study/sera_night.jpg',           video: '', status: '완주의 보물을 기록하는 중', alt: '완주 보물과 함께 서재에서 미소 짓는 세라와 녹스' },
+    classroom: { id: 'classroom', is43: true,  who: '세라', poster: 'img/study/sera_classroom.jpg',       video: '', status: '햇살 드는 교실에서 공부 중', alt: '오후 햇살이 드는 나무 교실 창가에서 수첩을 정리하는 세라' },
+    cinema:    { id: 'cinema',    is43: true,  who: '세라', poster: 'img/study/sera_cinema.jpg',          video: '', status: '녹스와 영화 감상 중', alt: '복고풍 빨간 벨벳 영화관에서 팝콘을 안고 웃는 세라와 옆자리 검은 고양이 녹스' },
+    park_evt:  { id: 'park_evt',  is43: true,  who: '세라', poster: 'img/study/evt_sera_park_number.jpg', video: '', status: '희귀 이벤트 · 공원 산책 중', alt: '노을 지는 공원 산책로에서 수줍게 번호를 묻는 남자 앞에서 책 안고 당황한 세라와 경계하는 시바 강아지 보리' },
+    lina_obs:  { id: 'lina_obs',  is43: true,  who: '리나', poster: 'img/study/lina_observatory.jpg',     video: '', status: '별빛 천문대에서 탐구 중', alt: '별빛이 쏟아지는 천문대 서재에서 혼천의를 들고 연구하는 리나와 흰 올빼미 미네르바' },
+    hayoon:    { id: 'hayoon',    is43: true,  who: '하윤', poster: 'img/study/hayoon_train.jpg',         video: '', status: '비 오는 해안 기차 여행 중', alt: '테라코타 베레모를 쓴 하윤이 비 오는 기차 창가에서 여행 수첩을 적고 여우 루멘이 곁을 지키는 수채화 일러스트' },
   },
 
   _studyScenePick: 'night',
@@ -628,14 +719,27 @@ Object.assign(Mob, {
       { expr: 'shy',     text: '혹시 일러스트 탭의 공원 이벤트 보셨나요? 아, 부끄러워요…!' },
     ];
 
+    const extraThemeLines = {
+      autumn:      [{ expr: 'smile', text: '창밖으로 붉은 노을이 길게 들어와요. 가을 서재 분위기 참 포근하죠?' }, { expr: 'focus', text: '선선한 가을 저녁엔 두꺼운 책 한 권 펼치기 딱 좋아요.' }],
+      winter:      [{ expr: 'sparkle', text: '창밖으로 하얀 눈이 소복소복 내려요! 따뜻한 차 한 잔 하실래요?' }, { expr: 'sleepy', text: '눈 오는 밤 서재는 유난히 고요해서 마음이 편안해져요.' }],
+      observatory: [{ expr: 'sparkle', text: '망원경 너머 별자리가 오늘따라 유난히 또렷하게 보여요!' }, { expr: 'focus', text: '별빛 아래서 읽는 과학 이야기는 두 배로 신비로워요.' }],
+      bookstore:   [{ expr: 'sparkle', text: '2층 사다리 위에서 오래된 보물 같은 책을 발견했어요!' }, { expr: 'smile', text: '헌책방 특유의 포근한 종이 냄새가 가득해요.' }],
+      cinema:      [{ expr: 'sparkle', text: '영화 시작 전 팝콘 향기! 오늘 본 작품 감상도 꼭 남겨요.' }, { expr: 'smile', text: '빨간 벨벳 좌석에 앉으니 마음이 설레네요.' }],
+      street:      [{ expr: 'smile', text: '시계탑 광장에 봄바람이 살랑 불어요. 잠깐 산책하고 들어갈까요?' }, { expr: 'sparkle', text: '골목 빵집에서 갓 구운 크루아상 냄새가 솔솔 나요!' }],
+      salon:       [{ expr: 'proud', text: '벽난로 불빛이 은은한 장미 살롱이에요. 우아하게 독서해 볼까요?' }, { expr: 'smile', text: '홍차 한 잔과 함께 오늘의 이야기를 음미하는 중이에요.' }],
+    };
+
+    const hero = this._studyHeroMeta();
     let pool = spot === 'desk' ? deskLines
       : spot === 'bookshelf' ? shelfLines
       : spot === 'tea' ? teaLines
       : petLines;
-    if (theme === 'cafe' && this._roomState.seq % 2 === 1) pool = cafeLines;
+    if (hero.id !== 'sera' && this._roomState.seq % 2 === 0) {
+      pool = hero.lines.map(text => ({ expr: 'smile', text }));
+    } else if (theme === 'cafe' && this._roomState.seq % 2 === 1) pool = cafeLines;
     else if (theme === 'classroom') pool = classroomLines;
-    else if (theme === 'supermarket') pool = marketLines;
     else if (theme === 'park') pool = parkLines;
+    else if (extraThemeLines[theme]) pool = extraThemeLines[theme];
 
     const idx = (this._roomState.seq * 3 + hr) % pool.length;
     return pool[idx];
@@ -651,21 +755,36 @@ Object.assign(Mob, {
   },
 
   _seraPoseImg(action) {
-    if (action === 'walk') return 'img/study/sera_walk.png';
-    if (action === 'read') return 'img/study/sera_read.png';
-    if (action === 'study') return 'img/study/sera_study.png';
-    return 'img/study/sera_idle.png';
+    const h = this._studyHeroId();
+    if (action === 'walk') return `img/study/mini_${h}_walk.png`;
+    if (action === 'back') return `img/study/mini_${h}_back.png`;
+    if (action === 'read') return `img/study/mini_${h}_read.png`;
+    if (action === 'study') return `img/study/mini_${h}_study.png`;
+    return `img/study/mini_${h}_idle.png`;
+  },
+
+  _miniPetImg(pid, action) {
+    if (action === 'walk') return `img/study/mpet_${pid}_walk.png`;
+    if (action === 'sleep') return `img/study/mpet_${pid}_sleep.png`;
+    return `img/study/mpet_${pid}_idle.png`;
   },
 
   _studyRoomPreload() {
     if (this._roomPreloaded) return;
     this._roomPreloaded = true;
+    const h = this._studyHeroId();
+    const pets = this._studyRoomPets();
     const urls = [
-      'img/study/sera_walk.png',
-      'img/study/sera_read.png',
-      'img/study/sera_study.png',
-      'img/study/sera_idle.png',
-      'img/study/dog_walk.png',
+      `img/study/mini_${h}_walk.png`,
+      `img/study/mini_${h}_back.png`,
+      `img/study/mini_${h}_read.png`,
+      `img/study/mini_${h}_study.png`,
+      `img/study/mini_${h}_idle.png`,
+      ...pets.flatMap(pid => [
+        `img/study/mpet_${pid}_walk.png`,
+        `img/study/mpet_${pid}_idle.png`,
+        `img/study/mpet_${pid}_sleep.png`,
+      ]),
     ];
     const run = () => urls.forEach(u => { const im = new Image(); im.decoding = 'async'; im.src = u; });
     if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 3000 });
@@ -675,18 +794,17 @@ Object.assign(Mob, {
   _studyMiniRoomHTML(st, interactive) {
     const e = s => this._hmEsc(s);
     const rs = this._roomState;
+    const hero = this._studyHeroMeta();
     const actual = this._studyRoomThemeActual();
     const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
     const rPets = this._studyRoomPets();
-    const motes = [1, 2, 3, 4, 5].map(n => `<span class="st-mote st-mote--${n}" aria-hidden="true"></span>`).join('');
     const tapAttr = interactive ? ' onclick="Mob.studyRoomFloorTap(event, this)"' : '';
 
     const petActors = rPets.map((pid, idx) => {
-      const pm = this._studyPetMeta(pid);
       const pName = this._studyPetDisplayName(pid);
       const slotKey = idx === 0 ? 'p0' : 'p1';
       const ps = rs[slotKey];
-      const curSrc = (ps.action === 'walk' && pm.walkImg) ? pm.walkImg : pm.img;
+      const curSrc = this._miniPetImg(pid, ps.action);
       return `<div class="rm-actor rm-pet is-${ps.action}" data-rm-pet="${slotKey}" data-pet-id="${pid}" style="left:${ps.x}%;top:${ps.y}%;z-index:${Math.round(ps.y * 10)}">
         <span class="rm-floor-shadow rm-floor-shadow--pet" aria-hidden="true"></span>
         <div class="rm-flip" style="transform:scaleX(${ps.face})">
@@ -696,19 +814,14 @@ Object.assign(Mob, {
       </div>`;
     }).join('');
 
-    return `<div class="rm-stage is-iso${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
+    return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
       <img class="rm-bg-img" src="${meta.img}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
-      <div class="rm-fx" aria-hidden="true">
-        <span class="rm-fx-lamp"></span>
-        <span class="rm-fx-candle"></span>
-        ${motes}
-      </div>
       ${petActors}
       <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)}">
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
         <span class="rm-floor-shadow" aria-hidden="true"></span>
         <div class="rm-flip" style="transform:scaleX(${rs.face})">
-          <img class="rm-sprite-img rm-sera-img" src="${this._seraPoseImg(rs.action)}" alt="서재의 세라" decoding="async"/>
+          <img class="rm-sprite-img rm-sera-img" src="${this._seraPoseImg(rs.action)}" alt="서재의 ${e(hero.name)}" decoding="async"/>
         </div>
         <span class="rm-heart-badge" aria-hidden="true">♥</span>
       </div>
@@ -718,20 +831,22 @@ Object.assign(Mob, {
   _studyPortraitBarHTML(compact) {
     const e = s => this._hmEsc(s);
     const rs = this._roomState;
+    const hero = this._studyHeroMeta();
     const expr = rs.expr || 'smile';
+    const avSrc = hero.hasExpr ? `img/study/sera_expr_${expr}.jpg` : hero.avatar;
     if (compact) {
       return `<div class="rm-dialog is-compact">
-        <img class="rm-dialog__av" data-rm-expr-img src="img/study/sera_expr_${expr}.jpg" alt="세라 표정" decoding="async"/>
+        <img class="rm-dialog__av" data-rm-expr-img src="${avSrc}" alt="${e(hero.name)} 표정" decoding="async"/>
         <div class="rm-dialog__body">
-          <span class="rm-dialog__who">세라</span>
+          <span class="rm-dialog__who" data-rm-who>${e(hero.name)}</span>
           <p class="rm-dialog__txt" data-rm-dialog-txt>${e(rs.bubble)}</p>
         </div>
       </div>`;
     }
     return `<button type="button" class="rm-dialog" id="stRoomDialog" onclick="Mob.studyRoomTalk()">
-      <img class="rm-dialog__av" data-rm-expr-img src="img/study/sera_expr_${expr}.jpg" alt="세라 표정" decoding="async"/>
+      <img class="rm-dialog__av" data-rm-expr-img src="${avSrc}" alt="${e(hero.name)} 표정" decoding="async"/>
       <div class="rm-dialog__body">
-        <span class="rm-dialog__who">세라 <small>· 톡 눌러 다른 이야기 듣기</small></span>
+        <span class="rm-dialog__who"><span data-rm-who>${e(hero.name)}</span> <small>· 톡 눌러 다른 이야기 듣기</small></span>
         <p class="rm-dialog__txt" id="stRoomStatus" data-rm-dialog-txt>${e(rs.bubble)}</p>
       </div>
     </button>`;
@@ -825,9 +940,10 @@ Object.assign(Mob, {
 
     clearTimeout(pet.walkTimer);
     pet.walkTimer = setTimeout(() => {
-      pet.action = (Math.hypot(pet.x - rs.x, pet.y - rs.y) < 15 && rs.spot === 'center') ? 'pet' : 'idle';
+      const nearHero = Math.hypot(pet.x - rs.x, pet.y - rs.y) < 15 && rs.spot === 'center';
+      pet.action = nearHero ? 'pet' : (pet.idx % 3 === 2 ? 'sleep' : 'idle');
       this._studyApplyPetDOM(slotKey, 0);
-      const nextDelay = slotKey === 'p1' ? (3600 + (pet.idx % 3) * 900) : (4800 + (pet.idx % 3) * 1100);
+      const nextDelay = slotKey === 'p1' ? (3800 + (pet.idx % 3) * 900) : (5200 + (pet.idx % 3) * 1100);
       pet.timer = setTimeout(() => this._studyPetRoam(slotKey), nextDelay);
     }, durMs + 40);
   },
@@ -836,11 +952,10 @@ Object.assign(Mob, {
     const pet = this._roomState[slotKey];
     if (!pet) return;
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
-    const scale = (0.88 + (pet.y - 48) * 0.0042).toFixed(3);
+    const scale = (0.86 + (pet.y - 48) * 0.0044).toFixed(3);
     document.querySelectorAll(`[data-study-room] [data-rm-pet="${slotKey}"]`).forEach(elP => {
       const pid = elP.getAttribute('data-pet-id');
-      const pm = this._studyPetMeta(pid);
-      const wantSrc = (pet.action === 'walk' && pm.walkImg) ? pm.walkImg : pm.img;
+      const wantSrc = this._miniPetImg(pid, pet.action);
       elP.style.transitionDuration = dur;
       elP.style.left = `${pet.x}%`;
       elP.style.top = `${pet.y}%`;
@@ -856,9 +971,10 @@ Object.assign(Mob, {
 
   _studyRoomApplyDOM(durMs) {
     const rs = this._roomState;
+    const hero = this._studyHeroMeta();
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
-    const scale = (0.88 + (rs.y - 48) * 0.0042).toFixed(3);
-    const exprSrc = `img/study/sera_expr_${rs.expr || 'smile'}.jpg`;
+    const scale = (0.86 + (rs.y - 48) * 0.0044).toFixed(3);
+    const exprSrc = hero.hasExpr ? `img/study/sera_expr_${rs.expr || 'smile'}.jpg` : hero.avatar;
     const seraSrc = this._seraPoseImg(rs.action);
     document.querySelectorAll('[data-study-room]').forEach(room => {
       const sera = room.querySelector('[data-rm-sera]');
@@ -884,6 +1000,7 @@ Object.assign(Mob, {
     this._studyApplyPetDOM('p0', 0);
     this._studyApplyPetDOM('p1', 0);
     document.querySelectorAll('[data-rm-expr-img]').forEach(img => { img.src = exprSrc; });
+    document.querySelectorAll('[data-rm-who]').forEach(w => { w.textContent = hero.name; });
     document.querySelectorAll('[data-rm-dialog-txt]').forEach(elT => { elT.textContent = rs.bubble; });
     document.querySelectorAll('[data-rm-go]').forEach(b => {
       const on = b.getAttribute('data-rm-go') === rs.spot;
@@ -912,13 +1029,13 @@ Object.assign(Mob, {
 
     if (durMs > 0) {
       rs.face = tx < rs.x ? -1 : 1;
-      rs.action = 'walk';
+      rs.action = (ty < rs.y - 4) ? 'back' : 'walk';
       rs.expr = 'smile';
       rs.x = tx;
       rs.y = ty;
-      rs.bubble = spotId === 'desk' ? '책상으로 걸어가는 중…'
+      rs.bubble = spotId === 'desk' ? '책상으로 총총 걸어가는 중…'
         : spotId === 'bookshelf' ? '책장으로 총총…'
-        : spotId === 'tea' ? '창가 찻잔 옆으로 가는 중…'
+        : spotId === 'tea' ? '창가로 걸어가는 중…'
         : '친구들 곁으로 걸어가는 중!';
       this._studyRoomApplyDOM(durMs);
 
@@ -947,6 +1064,43 @@ Object.assign(Mob, {
     const boriName = this._studyPetDisplayName('shiba');
     const noxName  = this._studyPetDisplayName('bcat');
     const lumenName = this._studyPetDisplayName('fox');
+
+    if (pick === 'classroom') {
+      const base = this._STUDY_SCENES.classroom;
+      return {
+        ...base, petName: noxName,
+        lines: [
+          { who: '세라', text: '오후 햇살이 드는 교실 창가 자리에서 오늘 배운 내용을 정리하고 있어요.' },
+          { who: '세라', text: st.entries > 0 ? `지금까지 쌓인 ${st.entries}개 표제어가 차곡차곡 노트에 이어지고 있어요.` : '만년필로 첫 줄을 적을 때가 제일 설레요.' },
+          { who: '세라', text: '방과 후 빈 교실은 조용해서 나만의 백과사전을 정리하기 딱 좋아요.' },
+        ],
+      };
+    }
+
+    if (pick === 'cinema') {
+      const base = this._STUDY_SCENES.cinema;
+      return {
+        ...base, petName: noxName,
+        lines: [
+          { who: '세라', text: '공부 쉬어 가는 저녁, 녹스랑 소극장에 영화 보러 왔어요! 팝콘 냄새 좋죠?' },
+          { who: noxName, text: '골골… 불 꺼지면 영화에 집중해. 팝콘은 한 알만 나눠 줘.' },
+          { who: '세라', text: '재미있게 본 영화나 전시가 있으면 작품 감상에 한 줄 꼭 남겨 두세요!' },
+        ],
+      };
+    }
+
+    if (pick === 'lina_obs') {
+      const base = this._STUDY_SCENES.lina_obs;
+      const owlName = this._studyPetDisplayName('owl');
+      return {
+        ...base, petName: owlName,
+        lines: [
+          { who: '리나', text: '별빛 천문대 서재에 오신 걸 환영해요! 오늘 밤은 별자리가 유난히 선명해요.' },
+          { who: owlName, text: '호오… 리나가 혼천의를 돌릴 때마다 새로운 호기심이 피어나네요.' },
+          { who: '리나', text: '과학이랑 공학 이야기가 궁금할 땐 언제든 저랑 미네르바를 불러 주세요!' },
+        ],
+      };
+    }
 
     if (pick === 'park_evt') {
       const base = this._STUDY_SCENES.park_evt;
@@ -1185,6 +1339,13 @@ Object.assign(Mob, {
     const themeBtns = this._ROOM_THEMES.map(t =>
       `<button type="button" class="rm-theme-chip${themePref === t.id ? ' is-on' : ''}" data-rm-theme-btn="${t.id}" aria-pressed="${themePref === t.id}" onclick="Mob.studySetRoomTheme('${t.id}')">${e(t.label)}</button>`
     ).join('');
+    const curHero = this._studyHeroId();
+    const heroBtns = this._HEROES.map(h =>
+      `<button type="button" class="rm-hero-chip${curHero === h.id ? ' is-on' : ''}" data-hero-pick="${h.id}" aria-pressed="${curHero === h.id}" onclick="Mob.studySetHero('${h.id}')">
+        <img src="${h.avatar}" alt="${e(h.name)}" decoding="async"/>
+        <span>${e(h.name)}</span>
+      </button>`
+    ).join('');
     const scenePick = this._studyScenePick || 'night';
     const sceneBtns = this._SCENE_PICKS.map(sp =>
       `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
@@ -1207,12 +1368,13 @@ Object.assign(Mob, {
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
 
-      <!-- 탭 1: 넓은 4:3 쿼터뷰 미니 방 -->
+      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 5인 2.5등신 미니어처 -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
+        <div class="rm-heroes" role="radiogroup" aria-label="서재 캐릭터 고르기">${heroBtns}</div>
         <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기">${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
         ${this._studyPortraitBarHTML(false)}
-        <div class="rm-acts" role="group" aria-label="세라 행동 고르기">${roomBtns}</div>
+        <div class="rm-acts" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>
 

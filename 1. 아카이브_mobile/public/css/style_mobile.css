@@ -7727,15 +7727,34 @@ html[data-theme="dark"] .dy-mem__ph {
 .en-card-actions .hm-link { min-width: 44px; min-height: 44px; padding: 0 10px; }
 
 /* ── 탭 1: 넓은 4:3 쿼터뷰 미니 방 (3종 배경 · 2D 앞뒤좌우 이동 · 세라 39% · 펫 독립 산책) ── */
-.rm-themes {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+.rm-heroes {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
   margin: 0 0 8px;
 }
+.rm-hero-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 54px; padding: 4px 2px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  font: 600 11.5px/1.2 var(--font-ui); cursor: pointer;
+}
+.rm-hero-chip img {
+  width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+  border: 1px solid var(--border); display: block;
+}
+.rm-hero-chip.is-on {
+  border-color: var(--brass, var(--accent)); background: var(--hl); color: var(--text-1); font-weight: 700;
+}
+.rm-themes {
+  display: flex; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; padding-bottom: 3px; margin: 0 0 8px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.rm-themes::-webkit-scrollbar { display: none; }
 .rm-theme-chip {
-  min-height: 44px; min-width: 44px; padding: 0 6px;
+  flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 11px;
   border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text-2);
-  font: 600 12.5px var(--font-ui); cursor: pointer;
+  font: 600 12.5px var(--font-ui); white-space: nowrap; cursor: pointer;
 }
 .rm-theme-chip.is-on {
   border-color: var(--brass, var(--text-1));
@@ -7748,18 +7767,20 @@ html[data-theme="dark"] .dy-mem__ph {
   border: 1px solid var(--border); background: #141926;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.rm-stage[data-rm-theme="day"]         { background: #F5EFE2; }
-.rm-stage[data-rm-theme="cafe"]        { background: #5B6E7D; }
-.rm-stage[data-rm-theme="classroom"]   { background: #F7F1E3; }
-.rm-stage[data-rm-theme="supermarket"] { background: #FAF3E6; }
-.rm-stage[data-rm-theme="park"]        { background: #F3DEC2; }
+.rm-stage[data-rm-theme="day"]         { background: #E9DEC9; }
+.rm-stage[data-rm-theme="autumn"]      { background: #5B3E2E; }
+.rm-stage[data-rm-theme="winter"]      { background: #2D3849; }
+.rm-stage[data-rm-theme="cafe"]        { background: #463A32; }
+.rm-stage[data-rm-theme="observatory"] { background: #243044; }
+.rm-stage[data-rm-theme="bookstore"]   { background: #4A3828; }
+.rm-stage[data-rm-theme="classroom"]   { background: #524234; }
+.rm-stage[data-rm-theme="cinema"]      { background: #3B2322; }
+.rm-stage[data-rm-theme="park"]        { background: #C8B092; }
+.rm-stage[data-rm-theme="street"]      { background: #D7CEBE; }
+.rm-stage[data-rm-theme="salon"]       { background: #58352E; }
 .rm-bg-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; display: block; pointer-events: none;
-}
-.rm-stage[data-rm-theme="classroom"] .rm-bg-img,
-.rm-stage[data-rm-theme="supermarket"] .rm-bg-img {
-  transform: scale(1.06);
 }
 .rm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
 .rm-fx-lamp {
@@ -7785,7 +7806,7 @@ html[data-theme="dark"] .dy-mem__ph {
 .rm-stage[data-rm-theme="park"] .rm-fx-lamp,
 .rm-stage[data-rm-theme="park"] .rm-fx-candle { opacity: 0; }
 
-/* 2D 발끝 앵커 + 깊이 스케일 + 황금 비율 (세라 39%, 수호 펫 18%) */
+/* 2D 발끝 앵커 + 깊이 스케일 + 2.5등신 미니어처 황금 비율 (주인공 27%, 수호 펫 13.5%) */
 .rm-actor {
   position: absolute; z-index: 3; pointer-events: none;
   transform: translate(-50%, -100%) scale(var(--rm-scale, 1));
@@ -7793,8 +7814,9 @@ html[data-theme="dark"] .dy-mem__ph {
   transition: left 1.2s linear, top 1.2s linear, transform 1.2s linear;
   will-change: left, top;
 }
-.rm-sera { width: auto; height: 39%; }
-.rm-pet  { width: auto; height: 18%; }
+.rm-sera { width: auto; height: 27%; }
+.rm-pet  { width: auto; height: 13.5%; }
+.rm-pet.is-sleep { height: 10.5%; }
 .rm-flip {
   position: relative; height: 100%;
   display: flex; align-items: flex-end; justify-content: center;
@@ -7802,16 +7824,18 @@ html[data-theme="dark"] .dy-mem__ph {
 }
 .rm-sprite-img {
   display: block; height: 100%; width: auto; max-width: none;
-  filter: drop-shadow(0 2px 4px rgba(18, 12, 8, .32));
+  filter: drop-shadow(0 2px 4px rgba(18, 12, 8, .34));
   user-select: none; -webkit-user-drag: none;
 }
-.rm-sera.is-walk   .rm-sera-img { animation: rm-bob .42s ease-in-out infinite; }
+.rm-sera.is-walk   .rm-sera-img,
+.rm-sera.is-back   .rm-sera-img { animation: rm-bob .38s ease-in-out infinite; }
 .rm-sera.is-read   .rm-sera-img { animation: rm-breathe 3.8s ease-in-out infinite; }
 .rm-sera.is-study  .rm-sera-img { animation: rm-study-sway 2.6s ease-in-out infinite; }
 .rm-sera.is-window .rm-sera-img { animation: rm-breathe 4.2s ease-in-out infinite; }
 .rm-sera.is-pet    .rm-sera-img { animation: rm-breathe 2.4s ease-in-out infinite; }
-.rm-pet.is-walk    .rm-pet-img  { animation: rm-bob .32s ease-in-out infinite; }
+.rm-pet.is-walk    .rm-pet-img  { animation: rm-bob .30s ease-in-out infinite; }
 .rm-pet.is-idle    .rm-pet-img  { animation: rm-breathe 4.0s ease-in-out infinite; }
+.rm-pet.is-sleep   .rm-pet-img  { animation: rm-breathe 5.2s ease-in-out infinite; }
 .rm-pet.is-pet     .rm-pet-img  { animation: rm-bob .82s ease-in-out infinite; }
 
 .rm-floor-shadow {
@@ -7880,14 +7904,16 @@ html[data-theme="dark"] .rm-bubble {
 
 /* ── 탭 2: 수채화 일러스트 디오라마 (1단계 연출 + 2단계 루프 영상) & 세라 6표정 앨범 ── */
 .st-scene-picks {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-  margin: 0 0 8px;
+  display: flex; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; padding-bottom: 3px; margin: 0 0 8px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
+.st-scene-picks::-webkit-scrollbar { display: none; }
 .st-scene-chip {
-  min-height: 44px; min-width: 44px; padding: 0 6px;
+  flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 11px;
   border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text-2);
-  font: 600 12.5px var(--font-ui); cursor: pointer;
+  font: 600 12.5px var(--font-ui); white-space: nowrap; cursor: pointer;
 }
 .st-scene-chip.is-on {
   border-color: var(--brass, var(--text-1));

@@ -506,7 +506,8 @@ Object.assign(Mob, {
     p0: { x: 38, y: 78, face:  1, action: 'idle', idx: 0, timer: null, walkTimer: null },
     p1: { x: 60, y: 82, face: -1, action: 'idle', idx: 0, timer: null, walkTimer: null },
     npc: { frame: 1, slot: 'a', bubble: '', fx: '', timer: null, chatTimers: [] },
-    autoTimer: null, walkTimer: null, actTimer: null, actMode: null, actFrame: 1, fxIcon: '', seq: 0,
+    friend: { id: '', name: '', x: 64, y: 79, face: -1, pose: 'idle', bubble: '', fx: '', visible: false, timers: [] },
+    autoTimer: null, walkTimer: null, actTimer: null, actMode: null, actFrame: 1, fxIcon: '', reviewIdx: 0, seq: 0,
   },
 
   /* ── 1인칭 & 일상/여행 CG 일러스트 앨범 (10인 전원 · 워터마크 제거 완료 · 지연 로드) ── */
@@ -1150,21 +1151,228 @@ Object.assign(Mob, {
     const scene = this._roomActSceneFor(actual);
     const spec = scene ? this._SCENE_ACTIONS[scene] : null;
     const npc = this._roomNpcOf(actual);
+    const isLectureRoom = npc?.id === 'npc_classroom_professor';
     const base = [
       { id: 'desk',      label: '산책하기', fn: "Mob.studyRoomGo('desk',true)" },
       { id: 'bookshelf', label: '둘러보기', fn: "Mob.studyRoomGo('bookshelf',true)" },
       { id: 'tea',       label: '쉬어가기', fn: "Mob.studyRoomGo('tea',true)" },
       { id: 'center',    label: '펫과 놀기', fn: "Mob.studyRoomGo('center',true)" },
     ];
-    const extras = [];
+    const extras = [
+      isLectureRoom
+        ? { id: 'review', label: '교수님 복습 강의', fn: "Mob.studyRoomReview('professor')", reviewBtn: true }
+        : { id: 'review', label: '오늘 배운 거 복습', fn: "Mob.studyRoomReview('auto')", reviewBtn: true },
+      { id: 'friend_chat', label: '친구와 복습 수다', fn: "Mob.studyRoomReview('friend')", friendBtn: true },
+    ];
     if (npc) extras.push({ id: 'npc_chat', label: `${npc.name.split(' ').pop()}와 대화`, fn: 'Mob.studyRoomNpcChat()', npcBtn: true });
     if (spec) {
       extras.push({ id: 'act_a', label: spec.a.label, fn: "Mob.studyRoomSpecialAct('a')", special: true });
       extras.push({ id: 'act_b', label: spec.b.label, fn: "Mob.studyRoomSpecialAct('b')", special: true });
     }
     return [...extras, ...base].map(b =>
-      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${b.npcBtn ? ' is-npc-btn' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
+      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${b.npcBtn ? ' is-npc-btn' : ''}${b.reviewBtn ? ' is-review-btn' : ''}${b.friendBtn ? ' is-friend-btn' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
     ).join('');
+  },
+
+  _studyFriendClear() {
+    const fr = this._roomState.friend;
+    if (!fr) return;
+    (fr.timers || []).forEach(t => clearTimeout(t));
+    fr.timers = [];
+    fr.visible = false;
+    fr.bubble = '';
+    fr.fx = '';
+    this._studyApplyFriendDOM();
+  },
+
+  _studyApplyFriendDOM() {
+    const fr = this._roomState.friend;
+    if (!fr) return;
+    const actual = this._studyRoomThemeActual();
+    const scale = this._roomDepthScale(fr.y, actual);
+    const src = fr.id ? `img/study/mini_${fr.id}_${fr.pose || 'idle'}.png` : '';
+    document.querySelectorAll('[data-study-room] [data-rm-friend]').forEach(elF => {
+      elF.hidden = !fr.visible || !fr.id;
+      if (elF.hidden) return;
+      elF.style.left = `${fr.x}%`;
+      elF.style.top = `${fr.y}%`;
+      elF.style.zIndex = String(Math.round(fr.y * 10));
+      elF.style.setProperty('--rm-scale', scale);
+      const flip = elF.querySelector('.rm-flip');
+      if (flip) flip.style.transform = `scaleX(${fr.face || -1})`;
+      const img = elF.querySelector('.rm-friend-img');
+      if (img && src && img.getAttribute('src') !== src) { img.setAttribute('src', src); img.alt = fr.name || '친구'; }
+      const tag = elF.querySelector('.rm-friend-tag');
+      if (tag) tag.textContent = fr.name || '';
+      const bub = elF.querySelector('[data-rm-friend-bubble]');
+      if (bub) {
+        if (fr.bubble) {
+          bub.textContent = fr.bubble;
+          bub.classList.toggle('is-left', fr.x < 34);
+          bub.classList.toggle('is-right', fr.x > 66);
+          bub.hidden = false;
+        } else {
+          bub.hidden = true;
+        }
+      }
+      const fx = elF.querySelector('[data-rm-friend-fx]');
+      if (fx) {
+        if (fr.fx) {
+          const fsrc = `img/study/fx/${fr.fx}.png`;
+          if (fx.getAttribute('src') !== fsrc) fx.setAttribute('src', fsrc);
+          fx.hidden = false;
+        } else {
+          fx.hidden = true;
+        }
+      }
+    });
+  },
+
+  /** 오늘 배운 지식·영어·지혜 복습 연출 (교수님 특별 강의 / 친구 방문 복습 수다 / 혼자 수첩 복습) */
+  studyRoomReview(reqMode = 'auto') {
+    const rs = this._roomState;
+    const actual = this._studyRoomThemeActual();
+    const nav = this._roomNavOf(actual);
+    const hero = this._studyHeroMeta();
+    const npc = this._roomNpcOf(actual);
+    const pool = this._studyLearnedPool();
+    const item = pool[rs.reviewIdx % pool.length];
+    rs.reviewIdx += 1;
+    rs.seq += 1;
+
+    clearTimeout(rs.walkTimer);
+    clearTimeout(rs.autoTimer);
+    clearInterval(rs.actTimer);
+    rs.actTimer = null; rs.actMode = null;
+    this._studyFriendClear();
+    if (rs.npc?.chatTimers) { rs.npc.chatTimers.forEach(t => clearTimeout(t)); rs.npc.chatTimers = []; }
+
+    let mode = reqMode;
+    if (mode === 'auto') {
+      if (npc?.id === 'npc_classroom_professor') mode = 'professor';
+      else mode = (rs.reviewIdx % 2 === 1) ? 'solo' : 'friend';
+    }
+    if (mode === 'professor' && npc?.id !== 'npc_classroom_professor') mode = 'solo';
+
+    /* 1. 강의실 교수님의 오늘 배운 주제 특별 강의 */
+    if (mode === 'professor') {
+      rs.spot = 'review';
+      const clsWp = (nav.waypoints || []).find(w => w.npc === 'npc_classroom_professor') || { x: 42, y: 74 };
+      const script = this._studyBuildReviewScript('professor', item, hero, null);
+      this._roomWalkToPoint(clsWp, () => {
+        rs.face = npc.x >= rs.x ? 1 : -1;
+        rs.action = this._roomActSceneFor(actual) === 'classroom' ? 'special' : 'study';
+        if (rs.action === 'special') { rs.actMode = { scene: 'classroom', slot: 'a' }; rs.actFrame = 1; }
+        this._studyRoomApplyDOM(0);
+        const ns = rs.npc;
+        ns.slot = 'a';
+        script.forEach((turn, idx) => {
+          const t = setTimeout(() => {
+            if (!document.querySelector('[data-rm-npc]')) return;
+            if (turn.who === 'npc') {
+              ns.slot = idx === 3 ? 'b' : 'a';
+              ns.bubble = turn.text;
+              ns.fx = turn.fx || 'idea';
+              this._studyApplyNpcDOM();
+            } else {
+              if (rs.actMode) rs.actFrame = 2;
+              rs.bubble = turn.text;
+              rs.fxIcon = turn.fx || 'sparkle';
+              rs.expr = 'proud';
+              this._studyRoomApplyDOM(0);
+            }
+          }, idx * 2000);
+          ns.chatTimers.push(t);
+        });
+        const endT = setTimeout(() => {
+          ns.slot = 'a'; ns.bubble = ''; ns.fx = '';
+          this._studyApplyNpcDOM();
+          rs.actMode = null; rs.action = 'idle';
+          this._studyRoomApplyDOM(0);
+          rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 5500);
+        }, script.length * 2000 + 2600);
+        ns.chatTimers.push(endT);
+      }, true);
+      return;
+    }
+
+    /* 2. 친구 방문 복습 수다 (단짝 미니어처가 옆에 등장해 4턴 핑퐁!) */
+    if (mode === 'friend') {
+      rs.spot = 'friend_chat';
+      const friend = this._studyPickFriend(hero.id, rs.reviewIdx);
+      const script = this._studyBuildReviewScript('friend', item, hero, friend);
+      const midPt = this._roomClampFloor(44, 79, actual);
+      const frRawX = midPt.x + 15 <= nav.walkableBounds.maxX ? midPt.x + 15 : Math.max(nav.walkableBounds.minX, midPt.x - 15);
+      const frPt = this._roomClampFloor(frRawX, midPt.y + 1, actual);
+
+      const fr = rs.friend;
+      fr.id = friend.id;
+      fr.name = friend.name;
+      fr.x = frPt.x;
+      fr.y = frPt.y;
+      fr.face = midPt.x >= frPt.x ? 1 : -1;
+      fr.pose = 'idle';
+      fr.bubble = `${hero.name}${this._studyJosa(hero.name, '아', '야')}, 같이 복습하려고 왔어!`;
+      fr.fx = 'sparkle';
+      fr.visible = true;
+      this._studyApplyFriendDOM();
+
+      this._roomWalkToPoint(midPt, () => {
+        rs.face = fr.x >= rs.x ? 1 : -1;
+        rs.action = 'read';
+        this._studyRoomApplyDOM(0);
+        script.forEach((turn, idx) => {
+          const t = setTimeout(() => {
+            if (!document.querySelector('[data-study-room]')) return;
+            if (turn.who === 'friend') {
+              fr.pose = idx === 3 ? 'read' : 'idle';
+              fr.bubble = turn.text;
+              fr.fx = turn.fx || 'heart';
+              this._studyApplyFriendDOM();
+            } else {
+              rs.action = idx === 2 ? 'read' : 'study';
+              rs.bubble = turn.text;
+              rs.fxIcon = turn.fx || 'idea';
+              rs.expr = idx === 2 ? 'proud' : 'sparkle';
+              this._studyRoomApplyDOM(0);
+            }
+          }, idx * 2000);
+          fr.timers.push(t);
+        });
+        const endT = setTimeout(() => {
+          this._studyFriendClear();
+          rs.action = 'idle'; rs.fxIcon = '';
+          this._studyRoomApplyDOM(0);
+          rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 5500);
+        }, script.length * 2000 + 2800);
+        fr.timers.push(endT);
+      }, true);
+      return;
+    }
+
+    /* 3. 혼자 수첩 복습 (오늘 배운 핵심 한 줄 / 내 문장 되새김) */
+    rs.spot = 'review';
+    const studyPt = this._roomClampFloor(50, 79, actual);
+    const script = this._studyBuildReviewScript('solo', item, hero, null);
+    this._roomWalkToPoint(studyPt, () => {
+      rs.action = 'study';
+      rs.expr = 'focus';
+      script.forEach((turn, idx) => {
+        const t = setTimeout(() => {
+          if (!document.querySelector('[data-study-room]')) return;
+          rs.action = idx === 0 ? 'study' : 'read';
+          rs.bubble = turn.text;
+          rs.fxIcon = turn.fx || 'idea';
+          rs.expr = idx === 0 ? 'focus' : 'proud';
+          this._studyRoomApplyDOM(0);
+        }, idx * 2400);
+        rs.friend.timers.push(t);
+      });
+      const endT = setTimeout(() => {
+        rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 5500);
+      }, script.length * 2400 + 1800);
+      rs.friend.timers.push(endT);
+    }, true);
   },
 
   _studyNpcClearTimers() {
@@ -1207,6 +1415,8 @@ Object.assign(Mob, {
       elN.style.top = `${npc.y}%`;
       elN.style.zIndex = String(Math.round(npc.y * 10));
       elN.style.setProperty('--rm-scale', scale);
+      const flip = elN.querySelector('.rm-flip');
+      if (flip) flip.style.transform = `scaleX(${npc.face || 1})`;
       const img = elN.querySelector('.rm-npc-img');
       if (img && img.getAttribute('src') !== src) img.setAttribute('src', src);
       const bub = elN.querySelector('[data-rm-npc-bubble]');
@@ -1243,7 +1453,21 @@ Object.assign(Mob, {
     ns.chatTimers = [];
 
     const heroId = this._studyHeroId();
-    const script = npc.banter[heroId] || npc.banter._default || [];
+    const pool = this._studyLearnedPool();
+    const learned = pool.length && pool[0].kind !== 'starter' ? pool[rs.seq % pool.length] : null;
+    /* 짝수 차례에는 오늘 배운 주제를 NPC 일상 대화에 자연스럽게 녹여낸다! */
+    let script = npc.banter[heroId] || npc.banter._default || [];
+    if (learned && rs.seq % 2 === 0) {
+      if (npc.id === 'npc_classroom_professor') {
+        script = this._studyBuildReviewScript('professor', learned, this._studyHeroMeta(), null);
+      } else if (npc.id === 'npc_cafe_barista') {
+        script = [
+          { who: 'npc',  text: `방금 『${learned.headword}』 공부하고 오셨다면서요? 커피 향과 딱이네요!`, fx: 'music' },
+          { who: 'hero', text: `네! “${learned.core}” — 마시면서 한 번 더 되새기는 중이에요.`, fx: 'sparkle' },
+          { who: 'npc',  text: `매일 그렇게 한 편씩 쌓으시니 정말 멋지십니다~`, fx: 'heart' },
+        ];
+      }
+    }
     if (!script.length) return;
     ns.slot = 'b';
     script.forEach((turn, idx) => {
@@ -1304,6 +1528,7 @@ Object.assign(Mob, {
     clearInterval(rs.actTimer);
     rs.actTimer = null; rs.actMode = null; rs.fxIcon = '';
     this._studyNpcClearTimers();
+    this._studyFriendClear();
 
     /* §8-C: 배경 전환 시 안전한 스폰 좌표로 캐릭터·펫 즉시 재배치 (벽 끼임 방지) */
     const sp0 = (nav.spawnPoints && nav.spawnPoints[0]) || { x: 50, y: 80 };
@@ -1594,9 +1819,21 @@ Object.assign(Mob, {
       <span class="rm-npc-tag">${e(npc.name.split(' ').pop())}</span>
     </div>` : '';
 
+    const fr = rs.friend || { visible: false };
+    const friendHtml = `<div class="rm-actor rm-friend" data-rm-friend${fr.visible && fr.id ? '' : ' hidden'} style="left:${fr.x || 64}%;top:${fr.y || 79}%;z-index:${Math.round((fr.y || 79) * 10)};--rm-scale:${this._roomDepthScale(fr.y || 79, actual)}"${interactive ? " onclick=\"event.stopPropagation();Mob.studyRoomReview('friend')\"" : ''}>
+      <div class="rm-bubble is-friend" data-rm-friend-bubble${fr.bubble ? '' : ' hidden'}>${e(fr.bubble || '')}</div>
+      <img class="rm-fx-icon" data-rm-friend-fx src="${fr.fx ? `img/study/fx/${fr.fx}.png` : ''}" alt=""${fr.fx ? '' : ' hidden'} decoding="async"/>
+      <span class="rm-floor-shadow" aria-hidden="true"></span>
+      <div class="rm-flip" style="transform:scaleX(${fr.face || -1})">
+        <img class="rm-sprite-img rm-friend-img" src="${fr.id ? `img/study/mini_${fr.id}_${fr.pose || 'idle'}.png` : ''}" alt="${e(fr.name || '친구')}" decoding="async"/>
+      </div>
+      <span class="rm-friend-tag">${e(fr.name || '')}</span>
+    </div>`;
+
     return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
       <img class="rm-bg-img" src="${meta.img}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
       ${npcHtml}
+      ${friendHtml}
       ${petActors}
       <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)};--rm-scale:${this._roomDepthScale(rs.y, actual)}"${interactive ? ' onclick="event.stopPropagation();Mob.studyRoomTalk()"' : ''}>
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
@@ -1681,6 +1918,7 @@ Object.assign(Mob, {
       clearTimeout(rs.p1.timer); clearTimeout(rs.p1.walkTimer);
       clearInterval(rs.actTimer);
       this._studyNpcClearTimers();
+      this._studyFriendClear();
       rs.autoTimer = rs.p0.timer = rs.p1.timer = rs.actTimer = null;
       return;
     }
@@ -1713,6 +1951,20 @@ Object.assign(Mob, {
     const actual = this._studyRoomThemeActual();
     const nav = this._roomNavOf(actual);
     rs.seq += 1;
+
+    /* 0. 3번째 자율 사이클마다 오늘 배운 내용 복습 / 교수님 특별 강의 / 친구 방문 수다 자동 발동! */
+    const learnedPool = this._studyLearnedPool();
+    if (rs.seq % 3 === 0 && learnedPool.length && learnedPool[0].kind !== 'starter') {
+      const npc = this._roomNpcOf(actual);
+      if (npc?.id === 'npc_classroom_professor') {
+        this.studyRoomReview('professor');
+      } else if (rs.seq % 6 === 0) {
+        this.studyRoomReview('friend');
+      } else {
+        this.studyRoomReview('solo');
+      }
+      return;
+    }
 
     /* 1. 경로 그래프(Waypoint)가 있는 공간이면 길 위 노드를 따라 자율 이동 + 도착 시 액션/NPC 대화 */
     if (Array.isArray(nav.waypoints) && nav.waypoints.length) {

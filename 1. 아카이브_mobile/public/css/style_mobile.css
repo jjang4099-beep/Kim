@@ -7885,14 +7885,18 @@ html[data-theme="dark"] .dy-mem__ph {
 .rm-actor.is-pet .rm-heart-badge { opacity: 1; animation: rm-heart-pop 1.4s ease-in-out infinite; }
 
 .rm-bubble {
-  position: absolute; left: 50%; bottom: calc(100% + 12px);
+  position: absolute; left: 50%; bottom: calc(100% + 10px);
   transform: translateX(-50%);
-  max-width: 196px; width: max-content; padding: 3px 8px;
-  border-radius: 999px; border: 1px solid rgba(154, 91, 52, .35);
-  background: rgba(252, 249, 242, .94); color: #2E2620;
-  font: 600 10px/1.35 var(--font-ui); white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .14);
+  width: max-content; max-width: clamp(160px, 50vw, 226px);
+  padding: 5px 10px;
+  border-radius: 13px; border: 1px solid rgba(154, 91, 52, .35);
+  background: rgba(252, 249, 242, .96); color: #2E2620;
+  font: 600 10.5px/1.38 var(--font-ui);
+  white-space: normal; word-break: keep-all; text-align: center;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  z-index: 8;
 }
 .rm-bubble.is-left  { left: 0; transform: translateX(-8%); }
 .rm-bubble.is-right { left: auto; right: 0; transform: translateX(8%); }
@@ -8625,8 +8629,17 @@ html[data-theme="dark"] .dg-eddy-dot  { fill: #F2A36B; }
 
 /* 배경별 고정 NPC 2프레임 액터 · 핑퐁 말풍선 · 클릭 상호작용 */
 .rm-npc { cursor: pointer; pointer-events: auto; }
-.rm-npc-img { height: 76px; width: auto; max-width: 78px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(20,16,12,.26)); }
+.rm-npc-img { height: clamp(78px, 16vw, 108px); width: auto; max-width: none; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(20,16,12,.26)); }
 .rm-npc-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: rgba(24, 21, 18, .72); color: #F5EFE6; font-size: 9.5px; font-weight: 700; letter-spacing: -.01em; pointer-events: none; }
-.rm-bubble.is-npc { bottom: calc(100% + 26px); background: var(--surface); border-color: var(--brass); color: var(--text-1); font-size: 11px; max-width: 170px; z-index: 9; }
+.rm-bubble.is-npc { bottom: calc(100% + 16px); background: var(--surface); border-color: var(--brass); color: var(--text-1); font-size: 11px; max-width: clamp(164px, 48vw, 218px); z-index: 9; }
 .rm-bubble[hidden] { display: none; }
 .rm-act-btn.is-npc-btn { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, var(--surface)); color: var(--text-1); font-weight: 700; }
+
+/* 방문 친구 복습 수다 액터 & 오늘 배운 거 복습 버튼 */
+.rm-friend { cursor: pointer; pointer-events: auto; transition: opacity .35s ease, left .6s ease, top .6s ease; }
+.rm-friend[hidden] { display: none; }
+.rm-friend-img { height: clamp(76px, 15.5vw, 104px); width: auto; max-width: none; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(20,16,12,.25)); }
+.rm-friend-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: color-mix(in srgb, var(--brass) 86%, #181512); color: #fff; font-size: 9.5px; font-weight: 700; pointer-events: none; }
+.rm-bubble.is-friend { bottom: calc(100% + 16px); background: var(--surface); border-color: var(--brass); color: var(--text-1); font-size: 11px; max-width: clamp(164px, 48vw, 218px); z-index: 9; }
+.rm-act-btn.is-review-btn { border-color: var(--brass); background: var(--brass); color: #fff; font-weight: 700; }
+.rm-act-btn.is-friend-btn { border-color: var(--brass); color: var(--brass); font-weight: 700; }

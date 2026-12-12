@@ -49,6 +49,11 @@ Object.assign(Mob, {
       name: '아카데미 교수님',
       rooms: ['eu_class', 'classroom', 'campus'],
       x: 24, y: 69, face: 1, intervalMs: 560,
+      roomPos: {
+        eu_class:  { x: 76, y: 74, face: -1 },
+        classroom: { x: 24, y: 69, face: 1 },
+        campus:    { x: 74, y: 74, face: -1 },
+      },
       idleLines: [
         { text: '자, 오늘 배울 핵심 원리를 칠판에 정리해 봅시다.', fx: 'idea' },
         { text: '질문이 있으면 언제든 손 들고 물어보게.', fx: 'question' },
@@ -285,15 +290,15 @@ Object.assign(Mob, {
     },
     eu_class: {
       movementMode: 'hybrid',
-      walkableBounds: { minX: 32, maxX: 82, minY: 68, maxY: 89 },
-      blockedRects: [{ minX: 0, maxX: 29, minY: 58, maxY: 76 }],
-      depthScaleRange: [0.86, 1.05],
-      spawnPoints: [{ x: 52, y: 79 }, { x: 64, y: 82 }],
+      walkableBounds: { minX: 28, maxX: 80, minY: 68, maxY: 89 },
+      blockedRects: [{ minX: 70, maxX: 100, minY: 58, maxY: 75 }],
+      depthScaleRange: [0.88, 1.06],
+      spawnPoints: [{ x: 38, y: 78 }, { x: 50, y: 82 }],
       waypoints: [
-        { id: 'cls_podium', x: 36, y: 72, neighbors: ['cls_mid'], npc: 'npc_classroom_professor', actSlot: 'a' },
-        { id: 'cls_mid',    x: 54, y: 77, neighbors: ['cls_podium', 'cls_window', 'cls_back'], actSlot: 'a' },
-        { id: 'cls_window', x: 73, y: 78, neighbors: ['cls_mid', 'cls_back'], actSlot: 'b' },
-        { id: 'cls_back',   x: 52, y: 87, neighbors: ['cls_mid', 'cls_window'] },
+        { id: 'cls_podium', x: 56, y: 76, neighbors: ['cls_mid', 'cls_back'], npc: 'npc_classroom_professor', actSlot: 'a' },
+        { id: 'cls_mid',    x: 42, y: 78, neighbors: ['cls_podium', 'cls_window', 'cls_back'], actSlot: 'a' },
+        { id: 'cls_window', x: 30, y: 80, neighbors: ['cls_mid', 'cls_back'], actSlot: 'b' },
+        { id: 'cls_back',   x: 50, y: 87, neighbors: ['cls_podium', 'cls_mid', 'cls_window'] },
       ],
     },
     classroom: {
@@ -560,7 +565,10 @@ Object.assign(Mob, {
 
   _roomNpcOf(themeId) {
     const id = themeId || this._studyRoomThemeActual();
-    return Object.values(this._NPC_CAST).find(n => n.rooms.includes(id)) || null;
+    const npc = Object.values(this._NPC_CAST).find(n => n.rooms.includes(id)) || null;
+    if (!npc) return null;
+    const pos = npc.roomPos && npc.roomPos[id];
+    return pos ? { ...npc, ...pos } : npc;
   },
 
   _roomDepthScale(y, themeId) {
@@ -621,6 +629,202 @@ Object.assign(Mob, {
     const byTrig = pool.filter(l => !l.characterId && (!trigger || l.trigger === trigger));
     if (byTrig.length) return byTrig[seq % byTrig.length];
     return pool[seq % pool.length];
+  },
+
+  /* ── 오늘 배운 지식·영어·지혜·내 메모 추출기 (서재 복습 · 친구 수다 · 교수님 강의 연동) ── */
+  _studyClip(txt, maxLen = 42) {
+    const s = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    return s.length > maxLen ? s.slice(0, maxLen - 1).trim() + '…' : s;
+  },
+
+  _studyHeadword(title) {
+    const s = String(title || '').replace(/^\[[^\]]+\]\s*/, '').trim();
+    const before = s.split(/\s*[—–\-:]\s*/)[0].trim() || s;
+    return this._studyClip(before.replace(/\s*\([^)]*\)\s*$/, '').trim() || before, 20);
+  },
+
+  _studyLearnedPool() {
+    const out = [];
+    const seen = new Set();
+    const pushItem = entry => {
+      if (!entry || !entry.headword || seen.has(entry.headword)) return;
+      seen.add(entry.headword);
+      out.push(entry);
+    };
+
+    /* 1. 오늘 배달된 지식 한줌 & 오늘의 지혜 (state.feedItems) */
+    for (const f of (state.feedItems || [])) {
+      if (!f) continue;
+      if (f.subId === 'daily_knowledge' || String(f.subId || '').startsWith('daily_knowledge_')) {
+        const hw = this._studyHeadword(f.title);
+        const firstSent = String(f.summary || '').split(/[.!?]\s/)[0];
+        const core = this._studyClip(f.deep?.lesson || f.lesson || firstSent, 44);
+        const t0 = Array.isArray(f.deep?.terms) && f.deep.terms[0] ? f.deep.terms[0] : null;
+        pushItem({
+          kind: 'knowledge',
+          field: f.field || '역사',
+          headword: hw,
+          core: core || `${hw}의 핵심 원리를 정리해 두었어요`,
+          term: t0?.t ? this._studyClip(t0.t, 14) : '',
+          termDef: t0?.d ? this._studyClip(t0.d, 38) : '',
+          myNote: '',
+        });
+      } else if (f.subId === 'daily_wisdom') {
+        const hw = f.subType === 'idiom' ? this._studyClip(f.idiom || f.title, 18)
+          : f.subType === 'insight' ? this._studyHeadword(f.topic || f.title)
+          : this._studyHeadword(f.book || f.title || '오늘의 지혜');
+        const core = this._studyClip(f.deep?.lesson || f.meaning || f.headline || f.quote, 44);
+        pushItem({ kind: 'wisdom', field: '지혜', headword: hw, core, term: '', termDef: '', myNote: '' });
+      }
+    }
+
+    /* 2. 오늘의 영어 (state.english) */
+    const enItem = state.english?.item;
+    if (enItem) {
+      const ex0 = Array.isArray(enItem.reading?.expressions) && enItem.reading.expressions[0] ? enItem.reading.expressions[0] : null;
+      pushItem({
+        kind: 'english',
+        field: '영어',
+        headword: this._studyClip(enItem.titleKo || enItem.title || '오늘의 영어', 20),
+        core: ex0 ? `'${this._studyClip(ex0.phrase, 24)}' — ${this._studyClip(ex0.meaning, 22)}` : '오늘의 영어 표현을 소리 내어 복습해요',
+        term: ex0 ? this._studyClip(ex0.phrase, 22) : '',
+        termDef: ex0 ? this._studyClip(ex0.meaning, 28) : '',
+        myNote: '',
+      });
+    }
+
+    /* 3. 최근 저장한 아카이브 기록 & 내 문장 (state.items) */
+    const saved = (state.items || [])
+      .filter(i => i && i.contentType !== 'life' && i.title)
+      .slice(0, 12);
+    for (const it of saved) {
+      const hw = this._studyHeadword(it.title);
+      const rawMine = it.myInsight && !String(it.myInsight).startsWith('[') ? this._studyClip(it.myInsight, 42) : '';
+      const fd = it.feedData || {};
+      const core = this._studyClip(rawMine || fd.deep?.lesson || it.lesson || it.summary, 44);
+      const t0 = Array.isArray(fd.deep?.terms) && fd.deep.terms[0] ? fd.deep.terms[0] : null;
+      pushItem({
+        kind: 'archive',
+        field: fd.field || it.category || '아카이브',
+        headword: hw,
+        core: core || `${hw} 이야기를 서재에 담아 두었어요`,
+        term: t0?.t ? this._studyClip(t0.t, 14) : '',
+        termDef: t0?.d ? this._studyClip(t0.d, 38) : '',
+        myNote: rawMine,
+      });
+    }
+
+    /* 4. 백과사전 항목 보강 (state.ency) */
+    for (const f of (state.ency?.knowledge || [])) {
+      for (const e of (f.entries || []).slice(0, 3)) {
+        if (!e?.headword) continue;
+        pushItem({
+          kind: 'archive',
+          field: f.label || '지식',
+          headword: this._studyClip(e.headword, 20),
+          core: this._studyClip(e.mine || e.core, 44),
+          term: '',
+          termDef: '',
+          myNote: e.mine ? this._studyClip(e.mine, 40) : '',
+        });
+      }
+    }
+
+    if (!out.length) {
+      out.push({
+        kind: 'starter',
+        field: '아카이브',
+        headword: '오늘의 지식 한 편',
+        core: '하루 5분씩 쌓은 한 줄이 나만의 백과사전이 돼요',
+        term: '',
+        termDef: '',
+        myNote: '',
+      });
+    }
+    return out;
+  },
+
+  /* ── 캐릭터별 단짝 친구 매핑 (방문 복습 수다용) ── */
+  _FRIEND_PAIRS: {
+    sera:    ['lina', 'seowoo', 'hayoon', 'claire'],
+    lina:    ['eunsung', 'sera', 'moa', 'hajun'],
+    hayoon:  ['taeo', 'moa', 'sera', 'seowoo'],
+    claire:  ['juwon', 'sera', 'eunsung', 'hayoon'],
+    moa:     ['hayoon', 'seowoo', 'lina', 'taeo'],
+    hajun:   ['eunsung', 'sera', 'taeo', 'juwon'],
+    seowoo:  ['taeo', 'moa', 'sera', 'hayoon'],
+    eunsung: ['lina', 'hajun', 'juwon', 'claire'],
+    taeo:    ['hayoon', 'seowoo', 'hajun', 'moa'],
+    juwon:   ['claire', 'eunsung', 'hajun', 'sera'],
+  },
+
+  _studyPickFriend(heroId, seq) {
+    const list = this._FRIEND_PAIRS[heroId] || ['sera', 'lina', 'seowoo', 'taeo'];
+    const fid = list[(seq || 0) % list.length];
+    return this._studyHeroMeta(fid);
+  },
+
+  /** 오늘 배운 주제로 3가지 복습 대본 생성: solo / friend / professor */
+  _studyBuildReviewScript(mode, item, hero, friend) {
+    const hw = item.headword;
+    const core = item.core;
+    const term = item.term;
+    const note = item.myNote;
+    const josa = (w, a, b) => this._studyJosa(w, a, b);
+
+    if (mode === 'professor') {
+      if (item.kind === 'english') {
+        return [
+          { who: 'npc',  text: `자, 오늘 칠판 영어 표현은 『${hw}』 편일세!`, fx: 'idea' },
+          { who: 'npc',  text: `${hero.name} 학생, 오늘 익힌 핵심 표현을 한번 말해 보겠나?`, fx: 'question' },
+          { who: 'hero', text: `네 교수님! ${core} — 입으로 소리 내어 외워 뒀어요!`, fx: 'sparkle' },
+          { who: 'npc',  text: `허허, 발음과 뜻이 아주 정확하군! 오늘 복습은 만점이네!`, fx: 'crown' },
+        ];
+      }
+      return [
+        { who: 'npc',  text: `자, 오늘 칠판 주제는 방금 공부한 『${hw}』일세!`, fx: 'idea' },
+        { who: 'npc',  text: `${hero.name} 학생, ${term ? `여기서 '${term}'의 핵심이 무엇인지` : '이 주제의 핵심 원리를'} 한 줄로 정리해 볼 수 있나?`, fx: 'question' },
+        { who: 'hero', text: note ? `네 교수님! 제 언어로 정리하면 『${note}』입니다!` : `네 교수님! ${term && item.termDef ? `'${term}'은 ${item.termDef}` : core}`, fx: 'sparkle' },
+        { who: 'npc',  text: `훌륭하군! 자기 말로 되새긴 지식은 절대 잊지 않는다네!`, fx: 'crown' },
+      ];
+    }
+
+    if (mode === 'friend' && friend) {
+      const callF = `${friend.name}${josa(friend.name, '아', '야')}`;
+      if (item.kind === 'english') {
+        return [
+          { who: 'hero',   text: `${callF}, 오늘 영어 『${hw}』 편 같이 복습할래?`, fx: 'idea' },
+          { who: 'friend', text: `좋아! 오늘 나온 핵심 표현이 뭐였더라? 나한테 퀴즈 내 줘!`, fx: 'question' },
+          { who: 'hero',   text: `${core} — 이 표현 오늘 바로 써먹기 딱 좋더라!`, fx: 'sparkle' },
+          { who: 'friend', text: `오, 진짜 자연스럽다! 나도 방금 입으로 따라 말해 봤어!`, fx: 'heart' },
+        ];
+      }
+      return [
+        { who: 'hero',   text: `${callF}, 오늘 배운 『${hw}』 이야기 진짜 신기하지 않았어?`, fx: 'idea' },
+        { who: 'friend', text: `응! ${term ? `'${term}' 얘기 말이지?` : '나도 방금 읽었는데!'} 한 줄로 요약하면 뭐였더라?`, fx: 'question' },
+        { who: 'hero',   text: note ? `내가 적은 메모는 이거야 — “${note}”` : `핵심은 이거야 — “${core}”`, fx: 'sparkle' },
+        { who: 'friend', text: `와, 그렇게 정리하니까 머리에 쏙 들어온다! 내일도 같이 복습하자!`, fx: 'heart' },
+      ];
+    }
+
+    /* solo 복습 */
+    if (note) {
+      return [
+        { who: 'hero', text: `오늘 『${hw}』 읽고 남긴 내 문장을 다시 펼쳐 봤어요.`, fx: 'idea' },
+        { who: 'hero', text: `“${note}” — 내 언어로 적어 두니 훨씬 오래 남네요!`, fx: 'sparkle' },
+      ];
+    }
+    if (item.kind === 'english') {
+      return [
+        { who: 'hero', text: `오늘 배운 영어 『${hw}』 편, 소리 내어 한 번 더 복습 중이에요!`, fx: 'music' },
+        { who: 'hero', text: `${core} — 오늘 대화에서 꼭 한 번 써먹어 봐야지!`, fx: 'sparkle' },
+      ];
+    }
+    return [
+      { who: 'hero', text: `오늘 공부한 『${hw}』 내용을 수첩에 다시 되새겨 보고 있어요.`, fx: 'idea' },
+      { who: 'hero', text: `핵심 한 줄: “${core}” — 이제 완벽히 기억했어요!`, fx: 'crown' },
+    ];
   },
 
 });

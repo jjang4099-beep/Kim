@@ -355,8 +355,11 @@ Object.assign(Mob, {
   },
 
   _OUTFITS: [
-    { id: 'default',   label: '기본 서재복',    line: '익숙하고 단정한 기본 서재복으로 갈아입었어요!' },
-    { id: 'winter',    label: '겨울 니트·코트', line: '포근한 겨울 니트와 머플러예요! 벽난로 서재랑 딱이죠?' },
+    { id: 'default',       label: '기본 서재복',      line: '익숙하고 단정한 기본 서재복으로 갈아입었어요!' },
+    { id: 'christmas',     label: '크리스마스 산타',  line: '반짝이는 크리스마스 의상이에요! 마켓 트리 앞에서 사진 찍어요!' },
+    { id: 'world_travel',  label: '세계여행 룩',      line: '여행 가방 챙겨서 세계여행 룩으로 갈아입었어요! 어디로 떠날까요?' },
+    { id: 'shopping_hair', label: '상점가 헤어',      line: '헤어스타일을 살짝 바꿔 봤어요! 부티크 거리랑 잘 어울리죠?' },
+    { id: 'winter',        label: '겨울 니트·코트',   line: '포근한 겨울 니트와 머플러예요! 벽난로 서재랑 딱이죠?' },
     { id: 'rainy',     label: '비 오는 카페',   line: '비 오는 날 유럽 카페에 어울리는 차분한 트렌치 코디예요!' },
     { id: 'hanbok',    label: '고운 한복',      line: '단아한 한복으로 갈아입었어요! 경복궁 한옥 서재와 정말 잘 어울려요.' },
     { id: 'ballroom',  label: '무도회 정장',    line: '달빛 아래 무도회 의상 어때요? 오늘만큼은 특별하게!' },
@@ -402,28 +405,35 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* ── 4:3 프메3 무광 수채화 미니 방: 31종 공간 + 10인 미니어처(18종 의상) + 공간별 2프레임 특수 액션 ── */
+  /* ── 4:3 프메3 무광 수채화 미니 방: 38종 공간 + 10인 미니어처(21종 의상) + 고정 NPC 5인 + 경로 네비게이션 ── */
   _ROOM_THEMES: [
     { id: 'auto',         label: '자동' },
-    { id: 'night',        label: '밤 서재',       img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
-    { id: 'day',          label: '봄 서재',       img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
-    { id: 'fireplace',    label: '눈 벽난로',     img: 'img/study/iso_fireplace.jpg',   alt: '창밖으로 눈이 내리고 벽난로가 타오르는 겨울 서재' },
+    { id: 'boutique',     label: '부티크 의상점', img: 'img/study/iso_boutique.jpg',    alt: '전신 거울과 행거, 점원 카운터가 있는 유럽 부티크 의상점', actScene: 'boutique' },
+    { id: 'xmas_market',  label: '크리스마스 마켓', img: 'img/study/iso_xmas_market.jpg', alt: '대형 트리와 따뜻한 가판대 불빛이 반짝이는 유럽 크리스마스 마켓 광장', actScene: 'christmas' },
+    { id: 'snow_blvd',    label: '눈꽃 가로수길', img: 'img/study/iso_snow_blvd.jpg',   alt: '눈꽃 가로등과 강변 산책로가 펼쳐진 겨울밤 거리', actScene: 'christmas' },
     { id: 'eu_class',     label: '유럽 강의실',   img: 'img/study/iso_eu_class.jpg',    alt: '햇살이 스며드는 복고풍 유럽 대학교 강의실', actScene: 'classroom' },
+    { id: 'rainy_cafe',   label: '비 오는 카페',  img: 'img/study/iso_rainy_cafe.jpg',  alt: '비 내리는 유럽 골목의 따스한 카페 창가' },
     { id: 'gym',          label: '햇살 피트니스', img: 'img/study/iso_gym.jpg',         alt: '창밖 햇살이 가득한 나무 바닥 피트니스 짐', actScene: 'gym' },
+    { id: 'pool',         label: '실내 수영장',   img: 'img/study/iso_pool.jpg',        alt: '채광 창이 반짝이는 따스한 실내 수영장', actScene: 'pool' },
+    { id: 'bakery',       label: '유럽 베이커리', img: 'img/study/iso_bakery.jpg',      alt: '갓 구운 빵과 타르트가 진열된 따뜻한 유럽 베이커리' },
+    { id: 'stationery',   label: '빈티지 문구점', img: 'img/study/iso_stationery.jpg',  alt: '만년필과 오래된 책이 가득한 빈티지 서점·문구점' },
+    { id: 'flower_shop',  label: '햇살 꽃집',     img: 'img/study/iso_flower_shop.jpg', alt: '유리 천장으로 햇살이 쏟아지는 꽃집 온실' },
+    { id: 'record_shop',  label: 'LP 레코드샵',   img: 'img/study/iso_record_shop.jpg', alt: '턴테이블과 바이닐 음반이 가득한 빈티지 레코드샵' },
     { id: 'camping',      label: '호수 캠핑장',   img: 'img/study/iso_camping.jpg',     alt: '숲속 호숫가 텐트와 모닥불이 따뜻한 캠핑장', actScene: 'camping' },
     { id: 'star_terrace', label: '별빛 천문대',   img: 'img/study/iso_star_terrace.jpg',alt: '별이 쏟아지는 밤하늘 아래 천문대 테라스', actScene: 'observatory' },
-    { id: 'pool',         label: '실내 수영장',   img: 'img/study/iso_pool.jpg',        alt: '채광 창이 반짝이는 따스한 실내 수영장', actScene: 'pool' },
-    { id: 'rainy_cafe',   label: '비 오는 카페',  img: 'img/study/iso_rainy_cafe.jpg',  alt: '비 내리는 유럽 골목의 따스한 카페 창가' },
+    { id: 'airplane',     label: '비행기 객실',   img: 'img/study/iso_airplane.jpg',    alt: '구름 위를 나는 창가 비행기 객실', actScene: 'world_travel' },
+    { id: 'gyeongbok',    label: '경복궁 한옥',   img: 'img/study/iso_gyeongbok.jpg',   alt: '처마와 단청이 고운 경복궁 한옥 마루', actScene: 'world_travel' },
+    { id: 'paris',        label: '파리 서재',     img: 'img/study/iso_paris.jpg',       alt: '에펠탑이 창밖으로 보이는 파리의 낭만 서재', actScene: 'world_travel' },
+    { id: 'venice',       label: '베네치아',      img: 'img/study/iso_venice.jpg',      alt: '곤돌라가 지나가는 베네치아 운하 테라스', actScene: 'world_travel' },
+    { id: 'kyoto',        label: '교토 정원',     img: 'img/study/iso_kyoto.jpg',       alt: '단풍과 이끼 정원이 고요한 교토 다실', actScene: 'world_travel' },
+    { id: 'fireplace',    label: '눈 벽난로',     img: 'img/study/iso_fireplace.jpg',   alt: '창밖으로 눈이 내리고 벽난로가 타오르는 겨울 서재' },
     { id: 'campus',       label: '가을 도서관',   img: 'img/study/iso_campus.jpg',      alt: '단풍이 물든 가을 대학 캠퍼스 도서관' },
     { id: 'attic',        label: '새벽 다락방',   img: 'img/study/iso_attic.jpg',       alt: '새벽빛이 스며드는 아늑한 다락방 작업실' },
     { id: 'blossom',      label: '벚꽃 테라스',   img: 'img/study/iso_blossom.jpg',     alt: '벚꽃 잎이 흩날리는 봄날의 정원 테라스' },
     { id: 'med_day',      label: '지중해 낮',     img: 'img/study/iso_med_day.jpg',     alt: '푸른 지중해 바다가 내려다보이는 햇살 테라스' },
     { id: 'med_sunset',   label: '지중해 노을',   img: 'img/study/iso_med_sunset.jpg',  alt: '황금빛 노을이 지는 지중해 테라스' },
-    { id: 'airplane',     label: '비행기 객실',   img: 'img/study/iso_airplane.jpg',    alt: '구름 위를 나는 창가 비행기 객실' },
-    { id: 'gyeongbok',    label: '경복궁 한옥',   img: 'img/study/iso_gyeongbok.jpg',   alt: '처마와 단청이 고운 경복궁 한옥 마루' },
-    { id: 'paris',        label: '파리 서재',     img: 'img/study/iso_paris.jpg',       alt: '에펠탑이 창밖으로 보이는 파리의 낭만 서재' },
-    { id: 'venice',       label: '베네치아',      img: 'img/study/iso_venice.jpg',      alt: '곤돌라가 지나가는 베네치아 운하 테라스' },
-    { id: 'kyoto',        label: '교토 정원',     img: 'img/study/iso_kyoto.jpg',       alt: '단풍과 이끼 정원이 고요한 교토 다실' },
+    { id: 'night',        label: '밤 서재',       img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
+    { id: 'day',          label: '봄 서재',       img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
     { id: 'autumn',       label: '가을 서재',     img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
     { id: 'winter',       label: '겨울 서재',     img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
     { id: 'cafe',         label: '북카페',        img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
@@ -438,14 +448,14 @@ Object.assign(Mob, {
     { id: 'beach',        label: '지중해 해변',   img: 'img/study/iso_beach.jpg',       alt: '에메랄드빛 바다와 파라솔이 펼쳐진 여름 지중해 해변' },
   ],
 
-  /* 공간별 2프레임 특수 액션 메타 (수채화 FX 아이콘 연동) */
+  /* 공간별 2프레임 특수 액션 메타 (수채화 FX 아이콘 연동 · 8세트) */
   _SCENE_ACTIONS: {
     classroom: {
       a: { label: '수업 집중', fx: 'idea',    line: '선생님 설명을 놓치지 않으려고 필기하는 중이에요! 손 번쩍!' },
-      b: { label: '꾸벅 졸기', fx: 'zzz',     line: '으음… 따뜻한 오후 햇살 때문에 책상에서 살짝 졸아 버렸어요…' },
+      b: { label: '꾸벅 졸기', fx: 'zzz',     line: '으음… 따뜻한 오후 햇살 때문에 책상에서 살짝 졸아 버렸어요…', triggerNpc: true },
     },
     gym: {
-      a: { label: '열정 운동', fx: 'flame',   line: '하나, 둘! 몸을 가볍게 움직여야 공부할 체력도 단단해지죠!' },
+      a: { label: '열정 운동', fx: 'flame',   line: '하나, 둘! 몸을 가볍게 움직여야 공부할 체력도 단단해지죠!', triggerNpc: true },
       b: { label: '수분 보충', fx: 'sweat',   line: '후아~ 시원한 물 한 모금 마시니까 온몸이 개운해져요!' },
     },
     camping: {
@@ -457,8 +467,20 @@ Object.assign(Mob, {
       b: { label: '성도 기록', fx: 'idea',    line: '관측한 별의 좌표를 수첩에 꼼꼼히 그려 두는 중이에요.' },
     },
     pool: {
-      a: { label: '수영하기',  fx: 'splash',  line: '첨벙첨벙! 물살을 가르니까 하루 피로가 싹 씻겨 나가요!' },
-      b: { label: '물가 휴식', fx: 'music',   line: '수건 두르고 물가 벤치에서 잠깐 숨 돌리는 중이에요.' },
+      a: { label: '수영하기',  fx: 'splash',  line: '첨벙첨벙! 물살을 가르니까 하루 피로가 싹 씻겨 나가요!', swimGlide: true },
+      b: { label: '물가 휴식', fx: 'music',   line: '수건 두르고 물가 벤치에서 잠깐 숨 돌리는 중이에요.', triggerNpc: true },
+    },
+    boutique: {
+      a: { label: '코디 구경', fx: 'sparkle', line: '전신 거울 앞에서 새 옷을 대 보니까 분위기가 확 달라져요!' },
+      b: { label: '점원 흥정', fx: 'exclamation', line: '점원 언니랑 코디 추천·가격 흥정으로 즐겁게 수다 떠는 중!', triggerNpc: true },
+    },
+    world_travel: {
+      a: { label: '현지 체험', fx: 'sparkle', line: '현지 분위기에 푹 빠져서 잊지 못할 여행 장면을 즐기는 중이에요!' },
+      b: { label: '여행 기록', fx: 'music',   line: '오늘 여행의 감동을 엽서와 수첩에 꾹꾹 담아 두고 있어요.' },
+    },
+    christmas: {
+      a: { label: '겨울 간식', fx: 'heart',   line: '따뜻한 핫초코랑 달콤한 겨울 간식 향기가 광장에 가득해요!' },
+      b: { label: '눈꽃 감상', fx: 'sparkle', line: '반짝이는 트리 불빛이랑 하얀 눈송이가 정말 동화 같아요!' },
     },
   },
 
@@ -479,16 +501,23 @@ Object.assign(Mob, {
   ],
 
   _roomState: {
-    spot: 'desk', x: 67, y: 69, face: -1, action: 'study', expr: 'focus',
+    spot: 'desk', x: 52, y: 79, face: -1, action: 'study', expr: 'focus',
     bubble: '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.',
-    p0: { x: 38, y: 74, face:  1, action: 'idle', idx: 0, timer: null, walkTimer: null },
-    p1: { x: 53, y: 80, face: -1, action: 'idle', idx: 0, timer: null, walkTimer: null },
+    p0: { x: 38, y: 78, face:  1, action: 'idle', idx: 0, timer: null, walkTimer: null },
+    p1: { x: 60, y: 82, face: -1, action: 'idle', idx: 0, timer: null, walkTimer: null },
+    npc: { frame: 1, slot: 'a', bubble: '', fx: '', timer: null, chatTimers: [] },
     autoTimer: null, walkTimer: null, actTimer: null, actMode: null, actFrame: 1, fxIcon: '', seq: 0,
   },
 
-  /* ── 1인칭 CG 일러스트 앨범 (9인 × 65장, 워터마크 제거 완료 · 지연 로드) ── */
+  /* ── 1인칭 & 일상/여행 CG 일러스트 앨범 (10인 전원 · 워터마크 제거 완료 · 지연 로드) ── */
   _CG_THEMES: [
+    { id: 'world_travel',   label: '세계여행 엽서' },
+    { id: 'christmas',      label: '크리스마스' },
+    { id: 'snow_blvd',      label: '눈꽃 산책' },
+    { id: 'boutique',       label: '부티크 일상' },
     { id: 'fireplace',      label: '겨울 벽난로' },
+    { id: 'med_sunset',     label: '지중해 노을' },
+    { id: 'med_day',        label: '지중해 낮' },
     { id: 'sheer_beach',    label: '실크 비키니' },
     { id: 'longhair_night', label: '긴머리 밤서재' },
     { id: 'night',          label: '밤의 서재' },
@@ -505,7 +534,9 @@ Object.assign(Mob, {
   ],
   _CG_LINES: {
     sera: {
-      fireplace:   '창밖에 눈이 소복소복 내려요. 벽난로 앞 따뜻한 담요 안으로 이리 오세요.',
+      world_travel: '경복궁 처마 선 아래에서 한복 입고 걸으니 시간이 천천히 흐르는 기분이에요.',
+      christmas:    '크리스마스 마켓 트리 불빛 아래서 핫초코 한 잔, 오늘 밤 정말 행복해요.',
+      fireplace:    '창밖에 눈이 소복소복 내려요. 벽난로 앞 따뜻한 담요 안으로 이리 오세요.',
       sheer_beach: '햇살이 부서지는 지중해 해변이에요. 오늘만큼은 책 덮고 파도 소리만 들어요.',
       dolphin:     '정원 벤치에서 레모네이드 마시며 기다리고 있었어요. 여기 옆에 앉을래요?',
       window:      '오후 햇살이 딱 좋아요. 오늘 읽은 이야기, 여기서 천천히 나눠 볼까요?',
@@ -519,6 +550,9 @@ Object.assign(Mob, {
       sports:      '가볍게 스트레칭하고 땀 식히는 중이에요. 몸이 가벼워지니까 머리도 맑아지죠?',
     },
     lina: {
+      world_travel:   '노을 지는 비행기 창가 자리야. 구름 위에서 정리하니까 머리가 맑아지네.',
+      snow_blvd:      '눈꽃 가로등 아래서 스노우볼을 흔들어 봤어… 손이 살짝 시렵지만 정말 예쁘지?',
+      boutique:       '어, 언니… 이건 저한테 너무 화려하지 않을까요?! 잠깐만요!',
       fireplace:      '눈 오는 날 벽난로 앞에서 차 마시니까 계산이 더 잘 되네. 옆자리 비워 뒀어.',
       sheer_beach:    '바닷바람에 실크 스카프가 날리네… 잠깐만, 이쪽 보고 웃어 봐!',
       longhair_night: '안경 벗고 머리 풀었더니 좀 낯설지? 오늘 밤은 편하게 이야기만 나누자.',
@@ -533,7 +567,9 @@ Object.assign(Mob, {
       beach:          '바다에서도 나침반이랑 책은 필수지! 파도 소리 들으니까 집중이 더 잘 되네.',
     },
     hayoon: {
-      fireplace:   '겨울 여행 끝에 벽난로 앞에 앉은 기분이야! 따뜻한 코코아 마시면서 사진 정리하자.',
+      world_travel: '파리 에펠탑 앞 노천 카페야! 크루아상 냄새랑 파리 바람이 꿈만 같아!',
+      christmas:    '광장 크리스마스 트리 불빛 진짜 예쁘다! 눈송이 잡으면서 같이 사진 찍자!',
+      fireplace:    '겨울 여행 끝에 벽난로 앞에 앉은 기분이야! 따뜻한 코코아 마시면서 사진 정리하자.',
       sheer_beach: '에메랄드 바다 앞이라 기분 최고야! 자, 여기 서 봐, 오늘 인생샷 찍어 줄게!',
       sports:      '햇살 드는 피트니스에서 땀 빼고 나니까 엄청 상쾌해! 너도 같이 스트레칭할래?',
       dolphin:     '바닷바람 맞으며 걷는데 기분 최고야! 손 잡아, 저쪽 언덕까지 같이 뛰어가자!',
@@ -547,7 +583,9 @@ Object.assign(Mob, {
       beach:       '돌담에 앉아서 바다 보고 있었어. 카메라 챙겨 왔으니까 오늘 추억 가득 남기자!',
     },
     claire: {
-      fireplace:   '눈 내리는 밤, 벽난로 불빛과 따뜻한 와인 한 잔이면 더 바랄 게 없죠.',
+      world_travel: '교토 단풍 툇마루에서 마시는 말차 한 잔, 참 고즈넉하고 우아하네요.',
+      snow_blvd:    '눈꽃이 흩날리는 강변 산책로에서 마시는 따뜻한 뱅쇼, 더없이 근사한 겨울밤이에요.',
+      fireplace:    '눈 내리는 밤, 벽난로 불빛과 따뜻한 와인 한 잔이면 더 바랄 게 없죠.',
       sheer_beach: '지중해의 햇살 아래서 보내는 오후는 언제나 우아하네요. 이쪽으로 오세요.',
       dolphin:     '노을 지는 테라스에서 운동 마치고 바람 쐬는 중이에요. 자, 이쪽으로 와요.',
       window:      '오후의 빛이 꽤 근사하죠? 차가 식기 전에 오늘 읽은 경제 이야기 들려주세요.',
@@ -561,7 +599,9 @@ Object.assign(Mob, {
       sports:      '꾸준히 몸을 다듬는 것도 지성을 지키는 일이에요. 오늘도 멋지게 해내셨네요.',
     },
     moa: {
-      fireplace:   '벽난로 앞에서 털담요 덮고 책 읽으면 세상 부러울 게 없어요~ 옆에 앉아요!',
+      world_travel: '베네치아 운하 앞에서 젤라또 먹으니까 천국이 따로 없어요~ 한 입 드실래요?',
+      christmas:    '별 모양 진저브레드 쿠키 냄새가 너무 달콤해요! 산타 판초 귀엽죠?',
+      fireplace:    '벽난로 앞에서 털담요 덮고 책 읽으면 세상 부러울 게 없어요~ 옆에 앉아요!',
       sheer_beach: '바다 바람이 간지러워요! 시원한 주스 챙겨 왔으니까 파라솔 아래서 같이 쉬어요!',
       dolphin:     '공원 정자에서 아이스크림 먹으려고 기다렸어요! 손 잡아요, 여기 그늘 진짜 시원해요!',
       window:      '포근한 소파에 앉아서 따뜻한 차 마시고 있었어요. 오늘 하루 어땠어요?',
@@ -574,18 +614,40 @@ Object.assign(Mob, {
       beach:       '바구니에 과일이랑 주스 가득 챙겨 왔어요! 파라솔 밑에서 같이 쉬어요!',
     },
     hajun: {
-      fireplace:   '눈이 꽤 내리네. 벽난로 옆에 앉아서 따뜻한 커피 한 잔 마시며 오늘 읽은 거 정리하자.',
+      world_travel: '파리 노천 카페 분위기 괜찮네. 오늘 작업 영감이 꽤 떠오를 것 같아.',
+      snow_blvd:    '목도리 단단히 여며. 눈 맞으면서 마시는 핫초코도 나름 분위기 있네.',
+      med_sunset:   '지중해 노을이 꽤 근사하네. 잠깐 기대서 바다 소리 좀 같이 듣자.',
+      fireplace:    '눈이 꽤 내리네. 벽난로 옆에 앉아서 따뜻한 커피 한 잔 마시며 오늘 읽은 거 정리하자.',
     },
     seowoo: {
-      window:      '오후 햇살이 서재에 딱 예쁘게 들어왔어요! 오늘 읽은 이야기 들려주실래요?',
-      sports:      '가볍게 운동하고 나니까 기분이 정말 상쾌하네요! 물 한 잔 드세요.',
+      world_travel: '베네치아 운하 위로 곤돌라 지나가는 거 봐! 젤라또 하나씩 사 먹을래요?',
+      christmas:    '이 스노우볼 봐, 흔들면 작은 마을에 눈이 내려요! 진짜 귀엽지 않아요?',
+      fireplace:    '창밖 눈 보면서 벽난로 앞에서 차 마시니까 마음까지 포근해지네요.',
+      med_sunset:   '노을빛이 바다에 반사돼서 정말 예뻐요. 오늘 하루도 고생 많았어요!',
+      window:       '오후 햇살이 서재에 딱 예쁘게 들어왔어요! 오늘 읽은 이야기 들려주실래요?',
+      sports:       '가볍게 운동하고 나니까 기분이 정말 상쾌하네요! 물 한 잔 드세요.',
     },
     eunsung: {
-      night:       '밤이 깊어질수록 생각이 또렷해지는 법이죠. 오늘의 핵심만 차분히 짚어 봅시다.',
+      world_travel: '경복궁 처마와 북한산 능선이 참 단정하게 어우러지는군요. 스케치해 두었습니다.',
+      snow_blvd:    '손바닥 위에 내려앉은 눈결정이 꽤 정교하군요. 작은 연말 선물도 준비했습니다.',
+      fireplace:    '벽난로 온기 아래에서는 복잡한 문제도 차분히 풀리는 법이죠.',
+      med_sunset:   '황금빛 지중해 노을 아래서 나누는 사색도 나쁘지 않군요.',
+      night:        '밤이 깊어질수록 생각이 또렷해지는 법이죠. 오늘의 핵심만 차분히 짚어 봅시다.',
     },
     taeo: {
-      window:      '창가 햇살 진짜 좋다! 책 한 편 딱 끝내고 오늘은 어디든 산책 나가자!',
-      sports:      '땀 쫙 빼고 나니까 컨디션 최상! 자, 너도 한 세트 더 가 볼까?',
+      world_travel: '교토 히가시야마 골목에서 필름 카메라로 인생샷 건졌어! 같이 볼래?',
+      christmas:    '산타 모자 장착 완료! 트리 불빛 배경으로 오늘 최고의 사진 남겨 줄게!',
+      boutique:     '에이~ 누나, 단골인데 서비스 하나 딱 챙겨 주시죠! 이 코트 완전 내 스타일인데!',
+      fireplace:    '밖엔 눈 펑펑 오는데 벽난로 앞은 완전 천국이다! 코코아 한 잔 더 탈까?',
+      med_day:      '지중해 햇살 진짜 눈부시다! 당장 바다로 뛰어들고 싶어지는 날씨야!',
+      window:       '창가 햇살 진짜 좋다! 책 한 편 딱 끝내고 오늘은 어디든 산책 나가자!',
+      sports:       '땀 쫙 빼고 나니까 컨디션 최상! 자, 너도 한 세트 더 가 볼까?',
+    },
+    juwon: {
+      world_travel: '구름 위 창가석에서 바라보는 풍경이 인상적이군요. 착륙 전까지 오늘 기록을 마칩시다.',
+      christmas:    '시나몬 향 나는 따뜻한 사이다 한 잔이면 겨울밤 마켓 공기도 꽤 근사하군.',
+      fireplace:    '벽난로 앞에서 조용히 하루를 결산하는 시간, 가장 품격 있는 휴식이죠.',
+      med_day:      '지중해 테라스의 맑은 오후입니다. 커피 한 잔 내려 두었으니 편히 앉으시죠.',
     },
   },
   _cgHero: '',
@@ -1024,48 +1086,210 @@ Object.assign(Mob, {
     clearTimeout(rs.autoTimer);
     clearInterval(rs.actTimer);
     rs.autoTimer = null;
-    rs.spot = `act_${slot}`;
-    rs.actMode = { scene, slot };
-    rs.actFrame = 1;
-    rs.action = 'special';
-    rs.fxIcon = cfg.fx || '';
-    rs.bubble = cfg.line;
-    rs.expr = slot === 'b' && scene === 'classroom' ? 'sleepy' : 'sparkle';
-    rs.x = 50; rs.y = 70; rs.face = 1;
-    this._studyRoomApplyDOM(360);
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
-      rs.actTimer = setInterval(() => {
-        if (!document.querySelector('[data-study-room]') || !rs.actMode) {
-          clearInterval(rs.actTimer); rs.actTimer = null; return;
-        }
-        rs.actFrame = rs.actFrame === 1 ? 2 : 1;
-        this._studyRoomApplyDOM(0);
-      }, 680);
+
+    const actual = this._studyRoomThemeActual();
+    const nav = this._roomNavOf(actual);
+    const matchingWp = (nav.waypoints || []).find(w => w.actSlot === slot);
+    const destPt = matchingWp
+      ? { x: matchingWp.x, y: matchingWp.y }
+      : this._roomClampFloor(50, 78, actual);
+
+    const startAct = () => {
+      rs.spot = `act_${slot}`;
+      rs.actMode = { scene, slot };
+      rs.actFrame = 1;
+      rs.action = 'special';
+      rs.fxIcon = cfg.fx || '';
+      const bgLine = this._roomPickBgSpeech(actual, 'action_slot');
+      rs.bubble = bgLine ? bgLine.text : cfg.line;
+      if (bgLine?.fx) rs.fxIcon = bgLine.fx;
+      rs.expr = slot === 'b' && scene === 'classroom' ? 'sleepy' : 'sparkle';
+      rs.face = 1;
+      this._studyRoomApplyDOM(0);
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        const ivMs = cfg.swimGlide ? 380 : 540;
+        let glideDir = 1;
+        rs.actTimer = setInterval(() => {
+          if (!document.querySelector('[data-study-room]') || !rs.actMode) {
+            clearInterval(rs.actTimer); rs.actTimer = null; return;
+          }
+          rs.actFrame = rs.actFrame === 1 ? 2 : 1;
+          if (cfg.swimGlide) {
+            rs.x += glideDir * 4;
+            if (rs.x >= 72) { rs.x = 72; glideDir = -1; }
+            if (rs.x <= 24) { rs.x = 24; glideDir = 1; }
+            rs.face = glideDir;
+            this._studyRoomApplyDOM(360);
+          } else {
+            this._studyRoomApplyDOM(0);
+          }
+        }, ivMs);
+      }
+      if (cfg.triggerNpc && this._roomNpcOf(actual)) {
+        setTimeout(() => this._studyNpcPlayBanter(), 700);
+      }
+      rs.autoTimer = setTimeout(() => {
+        clearInterval(rs.actTimer); rs.actTimer = null; rs.actMode = null; rs.fxIcon = '';
+        this._studyRoomAutoStep();
+      }, 9500);
+    };
+
+    const dist = Math.hypot(destPt.x - rs.x, destPt.y - rs.y);
+    if (dist > 4) {
+      this._roomWalkToPoint(destPt, startAct, false);
+    } else {
+      rs.x = destPt.x; rs.y = destPt.y;
+      startAct();
     }
-    rs.autoTimer = setTimeout(() => {
-      clearInterval(rs.actTimer); rs.actTimer = null; rs.actMode = null; rs.fxIcon = '';
-      this._studyRoomAutoStep();
-    }, 9500);
   },
 
   _roomActionBtnsHTML() {
     const e = s => this._hmEsc(s);
-    const scene = this._roomActSceneFor();
+    const actual = this._studyRoomThemeActual();
+    const scene = this._roomActSceneFor(actual);
     const spec = scene ? this._SCENE_ACTIONS[scene] : null;
+    const npc = this._roomNpcOf(actual);
     const base = [
-      { id: 'desk',      label: '책상 공부', fn: "Mob.studyRoomGo('desk',true)" },
-      { id: 'bookshelf', label: '책장 독서', fn: "Mob.studyRoomGo('bookshelf',true)" },
-      { id: 'tea',       label: '창가 휴식', fn: "Mob.studyRoomGo('tea',true)" },
+      { id: 'desk',      label: '산책하기', fn: "Mob.studyRoomGo('desk',true)" },
+      { id: 'bookshelf', label: '둘러보기', fn: "Mob.studyRoomGo('bookshelf',true)" },
+      { id: 'tea',       label: '쉬어가기', fn: "Mob.studyRoomGo('tea',true)" },
       { id: 'center',    label: '펫과 놀기', fn: "Mob.studyRoomGo('center',true)" },
     ];
-    const extras = spec ? [
-      { id: 'act_a', label: spec.a.label, fn: "Mob.studyRoomSpecialAct('a')", special: true },
-      { id: 'act_b', label: spec.b.label, fn: "Mob.studyRoomSpecialAct('b')", special: true },
-    ] : [];
+    const extras = [];
+    if (npc) extras.push({ id: 'npc_chat', label: `${npc.name.split(' ').pop()}와 대화`, fn: 'Mob.studyRoomNpcChat()', npcBtn: true });
+    if (spec) {
+      extras.push({ id: 'act_a', label: spec.a.label, fn: "Mob.studyRoomSpecialAct('a')", special: true });
+      extras.push({ id: 'act_b', label: spec.b.label, fn: "Mob.studyRoomSpecialAct('b')", special: true });
+    }
     return [...extras, ...base].map(b =>
-      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
+      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${b.npcBtn ? ' is-npc-btn' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
     ).join('');
+  },
+
+  _studyNpcClearTimers() {
+    const n = this._roomState.npc;
+    if (!n) return;
+    clearInterval(n.timer); n.timer = null;
+    (n.chatTimers || []).forEach(t => clearTimeout(t));
+    n.chatTimers = [];
+  },
+
+  _studyNpcStart() {
+    this._studyNpcClearTimers();
+    const actual = this._studyRoomThemeActual();
+    const npc = this._roomNpcOf(actual);
+    const ns = this._roomState.npc;
+    if (!npc || !ns) return;
+    ns.frame = 1; ns.slot = 'a'; ns.bubble = ''; ns.fx = '';
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      ns.timer = setInterval(() => {
+        if (!document.querySelector('[data-rm-npc]')) {
+          clearInterval(ns.timer); ns.timer = null; return;
+        }
+        ns.frame = ns.frame === 1 ? 2 : 1;
+        this._studyApplyNpcDOM();
+      }, npc.intervalMs || 520);
+    }
+    this._studyApplyNpcDOM();
+  },
+
+  _studyApplyNpcDOM() {
+    const actual = this._studyRoomThemeActual();
+    const npc = this._roomNpcOf(actual);
+    const ns = this._roomState.npc;
+    if (!npc || !ns) return;
+    const src = `img/study/npc/${npc.id}_${ns.slot || 'a'}${ns.frame || 1}.png`;
+    const scale = this._roomDepthScale(npc.y, actual);
+    document.querySelectorAll('[data-study-room] [data-rm-npc]').forEach(elN => {
+      elN.style.left = `${npc.x}%`;
+      elN.style.top = `${npc.y}%`;
+      elN.style.zIndex = String(Math.round(npc.y * 10));
+      elN.style.setProperty('--rm-scale', scale);
+      const img = elN.querySelector('.rm-npc-img');
+      if (img && img.getAttribute('src') !== src) img.setAttribute('src', src);
+      const bub = elN.querySelector('[data-rm-npc-bubble]');
+      if (bub) {
+        if (ns.bubble) {
+          bub.textContent = ns.bubble;
+          bub.classList.toggle('is-left', npc.x < 34);
+          bub.classList.toggle('is-right', npc.x > 66);
+          bub.hidden = false;
+        } else {
+          bub.hidden = true;
+        }
+      }
+      const fx = elN.querySelector('[data-rm-npc-fx]');
+      if (fx) {
+        if (ns.fx) {
+          const fsrc = `img/study/fx/${ns.fx}.png`;
+          if (fx.getAttribute('src') !== fsrc) fx.setAttribute('src', fsrc);
+          fx.hidden = false;
+        } else {
+          fx.hidden = true;
+        }
+      }
+    });
+  },
+
+  _studyNpcPlayBanter() {
+    const actual = this._studyRoomThemeActual();
+    const npc = this._roomNpcOf(actual);
+    const rs = this._roomState;
+    const ns = rs.npc;
+    if (!npc || !ns) return;
+    (ns.chatTimers || []).forEach(t => clearTimeout(t));
+    ns.chatTimers = [];
+
+    const heroId = this._studyHeroId();
+    const script = npc.banter[heroId] || npc.banter._default || [];
+    if (!script.length) return;
+    ns.slot = 'b';
+    script.forEach((turn, idx) => {
+      const t = setTimeout(() => {
+        if (!document.querySelector('[data-rm-npc]')) return;
+        if (turn.who === 'npc') {
+          ns.bubble = turn.text;
+          ns.fx = turn.fx || 'sparkle';
+          this._studyApplyNpcDOM();
+        } else {
+          rs.bubble = turn.text;
+          rs.fxIcon = turn.fx || 'heart';
+          rs.expr = turn.fx === 'sweat' ? 'shy' : turn.fx === 'zzz' ? 'sleepy' : 'sparkle';
+          this._studyRoomApplyDOM(0);
+        }
+      }, idx * 1750);
+      ns.chatTimers.push(t);
+    });
+    const endT = setTimeout(() => {
+      ns.slot = 'a'; ns.bubble = ''; ns.fx = '';
+      this._studyApplyNpcDOM();
+    }, script.length * 1750 + 2600);
+    ns.chatTimers.push(endT);
+  },
+
+  studyRoomNpcChat() {
+    const actual = this._studyRoomThemeActual();
+    const npc = this._roomNpcOf(actual);
+    if (!npc) return;
+    const nav = this._roomNavOf(actual);
+    const rs = this._roomState;
+    clearTimeout(rs.walkTimer);
+    clearTimeout(rs.autoTimer);
+    clearInterval(rs.actTimer);
+    rs.actTimer = null; rs.actMode = null;
+    rs.spot = 'npc_chat';
+
+    const npcWp = (nav.waypoints || []).find(w => w.npc === npc.id);
+    const pt = npcWp ? { x: npcWp.x, y: npcWp.y } : this._roomClampFloor(npc.x + (npc.x < 50 ? 12 : -12), npc.y + 2, actual);
+    this._roomWalkToPoint(pt, () => {
+      rs.face = npc.x >= rs.x ? 1 : -1;
+      rs.action = 'idle';
+      this._studyRoomApplyDOM(0);
+      this._studyNpcPlayBanter();
+      rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 9500);
+    }, true);
   },
 
   studySetRoomTheme(id) {
@@ -1073,14 +1297,40 @@ Object.assign(Mob, {
     try { localStorage.setItem('study-room-theme', id); } catch {}
     const actual = this._studyRoomThemeActual();
     const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
-    clearInterval(this._roomState.actTimer);
-    this._roomState.actTimer = null;
-    this._roomState.actMode = null;
-    this._roomState.fxIcon = '';
+    const nav = this._roomNavOf(actual);
+    const rs = this._roomState;
+    clearTimeout(rs.walkTimer);
+    clearTimeout(rs.autoTimer);
+    clearInterval(rs.actTimer);
+    rs.actTimer = null; rs.actMode = null; rs.fxIcon = '';
+    this._studyNpcClearTimers();
+
+    /* §8-C: 배경 전환 시 안전한 스폰 좌표로 캐릭터·펫 즉시 재배치 (벽 끼임 방지) */
+    const sp0 = (nav.spawnPoints && nav.spawnPoints[0]) || { x: 50, y: 80 };
+    const safeH = this._roomClampFloor(sp0.x, sp0.y, actual);
+    rs.x = safeH.x; rs.y = safeH.y; rs.action = 'idle'; rs.spot = 'desk';
+    const safeP0 = this._roomClampFloor(safeH.x - 10, safeH.y + 3, actual);
+    const safeP1 = this._roomClampFloor(safeH.x + 10, safeH.y + 4, actual);
+    rs.p0.x = safeP0.x; rs.p0.y = safeP0.y; rs.p0.action = 'idle';
+    rs.p1.x = safeP1.x; rs.p1.y = safeP1.y; rs.p1.action = 'idle';
+
+    /* §9 on_enter 맞춤 말풍선 + 이펙트 아이콘 */
+    rs.seq += 1;
+    const enterLine = this._roomPickBgSpeech(actual, 'on_enter');
+    if (enterLine) {
+      rs.bubble = enterLine.text;
+      rs.fxIcon = enterLine.fx || 'sparkle';
+      rs.expr = 'sparkle';
+    } else {
+      const pick = this._roomPickLine(rs.spot, this._studyStats());
+      rs.bubble = pick.text; rs.expr = pick.expr;
+    }
+
+    /* 스테이지 DOM 재생성 (고정 NPC 스폰/제거 즉시 반영) */
+    const st = this._studyStats();
     document.querySelectorAll('[data-study-room]').forEach(room => {
-      room.setAttribute('data-rm-theme', actual);
-      const img = room.querySelector('.rm-bg-img');
-      if (img) { img.src = meta.img; img.alt = meta.alt; }
+      const inter = room.classList.contains('is-interactive');
+      room.outerHTML = this._studyMiniRoomHTML(st, inter);
     });
     document.querySelectorAll('[data-rm-theme-btn]').forEach(b => {
       const on = b.getAttribute('data-rm-theme-btn') === id;
@@ -1089,16 +1339,9 @@ Object.assign(Mob, {
     });
     const actRail = el('rmActsRail');
     if (actRail) actRail.innerHTML = this._roomActionBtnsHTML();
-    // If this space has a signature 2-frame action, kick off slot A right away so the user sees it alive!
-    if (meta.actScene && this._SCENE_ACTIONS[meta.actScene]) {
-      this.studyRoomSpecialAct('a');
-      return;
-    }
-    this._roomState.seq += 1;
-    const pick = this._roomPickLine(this._roomState.spot, this._studyStats());
-    this._roomState.bubble = pick.text;
-    this._roomState.expr = pick.expr;
     this._studyRoomApplyDOM(0);
+    this._studyNpcStart();
+    rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4200);
   },
 
   _roomPickLine(spot, st) {
@@ -1259,13 +1502,22 @@ Object.assign(Mob, {
     return pool[idx];
   },
 
-  _roomClampFloor(rawX, rawY) {
-    const cx = 50, cy = 69, rx = 25, ry = 18.5;
-    let dx = (rawX - cx) / rx;
-    let dy = (rawY - cy) / ry;
-    const man = Math.abs(dx) + Math.abs(dy);
-    if (man > 1) { dx /= man; dy /= man; }
-    return { x: Math.round(cx + dx * rx), y: Math.round(cy + dy * ry) };
+  _roomClampFloor(rawX, rawY, themeId) {
+    const nav = this._roomNavOf(themeId);
+    const b = nav.walkableBounds;
+    if (nav.movementMode === 'path_graph' && Array.isArray(nav.waypoints) && nav.waypoints.length) {
+      const wp = this._roomNearestWaypoint(rawX, rawY, nav);
+      return { x: wp.x, y: wp.y, wpId: wp.id };
+    }
+    let x = Math.max(b.minX, Math.min(b.maxX, Math.round(rawX)));
+    let y = Math.max(b.minY, Math.min(b.maxY, Math.round(rawY)));
+    if (this._roomIsBlocked(x, y, nav)) {
+      const wp = this._roomNearestWaypoint(x, y, nav);
+      if (wp) return { x: wp.x, y: wp.y, wpId: wp.id };
+      const sp = (nav.spawnPoints && nav.spawnPoints[0]) || { x: 50, y: 80 };
+      return { x: sp.x, y: sp.y };
+    }
+    return { x, y };
   },
 
   _seraPoseImg(action) {
@@ -1330,10 +1582,23 @@ Object.assign(Mob, {
       </div>`;
     }).join('');
 
+    const npc = this._roomNpcOf(actual);
+    const ns = rs.npc || { frame: 1, slot: 'a', bubble: '', fx: '' };
+    const npcHtml = npc ? `<div class="rm-actor rm-npc" data-rm-npc="${npc.id}" style="left:${npc.x}%;top:${npc.y}%;z-index:${Math.round(npc.y * 10)};--rm-scale:${this._roomDepthScale(npc.y, actual)}"${interactive ? ' onclick="event.stopPropagation();Mob.studyRoomNpcChat()"' : ''} title="${e(npc.name)}와 대화하기">
+      <div class="rm-bubble is-npc" data-rm-npc-bubble${ns.bubble ? '' : ' hidden'}>${e(ns.bubble || '')}</div>
+      <img class="rm-fx-icon" data-rm-npc-fx src="${ns.fx ? `img/study/fx/${ns.fx}.png` : ''}" alt=""${ns.fx ? '' : ' hidden'} decoding="async"/>
+      <span class="rm-floor-shadow" aria-hidden="true"></span>
+      <div class="rm-flip" style="transform:scaleX(${npc.face || 1})">
+        <img class="rm-sprite-img rm-npc-img" src="img/study/npc/${npc.id}_${ns.slot || 'a'}${ns.frame || 1}.png" alt="${e(npc.name)}" decoding="async"/>
+      </div>
+      <span class="rm-npc-tag">${e(npc.name.split(' ').pop())}</span>
+    </div>` : '';
+
     return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
       <img class="rm-bg-img" src="${meta.img}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
+      ${npcHtml}
       ${petActors}
-      <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)}">
+      <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)};--rm-scale:${this._roomDepthScale(rs.y, actual)}"${interactive ? ' onclick="event.stopPropagation();Mob.studyRoomTalk()"' : ''}>
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
         <img class="rm-fx-icon" data-rm-fx src="${rs.fxIcon ? `img/study/fx/${rs.fxIcon}.png` : ''}" alt=""${rs.fxIcon ? '' : ' hidden'} decoding="async"/>
         <span class="rm-floor-shadow" aria-hidden="true"></span>
@@ -1387,9 +1652,18 @@ Object.assign(Mob, {
   studyRoomTalk() {
     const rs = this._roomState;
     rs.seq += 1;
-    const pick = this._roomPickLine(rs.spot, this._studyStats());
-    rs.bubble = pick.text;
-    rs.expr = pick.expr;
+    const actual = this._studyRoomThemeActual();
+    const bgTap = this._roomPickBgSpeech(actual, 'on_tap');
+    if (bgTap) {
+      rs.bubble = bgTap.text;
+      rs.fxIcon = bgTap.fx || 'heart';
+      rs.expr = 'sparkle';
+    } else {
+      const pick = this._roomPickLine(rs.spot, this._studyStats());
+      rs.bubble = pick.text;
+      rs.expr = pick.expr;
+      rs.fxIcon = 'heart';
+    }
     this._studyRoomApplyDOM(0);
     const box = el('stRoomDialog');
     if (box) {
@@ -1405,12 +1679,24 @@ Object.assign(Mob, {
       clearTimeout(rs.autoTimer); clearTimeout(rs.walkTimer);
       clearTimeout(rs.p0.timer); clearTimeout(rs.p0.walkTimer);
       clearTimeout(rs.p1.timer); clearTimeout(rs.p1.walkTimer);
-      rs.autoTimer = rs.p0.timer = rs.p1.timer = null;
+      clearInterval(rs.actTimer);
+      this._studyNpcClearTimers();
+      rs.autoTimer = rs.p0.timer = rs.p1.timer = rs.actTimer = null;
       return;
     }
+    /* 현재 좌표가 현재 배경 안전 구역 밖이면 안전 스폰으로 보정 */
+    const actual = this._studyRoomThemeActual();
+    const safeH = this._roomClampFloor(rs.x, rs.y, actual);
+    rs.x = safeH.x; rs.y = safeH.y;
+    const safeP0 = this._roomClampFloor(rs.p0.x, rs.p0.y, actual);
+    rs.p0.x = safeP0.x; rs.p0.y = safeP0.y;
+    const safeP1 = this._roomClampFloor(rs.p1.x, rs.p1.y, actual);
+    rs.p1.x = safeP1.x; rs.p1.y = safeP1.y;
+
     this._studyRoomApplyDOM(0);
     this._studyRoomPreload();
-    if (!rs.autoTimer) rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4800);
+    if (!rs.npc.timer && this._roomNpcOf(actual)) this._studyNpcStart();
+    if (!rs.autoTimer) rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 4400);
     if (!rs.p0.timer)  rs.p0.timer  = setTimeout(() => this._studyPetRoam('p0'), 3100);
     if (!rs.p1.timer)  rs.p1.timer  = setTimeout(() => this._studyPetRoam('p1'), 2300);
   },
@@ -1424,10 +1710,44 @@ Object.assign(Mob, {
       rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 6000);
       return;
     }
+    const actual = this._studyRoomThemeActual();
+    const nav = this._roomNavOf(actual);
+    rs.seq += 1;
+
+    /* 1. 경로 그래프(Waypoint)가 있는 공간이면 길 위 노드를 따라 자율 이동 + 도착 시 액션/NPC 대화 */
+    if (Array.isArray(nav.waypoints) && nav.waypoints.length) {
+      const curWp = this._roomNearestWaypoint(rs.x, rs.y, nav);
+      const others = nav.waypoints.filter(w => w.id !== curWp?.id);
+      const nextWp = others[rs.seq % others.length] || nav.waypoints[0];
+      this._roomWalkToPoint({ x: nextWp.x, y: nextWp.y, wpId: nextWp.id }, () => {
+        if (nextWp.npc && this._roomNpcOf(actual) && rs.seq % 2 === 0) {
+          rs.face = this._roomNpcOf(actual).x >= rs.x ? 1 : -1;
+          rs.action = 'idle';
+          this._studyRoomApplyDOM(0);
+          this._studyNpcPlayBanter();
+          rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 8800);
+        } else if (nextWp.actSlot && this._roomActSceneFor(actual)) {
+          this.studyRoomSpecialAct(nextWp.actSlot);
+        } else {
+          const line = this._roomPickBgSpeech(actual, 'roam_idle') || this._roomPickLine('desk', this._studyStats());
+          rs.action = 'idle';
+          rs.bubble = line.text;
+          rs.fxIcon = line.fx || '';
+          rs.expr = line.expr || 'smile';
+          this._studyRoomApplyDOM(0);
+          rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 6400);
+        }
+      }, false);
+      return;
+    }
+
+    /* 2. Free Roam 공간이면 안전 바닥 범위 안에서 자연스럽게 산책 */
+    const b = nav.walkableBounds;
+    const rx = b.minX + Math.round(((rs.seq * 37) % 100) / 100 * (b.maxX - b.minX));
+    const ry = b.minY + Math.round(((rs.seq * 53) % 100) / 100 * (b.maxY - b.minY));
+    const pt = this._roomClampFloor(rx, ry, actual);
     const order = ['desk', 'bookshelf', 'center', 'tea'];
-    const choices = order.filter(k => k !== rs.spot);
-    const next = choices[rs.seq % choices.length];
-    this.studyRoomGo(next, false);
+    this.studyRoomGo(order[rs.seq % order.length], false, pt);
   },
 
   _studyPetRoam(slotKey) {
@@ -1441,11 +1761,20 @@ Object.assign(Mob, {
       pet.timer = setTimeout(() => this._studyPetRoam(slotKey), 6000);
       return;
     }
-    const pts = slotKey === 'p0' ? this._PET_WAYPOINTS_A : this._PET_WAYPOINTS_B;
-    pet.idx = (pet.idx + 1) % pts.length;
-    let wp = pts[pet.idx];
-    if (slotKey === 'p1' && pet.idx % 3 === 0) {
-      wp = this._roomClampFloor(rs.x + (rs.x > 50 ? -11 : 11), rs.y + 5);
+    const actual = this._studyRoomThemeActual();
+    const nav = this._roomNavOf(actual);
+    const b = nav.walkableBounds;
+    pet.idx = (pet.idx + 1) % 6;
+    let wp;
+    if (Array.isArray(nav.waypoints) && nav.waypoints.length) {
+      const landWps = nav.waypoints.filter(w => !w.swim);
+      const pickList = landWps.length ? landWps : nav.waypoints;
+      const node = pickList[(pet.idx + (slotKey === 'p1' ? 2 : 0)) % pickList.length];
+      wp = { x: Math.max(b.minX, Math.min(b.maxX, node.x + (slotKey === 'p1' ? 4 : -4))), y: Math.max(b.minY, Math.min(b.maxY, node.y + 2)) };
+    } else {
+      const rx = b.minX + Math.round(((pet.idx * 41 + (slotKey === 'p1' ? 29 : 11)) % 100) / 100 * (b.maxX - b.minX));
+      const ry = b.minY + Math.round(((pet.idx * 59 + (slotKey === 'p1' ? 17 : 3)) % 100) / 100 * (b.maxY - b.minY));
+      wp = this._roomClampFloor(rx, ry, actual);
     }
     const dist = Math.hypot(wp.x - pet.x, wp.y - pet.y);
     const durMs = Math.max(700, Math.min(2400, Math.round(dist * (slotKey === 'p1' ? 42 : 52))));
@@ -1469,7 +1798,7 @@ Object.assign(Mob, {
     const pet = this._roomState[slotKey];
     if (!pet) return;
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
-    const scale = (0.86 + (pet.y - 48) * 0.0044).toFixed(3);
+    const scale = this._roomDepthScale(pet.y);
     document.querySelectorAll(`[data-study-room] [data-rm-pet="${slotKey}"]`).forEach(elP => {
       const pid = elP.getAttribute('data-pet-id');
       const wantSrc = this._miniPetImg(pid, pet.action);
@@ -1490,7 +1819,7 @@ Object.assign(Mob, {
     const rs = this._roomState;
     const hero = this._studyHeroMeta();
     const dur = durMs > 0 ? `${durMs}ms` : '0ms';
-    const scale = (0.86 + (rs.y - 48) * 0.0044).toFixed(3);
+    const scale = this._roomDepthScale(rs.y);
     const exprSrc = hero.hasExpr ? `img/study/sera_expr_${rs.expr || 'smile'}.jpg` : hero.avatar;
     const seraSrc = this._seraPoseImg(rs.action);
     document.querySelectorAll('[data-study-room]').forEach(room => {
@@ -1536,6 +1865,55 @@ Object.assign(Mob, {
     });
   },
 
+  /** BFS Waypoint 다단계 경로 이동 (길이 있는 배경은 반드시 길을 따라 걷는다!) */
+  _roomWalkToPoint(destPt, onArrive, manual) {
+    const rs = this._roomState;
+    const actual = this._studyRoomThemeActual();
+    const nav = this._roomNavOf(actual);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(rs.walkTimer);
+
+    let steps = [{ x: destPt.x, y: destPt.y }];
+    if (Array.isArray(nav.waypoints) && nav.waypoints.length) {
+      const startWp = this._roomNearestWaypoint(rs.x, rs.y, nav);
+      const goalWp = destPt.wpId
+        ? nav.waypoints.find(w => w.id === destPt.wpId) || this._roomNearestWaypoint(destPt.x, destPt.y, nav)
+        : this._roomNearestWaypoint(destPt.x, destPt.y, nav);
+      if (startWp && goalWp) {
+        const path = this._roomFindPath(startWp.id, goalWp.id, nav);
+        if (path.length > 1) {
+          steps = path.slice(1).map(n => ({ x: n.x, y: n.y, swim: !!n.swim }));
+        }
+        if (nav.movementMode === 'hybrid' && !destPt.wpId && Math.hypot(destPt.x - goalWp.x, destPt.y - goalWp.y) > 4) {
+          steps.push({ x: destPt.x, y: destPt.y });
+        }
+      }
+    }
+
+    const walkNext = idx => {
+      if (idx >= steps.length) { onArrive(); return; }
+      const leg = steps[idx];
+      const dist = Math.hypot(leg.x - rs.x, leg.y - rs.y);
+      const durMs = (reduce || dist < 2) ? 0 : Math.max(460, Math.min(1800, Math.round(dist * 36)));
+      rs.face = leg.x < rs.x ? -1 : 1;
+      if (leg.swim && actual === 'pool') {
+        rs.actMode = { scene: 'pool', slot: 'a' };
+        rs.actFrame = (idx % 2) + 1;
+        rs.action = 'special';
+        rs.fxIcon = 'splash';
+      } else {
+        rs.actMode = null;
+        rs.action = (leg.y < rs.y - 4) ? 'back' : 'walk';
+      }
+      rs.x = leg.x; rs.y = leg.y;
+      if (idx === 0 && manual) rs.bubble = '길을 따라 총총 걸어가는 중…';
+      this._studyRoomApplyDOM(durMs);
+      if (durMs === 0) { walkNext(idx + 1); return; }
+      rs.walkTimer = setTimeout(() => walkNext(idx + 1), durMs + 25);
+    };
+    walkNext(0);
+  },
+
   studyRoomGo(spotId, manual, customPt) {
     const target = this._ROOM_SPOTS[spotId];
     if (!target) return;
@@ -1546,47 +1924,28 @@ Object.assign(Mob, {
     rs.autoTimer = null;
     rs.actTimer = null;
     rs.actMode = null;
-    rs.fxIcon = spotId === 'desk' ? 'idea' : spotId === 'bookshelf' ? 'sparkle' : spotId === 'center' ? 'heart' : '';
 
-    const tx = customPt ? customPt.x : target.x;
-    const ty = customPt ? customPt.y : target.y;
-    const dist = Math.hypot(tx - rs.x, ty - rs.y);
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const durMs = (reduce || dist < 2) ? 0 : Math.max(520, Math.min(2200, Math.round(dist * 38)));
-
+    const actual = this._studyRoomThemeActual();
+    const rawPt = customPt || target;
+    const pt = this._roomClampFloor(rawPt.x, rawPt.y, actual);
     rs.spot = spotId;
     rs.seq += 1;
-    const nextLine = this._roomPickLine(spotId, this._studyStats());
 
-    if (durMs > 0) {
-      rs.face = tx < rs.x ? -1 : 1;
-      rs.action = (ty < rs.y - 4) ? 'back' : 'walk';
-      rs.expr = 'smile';
-      rs.x = tx;
-      rs.y = ty;
-      rs.bubble = spotId === 'desk' ? '책상으로 총총 걸어가는 중…'
-        : spotId === 'bookshelf' ? '책장으로 총총…'
-        : spotId === 'tea' ? '창가로 걸어가는 중…'
-        : '친구들 곁으로 걸어가는 중!';
-      this._studyRoomApplyDOM(durMs);
+    const bgLine = this._roomPickBgSpeech(actual, 'roam_idle');
+    const nextLine = bgLine
+      ? { expr: 'smile', text: bgLine.text, fx: bgLine.fx || '' }
+      : { ...this._roomPickLine(spotId, this._studyStats()), fx: spotId === 'desk' ? 'idea' : spotId === 'bookshelf' ? 'sparkle' : spotId === 'center' ? 'heart' : '' };
 
-      rs.walkTimer = setTimeout(() => {
-        rs.face = target.face;
-        rs.action = target.action;
-        rs.expr = nextLine.expr;
-        rs.bubble = nextLine.text;
-        if (spotId === 'center') { rs.p0.action = 'pet'; rs.p1.action = 'pet'; }
-        this._studyRoomApplyDOM(0);
-        rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), manual ? 8500 : 6200);
-      }, durMs + 35);
-    } else {
-      rs.x = tx; rs.y = ty;
-      rs.face = target.face; rs.action = target.action;
-      rs.expr = nextLine.expr; rs.bubble = nextLine.text;
+    this._roomWalkToPoint(pt, () => {
+      rs.face = target.face;
+      rs.action = target.action;
+      rs.expr = nextLine.expr || 'smile';
+      rs.bubble = nextLine.text;
+      rs.fxIcon = nextLine.fx || '';
       if (spotId === 'center') { rs.p0.action = 'pet'; rs.p1.action = 'pet'; }
       this._studyRoomApplyDOM(0);
       rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), manual ? 8500 : 6200);
-    }
+    }, manual);
   },
 
   /* ── 탭 2 [일러스트] 3종 수채화 스냅샷(밤 서재 · 공원 희귀 이벤트 · 하윤과 루멘) & 세라 6표정 앨범 ── */

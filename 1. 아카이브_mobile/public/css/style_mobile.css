@@ -8622,3 +8622,11 @@ html[data-theme="dark"] .dg-eddy-dot  { fill: #F2A36B; }
 .rm-act-btn.is-special.is-on { background: var(--brass); color: #fff; border-color: var(--brass); }
 .rm-heroes { overflow-x: auto; scrollbar-width: none; }
 .rm-heroes::-webkit-scrollbar { display: none; }
+
+/* 배경별 고정 NPC 2프레임 액터 · 핑퐁 말풍선 · 클릭 상호작용 */
+.rm-npc { cursor: pointer; pointer-events: auto; }
+.rm-npc-img { height: 76px; width: auto; max-width: 78px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(20,16,12,.26)); }
+.rm-npc-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: rgba(24, 21, 18, .72); color: #F5EFE6; font-size: 9.5px; font-weight: 700; letter-spacing: -.01em; pointer-events: none; }
+.rm-bubble.is-npc { bottom: calc(100% + 26px); background: var(--surface); border-color: var(--brass); color: var(--text-1); font-size: 11px; max-width: 170px; z-index: 9; }
+.rm-bubble[hidden] { display: none; }
+.rm-act-btn.is-npc-btn { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, var(--surface)); color: var(--text-1); font-weight: 700; }

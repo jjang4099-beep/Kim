@@ -260,7 +260,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'hajun', name: '하준', gender: 'm', role: '겨울 벽난로의 건축가', avatar: 'img/study/av_hajun.jpg', hasExpr: false,
+      id: 'hajun', name: '하준', gender: 'm', role: '겨울 벽난로의 건축가', avatar: 'img/study/av_hajun.jpg?v=2', hasExpr: false,
       lines: [
         '벽난로 불빛 아래서 오늘 읽은 구조를 천천히 복기하고 있었어.',
         '좋은 설계는 하루아침에 안 나와. 오늘 남긴 한 줄이 주춧돌이야.',
@@ -269,7 +269,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'seowoo', name: '서우', gender: 'm', role: '햇살 서재의 다정한 기록가', avatar: 'img/study/av_seowoo.jpg', hasExpr: false,
+      id: 'seowoo', name: '서우', gender: 'm', role: '햇살 서재의 다정한 기록가', avatar: 'img/study/av_seowoo.jpg?v=2', hasExpr: false,
       lines: [
         '어서 와요! 오늘도 서재 문 열어 주셔서 기분이 확 좋아졌어요.',
         '조금씩이라도 꾸준히 남기는 사람이 결국 제일 멀리 가더라고요.',
@@ -278,7 +278,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'eunsung', name: '은성', gender: 'm', role: '새벽 천문대의 전략가', avatar: 'img/study/av_eunsung.jpg', hasExpr: false,
+      id: 'eunsung', name: '은성', gender: 'm', role: '새벽 천문대의 전략가', avatar: 'img/study/av_eunsung.jpg?v=2', hasExpr: false,
       lines: [
         '안경 너머로 보니 오늘 내용과 지난주 경제 편이 정확히 맞물리는군.',
         '표면적인 사건보다 그 이면의 원리를 짚어 두면 오래 남습니다.',
@@ -287,7 +287,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'taeo', name: '태오', gender: 'm', role: '자유로운 여행 탐험가', avatar: 'img/study/av_taeo.jpg', hasExpr: false,
+      id: 'taeo', name: '태오', gender: 'm', role: '자유로운 여행 탐험가', avatar: 'img/study/av_taeo.jpg?v=2', hasExpr: false,
       lines: [
         '오, 왔네! 오늘은 어느 나라 배경으로 떠나 볼까? 파리? 베네치아?',
         '운동 한 판 뛰고 와서 지식 한 편 딱 읽으면 머리가 엄청 맑아져!',
@@ -296,7 +296,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'juwon', name: '주원', gender: 'm', role: '클래식 살롱의 큐레이터', avatar: 'img/study/av_juwon.jpg', hasExpr: false,
+      id: 'juwon', name: '주원', gender: 'm', role: '클래식 살롱의 큐레이터', avatar: 'img/study/av_juwon.jpg?v=2', hasExpr: false,
       lines: [
         '오늘도 정시에 서재에 오셨군요. 변함없는 루틴이 가장 큰 자산입니다.',
         '역사와 경제, 공학을 균형 있게 쌓아 가는 모습이 인상적입니다.',
@@ -320,7 +320,8 @@ Object.assign(Mob, {
 
   _outfitsForHero(heroId) {
     const h = this._studyHeroMeta(heroId);
-    return this._OUTFITS.filter(o => !o.gender || o.gender === h.gender);
+    /* 모아의 기본 office 스프라이트는 반신(다리 잘림)이므로 전신 완성본인 hc_office를 사용하도록 제외 */
+    return this._OUTFITS.filter(o => (!o.gender || o.gender === h.gender) && !(h.id === 'moa' && o.id === 'office'));
   },
 
   studySetHero(id) {
@@ -2043,11 +2044,12 @@ Object.assign(Mob, {
           this._studyRoomApplyDOM(0);
           this._studyNpcPlayBanter();
           rs.autoTimer = setTimeout(() => this._studyRoomAutoStep(), 8800);
-        } else if (nextWp.actSlot && this._roomActSceneFor(actual) && this._studyOutfitId() === 'default' && !(this._studyHeroId() === 'lina' && this._roomActSceneFor(actual) === 'classroom')) {
+        } else if (nextWp.actSlot && this._roomActSceneFor(actual) && this._studyOutfitId() === 'default' && !['lina', 'moa', 'claire', 'hayoon'].includes(this._studyHeroId())) {
           this.studyRoomSpecialAct(nextWp.actSlot);
         } else {
           const line = this._roomPickBgSpeech(actual, 'roam_idle') || this._roomPickLine('desk', this._studyStats());
-          rs.action = (this._roomActSceneFor(actual) === 'classroom') ? 'study' : 'idle';
+          const sc = this._roomActSceneFor(actual);
+          rs.action = (sc === 'classroom' || sc === 'observatory') ? 'study' : 'idle';
           rs.bubble = line.text;
           rs.dialogWho = ''; rs.dialogTxt = '';
           rs.fxIcon = line.fx || '';

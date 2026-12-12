@@ -1769,13 +1769,91 @@ Object.assign(Mob, {
   _rdTalkHTML(talk) {
     return talk ? `<blockquote class="rd-talk"><span>써먹는 한마디</span>${this._hmEsc(talk)}</blockquote>` : '';
   },
+  _rdMatrixHTML(matrix) {
+    if (!matrix || !Array.isArray(matrix.columns) || !Array.isArray(matrix.rows) || !matrix.rows.length) return '';
+    const e = s => this._hmEsc(s);
+    return `<div class="rd-matrix-wrap"><table class="rd-matrix"><thead><tr>${
+      matrix.columns.map(c => `<th>${e(c)}</th>`).join('')
+    }</tr></thead><tbody>${
+      matrix.rows.map(r => `<tr>${r.map((cell, i) => i === 0 ? `<th>${e(cell)}</th>` : `<td>${e(cell)}</td>`).join('')}</tr>`).join('')
+    }</tbody></table></div>`;
+  },
+  _rdQuizHTML(quizzes) {
+    if (!Array.isArray(quizzes) || !quizzes.length) return '';
+    const e = s => this._hmEsc(s);
+    return `<div class="rd-quiz-list">${quizzes.map((q, qi) => `
+      <div class="rd-quiz" data-ans="${Number(q.answer_index)}">
+        <p class="rd-quiz-q"><b>Q${qi + 1}.</b> ${e(q.question)}</p>
+        <div class="rd-quiz-opts">${(q.options || []).map((opt, oi) => `
+          <button type="button" class="rd-quiz-opt" onclick="Mob._pickQuizOpt(this,${oi})">${e(opt)}</button>`).join('')}
+        </div>
+        <div class="rd-quiz-exp" hidden>${e(q.explanation || '')}</div>
+      </div>`).join('')}</div>`;
+  },
+  _pickQuizOpt(btn, idx) {
+    const box = btn.closest('.rd-quiz');
+    if (!box) return;
+    const ans = Number(box.dataset.ans);
+    box.querySelectorAll('.rd-quiz-opt').forEach((b, i) => {
+      b.classList.remove('is-right', 'is-wrong');
+      if (i === ans) b.classList.add('is-right');
+      else if (i === idx) b.classList.add('is-wrong');
+    });
+    const exp = box.querySelector('.rd-quiz-exp');
+    if (exp) exp.hidden = false;
+  },
+  _rdDilemmaHTML(dp) {
+    const e = s => this._hmEsc(s);
+    const br = dp.dilemma_brief, opts = dp.tradeoff_options, vp = dp.vote_prompt;
+    if (!br && (!Array.isArray(opts) || !opts.length)) return '';
+    const briefHtml = br ? `<div class="rd-dilemma-brief">
+      <div class="rd-dilemma-kicker">전략 워룸 딜레마</div>
+      ${br.situation ? `<p class="rd-dilemma-sit">${e(br.situation)}</p>` : ''}
+      ${Array.isArray(br.constraints) && br.constraints.length ? `<ul class="rd-dilemma-cons">${br.constraints.map(c => `<li>${e(c)}</li>`).join('')}</ul>` : ''}
+      ${br.core_question ? `<p class="rd-dilemma-q">${e(br.core_question)}</p>` : ''}
+    </div>` : '';
+    const optHtml = Array.isArray(opts) && opts.length ? `<div class="rd-tradeoffs">${opts.map(o => `
+      <button type="button" class="rd-tradeoff" onclick="Mob._pickDilemmaOpt(this)">
+        <div class="rd-tradeoff-head"><span class="rd-tradeoff-id">${e(o.option_id || '')}</span><b>${e(o.label || '')}</b></div>
+        ${o.pros ? `<p class="rd-tradeoff-pros"><b>얻는 것</b> ${e(o.pros)}</p>` : ''}
+        ${o.cons ? `<p class="rd-tradeoff-cons"><b>치르는 값</b> ${e(o.cons)}</p>` : ''}
+        ${o.historical_or_real_note ? `<div class="rd-tradeoff-note" hidden>${e(o.historical_or_real_note)}</div>` : ''}
+      </button>`).join('')}</div>` : '';
+    const noteHtml = vp?.reflection_note ? `<p class="rd-dilemma-ref" hidden>${e(vp.reflection_note)}</p>` : '';
+    return `<section class="rd-dilemma">${briefHtml}${optHtml}${noteHtml}</section>`;
+  },
+  _pickDilemmaOpt(btn) {
+    const wrap = btn.closest('.rd-dilemma');
+    if (!wrap) return;
+    wrap.querySelectorAll('.rd-tradeoff').forEach(b => {
+      b.classList.toggle('is-picked', b === btn);
+      const n = b.querySelector('.rd-tradeoff-note');
+      if (n) n.hidden = false;
+    });
+    const ref = wrap.querySelector('.rd-dilemma-ref');
+    if (ref) ref.hidden = false;
+  },
+  _rdLv2AddonHTML(addon) {
+    if (!addon) return '';
+    const e = s => this._hmEsc(s);
+    const inner = `${this._rdMatrixHTML(addon.comparison_matrix)}${this._rdQuizHTML(addon.quiz)}${
+      addon.deep_dive_note ? `<p class="rd-addon-note">${e(addon.deep_dive_note)}</p>` : ''
+    }`;
+    if (!inner) return '';
+    return `<details class="rd-deep rd-addon"><summary>중급 심화 펼치기<small>${e(addon.addon_title || '비교표와 확인 퀴즈')}</small></summary>${inner}</details>`;
+  },
   _rdKnowledgeHTML(k) {
     const e = s => this._hmEsc(s), dp = k.deep || {}, sr = k.series;
     const lesson = dp.lesson || k.lesson;
     const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
-    const chips = [k.period, k.region && !String(k.period || '').includes(k.region) ? k.region : '', `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
+    const lvTag = dp.level && dp.level !== 'Lv.1' ? (dp.level === 'Lv.3' ? 'Lv.3 고급 딜레마' : 'Lv.2 중급 심화') : '';
+    const chips = [lvTag, k.period, k.region && !String(k.period || '').includes(k.region) ? k.region : '', `약 ${this._rdMinutes(k.summary, k.behindStory, dp.background, dp.after)}분`].filter(Boolean)
       .map(c => `<span class="rd-chip">${e(c)}</span>`).join('');
     const deep = this._rdDeepHTML(dp);
+    const matrix = dp.comparison_matrix ? sec('한눈에 비교하기', this._rdMatrixHTML(dp.comparison_matrix)) : '';
+    const quiz = Array.isArray(dp.quiz) && dp.quiz.length ? sec('원리 확인 퀴즈', this._rdQuizHTML(dp.quiz)) : '';
+    const dilemma = this._rdDilemmaHTML(dp);
+    const addon = this._rdLv2AddonHTML(dp.lv2_addon);
     return `<header class="rd-head">
         <p class="rd-kicker">${e(sr ? `${sr.title} 연재 ${sr.no}편째` : (k.label || '역사'))}</p>
         <h2 class="rd-title">${e(k.title)}</h2>
@@ -1784,9 +1862,13 @@ Object.assign(Mob, {
       ${lesson ? `<p class="rd-lead"><span class="rd-lead-lbl">오늘의 한 줄</span><span class="hl-mark">${e(lesson)}</span></p>` : ''}
       ${this.diagramHTML?.(k) || ''}
       <div class="rd-body">${this._rdParas(k.summary, 2)}</div>
+      ${dilemma}
+      ${matrix}
       ${sec('그 뒤 이야기', this._rdParas(k.behindStory, 2))}
+      ${quiz}
       ${dp.talk ? `<blockquote class="rd-talk"><span>써먹는 한마디</span>${e(dp.talk)}</blockquote>` : ''}
       ${deep}
+      ${addon}
       <div class="rd-actions">${this._rdSaveBtn(k)}</div>
       ${sr?.next ? `<p class="rd-next"><span>다음 편</span>${e(sr.next)}</p>` : ''}`;
   },

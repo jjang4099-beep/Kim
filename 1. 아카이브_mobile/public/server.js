@@ -1915,7 +1915,7 @@ function loadCourseDB() {
   return out;
 }
 /* 분야 이름 → 저장할 때 쓰는 category (lib/domain.js가 도메인으로 옮긴다) */
-const COURSE_FIELD_CATEGORY = { '경제': 'economy', '과학': 'science', '기계공학': 'tech', '전기공학': 'tech' };
+const COURSE_FIELD_CATEGORY = { '경제': 'economy', '과학': 'science', '기계공학': 'tech', '전기공학': 'tech', '미술': 'art' };
 
 /** 분류표를 실제 연재와 맞춘 것 — 분야 > 갈래 > 과정(series) 배열. 분류표에 없는 연재는 lane이 같은 갈래 뒤에 붙는다 */
 function _courseTree() {

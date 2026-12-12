@@ -212,10 +212,10 @@ Object.assign(Mob, {
   _sceneTapTimer: null,
   _studySheetTab: 'room',
 
-  /* ── 아카이브 공식 2.5등신 미니어처 주인공 5인 (프린세스 메이커 3 수채화) ── */
+  /* ── 아카이브 공식 2.5등신 미니어처 주인공 10인 (여 5인 + 남 5인 · 프메3 수채화) ── */
   _HEROES: [
     {
-      id: 'sera', name: '세라', role: '고전 서재의 아가씨', avatar: 'img/study/av_sera.jpg', hasExpr: true,
+      id: 'sera', name: '세라', gender: 'f', role: '고전 서재의 아가씨', avatar: 'img/study/av_sera.jpg', hasExpr: true,
       lines: [
         '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.',
         '서두르지 않아도 돼요. 매일 쌓인 한 줄이 나를 만드니까요.',
@@ -224,7 +224,7 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'lina', name: '리나', role: '별빛 천문대의 탐구자', avatar: 'img/study/av_lina.jpg', hasExpr: false,
+      id: 'lina', name: '리나', gender: 'f', role: '별빛 천문대의 탐구자', avatar: 'img/study/av_lina.jpg', hasExpr: false,
       lines: [
         '잠깐만요, 혼천의 각도를 재고 있었어요! 오늘 원리 진짜 흥미롭죠?',
         '안경 너머로 보니 어제 읽은 과학이랑 오늘 이야기가 딱 이어져요!',
@@ -233,30 +233,75 @@ Object.assign(Mob, {
       ],
     },
     {
-      id: 'hayoon', name: '하윤', role: '비 오는 카페의 산책가', avatar: 'img/study/av_hayoon.jpg', hasExpr: false,
+      id: 'hayoon', name: '하윤', gender: 'f', role: '비 오는 카페의 산책가', avatar: 'img/study/av_hayoon.jpg', hasExpr: false,
       lines: [
         '오늘 하루도 작은 여행처럼 수첩에 접어 두는 중이에요!',
-        '유럽 거리나 기차 객실에 오면 당장이라도 떠나고 싶어져요.',
+        '유럽 거리나 파리, 교토 배경에 오면 당장이라도 떠나고 싶어져요.',
         '창밖 바람이 참 좋네요. 잠깐 차 한 잔 마시며 쉬었다 가요!',
         '사진이나 한 줄 일기가 쌓이면 그게 제일 멋진 여행 책이 되더라고요.',
       ],
     },
     {
-      id: 'claire', name: '클레어', role: '장미 살롱의 뮤즈', avatar: 'img/study/av_claire.jpg', hasExpr: false,
+      id: 'claire', name: '클레어', gender: 'f', role: '장미 살롱의 뮤즈', avatar: 'img/study/av_claire.jpg', hasExpr: false,
       lines: [
         '어머, 오늘도 빼먹지 않고 들러 주셨네요. 역시 멋지세요.',
-        '장미 살롱이나 미술관 배경은 역시 저랑 제일 잘 어울리지 않나요?',
+        '장미 살롱이나 벽난로 서재는 역시 저랑 제일 잘 어울리지 않나요?',
         '우아하게 찻잔 하나 내려두고, 오늘의 예술과 교양을 음미해 봐요.',
         '하루 5분의 품격이 쌓이면 어느새 남다른 깊이가 생기는 법이죠.',
       ],
     },
     {
-      id: 'moa', name: '모아', role: '새벽 서재의 낭만 한량', avatar: 'img/study/av_moa.jpg', hasExpr: false,
+      id: 'moa', name: '모아', gender: 'f', role: '새벽 서재의 낭만 한량', avatar: 'img/study/av_moa.jpg', hasExpr: false,
       lines: [
         '음~ 인생 뭐 있나요, 따뜻한 차 한 잔 마시면서 천천히 읽어요!',
         '오늘은 바빴죠? 한 줄만 읽고 카펫에 앉아 멍 때려도 대성공이에요.',
         '겨울 눈 오는 밤 서재에서 이불 덮고 책 보는 게 세상 제일 행복해요.',
         '친구들이랑 나란히 앉아 있으니 공부할 맛도 살살 나네요~',
+      ],
+    },
+    {
+      id: 'hajun', name: '하준', gender: 'm', role: '겨울 벽난로의 건축가', avatar: 'img/study/av_hajun.jpg', hasExpr: false,
+      lines: [
+        '벽난로 불빛 아래서 오늘 읽은 구조를 천천히 복기하고 있었어.',
+        '좋은 설계는 하루아침에 안 나와. 오늘 남긴 한 줄이 주춧돌이야.',
+        '잠깐 쉬어 가도 괜찮아. 따뜻한 커피 한 잔 내려 뒀어.',
+        '네 백과사전이 점점 두꺼워지는 걸 보니 제법 든든한데.',
+      ],
+    },
+    {
+      id: 'seowoo', name: '서우', gender: 'm', role: '햇살 서재의 다정한 기록가', avatar: 'img/study/av_seowoo.jpg', hasExpr: false,
+      lines: [
+        '어서 와요! 오늘도 서재 문 열어 주셔서 기분이 확 좋아졌어요.',
+        '조금씩이라도 꾸준히 남기는 사람이 결국 제일 멀리 가더라고요.',
+        '햇살 피트니스나 캠핑장 배경으로 바꿔서 기분 전환도 해 볼까요?',
+        '오늘 읽은 이야기 중에 제일 기억에 남는 문장은 뭐였어요?',
+      ],
+    },
+    {
+      id: 'eunsung', name: '은성', gender: 'm', role: '새벽 천문대의 전략가', avatar: 'img/study/av_eunsung.jpg', hasExpr: false,
+      lines: [
+        '안경 너머로 보니 오늘 내용과 지난주 경제 편이 정확히 맞물리는군.',
+        '표면적인 사건보다 그 이면의 원리를 짚어 두면 오래 남습니다.',
+        '늦은 밤까지 고생이 많군요. 핵심 한 줄만 정리하고 쉬시죠.',
+        '심화 비교표와 딜레마 편도 꼭 한번 열어 보길 권합니다.',
+      ],
+    },
+    {
+      id: 'taeo', name: '태오', gender: 'm', role: '자유로운 여행 탐험가', avatar: 'img/study/av_taeo.jpg', hasExpr: false,
+      lines: [
+        '오, 왔네! 오늘은 어느 나라 배경으로 떠나 볼까? 파리? 베네치아?',
+        '운동 한 판 뛰고 와서 지식 한 편 딱 읽으면 머리가 엄청 맑아져!',
+        '캠핑장 모닥불 앞에서 마시멜로 구우면서 책 읽는 게 최고지!',
+        '지식 지도 새 항로가 엄청 늘었더라! 오늘 하나 뚫어 보자!',
+      ],
+    },
+    {
+      id: 'juwon', name: '주원', gender: 'm', role: '클래식 살롱의 큐레이터', avatar: 'img/study/av_juwon.jpg', hasExpr: false,
+      lines: [
+        '오늘도 정시에 서재에 오셨군요. 변함없는 루틴이 가장 큰 자산입니다.',
+        '역사와 경제, 공학을 균형 있게 쌓아 가는 모습이 인상적입니다.',
+        '잠시 차를 내어 두었습니다. 편안하게 오늘의 한 편을 음미하시죠.',
+        '당신의 기록이 곧 한 권의 품격 있는 백과사전이 됩니다.',
       ],
     },
   ],
@@ -273,10 +318,20 @@ Object.assign(Mob, {
     return this._HEROES.find(h => h.id === k) || this._HEROES[0];
   },
 
+  _outfitsForHero(heroId) {
+    const h = this._studyHeroMeta(heroId);
+    return this._OUTFITS.filter(o => !o.gender || o.gender === h.gender);
+  },
+
   studySetHero(id) {
     if (!this._HEROES.some(h => h.id === id)) return;
     try { localStorage.setItem('study-hero', id); } catch {}
     const hero = this._studyHeroMeta(id);
+    // Ensure current outfit is valid for this hero
+    const avail = this._outfitsForHero(id);
+    if (!avail.some(o => o.id === this._studyOutfitId())) {
+      try { localStorage.setItem('study-outfit', 'default'); } catch {}
+    }
     this._roomState.seq += 1;
     this._roomState.bubble = hero.lines[this._roomState.seq % hero.lines.length];
     this._roomState.expr = 'smile';
@@ -287,27 +342,44 @@ Object.assign(Mob, {
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    const rail = el('rmOutfitsRail');
+    if (rail) {
+      const curO = this._studyOutfitId();
+      const e = s => this._hmEsc(s);
+      rail.innerHTML = `<span class="rm-rail-lbl">옷장</span>` + avail.map(o =>
+        `<button type="button" class="rm-outfit-chip${curO === o.id ? ' is-on' : ''}" data-outfit-pick="${o.id}" aria-pressed="${curO === o.id}" onclick="Mob.studySetOutfit('${o.id}')">${e(o.label)}</button>`
+      ).join('');
+    }
     const slot = el('hmStudySlot');
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
   _OUTFITS: [
-    { id: 'default',  label: '기본 서재복',  line: '익숙하고 단정한 기본 서재복으로 갈아입었어요!' },
-    { id: 'office',   label: '오피스룩',     line: '단정한 오피스룩이에요! 오늘도 야무지게 기록해 볼까요?' },
-    { id: 'ballroom', label: '무도회 드레스', line: '달빛 아래 무도회 드레스 어때요? 오늘만큼은 특별하게!' },
-    { id: 'qipao',    label: '치파오',       line: '고운 비단 치파오로 갈아입었어요! 차 한 잔 하실래요?' },
-    { id: 'sports',   label: '스포츠웨어',   line: '가볍게 스트레칭하고 상쾌하게 하루를 시작해 봐요!' },
-    { id: 'croptee',  label: '크롭티',       line: '산뜻하고 가벼운 크롭티 코디예요! 오늘 기분 최고네요!' },
-    { id: 'homewear', label: '여름 홈웨어',  line: '편한 홈웨어로 갈아입으니까 서재가 한결 포근해졌어요.' },
-    { id: 'shirt',    label: '화이트 셔츠',  line: '아침 햇살에 넉넉한 화이트 셔츠와 커피 한 잔, 딱 좋아요!' },
-    { id: 'slip',     label: '실크 슬립',    line: '부드러운 실크 슬립이에요. 오늘 밤엔 차분하게 쉬어 갈까요?' },
-    { id: 'beach',    label: '바캉스',       line: '지중해 해변으로 바캉스 떠날 준비 끝! 바람이 시원해요!' },
+    { id: 'default',   label: '기본 서재복',    line: '익숙하고 단정한 기본 서재복으로 갈아입었어요!' },
+    { id: 'winter',    label: '겨울 니트·코트', line: '포근한 겨울 니트와 머플러예요! 벽난로 서재랑 딱이죠?' },
+    { id: 'rainy',     label: '비 오는 카페',   line: '비 오는 날 유럽 카페에 어울리는 차분한 트렌치 코디예요!' },
+    { id: 'hanbok',    label: '고운 한복',      line: '단아한 한복으로 갈아입었어요! 경복궁 한옥 서재와 정말 잘 어울려요.' },
+    { id: 'ballroom',  label: '무도회 정장',    line: '달빛 아래 무도회 의상 어때요? 오늘만큼은 특별하게!' },
+    { id: 'sports',    label: '스포츠웨어',     line: '가볍게 스트레칭하고 상쾌하게 하루를 시작해 봐요!' },
+    { id: 'homewear',  label: '편한 홈웨어',    line: '편한 홈웨어로 갈아입으니까 서재가 한결 포근해졌어요.' },
+    { id: 'beach',     label: '바캉스·수영복',  line: '지중해 해변과 수영장으로 떠날 준비 끝! 바람이 시원해요!' },
+    { id: 'office',    gender: 'f', label: '오피스룩',       line: '단정한 오피스룩이에요! 오늘도 야무지게 기록해 볼까요?' },
+    { id: 'qipao',     gender: 'f', label: '치파오',         line: '고운 비단 치파오로 갈아입었어요! 차 한 잔 하실래요?' },
+    { id: 'croptee',   gender: 'f', label: '크롭티',         line: '산뜻하고 가벼운 크롭티 코디예요! 오늘 기분 최고네요!' },
+    { id: 'shirt',     gender: 'f', label: '화이트 셔츠',    line: '아침 햇살에 넉넉한 화이트 셔츠와 커피 한 잔, 딱 좋아요!' },
+    { id: 'slip',      gender: 'f', label: '실크 슬립',      line: '부드러운 실크 슬립이에요. 오늘 밤엔 차분하게 쉬어 갈까요?' },
+    { id: 'hc_office', gender: 'f', label: '헤어 오피스',    line: '색다른 헤어스타일의 시크한 비서룩으로 변신해 봤어요!' },
+    { id: 'hc_qipao',  gender: 'f', label: '벨벳 치파오',    line: '깊은 벨벳 빛깔의 치파오와 새 헤어스타일, 어때요?' },
+    { id: 'hc_casual', gender: 'f', label: '헤어 캐주얼',    line: '머리 모양을 살짝 바꾸고 산뜻한 캐주얼로 갈아입었어요!' },
+    { id: 'hc_bikini', gender: 'f', label: '비키니 바캉스',  line: '햇살 가득한 지중해 해변에 어울리는 바캉스 비키니예요!' },
+    { id: 'hc_silk',   gender: 'f', label: '실크 비키니',    line: '하늘하늘한 실크 랩이 포인트인 해변 리조트 룩이에요!' },
   ],
 
   _studyOutfitId() {
     try {
       const v = localStorage.getItem('study-outfit');
-      return this._OUTFITS.some(o => o.id === v) ? v : 'default';
+      const avail = this._outfitsForHero(this._studyHeroId());
+      return avail.some(o => o.id === v) ? v : 'default';
     } catch { return 'default'; }
   },
 
@@ -330,24 +402,65 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* ── 4:3 프메3 무광 수채화 미니 방: 14종 공간 + 2.5등신 5인 미니어처(6종 의상) + 5종 수호 펫 ── */
+  /* ── 4:3 프메3 무광 수채화 미니 방: 31종 공간 + 10인 미니어처(18종 의상) + 공간별 2프레임 특수 액션 ── */
   _ROOM_THEMES: [
-    { id: 'auto',        label: '자동' },
-    { id: 'night',       label: '밤 서재',     img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
-    { id: 'day',         label: '봄 서재',     img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
-    { id: 'autumn',      label: '가을 서재',   img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
-    { id: 'winter',      label: '겨울 서재',   img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
-    { id: 'cafe',        label: '북카페',      img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
-    { id: 'observatory', label: '천문대',      img: 'img/study/iso_observatory.jpg', alt: '황동 망원경과 별자리 지도가 놓인 별빛 천문대 서재' },
-    { id: 'bookstore',   label: '헌책방',      img: 'img/study/iso_bookstore.jpg',   alt: '나무 계단과 2층 서가가 어우러진 고풍스러운 헌책방' },
-    { id: 'classroom',   label: '강의실',      img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 드는 복고풍 나무 대학교 강의실' },
-    { id: 'cinema',      label: '영화관',      img: 'img/study/iso_cinema.jpg',      alt: '빨간 벨벳 좌석과 스크린 조명이 따뜻한 복고풍 소극장' },
-    { id: 'park',        label: '호수 공원',   img: 'img/study/iso_park.jpg',        alt: '가을 노을과 호수가 어우러진 공원 산책로' },
-    { id: 'street',      label: '유럽 거리',   img: 'img/study/iso_street.jpg',      alt: '시계탑과 빵집·서점이 늘어선 봄날 유럽 마을 거리' },
-    { id: 'salon',       label: '장미 살롱',   img: 'img/study/iso_salon.jpg',       alt: '벽난로와 버건디 커튼이 우아한 장미 살롱 응접실' },
-    { id: 'terrace',     label: '달빛 테라스', img: 'img/study/iso_terrace.jpg',     alt: '초승달과 장미 난간이 어우러진 달빛 무도회 테라스' },
-    { id: 'beach',       label: '지중해 해변', img: 'img/study/iso_beach.jpg',       alt: '에메랄드빛 바다와 파라솔이 펼쳐진 여름 지중해 해변' },
+    { id: 'auto',         label: '자동' },
+    { id: 'night',        label: '밤 서재',       img: 'img/study/iso_night.jpg',       alt: '달빛 아치 창문과 나무 대들보, 사다리 책장이 놓인 프메3 수채화 밤의 서재' },
+    { id: 'day',          label: '봄 서재',       img: 'img/study/iso_day.jpg',         alt: '창밖으로 벚꽃이 피어난 따스한 봄날 낮의 서재' },
+    { id: 'fireplace',    label: '눈 벽난로',     img: 'img/study/iso_fireplace.jpg',   alt: '창밖으로 눈이 내리고 벽난로가 타오르는 겨울 서재' },
+    { id: 'eu_class',     label: '유럽 강의실',   img: 'img/study/iso_eu_class.jpg',    alt: '햇살이 스며드는 복고풍 유럽 대학교 강의실', actScene: 'classroom' },
+    { id: 'gym',          label: '햇살 피트니스', img: 'img/study/iso_gym.jpg',         alt: '창밖 햇살이 가득한 나무 바닥 피트니스 짐', actScene: 'gym' },
+    { id: 'camping',      label: '호수 캠핑장',   img: 'img/study/iso_camping.jpg',     alt: '숲속 호숫가 텐트와 모닥불이 따뜻한 캠핑장', actScene: 'camping' },
+    { id: 'star_terrace', label: '별빛 천문대',   img: 'img/study/iso_star_terrace.jpg',alt: '별이 쏟아지는 밤하늘 아래 천문대 테라스', actScene: 'observatory' },
+    { id: 'pool',         label: '실내 수영장',   img: 'img/study/iso_pool.jpg',        alt: '채광 창이 반짝이는 따스한 실내 수영장', actScene: 'pool' },
+    { id: 'rainy_cafe',   label: '비 오는 카페',  img: 'img/study/iso_rainy_cafe.jpg',  alt: '비 내리는 유럽 골목의 따스한 카페 창가' },
+    { id: 'campus',       label: '가을 도서관',   img: 'img/study/iso_campus.jpg',      alt: '단풍이 물든 가을 대학 캠퍼스 도서관' },
+    { id: 'attic',        label: '새벽 다락방',   img: 'img/study/iso_attic.jpg',       alt: '새벽빛이 스며드는 아늑한 다락방 작업실' },
+    { id: 'blossom',      label: '벚꽃 테라스',   img: 'img/study/iso_blossom.jpg',     alt: '벚꽃 잎이 흩날리는 봄날의 정원 테라스' },
+    { id: 'med_day',      label: '지중해 낮',     img: 'img/study/iso_med_day.jpg',     alt: '푸른 지중해 바다가 내려다보이는 햇살 테라스' },
+    { id: 'med_sunset',   label: '지중해 노을',   img: 'img/study/iso_med_sunset.jpg',  alt: '황금빛 노을이 지는 지중해 테라스' },
+    { id: 'airplane',     label: '비행기 객실',   img: 'img/study/iso_airplane.jpg',    alt: '구름 위를 나는 창가 비행기 객실' },
+    { id: 'gyeongbok',    label: '경복궁 한옥',   img: 'img/study/iso_gyeongbok.jpg',   alt: '처마와 단청이 고운 경복궁 한옥 마루' },
+    { id: 'paris',        label: '파리 서재',     img: 'img/study/iso_paris.jpg',       alt: '에펠탑이 창밖으로 보이는 파리의 낭만 서재' },
+    { id: 'venice',       label: '베네치아',      img: 'img/study/iso_venice.jpg',      alt: '곤돌라가 지나가는 베네치아 운하 테라스' },
+    { id: 'kyoto',        label: '교토 정원',     img: 'img/study/iso_kyoto.jpg',       alt: '단풍과 이끼 정원이 고요한 교토 다실' },
+    { id: 'autumn',       label: '가을 서재',     img: 'img/study/iso_autumn.jpg',      alt: '저녁 노을빛이 창가로 길게 스며드는 가을 서재' },
+    { id: 'winter',       label: '겨울 서재',     img: 'img/study/iso_winter.jpg',      alt: '창밖으로 하얀 눈이 내리는 포근한 겨울 밤 서재' },
+    { id: 'cafe',         label: '북카페',        img: 'img/study/iso_cafe.jpg',        alt: '빗방울 흐르는 창가와 아늑한 테이블이 있는 유럽 북카페' },
+    { id: 'observatory',  label: '고전 천문대',   img: 'img/study/iso_observatory.jpg', alt: '황동 망원경과 별자리 지도가 놓인 별빛 천문대 서재', actScene: 'observatory' },
+    { id: 'bookstore',    label: '헌책방',        img: 'img/study/iso_bookstore.jpg',   alt: '나무 계단과 2층 서가가 어우러진 고풍스러운 헌책방' },
+    { id: 'classroom',    label: '고전 강의실',   img: 'img/study/iso_classroom.jpg',   alt: '오후 햇살이 드는 복고풍 나무 대학교 강의실', actScene: 'classroom' },
+    { id: 'cinema',       label: '영화관',        img: 'img/study/iso_cinema.jpg',      alt: '빨간 벨벳 좌석과 스크린 조명이 따뜻한 복고풍 소극장' },
+    { id: 'park',         label: '호수 공원',     img: 'img/study/iso_park.jpg',        alt: '가을 노을과 호수가 어우러진 공원 산책로' },
+    { id: 'street',       label: '유럽 거리',     img: 'img/study/iso_street.jpg',      alt: '시계탑과 빵집·서점이 늘어선 봄날 유럽 마을 거리' },
+    { id: 'salon',        label: '장미 살롱',     img: 'img/study/iso_salon.jpg',       alt: '벽난로와 버건디 커튼이 우아한 장미 살롱 응접실' },
+    { id: 'terrace',      label: '달빛 테라스',   img: 'img/study/iso_terrace.jpg',     alt: '초승달과 장미 난간이 어우러진 달빛 무도회 테라스' },
+    { id: 'beach',        label: '지중해 해변',   img: 'img/study/iso_beach.jpg',       alt: '에메랄드빛 바다와 파라솔이 펼쳐진 여름 지중해 해변' },
   ],
+
+  /* 공간별 2프레임 특수 액션 메타 (수채화 FX 아이콘 연동) */
+  _SCENE_ACTIONS: {
+    classroom: {
+      a: { label: '수업 집중', fx: 'idea',    line: '선생님 설명을 놓치지 않으려고 필기하는 중이에요! 손 번쩍!' },
+      b: { label: '꾸벅 졸기', fx: 'zzz',     line: '으음… 따뜻한 오후 햇살 때문에 책상에서 살짝 졸아 버렸어요…' },
+    },
+    gym: {
+      a: { label: '열정 운동', fx: 'flame',   line: '하나, 둘! 몸을 가볍게 움직여야 공부할 체력도 단단해지죠!' },
+      b: { label: '수분 보충', fx: 'sweat',   line: '후아~ 시원한 물 한 모금 마시니까 온몸이 개운해져요!' },
+    },
+    camping: {
+      a: { label: '마시멜로',  fx: 'music',   line: '모닥불에 마시멜로가 노릇노릇 익어 가요! 하나 드실래요?' },
+      b: { label: '캠핑 휴식', fx: 'heart',   line: '장작 타는 소리 들으면서 따뜻한 코코아 마시니 천국이에요.' },
+    },
+    observatory: {
+      a: { label: '별빛 관측', fx: 'sparkle', line: '망원경 너머로 오늘 밤 별자리가 선명하게 반짝이고 있어요!' },
+      b: { label: '성도 기록', fx: 'idea',    line: '관측한 별의 좌표를 수첩에 꼼꼼히 그려 두는 중이에요.' },
+    },
+    pool: {
+      a: { label: '수영하기',  fx: 'splash',  line: '첨벙첨벙! 물살을 가르니까 하루 피로가 싹 씻겨 나가요!' },
+      b: { label: '물가 휴식', fx: 'music',   line: '수건 두르고 물가 벤치에서 잠깐 숨 돌리는 중이에요.' },
+    },
+  },
 
   _ROOM_SPOTS: {
     desk:      { x: 67, y: 69, face: -1, action: 'study',  expr: 'focus',   label: '책상 공부' },
@@ -370,79 +483,109 @@ Object.assign(Mob, {
     bubble: '사각사각… 오늘 읽은 이야기를 수첩에 정리하고 있어요.',
     p0: { x: 38, y: 74, face:  1, action: 'idle', idx: 0, timer: null, walkTimer: null },
     p1: { x: 53, y: 80, face: -1, action: 'idle', idx: 0, timer: null, walkTimer: null },
-    autoTimer: null, walkTimer: null, seq: 0,
+    autoTimer: null, walkTimer: null, actTimer: null, actMode: null, actFrame: 1, fxIcon: '', seq: 0,
   },
 
-  /* ── 1인칭 CG 일러스트 앨범 (5인 × 9~10테마 = 47장, 워터마크 제거 완료 · 지연 로드) ── */
+  /* ── 1인칭 CG 일러스트 앨범 (9인 × 65장, 워터마크 제거 완료 · 지연 로드) ── */
   _CG_THEMES: [
-    { id: 'dolphin',  label: '돌핀팬츠' },
-    { id: 'window',   label: '창가 오후' },
-    { id: 'ballroom', label: '무도회' },
-    { id: 'qipao',    label: '치파오' },
-    { id: 'office',   label: '오피스룩' },
-    { id: 'shirt',    label: '화이트 셔츠' },
-    { id: 'slip',     label: '실크 슬립' },
-    { id: 'homewear', label: '여름 홈웨어' },
-    { id: 'beach',    label: '지중해 바캉스' },
-    { id: 'sports',   label: '스포츠웨어' },
+    { id: 'fireplace',      label: '겨울 벽난로' },
+    { id: 'sheer_beach',    label: '실크 비키니' },
+    { id: 'longhair_night', label: '긴머리 밤서재' },
+    { id: 'night',          label: '밤의 서재' },
+    { id: 'dolphin',        label: '돌핀팬츠' },
+    { id: 'window',         label: '창가 오후' },
+    { id: 'ballroom',       label: '무도회' },
+    { id: 'qipao',          label: '치파오' },
+    { id: 'office',         label: '오피스룩' },
+    { id: 'shirt',          label: '화이트 셔츠' },
+    { id: 'slip',           label: '실크 슬립' },
+    { id: 'homewear',       label: '여름 홈웨어' },
+    { id: 'beach',          label: '지중해 바캉스' },
+    { id: 'sports',         label: '스포츠·피트니스' },
   ],
   _CG_LINES: {
     sera: {
-      dolphin:  '정원 벤치에서 레모네이드 마시며 기다리고 있었어요. 여기 옆에 앉을래요?',
-      window:   '오후 햇살이 딱 좋아요. 오늘 읽은 이야기, 여기서 천천히 나눠 볼까요?',
-      ballroom: '달빛 아래 테라스예요. 오늘 밤엔 기록 잠시 접어 두고 저랑 한 곡 추실래요?',
-      qipao:    '고운 비단 치파오로 갈아입어 봤어요. 따뜻한 차 한 잔 준비해 두었어요.',
-      office:   '단정하게 차려입고 책상 앞에 앉았어요. 오늘 계획, 저랑 같이 정리해 봐요!',
-      shirt:    '아침 커피가 방금 내려졌어요. 빵 한 조각이랑 오늘의 지식 한 편 어때요?',
-      slip:     '촛불 켜 두고 조용히 하루를 정리하고 있었어요. 오늘 하루도 정말 수고 많으셨어요.',
-      homewear: '달빛 드는 방에 쿠션 깔고 책 펼쳤어요. 편하게 옆에 기대셔도 돼요.',
-      beach:    '지중해 바람이 정말 시원해요! 파라솔 아래서 책 한 권 읽으니 천국이 따로 없네요.',
-      sports:   '가볍게 스트레칭하고 땀 식히는 중이에요. 몸이 가벼워지니까 머리도 맑아지죠?',
+      fireplace:   '창밖에 눈이 소복소복 내려요. 벽난로 앞 따뜻한 담요 안으로 이리 오세요.',
+      sheer_beach: '햇살이 부서지는 지중해 해변이에요. 오늘만큼은 책 덮고 파도 소리만 들어요.',
+      dolphin:     '정원 벤치에서 레모네이드 마시며 기다리고 있었어요. 여기 옆에 앉을래요?',
+      window:      '오후 햇살이 딱 좋아요. 오늘 읽은 이야기, 여기서 천천히 나눠 볼까요?',
+      ballroom:    '달빛 아래 테라스예요. 오늘 밤엔 기록 잠시 접어 두고 저랑 한 곡 추실래요?',
+      qipao:       '고운 비단 치파오로 갈아입어 봤어요. 따뜻한 차 한 잔 준비해 두었어요.',
+      office:      '단정하게 차려입고 책상 앞에 앉았어요. 오늘 계획, 저랑 같이 정리해 봐요!',
+      shirt:       '아침 커피가 방금 내려졌어요. 빵 한 조각이랑 오늘의 지식 한 편 어때요?',
+      slip:        '촛불 켜 두고 조용히 하루를 정리하고 있었어요. 오늘 하루도 정말 수고 많으셨어요.',
+      homewear:    '달빛 드는 방에 쿠션 깔고 책 펼쳤어요. 편하게 옆에 기대셔도 돼요.',
+      beach:       '지중해 바람이 정말 시원해요! 파라솔 아래서 책 한 권 읽으니 천국이 따로 없네요.',
+      sports:      '가볍게 스트레칭하고 땀 식히는 중이에요. 몸이 가벼워지니까 머리도 맑아지죠?',
     },
     lina: {
-      dolphin:  '산책하다가 잠깐 정자에 들렀어. 시원한 물 챙겨 뒀으니까 이리 와서 좀 쉬어!',
-      window:   '망원경 옆에 앉아서 계산 좀 하고 있었어. 마침 잘 왔네, 이것 좀 같이 볼래?',
-      ballroom: '별빛이 수놓인 드레스라니 좀 어색한데… 그래도 오늘 밤 첫 춤은 네가 춰 줘야 해.',
-      qipao:    '남색 비단에 별 문양이라 딱 내 취향이지? 차 마시면서 별자리 이야기 좀 할까.',
-      office:   '오늘 기록할 자료를 미리 정리해 뒀어. 자, 펜 잡고 바로 시작해 볼까?',
-      shirt:    '일찍 일어났네? 토스트랑 커피 준비해 뒀으니까 아침부터 같이 먹자.',
-      slip:     '밤하늘이 유난히 맑아서 잠이 안 와. 촛불 아래서 조금만 더 이야기하다 잘래?',
-      homewear: '창밖에 초승달 떴어. 편하게 앉아서 오늘 배운 과학 원리 복습해 보자.',
-      beach:    '바다에서도 나침반이랑 책은 필수지! 파도 소리 들으니까 집중이 더 잘 되네.',
+      fireplace:      '눈 오는 날 벽난로 앞에서 차 마시니까 계산이 더 잘 되네. 옆자리 비워 뒀어.',
+      sheer_beach:    '바닷바람에 실크 스카프가 날리네… 잠깐만, 이쪽 보고 웃어 봐!',
+      longhair_night: '안경 벗고 머리 풀었더니 좀 낯설지? 오늘 밤은 편하게 이야기만 나누자.',
+      dolphin:        '산책하다가 잠깐 정자에 들렀어. 시원한 물 챙겨 뒀으니까 이리 와서 좀 쉬어!',
+      window:         '망원경 옆에 앉아서 계산 좀 하고 있었어. 마침 잘 왔네, 이것 좀 같이 볼래?',
+      ballroom:       '별빛이 수놓인 드레스라니 좀 어색한데… 그래도 오늘 밤 첫 춤은 네가 춰 줘야 해.',
+      qipao:          '남색 비단에 별 문양이라 딱 내 취향이지? 차 마시면서 별자리 이야기 좀 할까.',
+      office:         '오늘 기록할 자료를 미리 정리해 뒀어. 자, 펜 잡고 바로 시작해 볼까?',
+      shirt:          '일찍 일어났네? 토스트랑 커피 준비해 뒀으니까 아침부터 같이 먹자.',
+      slip:           '밤하늘이 유난히 맑아서 잠이 안 와. 촛불 아래서 조금만 더 이야기하다 잘래?',
+      homewear:       '창밖에 초승달 떴어. 편하게 앉아서 오늘 배운 과학 원리 복습해 보자.',
+      beach:          '바다에서도 나침반이랑 책은 필수지! 파도 소리 들으니까 집중이 더 잘 되네.',
     },
     hayoon: {
-      dolphin:  '바닷바람 맞으며 걷는데 기분 최고야! 손 잡아, 저쪽 언덕까지 같이 뛰어가자!',
-      window:   '햇살 좋은 창가에서 여행 사진 고르고 있었어. 다음엔 우리 어디로 떠나 볼까?',
-      ballroom: '노을빛 드레스 어때? 오늘만큼은 여행자 말고 무도회 주인공 해 볼래!',
-      qipao:    '붉은 비단 부채 펼치니까 기분이 색다르네! 오늘 밤엔 이국적인 여행 온 기분이야.',
-      office:   '안경 쓰고 취재 노트 정리 중이야. 꽤 프로페셔널해 보이지 않아?',
-      shirt:    '오렌지 주스랑 크루아상 챙겼어! 든든하게 먹고 오늘 하루 신나게 기록해 보자!',
-      slip:     '밤 기차 여행 끝나고 방에 돌아온 기분이야. 오늘 제일 좋았던 장면 하나만 들려줘.',
-      homewear: '바닥에 지도 펼쳐 놓고 다음 여행지 고르는 중이야. 여기 앉아서 같이 골라 줘!',
-      beach:    '돌담에 앉아서 바다 보고 있었어. 카메라 챙겨 왔으니까 오늘 추억 가득 남기자!',
+      fireplace:   '겨울 여행 끝에 벽난로 앞에 앉은 기분이야! 따뜻한 코코아 마시면서 사진 정리하자.',
+      sheer_beach: '에메랄드 바다 앞이라 기분 최고야! 자, 여기 서 봐, 오늘 인생샷 찍어 줄게!',
+      sports:      '햇살 드는 피트니스에서 땀 빼고 나니까 엄청 상쾌해! 너도 같이 스트레칭할래?',
+      dolphin:     '바닷바람 맞으며 걷는데 기분 최고야! 손 잡아, 저쪽 언덕까지 같이 뛰어가자!',
+      window:      '햇살 좋은 창가에서 여행 사진 고르고 있었어. 다음엔 우리 어디로 떠나 볼까?',
+      ballroom:    '노을빛 드레스 어때? 오늘만큼은 여행자 말고 무도회 주인공 해 볼래!',
+      qipao:       '붉은 비단 부채 펼치니까 기분이 색다르네! 오늘 밤엔 이국적인 여행 온 기분이야.',
+      office:      '안경 쓰고 취재 노트 정리 중이야. 꽤 프로페셔널해 보이지 않아?',
+      shirt:       '오렌지 주스랑 크루아상 챙겼어! 든든하게 먹고 오늘 하루 신나게 기록해 보자!',
+      slip:        '밤 기차 여행 끝나고 방에 돌아온 기분이야. 오늘 제일 좋았던 장면 하나만 들려줘.',
+      homewear:    '바닥에 지도 펼쳐 놓고 다음 여행지 고르는 중이야. 여기 앉아서 같이 골라 줘!',
+      beach:       '돌담에 앉아서 바다 보고 있었어. 카메라 챙겨 왔으니까 오늘 추억 가득 남기자!',
     },
     claire: {
-      dolphin:  '노을 지는 테라스에서 운동 마치고 바람 쐬는 중이에요. 자, 이쪽으로 와요.',
-      window:   '오후의 빛이 꽤 근사하죠? 차가 식기 전에 오늘 읽은 경제 이야기 들려주세요.',
-      ballroom: '기다리고 있었어요. 달빛 아래서 제 손을 잡아 줄 사람은 당신뿐이니까요.',
-      qipao:    '부채 너머로 바라보는 살롱의 밤도 나쁘지 않네요. 곁에 앉아 차 한 잔 하실래요?',
-      office:   '안경 쓰고 서류를 훑어보는 중이었어요. 오늘의 인사이트, 핵심만 짚어 볼까요?',
-      shirt:    '아침 햇살이 눈부시네요. 커피 한 잔 내려 두었으니 천천히 깨어나요.',
-      slip:     '촛불이 흔들리는 고요한 밤이에요. 하루의 피로를 여기에 다 내려놓으세요.',
-      homewear: '창밖 야경이 아름답죠? 편한 차림으로 나누는 밤의 대화가 제일 깊은 법이에요.',
-      beach:    '지중해의 햇살 아래 선베드라니 완벽하네요. 시원한 주스 한 잔 같이 하실래요?',
-      sports:   '꾸준히 몸을 다듬는 것도 지성을 지키는 일이에요. 오늘도 멋지게 해내셨네요.',
+      fireplace:   '눈 내리는 밤, 벽난로 불빛과 따뜻한 와인 한 잔이면 더 바랄 게 없죠.',
+      sheer_beach: '지중해의 햇살 아래서 보내는 오후는 언제나 우아하네요. 이쪽으로 오세요.',
+      dolphin:     '노을 지는 테라스에서 운동 마치고 바람 쐬는 중이에요. 자, 이쪽으로 와요.',
+      window:      '오후의 빛이 꽤 근사하죠? 차가 식기 전에 오늘 읽은 경제 이야기 들려주세요.',
+      ballroom:    '기다리고 있었어요. 달빛 아래서 제 손을 잡아 줄 사람은 당신뿐이니까요.',
+      qipao:       '부채 너머로 바라보는 살롱의 밤도 나쁘지 않네요. 곁에 앉아 차 한 잔 하실래요?',
+      office:      '안경 쓰고 서류를 훑어보는 중이었어요. 오늘의 인사이트, 핵심만 짚어 볼까요?',
+      shirt:       '아침 햇살이 눈부시네요. 커피 한 잔 내려 두었으니 천천히 깨어나요.',
+      slip:        '촛불이 흔들리는 고요한 밤이에요. 하루의 피로를 여기에 다 내려놓으세요.',
+      homewear:    '창밖 야경이 아름답죠? 편한 차림으로 나누는 밤의 대화가 제일 깊은 법이에요.',
+      beach:       '지중해의 햇살 아래 선베드라니 완벽하네요. 시원한 주스 한 잔 같이 하실래요?',
+      sports:      '꾸준히 몸을 다듬는 것도 지성을 지키는 일이에요. 오늘도 멋지게 해내셨네요.',
     },
     moa: {
-      dolphin:  '공원 정자에서 아이스크림 먹으려고 기다렸어요! 손 잡아요, 여기 그늘 진짜 시원해요!',
-      window:   '포근한 소파에 앉아서 따뜻한 차 마시고 있었어요. 오늘 하루 어땠어요?',
-      ballroom: '꽃다발 들고 테라스에서 기다렸어요! 저랑 달빛 아래서 같이 춤춰 주실 거죠?',
-      qipao:    '은은한 금빛 치파오 어때요? 차랑 다과도 정성껏 차려 두었어요!',
-      office:   '안경 쓰고 꼼꼼하게 정리해 봤어요! 오늘도 차근차근 쌓아 가는 거 잊지 마요.',
-      shirt:    '쿠키랑 홍차 준비했어요! 아침부터 달콤하게 시작하면 하루 종일 기분 좋을 거예요.',
-      slip:     '촛불 켜 놓고 따뜻한 우유 한 잔 마시는 중이에요. 오늘 밤엔 좋은 꿈 꾸세요.',
-      homewear: '창가에 초승달이 예쁘게 떴어요. 포근한 쿠션에 기대서 천천히 쉬어 가요.',
-      beach:    '바구니에 과일이랑 주스 가득 챙겨 왔어요! 파라솔 밑에서 같이 쉬어요!',
+      fireplace:   '벽난로 앞에서 털담요 덮고 책 읽으면 세상 부러울 게 없어요~ 옆에 앉아요!',
+      sheer_beach: '바다 바람이 간지러워요! 시원한 주스 챙겨 왔으니까 파라솔 아래서 같이 쉬어요!',
+      dolphin:     '공원 정자에서 아이스크림 먹으려고 기다렸어요! 손 잡아요, 여기 그늘 진짜 시원해요!',
+      window:      '포근한 소파에 앉아서 따뜻한 차 마시고 있었어요. 오늘 하루 어땠어요?',
+      ballroom:    '꽃다발 들고 테라스에서 기다렸어요! 저랑 달빛 아래서 같이 춤춰 주실 거죠?',
+      qipao:       '은은한 금빛 치파오 어때요? 차랑 다과도 정성껏 차려 두었어요!',
+      office:      '안경 쓰고 꼼꼼하게 정리해 봤어요! 오늘도 차근차근 쌓아 가는 거 잊지 마요.',
+      shirt:       '쿠키랑 홍차 준비했어요! 아침부터 달콤하게 시작하면 하루 종일 기분 좋을 거예요.',
+      slip:        '촛불 켜 놓고 따뜻한 우유 한 잔 마시는 중이에요. 오늘 밤엔 좋은 꿈 꾸세요.',
+      homewear:    '창가에 초승달이 예쁘게 떴어요. 포근한 쿠션에 기대서 천천히 쉬어 가요.',
+      beach:       '바구니에 과일이랑 주스 가득 챙겨 왔어요! 파라솔 밑에서 같이 쉬어요!',
+    },
+    hajun: {
+      fireplace:   '눈이 꽤 내리네. 벽난로 옆에 앉아서 따뜻한 커피 한 잔 마시며 오늘 읽은 거 정리하자.',
+    },
+    seowoo: {
+      window:      '오후 햇살이 서재에 딱 예쁘게 들어왔어요! 오늘 읽은 이야기 들려주실래요?',
+      sports:      '가볍게 운동하고 나니까 기분이 정말 상쾌하네요! 물 한 잔 드세요.',
+    },
+    eunsung: {
+      night:       '밤이 깊어질수록 생각이 또렷해지는 법이죠. 오늘의 핵심만 차분히 짚어 봅시다.',
+    },
+    taeo: {
+      window:      '창가 햇살 진짜 좋다! 책 한 편 딱 끝내고 오늘은 어디든 산책 나가자!',
+      sports:      '땀 쫙 빼고 나니까 컨디션 최상! 자, 너도 한 세트 더 가 볼까?',
     },
   },
   _cgHero: '',
@@ -526,10 +669,12 @@ Object.assign(Mob, {
 
   _studyCgPaneHTML(st, sceneBtns, firstLine, exprCards, rows) {
     const e = s => this._hmEsc(s);
-    const heroId = this._cgHero || this._studyHeroId();
+    const cgHeroes = this._HEROES.filter(h => this._cgListFor(h.id).length > 0);
+    let heroId = this._cgHero || this._studyHeroId();
+    if (heroId !== 'events' && !cgHeroes.some(h => h.id === heroId)) heroId = 'sera';
     const isEvents = heroId === 'events';
     const heroChips = [
-      ...this._HEROES.map(h =>
+      ...cgHeroes.map(h =>
         `<button type="button" class="cg-hero-btn${heroId === h.id ? ' is-on' : ''}" aria-pressed="${heroId === h.id}" onclick="Mob.studyCgSelectHero('${h.id}')">
           <img src="${e(h.avatar)}" alt="" loading="lazy"/><span>${e(h.name)}</span>
         </button>`),
@@ -865,11 +1010,73 @@ Object.assign(Mob, {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'night' : 'day';
   },
 
+  _roomActSceneFor(themeId) {
+    const meta = this._ROOM_THEMES.find(t => t.id === (themeId || this._studyRoomThemeActual()));
+    return meta?.actScene || null;
+  },
+
+  studyRoomSpecialAct(slot) {
+    const scene = this._roomActSceneFor();
+    const cfg = scene && this._SCENE_ACTIONS[scene]?.[slot];
+    if (!cfg) return;
+    const rs = this._roomState;
+    clearTimeout(rs.walkTimer);
+    clearTimeout(rs.autoTimer);
+    clearInterval(rs.actTimer);
+    rs.autoTimer = null;
+    rs.spot = `act_${slot}`;
+    rs.actMode = { scene, slot };
+    rs.actFrame = 1;
+    rs.action = 'special';
+    rs.fxIcon = cfg.fx || '';
+    rs.bubble = cfg.line;
+    rs.expr = slot === 'b' && scene === 'classroom' ? 'sleepy' : 'sparkle';
+    rs.x = 50; rs.y = 70; rs.face = 1;
+    this._studyRoomApplyDOM(360);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      rs.actTimer = setInterval(() => {
+        if (!document.querySelector('[data-study-room]') || !rs.actMode) {
+          clearInterval(rs.actTimer); rs.actTimer = null; return;
+        }
+        rs.actFrame = rs.actFrame === 1 ? 2 : 1;
+        this._studyRoomApplyDOM(0);
+      }, 680);
+    }
+    rs.autoTimer = setTimeout(() => {
+      clearInterval(rs.actTimer); rs.actTimer = null; rs.actMode = null; rs.fxIcon = '';
+      this._studyRoomAutoStep();
+    }, 9500);
+  },
+
+  _roomActionBtnsHTML() {
+    const e = s => this._hmEsc(s);
+    const scene = this._roomActSceneFor();
+    const spec = scene ? this._SCENE_ACTIONS[scene] : null;
+    const base = [
+      { id: 'desk',      label: '책상 공부', fn: "Mob.studyRoomGo('desk',true)" },
+      { id: 'bookshelf', label: '책장 독서', fn: "Mob.studyRoomGo('bookshelf',true)" },
+      { id: 'tea',       label: '창가 휴식', fn: "Mob.studyRoomGo('tea',true)" },
+      { id: 'center',    label: '펫과 놀기', fn: "Mob.studyRoomGo('center',true)" },
+    ];
+    const extras = spec ? [
+      { id: 'act_a', label: spec.a.label, fn: "Mob.studyRoomSpecialAct('a')", special: true },
+      { id: 'act_b', label: spec.b.label, fn: "Mob.studyRoomSpecialAct('b')", special: true },
+    ] : [];
+    return [...extras, ...base].map(b =>
+      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
+    ).join('');
+  },
+
   studySetRoomTheme(id) {
     if (!this._ROOM_THEMES.some(t => t.id === id)) return;
     try { localStorage.setItem('study-room-theme', id); } catch {}
     const actual = this._studyRoomThemeActual();
     const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
+    clearInterval(this._roomState.actTimer);
+    this._roomState.actTimer = null;
+    this._roomState.actMode = null;
+    this._roomState.fxIcon = '';
     document.querySelectorAll('[data-study-room]').forEach(room => {
       room.setAttribute('data-rm-theme', actual);
       const img = room.querySelector('.rm-bg-img');
@@ -880,6 +1087,13 @@ Object.assign(Mob, {
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    const actRail = el('rmActsRail');
+    if (actRail) actRail.innerHTML = this._roomActionBtnsHTML();
+    // If this space has a signature 2-frame action, kick off slot A right away so the user sees it alive!
+    if (meta.actScene && this._SCENE_ACTIONS[meta.actScene]) {
+      this.studyRoomSpecialAct('a');
+      return;
+    }
     this._roomState.seq += 1;
     const pick = this._roomPickLine(this._roomState.spot, this._studyStats());
     this._roomState.bubble = pick.text;
@@ -1009,7 +1223,24 @@ Object.assign(Mob, {
       street:      [{ expr: 'smile', text: '시계탑 광장에 봄바람이 살랑 불어요. 잠깐 산책하고 들어갈까요?' }, { expr: 'sparkle', text: '골목 빵집에서 갓 구운 크루아상 냄새가 솔솔 나요!' }],
       salon:       [{ expr: 'proud', text: '벽난로 불빛이 은은한 장미 살롱이에요. 우아하게 독서해 볼까요?' }, { expr: 'smile', text: '홍차 한 잔과 함께 오늘의 이야기를 음미하는 중이에요.' }],
       terrace:     [{ expr: 'sparkle', text: '초승달이 뜬 무도회 테라스예요! 밤바람이 기분 좋게 불어오네요.' }, { expr: 'proud', text: '무도회 드레스랑 제일 잘 어울리는 공간이에요!' }],
-      beach:       [{ expr: 'sparkle', text: '파도 소리가 시원하게 들리는 지중해 해변이에요! 잠깐 바캉스 기분 내 볼까요?' }, { expr: 'smile', text: '바닷바람 맞으며 가볍게 한 편 읽으니까 휴가 온 것 같아요.' }],
+      beach:        [{ expr: 'sparkle', text: '파도 소리가 시원하게 들리는 지중해 해변이에요! 잠깐 바캉스 기분 내 볼까요?' }, { expr: 'smile', text: '바닷바람 맞으며 가볍게 한 편 읽으니까 휴가 온 것 같아요.' }],
+      fireplace:    [{ expr: 'smile', text: '눈 내리는 창밖과 타닥타닥 벽난로 소리가 참 포근해요.' }, { expr: 'sparkle', text: '겨울 밤 벽난로 서재에선 따뜻한 코코아가 필수죠!' }],
+      campus:       [{ expr: 'focus', text: '단풍잎 물든 가을 캠퍼스 도서관이에요. 오늘 집중이 아주 잘 돼요!' }],
+      attic:        [{ expr: 'smile', text: '새벽빛이 스며드는 비밀 다락방이에요. 조용히 오늘의 생각을 적어 볼까요?' }],
+      rainy_cafe:   [{ expr: 'smile', text: '유럽 골목 비 오는 카페예요. 에스프레소 향과 빗소리가 최고예요.' }],
+      blossom:      [{ expr: 'sparkle', text: '벚꽃 잎이 살랑살랑 흩날리는 테라스예요! 봄기운이 가득하네요.' }],
+      med_day:      [{ expr: 'sparkle', text: '푸른 지중해가 한눈에 내려다보이는 햇살 테라스예요!' }],
+      med_sunset:   [{ expr: 'smile', text: '황금빛 노을이 바다 위로 번지고 있어요. 오늘 하루도 수고했어요.' }],
+      airplane:     [{ expr: 'sparkle', text: '구름 위 비행기 창가 자리예요! 기내에서 읽는 세계사는 더 생생해요.' }],
+      gyeongbok:    [{ expr: 'proud', text: '처마 끝 하늘이 고운 경복궁 한옥 마루예요. 한복이랑 딱 어울리죠?' }],
+      paris:        [{ expr: 'sparkle', text: '창밖으로 에펠탑이 보이는 파리 서재예요! 낭만이 넘쳐요.' }],
+      venice:       [{ expr: 'smile', text: '잔잔한 베네치아 운하 물결 소리를 들으며 천천히 읽어 봐요.' }],
+      kyoto:        [{ expr: 'smile', text: '단풍과 이끼 정원이 고요한 교토 다실이에요. 마음이 차분해져요.' }],
+      eu_class:     [{ expr: 'focus', text: '햇살 드는 유럽 강의실이에요! 수업 집중이나 꾸벅 졸기 버튼을 눌러 보세요!' }],
+      gym:          [{ expr: 'sparkle', text: '햇살 가득한 피트니스 짐이에요! 열정 운동 버튼으로 몸을 풀어 볼까요?' }],
+      camping:      [{ expr: 'sparkle', text: '호숫가 숲속 캠핑장이에요! 모닥불에서 마시멜로 구워 먹을래요?' }],
+      star_terrace: [{ expr: 'sparkle', text: '별빛이 쏟아지는 천문대 테라스예요! 망원경으로 별자리를 관측해 봐요.' }],
+      pool:         [{ expr: 'sparkle', text: '채광 좋은 실내 수영장이에요! 수영하기 버튼으로 시원하게 물장구 쳐요!' }],
     };
 
     const hero = this._studyHeroMeta();
@@ -1039,6 +1270,10 @@ Object.assign(Mob, {
 
   _seraPoseImg(action) {
     const h = this._studyHeroId();
+    const rs = this._roomState;
+    if (action === 'special' && rs.actMode) {
+      return `img/study/actions/${rs.actMode.scene}/${h}_${rs.actMode.slot}${rs.actFrame || 1}.png`;
+    }
     const o = this._studyOutfitId();
     const pose = (action === 'walk' || action === 'back' || action === 'read' || action === 'study') ? action : 'idle';
     if (o !== 'default') return `img/study/outfits/${o}/${h}_${pose}.png`;
@@ -1100,6 +1335,7 @@ Object.assign(Mob, {
       ${petActors}
       <div class="rm-actor rm-sera is-${rs.action}" data-rm-sera style="left:${rs.x}%;top:${rs.y}%;z-index:${Math.round(rs.y * 10)}">
         <div class="rm-bubble" data-rm-bubble>${e(rs.bubble)}</div>
+        <img class="rm-fx-icon" data-rm-fx src="${rs.fxIcon ? `img/study/fx/${rs.fxIcon}.png` : ''}" alt=""${rs.fxIcon ? '' : ' hidden'} decoding="async"/>
         <span class="rm-floor-shadow" aria-hidden="true"></span>
         <div class="rm-flip" style="transform:scaleX(${rs.face})">
           <img class="rm-sprite-img rm-sera-img" src="${this._seraPoseImg(rs.action)}" alt="서재의 ${e(hero.name)}" decoding="async"/>
@@ -1271,6 +1507,16 @@ Object.assign(Mob, {
         if (f) f.style.transform = `scaleX(${rs.face})`;
         const img = sera.querySelector('.rm-sera-img');
         if (img && img.getAttribute('src') !== seraSrc) img.setAttribute('src', seraSrc);
+        const fx = sera.querySelector('[data-rm-fx]');
+        if (fx) {
+          if (rs.fxIcon) {
+            const fxSrc = `img/study/fx/${rs.fxIcon}.png`;
+            if (fx.getAttribute('src') !== fxSrc) fx.setAttribute('src', fxSrc);
+            fx.hidden = false;
+          } else {
+            fx.hidden = true;
+          }
+        }
       }
       if (bub) {
         bub.textContent = rs.bubble;
@@ -1296,7 +1542,11 @@ Object.assign(Mob, {
     const rs = this._roomState;
     clearTimeout(rs.walkTimer);
     clearTimeout(rs.autoTimer);
+    clearInterval(rs.actTimer);
     rs.autoTimer = null;
+    rs.actTimer = null;
+    rs.actMode = null;
+    rs.fxIcon = spotId === 'desk' ? 'idea' : spotId === 'bookshelf' ? 'sparkle' : spotId === 'center' ? 'heart' : '';
 
     const tx = customPt ? customPt.x : target.x;
     const ty = customPt ? customPt.y : target.y;
@@ -1628,19 +1878,14 @@ Object.assign(Mob, {
       </button>`
     ).join('');
     const curOutfit = this._studyOutfitId();
-    const outfitBtns = this._OUTFITS.map(o =>
+    const outfitBtns = this._outfitsForHero(curHero).map(o =>
       `<button type="button" class="rm-outfit-chip${curOutfit === o.id ? ' is-on' : ''}" data-outfit-pick="${o.id}" aria-pressed="${curOutfit === o.id}" onclick="Mob.studySetOutfit('${o.id}')">${e(o.label)}</button>`
     ).join('');
     const scenePick = this._studyScenePick || 'night';
     const sceneBtns = this._SCENE_PICKS.map(sp =>
       `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
     ).join('');
-    const roomBtns = [
-      { id: 'desk',      label: '책상 공부' },
-      { id: 'bookshelf', label: '책장 독서' },
-      { id: 'tea',       label: '창가 휴식' },
-      { id: 'center',    label: '펫과 놀기' },
-    ].map(b => `<button type="button" class="rm-act-btn${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="Mob.studyRoomGo('${b.id}',true)">${e(b.label)}</button>`).join('');
+    const roomBtns = this._roomActionBtnsHTML();
 
     this._dySheet(`
       <p class="ency-cover__kicker">나의 작은 서재</p>
@@ -1653,14 +1898,14 @@ Object.assign(Mob, {
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
 
-      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 5인 2.5등신 미니어처 + 옷장 -->
+      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 10인 미니어처 + 옷장 + 31공간 + 특수 액션 -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
         <div class="rm-heroes" role="radiogroup" aria-label="서재 캐릭터 고르기">${heroBtns}</div>
-        <div class="rm-outfits" role="radiogroup" aria-label="옷장 의상 갈아입기"><span class="rm-rail-lbl">옷장</span>${outfitBtns}</div>
+        <div class="rm-outfits" id="rmOutfitsRail" role="radiogroup" aria-label="옷장 의상 갈아입기"><span class="rm-rail-lbl">옷장</span>${outfitBtns}</div>
         <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기"><span class="rm-rail-lbl">공간</span>${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
         ${this._studyPortraitBarHTML(false)}
-        <div class="rm-acts" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>
+        <div class="rm-acts" id="rmActsRail" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>
 

@@ -53,7 +53,23 @@
             "tudor",
             "marie_antoinette",
             "france",
-            "usa"
+            "usa",
+            "industrial_rev",
+            "spain_history",
+            "germany_history"
+          ]
+        },
+        {
+          "id": "world",
+          "label": "세계사 · 제국과 지정학",
+          "lane": "세계",
+          "courses": [
+            "world_empires",
+            "latin_america",
+            "history_leadership",
+            "food_history",
+            "geopolitics",
+            "deep_lv3_dilemma"
           ]
         }
       ]
@@ -86,6 +102,16 @@
             "econ_news",
             "econ_wallet"
           ]
+        },
+        {
+          "id": "economy_deep",
+          "label": "행동·역사 경제학과 심화",
+          "lane": "경제",
+          "courses": [
+            "behavioral_econ",
+            "econ_history",
+            "deep_lv2_society"
+          ]
         }
       ]
     },
@@ -117,6 +143,16 @@
             "bio_daily",
             "sci_home"
           ]
+        },
+        {
+          "id": "science_frontier",
+          "label": "우주 · 뇌 · 소재 과학",
+          "lane": "과학",
+          "courses": [
+            "space_astronomy",
+            "brain_daily",
+            "material_science"
+          ]
         }
       ]
     },
@@ -146,6 +182,19 @@
           "courses": [
             "mech_commute"
           ]
+        },
+        {
+          "id": "mech_mobility",
+          "label": "건축·모빌리티와 심화 공학",
+          "lane": "기계",
+          "courses": [
+            "arch_city",
+            "car_science",
+            "ship_science",
+            "aviation_science",
+            "train_science",
+            "deep_lv2_tech"
+          ]
         }
       ]
     },
@@ -173,7 +222,8 @@
           "label": "일상의 전기·통신",
           "lane": "전기",
           "courses": [
-            "elec_phone"
+            "elec_phone",
+            "digital_ai"
           ]
         }
       ]
@@ -456,6 +506,204 @@
       "relic": {
         "name": "영수증",
         "glyph": "receipt"
+      }
+    },
+    "industrial_rev": {
+      "desc": "방적기에서 철도까지 — 기계가 세상을 바꾼 산업혁명 12편",
+      "sub": "와트 · 스티븐슨",
+      "ask": "기계가 손일을 대신하던 시대에서 오늘 AI 시대와 가장 닮은 장면은 무엇인가요?",
+      "relic": {
+        "name": "증기 톱니바퀴",
+        "glyph": "gear"
+      }
+    },
+    "world_empires": {
+      "desc": "오스만과 무굴 — 유럽 너머 세계를 움직인 비서구 제국 3편",
+      "sub": "메흐메트 · 바부르",
+      "ask": "유럽 바깥 제국들이 한 시대를 호령했던 힘 가운데 가장 인상 깊었던 것은 무엇인가요?",
+      "relic": {
+        "name": "제국의 옥새",
+        "glyph": "seal"
+      }
+    },
+    "spain_history": {
+      "desc": "코르도바에서 돈키호테와 현대까지 — 스페인사 입문 10편",
+      "sub": "펠리페 2세 · 세르반테스",
+      "ask": "빛나던 제국이 기울며 남긴 유산 중 오늘까지 살아 있는 스페인의 힘은 무엇일까요?",
+      "relic": {
+        "name": "황금 왕관",
+        "glyph": "crown"
+      }
+    },
+    "germany_history": {
+      "desc": "오토 1세에서 베를린 장벽까지 — 독일사 입문 10편",
+      "sub": "비스마르크 · 아데나워",
+      "ask": "분열과 통일을 거듭한 독일의 역사에서 오늘 우리가 배울 점 하나는 무엇인가요?",
+      "relic": {
+        "name": "철의 깃발",
+        "glyph": "flag"
+      }
+    },
+    "latin_america": {
+      "desc": "잉카의 길에서 볼리바르와 현대까지 — 라틴아메리카사 10편",
+      "sub": "볼리바르 · 파나마 운하",
+      "ask": "라틴아메리카의 긴 역사에서 가장 오래 기억에 남을 장면 하나는 무엇인가요?",
+      "relic": {
+        "name": "항해 나침반",
+        "glyph": "compass"
+      }
+    },
+    "history_leadership": {
+      "desc": "명량에서 아폴로까지 — 위기의 순간을 건넌 리더십 10편",
+      "sub": "이순신 · 처칠",
+      "ask": "열 명의 리더가 보여 준 태도 가운데 지금 내 일에 꼭 가져오고 싶은 것은 무엇인가요?",
+      "relic": {
+        "name": "지휘의 월계관",
+        "glyph": "laurel"
+      }
+    },
+    "food_history": {
+      "desc": "향신료와 감자에서 커피까지 — 식탁이 바꾼 세계사 10편",
+      "sub": "소금 · 감자 · 커피",
+      "ask": "오늘 식탁 위 음식 중 역사를 알고 나니 가장 새롭게 보이는 것은 무엇인가요?",
+      "relic": {
+        "name": "도자기 그릇",
+        "glyph": "vase"
+      }
+    },
+    "geopolitics": {
+      "desc": "해협과 운하, 자원과 국경 — 지도로 읽는 지정학 10편",
+      "sub": "수에즈 · 말라카 해협",
+      "ask": "지도 위 한 줄의 경계나 바닷길이 오늘 내 일상과 이어져 있다고 느낀 곳은 어디인가요?",
+      "relic": {
+        "name": "해도의 나침반",
+        "glyph": "compass"
+      }
+    },
+    "behavioral_econ": {
+      "desc": "손실 회피에서 넛지까지 — 인간의 선택을 읽는 행동경제학 10편",
+      "sub": "카너먼 · 탈러",
+      "ask": "열 가지 심리 편향 가운데 평소의 내 선택을 가장 잘 설명해 주는 것은 무엇인가요?",
+      "relic": {
+        "name": "마음의 저울",
+        "glyph": "scale"
+      }
+    },
+    "econ_history": {
+      "desc": "튤립에서 브레턴우즈까지 — 역사적 사건으로 읽는 경제학 10편",
+      "sub": "대공황 · 브레턴우즈",
+      "ask": "역사 속 경제의 큰 전환점 중 지금 뉴스와 가장 겹쳐 보이는 사건은 무엇인가요?",
+      "relic": {
+        "name": "역사의 금화",
+        "glyph": "coin"
+      }
+    },
+    "space_astronomy": {
+      "desc": "별빛과 중력에서 제임스웹까지 — 우주와 천문의 원리 10편",
+      "sub": "케플러 · 블랙홀",
+      "ask": "밤하늘을 올려다볼 때 이제 가장 먼저 떠오를 우주의 원리 하나는 무엇인가요?",
+      "relic": {
+        "name": "별빛 프리즘",
+        "glyph": "prism"
+      }
+    },
+    "brain_daily": {
+      "desc": "도파민과 수면에서 기억까지 — 내 머릿속 일상 뇌과학 10편",
+      "sub": "해마 · 도파민",
+      "ask": "내 뇌가 작동하는 방식을 알고 나니 오늘 당장 바꿔 보고 싶은 습관은 무엇인가요?",
+      "relic": {
+        "name": "생각의 전구",
+        "glyph": "bulb"
+      }
+    },
+    "material_science": {
+      "desc": "강철과 유리에서 반도체 실리콘까지 — 세상을 바꾼 소재 과학 6편",
+      "sub": "합금 · 실리콘",
+      "ask": "내 주변 물건을 이루는 소재 중 원리를 알고 나니 가장 놀라웠던 것은 무엇인가요?",
+      "relic": {
+        "name": "연금 플라스크",
+        "glyph": "flask"
+      }
+    },
+    "arch_city": {
+      "desc": "아치와 돔에서 초고층과 도시까지 — 집과 도시의 건축 10편",
+      "sub": "아치 · 철근콘크리트",
+      "ask": "오늘 내가 머문 건물과 길 중에서 보이지 않는 설계가 가장 놀라웠던 곳은 어디인가요?",
+      "relic": {
+        "name": "건축가의 열쇠",
+        "glyph": "key"
+      }
+    },
+    "car_science": {
+      "desc": "4행정 엔진에서 브레이크와 전기차까지 — 자동차의 과학 10편",
+      "sub": "엔진 · 회생제동",
+      "ask": "매일 타는 자동차 안에서 원리를 알고 나니 가장 감탄하게 된 장치는 무엇인가요?",
+      "relic": {
+        "name": "구동 베어링",
+        "glyph": "bearing"
+      }
+    },
+    "ship_science": {
+      "desc": "부력과 균형에서 컨테이너선까지 — 바다를 건너는 선박의 과학 10편",
+      "sub": "부력 · 스크루",
+      "ask": "거대한 쇠덩어리가 바다를 건너는 원리 중 가장 기억에 남는 것은 무엇인가요?",
+      "relic": {
+        "name": "항해의 닻",
+        "glyph": "anchor"
+      }
+    },
+    "aviation_science": {
+      "desc": "양력과 제트엔진에서 여압까지 — 하늘을 나는 항공의 과학 10편",
+      "sub": "양력 · 터보팬",
+      "ask": "비행기를 탈 때 창밖 날개를 보며 가장 먼저 떠올릴 원리는 무엇인가요?",
+      "relic": {
+        "name": "하늘의 등불",
+        "glyph": "lamp"
+      }
+    },
+    "train_science": {
+      "desc": "원뿔 바퀴에서 고속철과 자기부상까지 — 철도·기차의 과학 10편",
+      "sub": "레일 · KTX",
+      "ask": "기차가 탈선하지 않고 빠르게 달리는 비밀 중 가장 의외였던 것은 무엇인가요?",
+      "relic": {
+        "name": "강철 톱니",
+        "glyph": "gear"
+      }
+    },
+    "digital_ai": {
+      "desc": "0과 1에서 트랜스포머까지 — 손 안의 AI와 디지털 원리 10편",
+      "sub": "논리 게이트 · LLM",
+      "ask": "매일 쓰는 스마트폰과 AI 뒤의 원리 중 가장 새롭게 다가온 기술은 무엇인가요?",
+      "relic": {
+        "name": "신호 안테나",
+        "glyph": "antenna"
+      }
+    },
+    "deep_lv2_society": {
+      "desc": "역사·경제·지정학의 두 사건을 나란히 비교해 읽는 중급 심화 7편",
+      "sub": "구조 비교 · 퀴즈",
+      "ask": "서로 다른 시대의 사건을 나란히 비교해 보니 새롭게 보인 공통점은 무엇인가요?",
+      "relic": {
+        "name": "비교의 두루마리",
+        "glyph": "scroll"
+      }
+    },
+    "deep_lv2_tech": {
+      "desc": "공학·소재·철도·뇌과학의 원리를 비교표로 깊이 파는 중급 심화 6편",
+      "sub": "기술 트레이드오프",
+      "ask": "두 기술의 장단점을 비교해 보고 나니 가장 현실적이라고 느낀 선택은 무엇인가요?",
+      "relic": {
+        "name": "정밀 저울",
+        "glyph": "scale"
+      }
+    },
+    "deep_lv3_dilemma": {
+      "desc": "정답 없는 역사·전략·공학의 갈림길에서 직접 선택해 보는 고급 심화 7편",
+      "sub": "전략 딜레마 · 트레이드오프",
+      "ask": "정답이 없는 갈림길에서 내가 끝내 지키고 싶은 기준 하나는 무엇인가요?",
+      "relic": {
+        "name": "결단의 종",
+        "glyph": "bell"
       }
     }
   }

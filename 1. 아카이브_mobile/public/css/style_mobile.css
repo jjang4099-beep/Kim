@@ -9254,7 +9254,7 @@ html[data-theme="dark"] .dg-data-img { filter: brightness(.88) contrast(1.04); }
 .ms-rt-cnt { flex: none; font-size: 11.5px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; }
 
 /* ══ [지식 지도] 상단 커리큘럼 검색바 & 분야 바로가기 칩 (12-13) ══ */
-.km-toolbar { padding: 4px 0 10px; display: flex; flex-direction: column; gap: 8px; }
+.km-toolbar { padding: 12px 16px 2px; display: flex; flex-direction: column; gap: 8px; }
 .km-search-box {
   position: relative; display: flex; align-items: center;
   border: 1px solid var(--border); border-radius: 12px;
@@ -9436,3 +9436,159 @@ html[data-theme="dark"] .dg-data-img { filter: brightness(.88) contrast(1.04); }
   color: #F3EFE8; font-size: 10.5px; font-weight: 600; text-align: left;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+
+/* ══ 지식의 바다 UI/UX 고도화 (12-13): 고해상 양피지 해도 · 항해 도크 · 대륙 분야 탭 · 과정 카드 · 보물 도감 시트 ══ */
+.km { padding: 10px 16px 32px; }
+.km-svg {
+  border-radius: 18px;
+  border: 1.5px solid color-mix(in srgb, var(--brass) 36%, var(--border));
+  background: var(--surface);
+}
+.km-sea { fill: #EAEFE9; }
+.km-grid { stroke: #D8E0DC; stroke-width: .55; }
+.km-chart-frame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--brass) 34%, var(--border));
+  stroke-width: .9;
+  stroke-dasharray: 2 3;
+  pointer-events: none;
+}
+.km-wc-coast {
+  fill: none;
+  stroke: color-mix(in srgb, var(--brass) 28%, transparent);
+  stroke-width: 5.5;
+  pointer-events: none;
+}
+.km-wc.is-found .km-wc-shape {
+  fill: #FCFBF7;
+  stroke: color-mix(in srgb, var(--brass) 58%, var(--text-1));
+  stroke-width: 1.5;
+}
+.km-wc:active .km-wc-shape { stroke-width: 2.2; }
+.km-wc-name { font-size: 14px; font-weight: 800; }
+.km-wc-enter { font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; fill: var(--brass); }
+.km-wc-hint { font-size: 10.5px; font-weight: 600; fill: var(--text-2); }
+.km-harbor-name { font-size: 10.2px; font-weight: 600; fill: var(--text-2); }
+.km-harbor-name.is-lit { font-size: 10.5px; font-weight: 800; fill: var(--text-1); }
+.km-star { stroke: color-mix(in srgb, var(--brass) 55%, var(--text-3)); stroke-width: 1.1; }
+.km-star.on { fill: var(--brass); }
+.km-sea-zone { cursor: pointer; }
+.km-sea-zone:focus { outline: none; }
+.km-title.sea { fill: var(--accent); font-size: 14px; }
+.km-wave { stroke: var(--accent); opacity: .45; }
+.km-compass circle { stroke: var(--brass); stroke-width: 1.1; opacity: .85; }
+.km-compass path { fill: var(--brass); stroke: var(--brass); opacity: .9; }
+.km-compass-n { font-family: var(--font-book); font-size: 8px; font-weight: 800; fill: var(--brass); }
+
+html[data-theme="dark"] .km-sea { fill: #191815; }
+html[data-theme="dark"] .km-grid { stroke: #26231E; }
+html[data-theme="dark"] .km-wc.is-found .km-wc-shape {
+  fill: #25221C;
+  stroke: color-mix(in srgb, var(--brass) 65%, #DFD9CE);
+}
+html[data-theme="dark"] .km-wc-shape { stroke: #635D53; }
+html[data-theme="dark"] .km-star.on { fill: var(--brass); }
+
+/* 현재 항해 중인 길 도크 */
+.km-dock {
+  margin: 0 0 12px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface);
+}
+.km-dock-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 7px;
+}
+.km-dock-head > span { font-size: 11.5px; font-weight: 800; color: var(--brass); }
+.km-dock-edit { min-height: 28px !important; font-size: 12px !important; }
+.km-dock-rail {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.km-dock-rail::-webkit-scrollbar { display: none; }
+.km-dock-pill {
+  flex: none; min-height: 40px; padding: 6px 11px;
+  border: 1px solid var(--border); border-radius: 11px;
+  background: var(--bg); color: var(--text-1);
+  display: inline-flex; align-items: center; gap: 6px;
+  text-align: left; cursor: pointer;
+}
+.km-dock-pill:active { border-color: var(--brass); }
+.km-dock-f { font-size: 11px; font-weight: 800; color: var(--brass); }
+.km-dock-pill b { font-size: 12.5px; font-weight: 700; color: var(--text-1); white-space: nowrap; }
+.km-dock-pill em {
+  font-style: normal; font-size: 11px; font-weight: 700;
+  color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+
+/* 대륙 내 분야 서브 필터 탭 */
+.km-cfields {
+  display: flex; gap: 6px; overflow-x: auto; margin: 2px 0 10px; padding: 2px 0 4px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.km-cfields::-webkit-scrollbar { display: none; }
+.km-cfield-btn {
+  flex: none; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-2);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.km-cfield-btn small { font-size: 11px; opacity: .75; font-variant-numeric: tabular-nums; }
+.km-cfield-btn.is-on {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 14%, var(--surface));
+  color: var(--text-1); font-weight: 800;
+}
+
+/* 수첩형 과정 카드 고도화 */
+.km-land-detail .km-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding-bottom: 10px; }
+.km-row.km-course-card {
+  padding: 13px 13px 12px;
+  border: 1px solid var(--border); border-radius: 13px;
+  background: var(--bg);
+}
+.km-row.km-course-card.is-cur {
+  border: 1.5px solid var(--brass);
+  background: color-mix(in srgb, var(--brass) 6%, var(--bg));
+}
+.km-row-cnt { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 12.5px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.km-diag-pill {
+  font-style: normal; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--border));
+  font-size: 10.5px; font-weight: 700; color: var(--brass);
+}
+.km-ep-lead {
+  margin: 7px 0 0; padding: 7px 9px;
+  border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+  font-size: 12px; line-height: 1.45; color: var(--text-1); word-break: keep-all;
+}
+.km-ep-lead span {
+  display: inline-block; margin-right: 5px; font-size: 11px; font-weight: 800; color: var(--brass);
+}
+
+/* 보물 도감 액티브 상태 & 전체 도감 시트 */
+.km-relic-head { align-items: center; }
+.km-relic-all { min-height: 32px !important; font-size: 12.5px !important; }
+.km-relic-card.is-active {
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--border));
+  background: color-mix(in srgb, var(--brass) 7%, var(--surface));
+}
+.km-codex-wrap { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+.km-codex-sec h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--text-3); }
+.km-codex-list { display: flex; flex-direction: column; gap: 7px; }
+.km-codex-item {
+  width: 100%; min-height: 54px; padding: 9px 12px;
+  border: 1px dashed var(--border); border-radius: 12px;
+  background: transparent; color: var(--text-1);
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+}
+.km-codex-item.is-got { border-style: solid; border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, var(--surface)); }
+.km-codex-item.is-active { border-style: solid; border-color: var(--border); background: var(--surface); }
+.km-codex-item .km-relic { width: 32px; height: 32px; flex: none; }
+.km-codex-item:not(.is-got) .km-relic { color: var(--text-3); }
+.km-codex-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.km-codex-txt b { font-family: var(--font-book); font-size: 13.5px; font-weight: 700; color: var(--text-1); }
+.km-codex-txt small { font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.km-codex-st { flex: none; font-size: 11.5px; font-weight: 800; color: var(--brass); font-variant-numeric: tabular-nums; }
+.km-codex-item:not(.is-got) .km-codex-st { color: var(--text-3); }

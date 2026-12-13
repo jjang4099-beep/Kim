@@ -176,6 +176,7 @@ Object.assign(Mob, {
     const chip = this._kmQuickChips.find(x => x.id === chipId) || this._kmQuickChips[0];
     state.kmQuery = '';
     state.kmChip = chip.id;
+    state.kmContField = '';
     if (!chip.cont) {
       state.kmCont = null;
       state.kmLand = null;
@@ -247,51 +248,175 @@ Object.assign(Mob, {
     return cs.find(c => c.id === state.courses.current) || cs.find(c => c.done < c.total) || null;
   },
 
-  /* ══ 세계 해도 — 유기적 비대칭 대륙 + 중앙 바다 수로(항로 겹침 차단) ══ */
+  /* ══ 세계 해도 — 유기적 비대칭 대륙 + 중앙 바다 수로(빈 더 넓은 세계 칸 자동 생략) ══ */
   _kmWorldLayout(v) {
     const W = 360, channelY = 152;
     const byId = Object.fromEntries(v.conts.map(c => [c.id, c]));
     const conts = [];
     if (byId.humanities) {
-      conts.push({ ...byId.humanities, box: [14, 14, 332, 122], dock: [180, 134], wide: true });
+      conts.push({ ...byId.humanities, box: [14, 14, 332, 126], dock: [180, 138], wide: true });
     }
     if (byId.society) {
-      conts.push({ ...byId.society, box: [14, 168, 158, 132], dock: [93, 170], wide: false });
+      conts.push({ ...byId.society, box: [14, 156, 158, 134], dock: [93, 158], wide: false });
     }
     if (byId.tech) {
-      conts.push({ ...byId.tech, box: [188, 168, 158, 132], dock: [267, 170], wide: false });
+      conts.push({ ...byId.tech, box: [188, 156, 158, 134], dock: [267, 158], wide: false });
     }
-    let nextY = 314;
-    if (byId.etc) {
-      const hasAny = byId.etc.fieldIds.length > 0;
-      const h = hasAny ? 88 : 42;
-      conts.push({ ...byId.etc, box: [14, nextY, 332, h], dock: [180, nextY + 2], wide: true, horizon: !hasAny });
-      nextY += h + 14;
+    let nextY = 302;
+    if (byId.etc && byId.etc.fieldIds.length > 0) {
+      const h = 86;
+      conts.push({ ...byId.etc, box: [14, nextY, 332, h], dock: [180, nextY + 2], wide: true, horizon: false });
+      nextY += h + 12;
     }
     return { W, channelY, conts, seaY: nextY, height: nextY + 76 };
   },
 
-  /** 보물 도감(획득한 보물 먼저 + 아직 못 얻은 보물은 흐린 점선 윤곽) */
-  _kmRelicGalleryHTML(lands, relics) {
+  /** 현재 항해 중인 슬롯 항로 빠른 도크 — 누르면 해당 대륙·땅·과정으로 즉시 이동 */
+  _kmActiveDockHTML(d) {
     const e = s => this._hmEsc(s);
-    const gotSet = new Set(relics.map(r => r.courseId));
+    const kSlots = (d?.delivery_slots || []).filter(s => s.field !== 'english');
+    const slotStates = Array.isArray(d?.slot_states) ? d.slot_states : [];
+    if (!kSlots.length) return '';
+
+    const kTotal = {};
+    kSlots.forEach(s => { kTotal[s.field] = (kTotal[s.field] || 0) + 1; });
+    const kSeen = {};
+
+    const pills = kSlots.map((sl, idx) => {
+      kSeen[sl.field] = (kSeen[sl.field] || 0) + 1;
+      const ord = kTotal[sl.field] > 1 ? ` ${kSeen[sl.field] === 1 ? '①' : '②'}` : '';
+      const fObj = (d.fields || []).find(f => f.id === sl.field);
+      const st = slotStates[idx] || {};
+      const cid = (sl.courseId && sl.courseId !== 'w:mixed')
+        ? sl.courseId
+        : (st.activeCourseId && st.activeCourseId !== 'w:mixed' ? st.activeCourseId : '');
+      const course = cid ? this._kmCourse(cid) : null;
+      const fLabel = `${fObj?.label || sl.field}${ord}`;
+      if (course) {
+        return `<button type="button" class="km-dock-pill" onclick="Mob.kmJumpToCourse('${e(course.id)}')">
+          <span class="km-dock-f">${e(fLabel)}</span>
+          <b>${e(course.title)}</b>
+          <em>${course.done}/${course.total}</em>
+        </button>`;
+      }
+      const fallbackTitle = sl.field === 'wisdom' ? '고전·성어·인사이트 골고루' : '자동 순서';
+      return `<button type="button" class="km-dock-pill" onclick="Mob.kmJumpField('${e(sl.field === 'science' || sl.field === 'mech' || sl.field === 'elec' ? 'sci_group' : sl.field)}')">
+        <span class="km-dock-f">${e(fLabel)}</span>
+        <b>${e(fallbackTitle)}</b>
+      </button>`;
+    }).join('');
+
+    return `<div class="km-dock" aria-label="현재 항해 중인 항로">
+      <div class="km-dock-head">
+        <span>현재 항해 중인 길</span>
+        <button type="button" class="hm-link km-dock-edit" onclick="Mob.learnTab('list')">내 공부에서 관리</button>
+      </div>
+      <div class="km-dock-rail">${pills}</div>
+    </div>`;
+  },
+
+  kmJumpToCourse(courseId) {
+    const d = state.courses;
+    if (!d || !courseId) return;
+    const allLands = this._kmLands(d);
+    const hitLand = allLands.find(l => (l.courses || []).some(c => c.id === courseId));
+    if (!hitLand) return;
+    state.kmQuery = '';
+    state.kmCont = hitLand.cont;
+    state.kmContField = hitLand.field?.id || '';
+    state.kmFilterFields = null;
+    state.kmChip = '';
+    state.kmLand = hitLand.key;
+    this.renderKMap().then(() => {
+      const row = document.querySelector(`[data-km-course="${CSS.escape(courseId)}"]`) || el('kmLandDetail');
+      row?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    });
+  },
+
+  kmOpenSea() {
+    const en = state.english;
+    if (en && !en.disabledByPrefs && en.item) {
+      this.openEnglish?.();
+      return;
+    }
+    this.learnTab('list');
+  },
+
+  /** 보물 도감(획득·진행 중인 보물 우선 12개 + 전체 도감 바텀시트) */
+  _kmRelicEntries(lands, relics) {
+    const gotSet = new Set((relics || []).map(r => r.courseId));
+    const activeSet = this._kmActiveCourseIds(state.courses);
     const entries = [];
     for (const l of lands) {
       for (const c of l.courses) {
-        if (!c.total) continue;
+        if (!c.total || c.isWisdomRoute) continue;
         const r = this._voyage.relicOf(c);
-        entries.push({ ...r, courseId: c.id, title: c.title, landKey: l.key, got: gotSet.has(c.id), done: c.done, total: c.total });
+        entries.push({
+          ...r,
+          courseId: c.id,
+          title: c.title,
+          landKey: l.key,
+          cont: l.cont,
+          fieldLabel: l.field?.label || '',
+          got: gotSet.has(c.id),
+          active: activeSet.has(c.id),
+          done: c.done,
+          total: c.total,
+        });
       }
     }
-    entries.sort((a, b) => Number(b.got) - Number(a.got) || b.done - a.done);
+    entries.sort((a, b) => Number(b.got) - Number(a.got) || Number(b.active) - Number(a.active) || b.done - a.done);
+    return entries;
+  },
+
+  _kmRelicGalleryHTML(lands, relics) {
+    const e = s => this._hmEsc(s);
+    const entries = this._kmRelicEntries(lands, relics);
     if (!entries.length) return '';
-    return `<div class="km-relic-head"><p class="km-sec">보물 도감</p><span class="km-relic-cnt">${relics.length} / ${entries.length}개</span></div>
-      <ul class="km-relic-strip">${entries.map(r => `<li>
-        <button type="button" class="km-relic-card${r.got ? ' is-got' : ' is-locked'}" onclick="Mob.kmOpenLand('${r.landKey}')" aria-label="${e(r.name)}, ${e(r.title)} ${r.got ? '획득함' : `${r.done}/${r.total}편`}">
+    const gotCount = entries.filter(x => x.got).length;
+    const preview = entries.slice(0, 12);
+    return `<div class="km-relic-head">
+        <p class="km-sec">보물 도감 <span class="km-relic-cnt">${gotCount} / ${entries.length}개</span></p>
+        ${entries.length > 12 ? `<button type="button" class="hm-link km-relic-all" onclick="Mob.kmOpenRelicCodex()">전체 도감 보기</button>` : ''}
+      </div>
+      <ul class="km-relic-strip">${preview.map(r => `<li>
+        <button type="button" class="km-relic-card${r.got ? ' is-got' : (r.active ? ' is-active' : ' is-locked')}" onclick="Mob.kmJumpToCourse('${e(r.courseId)}')" aria-label="${e(r.name)}, ${e(r.title)} ${r.got ? '획득함' : `${r.done}/${r.total}편`}">
           ${this._kmArtSVG('relic', r.glyph, 'km-relic')}
           <b>${e(r.name)}</b>
-          <small>${e(r.title)}</small>
+          <small>${e(r.got ? '획득 완료' : `${r.done}/${r.total}편`)}</small>
         </button></li>`).join('')}</ul>`;
+  },
+
+  kmOpenRelicCodex() {
+    const d = state.courses;
+    if (!d || !this._voyage) return;
+    const e = s => this._hmEsc(s);
+    const v = this._kmVoyage();
+    const openLands = this._kmLands(d).filter(l => !l.soon && l.courses.length);
+    const entries = this._kmRelicEntries(openLands, v.relics);
+    const gotCount = entries.filter(x => x.got).length;
+
+    const groups = this._kmContinents
+      .filter(ct => entries.some(r => r.cont === ct.id))
+      .map(ct => {
+        const list = entries.filter(r => r.cont === ct.id);
+        const cards = list.map(r => `<button type="button" class="km-codex-item${r.got ? ' is-got' : (r.active ? ' is-active' : '')}" onclick="Mob.dyClose();Mob.kmJumpToCourse('${e(r.courseId)}')">
+          ${this._kmArtSVG('relic', r.glyph, 'km-relic')}
+          <div class="km-codex-txt">
+            <b>${e(r.name)}</b>
+            <small>${e(r.fieldLabel)} · ${e(r.title)}</small>
+          </div>
+          <span class="km-codex-st">${r.got ? '획득' : `${r.done}/${r.total}`}</span>
+        </button>`).join('');
+        return `<section class="km-codex-sec"><h4>${e(ct.label)}</h4><div class="km-codex-list">${cards}</div></section>`;
+      }).join('');
+
+    this._dySheet(`
+      <p class="rd-kicker">완주 보물 컬렉션</p>
+      <h3 class="dy-title">보물 도감 <small style="font-size:14px;font-weight:700;color:var(--text-2)">${gotCount} / ${entries.length}개 획득</small></h3>
+      <p class="ms-sub" style="margin-top:4px">각 항로를 끝까지 완주하면 그 길의 상징 보물이 도감에 새겨져요.</p>
+      <div class="km-codex-wrap">${groups}</div>
+    `, '보물 도감 전체 보기');
   },
 
   _kmWorldHTML(v, m) {
@@ -328,10 +453,10 @@ Object.assign(Mob, {
       }
 
       const gf = c.fieldIds.map(id => byField[id]).find(f => !f.soon) || byField[c.fieldIds[0]];
-      const guard = found ? '' : this._kmArtSVG('guardian', gf?.guardian.kind || 'serpent', 'km-guard', [x + w - 64, y + h - 52, 54]);
+      const guard = found ? '' : this._kmArtSVG('guardian', gf?.guardian.kind || 'serpent', 'km-guard', [x + w - 62, y + h - 50, 50]);
       const reveal = m?.reveal?.has(c.id);
 
-      /* 대륙 안의 땅 불빛 점 — 땅이 많을 때(6개 이상)는 분야 단위로 묶어 지명 글자 겹침을 원천 차단 */
+      /* 대륙 안의 항구 불빛 점 — 미발견 대륙에서도 어떤 분야가 있는지 또렷하게 미리 보여 준다 */
       let beacons = '';
       if (c.wide && cLands.length) {
         const beaconUnits = cLands.length <= 5
@@ -350,45 +475,60 @@ Object.assign(Mob, {
                 isShip: !!(curLand && curLand.field?.id === fid),
               };
             }).filter(Boolean);
-        const usableW = found ? (w - 48) : (w - 108);
+        const usableW = found ? (w - 44) : (w - 104);
         const span = usableW / Math.max(1, beaconUnits.length);
         beacons = beaconUnits.map((u, idx) => {
-          const bx = x + 24 + (idx + 0.5) * span;
-          const by = y + 84 + (idx % 2 ? 4 : -4);
+          const bx = x + 22 + (idx + 0.5) * span;
+          const by = y + 86 + (idx % 2 ? 4 : -4);
           if (u.isShip) {
             shipXY = [bx, by - 14];
             dockOfCont[c.id] = [bx, y + h - 2];
           }
           return `${u.got > 0
-            ? `<circle class="km-glow" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7"/><circle class="km-star on" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.6"/>`
-            : `<circle class="km-star" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.2"/>`}
+            ? `<circle class="km-glow" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7.5"/><circle class="km-star on" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.8"/>`
+            : `<circle class="km-star" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.6"/>`}
             <text class="km-harbor-name${u.got > 0 ? ' is-lit' : ''}" x="${bx.toFixed(1)}" y="${(by + 16).toFixed(1)}" text-anchor="middle">${e(u.label)}</text>`;
         }).join('');
-      } else if (found && cLands.length) {
-        const bx = x + 28, by = y + h - 28;
-        if (curLand && curLand.cont === c.id) shipXY = [bx + 18, by - 8];
-        beacons = `<circle class="km-glow" cx="${bx}" cy="${by}" r="6"/><circle class="km-star on" cx="${bx}" cy="${by}" r="2.4"/>
-          <text class="km-harbor-name is-lit" x="${bx + 10}" y="${by + 4}">${e(cLands.map(l => l.label.replace(' 기초', '')).slice(0, 2).join(' · '))}</text>`;
+      } else if (cLands.length) {
+        // 중단 2열 대륙(사회의 대륙 · 과학기술의 대륙)도 분야별 항구 점을 깔끔하게 표기
+        const fUnits = c.fieldIds.map(fid => {
+          const fLands = cLands.filter(l => l.field?.id === fid);
+          if (!fLands.length) return null;
+          const fObj = d.fields.find(f => f.id === fid);
+          const shortLbl = (fObj?.label || fid).replace('·건축공학', '').replace('·디지털공학', '').replace('기초과학', '과학');
+          return {
+            label: shortLbl,
+            got: fLands.reduce((n, l) => n + l.courses.reduce((m, cs) => m + cs.done, 0), 0),
+            isShip: !!(curLand && curLand.field?.id === fid),
+          };
+        }).filter(Boolean);
+        beacons = fUnits.slice(0, 3).map((u, idx) => {
+          const bx = x + 24;
+          const by = y + 72 + idx * 18;
+          if (u.isShip) shipXY = [bx + 54, by - 6];
+          return `${u.got > 0
+            ? `<circle class="km-glow" cx="${bx}" cy="${by}" r="5.5"/><circle class="km-star on" cx="${bx}" cy="${by}" r="2.4"/>`
+            : `<circle class="km-star" cx="${bx}" cy="${by}" r="2.2"/>`}
+            <text class="km-harbor-name${u.got > 0 ? ' is-lit' : ''}" x="${bx + 9}" y="${by + 3.5}">${e(u.label)}</text>`;
+        }).join('');
       }
 
       if (!dockOfCont[c.id]) dockOfCont[c.id] = c.dock;
-      const rawHint = cLands
-        .map(l => l.label.replace(' 기초', '').replace('과 비교', ''))
-        .slice(0, c.wide ? 3 : 2)
-        .join(' · ');
-      const maxHintLen = c.wide ? 26 : 12;
-      const hintNames = rawHint.length > maxHintLen ? `${rawHint.slice(0, maxHintLen - 1)}…` : rawHint;
       const status = found
-        ? `${this._kmMD(c.found)} 발견 · ${cCourses.length}개 길${ended ? ` 중 ${ended}개 끝` : ''}`
-        : `${cCourses.length ? `${cCourses.length}개 길 · ` : ''}미지의 땅`;
+        ? `${cCourses.length}개 항로${ended ? ` · ${ended}개 완주` : ' 탐험 중'}`
+        : `${cCourses.length}개 항로 · 눌러서 입항`;
+      const padX = c.wide ? 22 : 18;
+      const actionTagX = x + w - (c.wide ? 22 : 16);
+      const enterTxt = c.wide ? '입항 ›' : '›';
 
-      return `<g class="km-wc${found ? ' is-found' : ''}" role="button" tabindex="0" aria-label="${e(c.label)}, ${e(hintNames || status)}"
+      return `<g class="km-wc${found ? ' is-found' : ''}" role="button" tabindex="0" aria-label="${e(c.label)}, ${e(status)}"
           onclick="Mob.kmOpenCont('${c.id}')" onkeydown="if(event.key==='Enter')Mob.kmOpenCont('${c.id}')">
+        ${found ? `<path class="km-wc-coast" d="${shape}"/>` : ''}
         <path class="km-wc-shape" d="${shape}"/>
         ${reveal ? `<path class="km-wc-fogcover" d="${shape}"/>` : ''}
-        <text class="km-wc-name" x="${x + 22}" y="${y + 31}">${e(c.label)}</text>
-        <text class="km-wc-hint" x="${x + 22}" y="${y + 48}">${e(found ? status : (hintNames || '곧 열려요'))}</text>
-        ${!found ? `<text class="km-wc-fog" x="${x + 22}" y="${y + 64}">${e(status)}</text>` : ''}
+        <text class="km-wc-name" x="${x + padX}" y="${y + 30}">${e(c.label)}</text>
+        <text class="km-wc-enter" x="${actionTagX}" y="${y + 29}" text-anchor="end">${enterTxt}</text>
+        <text class="km-wc-hint" x="${x + padX}" y="${y + 47}">${e(status)}</text>
         ${beacons}${guard}
       </g>`;
     }).join('');
@@ -441,21 +581,31 @@ Object.assign(Mob, {
       <dl class="km-stats" aria-label="항해 현황">
         <div><dd>${foundLands.length}<small>/${openLands.length}</small></dd><dt>밝힌 땅</dt></div>
         <div><dd>${totalDone}</dd><dt>읽은 편</dt></div>
-        <div><dd>${v.relics.length}<small>/${allCourses.length}</small></dd><dt>보물</dt></div>
+        <div><dd>${v.relics.length}<small>/${allCourses.filter(c => !c.isWisdomRoute).length}</small></dd><dt>보물</dt></div>
         <div><dd>${masteredEn || bank.length}</dd><dt>${masteredEn ? '익힌 영어' : '만난 영어'}</dt></div>
       </dl>
+      ${this._kmActiveDockHTML(d)}
       <svg class="km-svg" viewBox="0 0 ${L.W} ${L.height}" role="img" aria-label="지식의 바다 해도">
         <defs>
           <pattern id="kmFog" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" class="km-fog-bg"/><circle cx="2" cy="2" r=".8" class="km-fog-dot"/></pattern>
-          <pattern id="kmGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="km-grid"/></pattern>
+          <pattern id="kmGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" class="km-grid"/></pattern>
         </defs>
         <rect width="${L.W}" height="${L.height}" class="km-sea"/><rect width="${L.W}" height="${L.height}" fill="url(#kmGrid)"/>
+        <rect x="6" y="6" width="${L.W - 12}" height="${L.height - 12}" rx="12" class="km-chart-frame"/>
         ${contSVG}${route}${ship}
-        <text class="km-title sea" x="20" y="${sy + 15}">언어의 바다</text>
-        <path class="km-wave" d="M116 ${sy + 11} q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
-        ${sparks}
-        <text class="km-sea-stat" x="20" y="${sy + 66}">${e(seaStat)}</text>
-        <g class="km-compass" transform="translate(${L.W - 22},${L.height - 20})"><circle r="10"/><path d="M0,-14 L3,0 L0,14 L-3,0 Z"/></g>
+        <g class="km-sea-zone" role="button" tabindex="0" aria-label="언어의 바다, ${e(seaStat)}" onclick="Mob.kmOpenSea()" onkeydown="if(event.key==='Enter')Mob.kmOpenSea()">
+          <rect x="14" y="${sy - 2}" width="296" height="70" rx="10" fill="transparent"/>
+          <text class="km-title sea" x="22" y="${sy + 16}">언어의 바다</text>
+          <path class="km-wave" d="M112 ${sy + 12} q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+          ${sparks}
+          <text class="km-sea-stat" x="22" y="${sy + 60}">${e(seaStat)}</text>
+        </g>
+        <g class="km-compass" transform="translate(${L.W - 26},${L.height - 24})">
+          <circle r="11"/>
+          <path d="M0,-14 L3.2,0 L0,14 L-3.2,0 Z"/>
+          <path d="M-11,0 H11" stroke-width=".8"/>
+          <text x="0" y="-16" text-anchor="middle" class="km-compass-n">N</text>
+        </g>
       </svg>
       ${next}
       ${this._kmRelicGalleryHTML(openLands, v.relics)}
@@ -486,12 +636,13 @@ Object.assign(Mob, {
     return { reveal: new Set(newF.map(f => f.cont)), banner: lines.join('') };
   },
 
-  /* ══ 대륙 화면 — 상단 컴팩트 섬 지도(SVG) + 하단 HTML 수첩 과정 목록 ══ */
+  /* ══ 대륙 화면 — 대륙 내 분야 탭 필터 + 땅 카드 격자 + 수첩 과정 카드 목록 ══ */
   kmOpenCont(id) {
     state.kmCont = id;
     state.kmLand = null;
     state.kmChip = '';
     state.kmFilterFields = null;
+    state.kmContField = '';
     this.renderKMap();
     el('kmapNative')?.scrollIntoView?.({ block: 'start' });
   },
@@ -500,11 +651,25 @@ Object.assign(Mob, {
     state.kmLand = null;
     state.kmChip = 'all';
     state.kmFilterFields = null;
+    state.kmContField = '';
+    this.renderKMap();
+  },
+  kmSetContField(fid) {
+    state.kmContField = fid;
+    state.kmLand = null;
     this.renderKMap();
   },
   kmSelectLand(key) {
     state.kmLand = key;
-    this.renderKMap();
+    this.renderKMap().then(() => {
+      const det = el('kmLandDetail');
+      if (det) {
+        const rect = det.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.72) {
+          det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
   },
 
   /* 땅 목록 — 분야에 갈래가 여럿이면 갈래마다 땅 하나 */
@@ -537,21 +702,28 @@ Object.assign(Mob, {
         : isCur ? '<p class="km-now">지금 걷는 길이에요</p>'
         : gotRelic ? `<p class="km-now">다 읽은 길이에요</p><button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this, true)">처음부터 다시 읽기</button>`
         : `<button type="button" class="rd-save" onclick="Mob.kmWalk('${c.id}', this)">이 길 걷기</button>`;
-      /* 12-06 백과사전 2단계: 다 읽은 길이면 수문장 앞에 서서 한 줄 물음에 답한다(답했으면 내 답 보기) */
       const guard = gotRelic ? `<button type="button" class="hm-link km-guard-btn" onclick="Mob.encyGuardOpen('${c.id}')">${c.answer ? '내 답 보기' : '수문장 앞에 서기'}</button>` : '';
       const diagCount = this.diagramCourseCount?.(c.id) || 0;
       const diagBtn = diagCount ? `<button type="button" class="hm-link km-diag-btn" onclick="Mob.diagramPreview('${c.id}')">도식 · 원화 보기 (${diagCount}편)</button>` : '';
       const previewItems = Array.isArray(c.items) ? c.items.slice(0, 30) : [];
       const epList = previewItems.length
-        ? `<details class="km-ep-list"><summary>수록 편 보기 (${c.items.length}편)</summary><ul>${previewItems.map((x, i) => `<li><button type="button" class="km-ep-btn" data-ep-id="${e(x.id)}" onclick="Mob.encyReadOriginal('${e(x.id)}')"><span>${i + 1}</span><b>${e(x.title)}</b></button></li>`).join('')}${c.items.length > 30 ? `<li class="ms-ep-more">외 ${c.items.length - 30}편이 더 있어요</li>` : ''}</ul></details>`
+        ? `<details class="km-ep-list"><summary>수록 편 보기 (${c.items.length}편)</summary><ul>${previewItems.map((x, i) => `<li><button type="button" class="km-ep-btn" data-ep-id="${e(x.id)}" onclick="Mob.encyReadOriginal('${e(x.id)}')"><span>${i + 1}</span><b>${e(x.title)}${x.got ? ' · 읽음' : ''}</b></button></li>`).join('')}${c.items.length > 30 ? `<li class="ms-ep-more">외 ${c.items.length - 30}편이 더 있어요</li>` : ''}</ul></details>`
         : '';
       const meter = (!c.items || c.items.length > 32)
         ? `<div class="ms-bar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${c.total}"><i style="width:${c.total > 0 ? Math.min(100, Math.round((n / c.total) * 100)) : 0}%"></i></div>`
         : `<ol class="ms-ticks" aria-label="${c.total}편 중 ${n}편 읽음">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>`;
-      return `<li class="km-row${isCur ? ' is-cur' : ''}">
-        <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
+      const leadEp = (ag ? ag.next : (n > 0 ? c.next : c.items?.[0]?.title)) || '';
+      const leadLine = leadEp && !gotRelic
+        ? `<p class="km-ep-lead"><span>${n > 0 ? '다음 편' : '첫 편'}</span> ${e(leadEp)}</p>`
+        : '';
+      return `<li class="km-row km-course-card${isCur ? ' is-cur' : ''}" data-km-course="${e(c.id)}">
+        <div class="km-row-top">
+          <b>${e(c.title)}</b>
+          <span class="km-row-cnt">${diagCount ? `<em class="km-diag-pill">도식 ${diagCount}</em>` : ''}${n} / ${c.total}편</span>
+        </div>
         ${meter}
         ${c.desc ? `<p class="ms-sub">${e(c.desc)}</p>` : ''}
+        ${leadLine}
         <div class="km-row-foot">
           <span class="km-relic-pill${gotRelic ? ' is-got' : ''}">${this._kmArtSVG('relic', relic.glyph, 'km-relic-sm')}${e(relic.name)}</span>
           <div class="km-row-cta">${foot}</div>
@@ -567,12 +739,45 @@ Object.assign(Mob, {
     const c = v.conts.find(x => x.id === contId); if (!c) { state.kmCont = null; return this._kmWorldHTML(v, null); }
     const byField = Object.fromEntries(v.fields.map(f => [f.id, f]));
     const activeSet = this._kmActiveCourseIds(d);
-    let lands = this._kmLands(d, contId);
+    const allContLands = this._kmLands(d, contId);
     const filterFields = Array.isArray(state.kmFilterFields) && state.kmFilterFields.length ? state.kmFilterFields : null;
+
+    let baseLands = allContLands;
     if (filterFields) {
-      const filtered = lands.filter(l => filterFields.includes(l.field?.id));
-      if (filtered.length) lands = filtered;
+      const filtered = allContLands.filter(l => filterFields.includes(l.field?.id));
+      if (filtered.length) baseLands = filtered;
     }
+
+    /* 대륙 안에 여러 분야가 있고 땅이 5개 이상이면 분야 서브탭을 제공해 화면 스크롤 밀림 방지 */
+    const distinctFields = [];
+    baseLands.forEach(l => {
+      if (l.field && !distinctFields.some(f => f.id === l.field.id)) {
+        distinctFields.push(l.field);
+      }
+    });
+
+    let subFieldBar = '';
+    let lands = baseLands;
+    if (distinctFields.length >= 2 && baseLands.length > 4) {
+      let curSubField = state.kmContField;
+      if (!curSubField) {
+        const activeField = baseLands.find(l => l.courses.some(cs => activeSet.has(cs.id)))?.field?.id;
+        curSubField = activeField || distinctFields[0].id;
+        state.kmContField = curSubField;
+      }
+      if (curSubField !== 'ALL' && distinctFields.some(f => f.id === curSubField)) {
+        lands = baseLands.filter(l => l.field?.id === curSubField);
+      }
+      subFieldBar = `<div class="km-cfields" role="tablist" aria-label="대륙 내 분야 선택">
+        ${distinctFields.map(f => {
+          const cnt = baseLands.filter(l => l.field?.id === f.id).length;
+          const on = curSubField === f.id;
+          return `<button type="button" role="tab" class="km-cfield-btn${on ? ' is-on' : ''}" aria-selected="${on}" onclick="Mob.kmSetContField('${e(f.id)}')">${e(f.label)} <small>${cnt}</small></button>`;
+        }).join('')}
+        <button type="button" role="tab" class="km-cfield-btn${curSubField === 'ALL' ? ' is-on' : ''}" aria-selected="${curSubField === 'ALL'}" onclick="Mob.kmSetContField('ALL')">전체 <small>${baseLands.length}</small></button>
+      </div>`;
+    }
+
     state.kmLands = Object.fromEntries(lands.map(l => [l.key, l]));
 
     /* 기본 선택 땅: 현재 걷는 길이 있는 땅 → 읽은 기록이 있는 첫 땅 → 첫 땅 */
@@ -586,7 +791,7 @@ Object.assign(Mob, {
     }
     const activeLand = activeKey ? state.kmLands[activeKey] : null;
 
-    const openLands = lands.filter(l => !l.soon);
+    const openLands = baseLands.filter(l => !l.soon);
     const foundLandCount = openLands.filter(l => l.courses.some(cs => cs.done > 0)).length;
     const allCourses = openLands.flatMap(l => l.courses).filter(cs => cs.total > 0);
     const ended = allCourses.filter(cs => !cs.isWisdomRoute && cs.done === cs.total).length;
@@ -595,10 +800,10 @@ Object.assign(Mob, {
       ? (d.fields.find(f => f.id === filterFields[0])?.label || c.label)
       : c.label;
     const sub = openLands.length
-      ? `땅 ${openLands.length}곳 중 ${foundLandCount}곳 발견${allCourses.length ? ` · 길 ${allCourses.length}개${ended ? ` 중 ${ended}개 끝` : ''}` : ''}`
+      ? `땅 ${openLands.length}곳 중 ${foundLandCount}곳 발견${allCourses.length ? ` · 길 ${allCourses.length}개${ended ? ` 중 ${ended}개 완주` : ''}` : ''}`
       : '아직 이 바다엔 땅이 없어요. 곧 새 땅이 떠오를 거예요.';
 
-    /* 깔끔한 수첩형 땅 카드 격자 — 긴 한글 지명이 괴수·테두리와 겹치지 않게 HTML 카드로 정돈 */
+    /* 깔끔한 수첩형 땅 카드 격자 */
     const landCards = lands.map(l => {
       const got = l.courses.reduce((n, cs) => n + cs.done, 0);
       const all = l.courses.reduce((n, cs) => n + cs.total, 0);
@@ -616,7 +821,7 @@ Object.assign(Mob, {
 
       return `<button type="button" class="km-land-card${explored ? ' is-explored' : ''}${l.soon ? ' is-soon' : ''}${isSel ? ' is-selected' : ''}${isCur ? ' is-cur' : ''}" aria-pressed="${isSel}" onclick="Mob.kmSelectLand('${l.key}')">
         <span class="km-lc-top"><b>${e(l.label)}</b>${tag}</span>
-        <span class="km-lc-meta">${e(l.sub && !filterFields ? `${l.sub} · ${meta}` : meta)}</span>
+        <span class="km-lc-meta">${e(l.sub && state.kmContField === 'ALL' ? `${l.sub} · ${meta}` : meta)}</span>
         <span class="km-lc-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
       </button>`;
     }).join('');
@@ -626,7 +831,7 @@ Object.assign(Mob, {
       const vf = byField[activeLand.field.id];
       const got = activeLand.courses.reduce((n, cs) => n + cs.done, 0);
       const all = activeLand.courses.reduce((n, cs) => n + cs.total, 0);
-      detailHTML = `<section class="km-land-detail" aria-label="${e(activeLand.label)} 과정 목록">
+      detailHTML = `<section class="km-land-detail" id="kmLandDetail" aria-label="${e(activeLand.label)} 과정 목록">
         <div class="km-land-detail-head">
           <div>
             <p class="rd-kicker">${e(activeLand.sub || activeLand.field?.label || '')}</p>
@@ -650,6 +855,7 @@ Object.assign(Mob, {
         <p class="km-sum">${e(headTitle)}</p>
         <p class="km-sub">${sub}</p>
       </div>
+      ${subFieldBar}
       ${lands.length ? `<div class="km-land-grid${lands.length === 1 ? ' is-single' : ''}" role="group" aria-label="${e(headTitle)} 땅 선택">${landCards}</div>` : ''}
       ${detailHTML}
     </div>`;

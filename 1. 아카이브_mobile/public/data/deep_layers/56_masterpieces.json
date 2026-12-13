@@ -1,0 +1,488 @@
+{
+  "meta": {
+    "label": "깊이 읽기 + 연재 — 미술 · 명화와 건축에 숨은 시대의 암호(7편)",
+    "updated": "2026-12-13"
+  },
+  "series": [
+    {
+      "id": "masterpieces_hidden_codes",
+      "lane": "미술",
+      "title": "명화와 건축에 숨은 시대의 암호",
+      "items": [
+        "ART_001",
+        "ART_002",
+        "ART_003",
+        "ART_004",
+        "ART_005",
+        "ART_006",
+        "ART_007"
+      ]
+    }
+  ],
+  "deep": {
+    "ART_001": {
+      "lesson": "《나폴레옹의 대관식》에 불참한 어머니가 그려진 이유는?",
+      "background": "다비드는 원래 프랑스 혁명기 자코뱅파의 핵심 화가였으나 나폴레옹 집권 후 수석 궁정 화가가 되어 1805년부터 1807년까지 약 3년에 걸쳐 가로 9.79m, 세로 6.21m 크기의 이 대작을 완성했다.",
+      "terms": [
+        {
+          "term": "신고전주의(Neoclassicism)",
+          "easy": "고대 그리스·로마의 균형 잡힌 구도와 웅장한 위엄을 본떠 국가의 권위와 도덕적 메시지를 강조한 18~19세기 초 미술 사조",
+          "t": "신고전주의(Neoclassicism)",
+          "d": "고대 그리스·로마의 균형 잡힌 구도와 웅장한 위엄을 본떠 국가의 권위와 도덕적 메시지를 강조한 18~19세기 초 미술 사조"
+        },
+        {
+          "term": "프로파간다(Propaganda · 선전 예술)",
+          "easy": "권력자나 국가가 대중에게 유리한 정치적 이미지와 정통성을 각인시키기 위해 사실 일부를 각색·연출해 전달하는 시각 전략",
+          "t": "프로파간다(Propaganda · 선전 예술)",
+          "d": "권력자나 국가가 대중에게 유리한 정치적 이미지와 정통성을 각인시키기 위해 사실 일부를 각색·연출해 전달하는 시각 전략"
+        },
+        {
+          "term": "1804년 노트르담 대관식",
+          "easy": "프랑스 혁명의 혼란을 수습한 나폴레옹 보나파르트가 교황 비오 7세가 지켜보는 가운데 스스로 프랑스 황제에 오른 역사적 사건",
+          "t": "1804년 노트르담 대관식",
+          "d": "프랑스 혁명의 혼란을 수습한 나폴레옹 보나파르트가 교황 비오 7세가 지켜보는 가운데 스스로 프랑스 황제에 오른 역사적 사건"
+        }
+      ],
+      "talk": "화려한 대관식 그림 한 장 안에 '불참한 어머니 합성'부터 '교황 손짓 수정'까지 황제의 치밀한 홍보 전략이 숨어 있었다니 정말 흥미로워요. 오늘날 SNS와 뉴스 이미지를 볼 때도 '보여지는 장면 뒤에 누가 어떤 의도로 구도를 짰을까?'를 한 번쯤 물어보는 눈을 길러 줍니다.",
+      "level": "Lv.1",
+      "feed_short_title": "《나폴레옹의 대관식》에 불참한 어머니가 그려진 이유는?",
+      "era": "근대 (프랑스 제1제국)",
+      "period": "19세기 초 (1804~1807년)",
+      "region": "프랑스 파리 (노트르담 대성당 · 루브르 박물관)",
+      "prereq_ids": [],
+      "related_ids": [
+        "ART_002",
+        "HI_476"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "public_domain_image",
+        "target_path": "public/img/know/ART_001.jpg",
+        "title": "자크-루이 다비드 《나폴레옹의 대관식》 (1805~1807)",
+        "source_note": "Wikimedia Commons / Musée du Louvre (PD-Art, 1807)",
+        "caption": "실제 대관식에 불참한 어머니 레티치아를 중앙 상석에 배치하고 교황의 축복 손짓을 수정한 19세기 황제의 정치 연출."
+      },
+      "fact_check": [
+        {
+          "claim": "자크-루이 다비드가 1805~1807년 제작한 《나폴레옹의 대관식》에는 실제 1804년 12월 2일 대관식에 불참했던 나폴레옹의 어머니 레티치아가 중앙 상단 관람석에 그려져 있다.",
+          "sure": true,
+          "source_note": "Musée du Louvre Official Collection Record (Le Sacre de Napoléon, INV 3699)"
+        },
+        {
+          "claim": "다비드는 당초 나폴레옹이 스스로 왕관을 쓰는 구도를 구상했으나 최종적으로 조제핀에게 왕관을 씌워 주는 장면을 택했고, 교황 비오 7세의 오른손을 축복하는 자세로 수정했다.",
+          "sure": true,
+          "source_note": "Musée du Louvre / Encyclopaedia Britannica (The Coronation of Napoleon)"
+        }
+      ],
+      "quick_choice": {
+        "question": "《나폴레옹의 대관식》 속 숨은 연출 중 가장 놀라웠던 비하인드는?",
+        "options": [
+          "불화로 아예 참석도 안 한 어머니를 정중앙 상석에 그려 넣은 '19세기 포토샵'",
+          "들러리로 앉아 있던 교황의 손을 '축복하는 손짓'으로 고쳐 그리게 한 일화",
+          "스스로 왕관 쓰는 오만한 장면 대신 아내 조제핀에게 씌워 주는 장면을 고른 계산"
+        ]
+      }
+    },
+    "ART_002": {
+      "lesson": "《민중을 이끄는 자유의 여신》에 숨은 진짜 혁명과 암호는?",
+      "background": "1831년 파리 살롱에 처음 공개된 이 그림은 혁명의 열기를 너무 생생하게 자극한다는 우려 때문에 새 국왕 루이 필리프 정부가 사들인 뒤 한동안 일반 관람이 금지된 채 창고에 보관되기도 했다.",
+      "terms": [
+        {
+          "term": "1830년 7월 혁명(영광의 3일)",
+          "easy": "1830년 7월 27~29일, 샤를 10세의 의회 해산과 언론 검열에 맞서 파리 시민들이 봉기해 전제 왕정을 무너뜨린 시민 혁명",
+          "t": "1830년 7월 혁명(영광의 3일)",
+          "d": "1830년 7월 27~29일, 샤를 10세의 의회 해산과 언론 검열에 맞서 파리 시민들이 봉기해 전제 왕정을 무너뜨린 시민 혁명"
+        },
+        {
+          "term": "프리기아 모자(Phrygian Cap)",
+          "easy": "끝이 앞으로 살짝 굽은 붉은 원뿔형 모자로, 고대 로마에서 해방된 노예가 쓰던 전통에서 유래해 프랑스 혁명기 '자유'의 상징이 되었다",
+          "t": "프리기아 모자(Phrygian Cap)",
+          "d": "끝이 앞으로 살짝 굽은 붉은 원뿔형 모자로, 고대 로마에서 해방된 노예가 쓰던 전통에서 유래해 프랑스 혁명기 '자유'의 상징이 되었다"
+        },
+        {
+          "term": "낭만주의(Romanticism)",
+          "easy": "차분한 이성과 대칭을 중시한 신고전주의에 맞서, 격렬한 감정·자유의 열정·역동적 색채와 빛을 강조한 19세기 예술 사조",
+          "t": "낭만주의(Romanticism)",
+          "d": "차분한 이성과 대칭을 중시한 신고전주의에 맞서, 격렬한 감정·자유의 열정·역동적 색채와 빛을 강조한 19세기 예술 사조"
+        }
+      ],
+      "talk": "교과서와 앨범 표지로 수십 번이나 봤던 그림이 알고 보니 1789년이 아니라 1830년 7월 혁명이었고, 실크해트 시민부터 권총 든 소년까지 각기 다른 사람들이 한 화면에 모여 있다는 사실을 알고 다시 보면 전혀 다르게 보여요. 명화 속 작은 소품 하나하나가 그 시대가 외치고 싶었던 암호였습니다.",
+      "level": "Lv.1",
+      "feed_short_title": "《민중을 이끄는 자유의 여신》에 숨은 진짜 혁명과 암호는?",
+      "era": "근대 (프랑스 7월 혁명)",
+      "period": "19세기 전반 (1830년)",
+      "region": "프랑스 파리 (루브르 박물관)",
+      "prereq_ids": [],
+      "related_ids": [
+        "ART_001"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "public_domain_image",
+        "target_path": "public/img/know/ART_002.jpg",
+        "title": "외젠 들라크루아 《민중을 이끄는 자유의 여신》 (1830)",
+        "source_note": "Wikimedia Commons / Musée du Louvre (PD-Art, 1830)",
+        "caption": "1789년이 아닌 1830년 7월 혁명(영광의 3일) 당시 삼색기와 붉은 프리기아 모자, 계급을 넘은 시민 연대를 담은 걸작."
+      },
+      "fact_check": [
+        {
+          "claim": "외젠 들라크루아의 《민중을 이끄는 자유의 여신》(1830)은 1789년 프랑스 대혁명이 아니라 샤를 10세를 축출한 1830년 7월 혁명(영광의 3일)을 기념해 그린 작품이다.",
+          "sure": true,
+          "source_note": "Musée du Louvre Official Collection Record (La Liberté guidant le peuple, RF 129)"
+        },
+        {
+          "claim": "여신이 쓴 붉은 프리기아 모자는 고대 로마 해방 노예의 자유 상징에서 유래했으며, 들라크루아는 1830년 10월 형 샤를에게 '조국을 위해 싸우지 못했다면 최소한 조국을 위해 그리겠다'는 편지를 남겼다.",
+          "sure": true,
+          "source_note": "Musée du Louvre / Correspondance générale d'Eugène Delacroix (Oct 28, 1830)"
+        }
+      ],
+      "quick_choice": {
+        "question": "《민중을 이끄는 자유의 여신》 뒷이야기 중 가장 흥미로웠던 포인트는?",
+        "options": [
+          "1789년 대혁명이 아니라 1830년 7월 혁명(영광의 3일)을 그렸다는 사실",
+          "붉은 프리기아 모자(해방 노예)와 계급을 초월한 실크해트·노동자·소년의 연대",
+          "그림 속 소년이 《레 미제라블》 가브로슈와 뉴욕 자유의 여신상 계보로 이어진 점"
+        ]
+      }
+    },
+    "ART_003": {
+      "lesson": "가우디가 실과 모래주머니를 거꾸로 매달아 성당을 설계한 비밀은?",
+      "background": "1882년 착공해 1883년부터 가우디가 총괄한 사그라다 파밀리아는 가우디가 1926년 전차 사고로 세상을 떠난 뒤에도 후대 건축가들이 그의 모형과 기하학 원리를 복원해 140년 넘게 공사를 이어 온 세계적 건축 유산이다.",
+      "terms": [
+        {
+          "term": "현수선(Catenary · 쇠사슬 곡선)",
+          "easy": "양끝을 고정한 줄이나 사슬이 중력을 받아 자연스럽게 처질 때 그리는 곡선으로, 이를 거꾸로 뒤집으면 가장 튼튼한 압축 아치가 된다",
+          "t": "현수선(Catenary · 쇠사슬 곡선)",
+          "d": "양끝을 고정한 줄이나 사슬이 중력을 받아 자연스럽게 처질 때 그리는 곡선으로, 이를 거꾸로 뒤집으면 가장 튼튼한 압축 아치가 된다"
+        },
+        {
+          "term": "압축력 vs 인장력",
+          "easy": "돌·콘크리트처럼 누르는 힘(압축력)에는 강하지만 잡아당기는 힘(인장력)에는 약한 건축 재료의 성질을 고려해 하중 경로를 맞추는 구조 원리",
+          "t": "압축력 vs 인장력",
+          "d": "돌·콘크리트처럼 누르는 힘(압축력)에는 강하지만 잡아당기는 힘(인장력)에는 약한 건축 재료의 성질을 고려해 하중 경로를 맞추는 구조 원리"
+        },
+        {
+          "term": "거꾸로 매단 모형(Hanging Chain Model)",
+          "easy": "가우디가 컴퓨터 없이 복잡한 3차원 곡선 성당의 하중과 기둥 각도를 계산하기 위해 실과 무게추를 천장에 매달아 만든 아날로그 시뮬레이터",
+          "t": "거꾸로 매단 모형(Hanging Chain Model)",
+          "d": "가우디가 컴퓨터 없이 복잡한 3차원 곡선 성당의 하중과 기둥 각도를 계산하기 위해 실과 무게추를 천장에 매달아 만든 아날로그 시뮬레이터"
+        }
+      ],
+      "talk": "화려한 조각과 스테인드글라스 뒤에 '실에 모래주머니를 매달아 중력에게 직접 답을 물어본' 가우디의 치밀한 과학이 숨어 있었다는 게 참 멋져요. 억지로 자연을 이기려 애쓰기보다, 힘의 흐름을 그대로 따라갈 때 가장 단단하고 아름다운 해답이 나옵니다.",
+      "level": "Lv.1",
+      "feed_short_title": "가우디가 실과 모래주머니를 거꾸로 매달아 성당을 설계한 비밀은?",
+      "era": "근현대 (카탈루냐 모더니즘)",
+      "period": "19세기 말 ~ 21세기 (1882년~현재)",
+      "region": "스페인 바르셀로나",
+      "prereq_ids": [],
+      "related_ids": [
+        "AC_004",
+        "ART_001",
+        "HI_525"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "가우디의 현수선(Catenary) 역발상: 거꾸로 매단 성당",
+        "description": "거꾸로 매단 실·모래주머니(인장력) 곡선을 180도 뒤집어 세운 '현수선 아치(압축력)'와 나뭇가지형 기둥의 원리를 가는 잉크 선과 형광펜으로 표현한 수첩 도식.",
+        "labels": [
+          "아날로그 컴퓨터: 실과 모래주머니를 천장에 매달아 중력으로 최적 곡선 도출",
+          "현수선(Catenary): 늘어진 줄에 작용하는 순수 인장력이 만든 자연의 균형 곡선",
+          "180° 역발상: 현수선을 그대로 뒤집으면 돌에 유리한 순수 압축력 아치로 전환",
+          "구조적 혁신: 중세 고딕의 무거운 외부 버팀벽 없이 숲속 나무형 기둥으로 지탱"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"inkArrA3\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n\n  <!-- Left: Hanging chain (Tension) -->\n  <line x1=\"22\" y1=\"34\" x2=\"146\" y2=\"34\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <path d=\"M30 34 Q84 150 138 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M48 34 Q84 112 120 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\" stroke-opacity=\"0.7\"/>\n  <!-- Small sandbag weights -->\n  <circle cx=\"84\" cy=\"92\" r=\"4\" fill=\"#D97706\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <circle cx=\"57\" cy=\"75\" r=\"3.5\" fill=\"#D97706\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <circle cx=\"111\" cy=\"75\" r=\"3.5\" fill=\"#D97706\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <text x=\"84\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">거꾸로 매단 실</text>\n  <text x=\"84\" y=\"158\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">인장력(당기는 힘)</text>\n\n  <!-- Center flip arrow -->\n  <path d=\"M156 84 Q180 68 202 84\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" marker-end=\"url(#inkArrA3)\"/>\n  <text x=\"180\" y=\"60\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">180° 뒤집기</text>\n\n  <!-- Right: Inverted Catenary Arch (Compression) -->\n  <line x1=\"214\" y1=\"120\" x2=\"338\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <path d=\"M222 120 Q276 4 330 120\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"9\" stroke-opacity=\"0.26\" stroke-linecap=\"round\"/>\n  <path d=\"M222 120 Q276 4 330 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <!-- Branching tree column meeting arch cleanly at (259, 69) and (293, 69) -->\n  <path d=\"M276 120 L276 88 M276 88 L259 69 M276 88 L293 69\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <text x=\"276\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">현수선 아치</text>\n  <text x=\"276\" y=\"166\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">압축력(버팀벽 불필요)</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "안토니 가우디는 콜로니아 구엘 성당과 사그라다 파밀리아 설계 과정에서 실과 납탄(모래) 주머니를 천장에 거꾸로 매달아 현수선(Catenary) 원리로 최적의 압축 아치와 기울어진 기둥 각도를 계산했다.",
+          "sure": true,
+          "source_note": "Basílica de la Sagrada Família Official Architecture Archive / Huerta (2006), Structural Design in the Work of Gaudí, Architectural Science Review"
+        },
+        {
+          "claim": "사그라다 파밀리아는 1882년 착공해 1883년부터 가우디가 총괄했으며, 1926년 가우디가 전차 사고로 사망한 뒤에도 그의 모형과 기하학 원리를 바탕으로 건설이 이어져 왔다.",
+          "sure": true,
+          "source_note": "UNESCO World Heritage Centre (Works of Antoni Gaudí) / Basílica de la Sagrada Família"
+        }
+      ],
+      "quick_choice": {
+        "question": "가우디와 사그라다 파밀리아의 설계 비밀 중 가장 감탄스러웠던 점은?",
+        "options": [
+          "실과 모래주머니를 천장에 매달아 중력으로 직접 아치 곡선을 구한 아날로그 시뮬레이터",
+          "줄이 처지는 '현수선'을 180도 뒤집으면 버팀벽 없는 완벽한 아치가 된다는 역발상",
+          "나무가 가지를 뻗듯 기둥을 기울여 천장 무게를 분산시킨 자연 모방 구조"
+        ]
+      }
+    },
+    "ART_004": {
+      "lesson": "렘브란트 《야경》이 사실은 대낮이고 사방이 잘려 나갔다고?",
+      "background": "원래 제목은 《프란스 반닝 코크 대장의 민병대》였으며, 17세기 네덜란드 공화국은 왕이나 귀족이 아니라 부유한 시민들이 직접 도시를 지키는 민병대(스휘테레이)를 조직하고 회비를 모아 단체 초상화를 주문하는 문화가 발달했다.",
+      "terms": [
+        {
+          "term": "네덜란드 시민 민병대(스휘테레이)",
+          "easy": "17세기 네덜란드 황금기에 왕실 군대 대신 부유한 시민들이 자발적으로 조직해 도시 치안과 방어를 맡았던 자치 수비대",
+          "t": "네덜란드 시민 민병대(스휘테레이)",
+          "d": "17세기 네덜란드 황금기에 왕실 군대 대신 부유한 시민들이 자발적으로 조직해 도시 치안과 방어를 맡았던 자치 수비대"
+        },
+        {
+          "term": "바니시(Varnish) 변색",
+          "easy": "유화 표면을 보호하려고 바른 송진·수지 코팅층이 세월이 흐르며 누렇게 산화·변색해 대낮 장면이 밤처럼 어둡게 보이게 만든 현상",
+          "t": "바니시(Varnish) 변색",
+          "d": "유화 표면을 보호하려고 바른 송진·수지 코팅층이 세월이 흐르며 누렇게 산화·변색해 대낮 장면이 밤처럼 어둡게 보이게 만든 현상"
+        },
+        {
+          "term": "오퍼레이션 나이트워치(2021 AI 복원)",
+          "easy": "암스테르담 국립미술관이 17세기 룬덴스의 모사화와 렘브란트 화풍 AI 분석을 결합해 1715년 잘려 나간 네 면을 시각화한 복원 프로젝트",
+          "t": "오퍼레이션 나이트워치(2021 AI 복원)",
+          "d": "암스테르담 국립미술관이 17세기 룬덴스의 모사화와 렘브란트 화풍 AI 분석을 결합해 1715년 잘려 나간 네 면을 시각화한 복원 프로젝트"
+        }
+      ],
+      "talk": "벽 크기에 안 맞는다고 국보급 걸작의 사방을 싹둑 잘라 버렸다니, 지금 들으면 말도 안 되는 일이 실제로 1715년에 벌어졌어요. 300년 넘게 '밤'으로 오해받던 그림이 과학과 복원 기술 덕분에 마침내 원래의 대낮 빛과 구도를 되찾은 이야기가 한 편의 추리소설 같습니다.",
+      "level": "Lv.1",
+      "feed_short_title": "렘브란트 《야경》이 사실은 대낮이고 사방이 잘려 나갔다고?",
+      "era": "근세 (네덜란드 황금기)",
+      "period": "17세기 중반 (1642년)",
+      "region": "네덜란드 암스테르담 (국립미술관)",
+      "prereq_ids": [],
+      "related_ids": [
+        "HI_204",
+        "ART_006"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "public_domain_image",
+        "target_path": "public/img/know/ART_004.jpg",
+        "title": "렘브란트 《야경 (프란스 반닝 코크 대장의 민병대)》 (1642)",
+        "source_note": "Wikimedia Commons / Rijksmuseum Amsterdam (PD-Art, 1642)",
+        "caption": "오래된 바니시 변색으로 밤으로 오해받았으며, 1715년 시청 벽 두 문 사이에 맞추려 사방이 잘려 나간 대낮 출동 장면."
+      },
+      "fact_check": [
+        {
+          "claim": "렘브란트의 《야경》(1642)은 원래 대낮 장면이었으나 오랜 세월 어둡게 변색된 바니시와 먼지 때문에 18세기 이후 '야경'이라는 별명으로 불리게 되었다.",
+          "sure": true,
+          "source_note": "Rijksmuseum Amsterdam Official Collection (The Night Watch, SK-C-5)"
+        },
+        {
+          "claim": "1715년 암스테르담 시청으로 이설될 당시 두 문 사이 공간에 맞추기 위해 네 면(특히 왼쪽)이 잘려 나갔으며, 2021년 암스테르담 국립미술관은 헤리트 룬덴스의 17세기 모사화와 AI를 활용해 잘린 부분을 복원 전시했다.",
+          "sure": true,
+          "source_note": "Rijksmuseum Operation Night Watch (2021 AI Reconstruction Report)"
+        }
+      ],
+      "quick_choice": {
+        "question": "렘브란트 《야경》의 숨은 미스터리 중 가장 놀랐던 반전은?",
+        "options": [
+          "제목이 '야경'인데 사실은 변색된 바니시 때문에 밤으로 오해받은 '대낮' 장면이었다는 점",
+          "1715년 시청 벽 두 문 사이에 맞추려고 그림 사방을 칼로 잘라 인물 2명이 사라진 사건",
+          "17세기 모사화와 AI 기술로 300년 만에 잘려 나간 네 가장자리를 되살려 낸 복원"
+        ]
+      }
+    },
+    "ART_005": {
+      "lesson": "《아테네 학당》에 다빈치·미켈란젤로 얼굴이 숨은 이유는?",
+      "background": "교황 율리오 2세의 서재 네 벽면에는 각각 신학(성체 논쟁), 철학(아테네 학당), 시(파르나소스), 법학(추덕과 법)이 그려져 있으며, 당시 스물여섯 살이던 라파엘로는 이 작업으로 로마 최고의 거장 반열에 올랐다.",
+      "terms": [
+        {
+          "term": "1점 투시 원근법(소실점)",
+          "easy": "화면의 모든 건축 직선을 중앙의 한 점(소실점)으로 모아 깊은 공간감을 만들고 관람자의 시선을 주인공에게 집중시키는 르네상스 기법",
+          "t": "1점 투시 원근법(소실점)",
+          "d": "화면의 모든 건축 직선을 중앙의 한 점(소실점)으로 모아 깊은 공간감을 만들고 관람자의 시선을 주인공에게 집중시키는 르네상스 기법"
+        },
+        {
+          "term": "이데아(플라톤) vs 경험론(아리스토텔레스)",
+          "easy": "하늘을 가리키며 완전한 이성과 이상을 강조한 플라톤과, 땅을 향해 손바닥을 펼치며 현실 관찰과 과학적 경험을 중시한 아리스토텔레스의 철학 대비",
+          "t": "이데아(플라톤) vs 경험론(아리스토텔레스)",
+          "d": "하늘을 가리키며 완전한 이성과 이상을 강조한 플라톤과, 땅을 향해 손바닥을 펼치며 현실 관찰과 과학적 경험을 중시한 아리스토텔레스의 철학 대비"
+        },
+        {
+          "term": "프레스코(Fresco) 벽화",
+          "easy": "덜 마른 젖은 회반죽 벽 위에 물에 갠 안료로 빠르게 그려, 석회가 마르며 색이 벽면과 일체화되어 수백 년을 버티는 벽화 기법",
+          "t": "프레스코(Fresco) 벽화",
+          "d": "덜 마른 젖은 회반죽 벽 위에 물에 갠 안료로 빠르게 그려, 석회가 마르며 색이 벽면과 일체화되어 수백 년을 버티는 벽화 기법"
+        }
+      ],
+      "talk": "천재 라이벌 미켈란젤로의 작품을 보고 질투로 끝내지 않고, 이미 거의 다 그린 벽면의 회반죽을 깎아 내면서까지 그에게 존경의 자리를 만들어 준 라파엘로의 품격이 참 멋져요. 고대 철학자들 사이에서 정면을 살짝 쳐다보는 화가의 눈빛을 찾아보는 재미도 쏠쏠합니다.",
+      "level": "Lv.1",
+      "feed_short_title": "《아테네 학당》에 다빈치·미켈란젤로 얼굴이 숨은 이유는?",
+      "era": "르네상스 (전성기)",
+      "period": "16세기 초 (1509~1511년)",
+      "region": "이탈리아 바티칸 (사도 궁전 서명의 방)",
+      "prereq_ids": [
+        "AR_001"
+      ],
+      "related_ids": [
+        "HI_194",
+        "ART_004"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "라파엘로 《아테네 학당》: 소실점과 숨은 거장들의 얼굴",
+        "description": "《아테네 학당》의 모든 건축 선이 정중앙 소실점으로 모여 하늘을 가리키는 플라톤(다빈치 얼굴)과 땅을 향한 아리스토텔레스에게 시선을 집중시키는 1점 투시 구도 수첩 도식.",
+        "labels": [
+          "소실점 중앙: 플라톤(하늘·이데아)과 아리스토텔레스(땅·경험)의 손짓으로 서양 철학 압축",
+          "숨은 다빈치: 정중앙 플라톤의 얼굴에 당시 노년 거장 레오나르도 다빈치를 투영",
+          "미켈란젤로 오마주: 시스티나 천장화에 감명받아 턱 괸 헤라클레이토스를 완성 직전 추가",
+          "화가의 카메오: 오른쪽 끝 검은 모자를 쓰고 유일하게 관람객을 바라보는 라파엘로 본인"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <path d=\"M74 154 L74 88 A106 48 0 0 1 286 88 L286 154\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <line x1=\"22\" y1=\"30\" x2=\"180\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4,3\" stroke-opacity=\"0.48\"/>\n  <line x1=\"338\" y1=\"30\" x2=\"180\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4,3\" stroke-opacity=\"0.48\"/>\n  <line x1=\"22\" y1=\"162\" x2=\"180\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4,3\" stroke-opacity=\"0.48\"/>\n  <line x1=\"338\" y1=\"162\" x2=\"180\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4,3\" stroke-opacity=\"0.48\"/>\n  <circle cx=\"180\" cy=\"96\" r=\"14\" fill=\"#D97706\" fill-opacity=\"0.25\"/>\n  <circle cx=\"180\" cy=\"96\" r=\"4\" fill=\"#D97706\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <text x=\"180\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">1점 투시 소실점</text>\n  <text x=\"122\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">플라톤 ↑</text>\n  <text x=\"234\" y=\"84\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">아리스토텔레스 ↓</text>\n  <text x=\"86\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">미켈란젤로 (추가)</text>\n  <text x=\"276\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">라파엘로 (자화상)</text>\n</svg>",
+        "public_domain_ref": "Wikimedia Commons / Vatican Museums (Raphael, The School of Athens, 1509-1511, PD-Art)"
+      },
+      "fact_check": [
+        {
+          "claim": "라파엘로는 1509~1511년 바티칸 사도 궁전 '서명의 방'에 《아테네 학당》을 프레스코화로 제작했으며, 중앙의 플라톤은 하늘을, 아리스토텔레스는 땅을 가리키는 구도로 배치했다.",
+          "sure": true,
+          "source_note": "Musei Vaticani (Vatican Museums) Official Collection: The School of Athens"
+        },
+        {
+          "claim": "라파엘로는 예비 밑그림(암브로시아나 미술관 소장 카르톤)에는 없던 턱을 괸 헤라클레이토스(미켈란젤로 초상)를 시스티나 천장화를 본 뒤 벽면에 추가했으며, 우측 가장자리에 자신의 자화상을 그려 넣었다.",
+          "sure": true,
+          "source_note": "Vatican Museums / Pinacoteca Ambrosiana (Cartoon for the School of Athens)"
+        }
+      ],
+      "quick_choice": {
+        "question": "라파엘로 《아테네 학당》 속 숨은 암호 중 가장 인상 깊었던 디테일은?",
+        "options": [
+          "하늘을 가리키는 플라톤(이상)과 땅을 향한 아리스토텔레스(현실)의 손짓 대비",
+          "플라톤에 다빈치를, 턱 괸 헤라클레이토스에 라이벌 미켈란젤로를 그려 넣은 오마주",
+          "오른쪽 구석에서 유일하게 우리와 눈을 맞추며 슬쩍 등장한 화가 라파엘로의 카메오"
+        ]
+      }
+    },
+    "ART_006": {
+      "lesson": "《진주 귀걸이를 한 소녀》 파란 터번과 진주의 반전 비밀은?",
+      "background": "원래 제목조차 《터번을 쓴 소녀》였던 이 그림은 1881년 헤이그 경매에서 단돈 2길더(당시 커피 몇 잔 값 수준)에 낙찰된 뒤 미술사학자들의 재발견을 거쳐 오늘날 네덜란드 마우리츠하위스 미술관의 최고 보물이 되었다.",
+      "terms": [
+        {
+          "term": "울트라마린(Ultramarine)",
+          "easy": "'바다 너머에서 온 색'이라는 뜻으로, 아프가니스탄산 보석 청금석(라피스 라줄리)을 빻아 만든 17세기 금값 이상의 최고가 파란 안료",
+          "t": "울트라마린(Ultramarine)",
+          "d": "'바다 너머에서 온 색'이라는 뜻으로, 아프가니스탄산 보석 청금석(라피스 라줄리)을 빻아 만든 17세기 금값 이상의 최고가 파란 안료"
+        },
+        {
+          "term": "트로니(Tronie)",
+          "easy": "17세기 네덜란드에서 유행한 회화 형식으로, 특정인의 주문을 받은 초상화가 아니라 이국적 의상·빛·감정 표현을 실험한 인물 습작",
+          "t": "트로니(Tronie)",
+          "d": "17세기 네덜란드에서 유행한 회화 형식으로, 특정인의 주문을 받은 초상화가 아니라 이국적 의상·빛·감정 표현을 실험한 인물 습작"
+        },
+        {
+          "term": "빛의 착시(하이라이트 기법)",
+          "easy": "사물의 테두리를 꼼꼼히 그리지 않고 창문 빛과 옷깃 반사광을 두 점의 밝은 붓질로만 찍어 뇌가 스스로 둥근 진주로 인식하게 만드는 베르메르의 화법",
+          "t": "빛의 착시(하이라이트 기법)",
+          "d": "사물의 테두리를 꼼꼼히 그리지 않고 창문 빛과 옷깃 반사광을 두 점의 밝은 붓질로만 찍어 뇌가 스스로 둥근 진주로 인식하게 만드는 베르메르의 화법"
+        }
+      ],
+      "talk": "가까이 확대해 보면 고리도 테두리도 없는 하얀 물감 두 점뿐인데, 한 걸음 떨어져 보면 영롱한 진주로 살아나는 베르메르의 빛 마법이 정말 놀라워요. 명화 한 점의 파란색 속에 아프가니스탄 광산에서 네덜란드 항구까지 이어진 17세기 세계 무역사가 숨어 있다는 점도 오래 기억에 남습니다.",
+      "level": "Lv.1",
+      "feed_short_title": "《진주 귀걸이를 한 소녀》 파란 터번과 진주의 반전 비밀은?",
+      "era": "근세 (네덜란드 황금기)",
+      "period": "17세기 중반 (1665년경)",
+      "region": "네덜란드 델프트 · 헤이그(마우리츠하위스)",
+      "prereq_ids": [
+        "ART_004"
+      ],
+      "related_ids": [
+        "HI_204",
+        "AR_002"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "public_domain_image",
+        "target_path": "public/img/know/ART_006.jpg",
+        "title": "요하네스 베르메르 《진주 귀걸이를 한 소녀》 (1665년경)",
+        "source_note": "Wikimedia Commons / Mauritshuis (PD-Art, c. 1665)",
+        "caption": "아프가니스탄 청금석 울트라마린 터번과, 고리·윤곽 없이 흰 물감 두 점으로 완성한 귓불의 착시 진주."
+      },
+      "fact_check": [
+        {
+          "claim": "베르메르는 《진주 귀걸이를 한 소녀》의 파란 터번에 아프가니스탄산 라피스 라줄리(청금석)에서 추출한 초고가 천연 울트라마린 안료를 사용했으며, 이 작품은 특정인 초상화가 아닌 '트로니(Tronie)' 장르다.",
+          "sure": true,
+          "source_note": "Mauritshuis Museum ('The Girl in the Spotlight' Technical Research Project, 2018–2020)"
+        },
+        {
+          "claim": "마우리츠하위스 미술관의 정밀 조사 결과, 귀걸이는 고리나 뚜렷한 윤곽선 없이 몇 번의 밝은 붓질로 묘사된 착시 표현이며 크기를 고려할 때 천연 진주가 아닌 광택 유리나 은구슬일 가능성이 제기되었고, 1881년 경매에서 2길더(수수료 포함 2.30길더)에 거래된 기록이 있다.",
+          "sure": true,
+          "source_note": "Mauritshuis Official Archive & The Girl in the Spotlight (2020)"
+        }
+      ],
+      "quick_choice": {
+        "question": "《진주 귀걸이를 한 소녀》 비하인드 중 가장 의외였던 사실은?",
+        "options": [
+          "파란 터번의 울트라마린 물감이 아프가니스탄 청금석으로 만든 금보다 비싼 안료였다는 점",
+          "귓불의 진주가 고리도 윤곽도 없는 흰 붓질 두 점이며, 모조 은·유리구슬일 수 있다는 반전",
+          "1881년 경매에서 단돈 2길더에 팔렸다가 재발견된 드라마틱한 운명"
+        ]
+      }
+    },
+    "ART_007": {
+      "lesson": "《대사들》 바닥에 옆에서 봐야만 보이는 해골이 숨은 이유는?",
+      "background": "그림이 그려진 1533년은 영국 국왕 헨리 8세가 앤 불린과의 재혼을 강행하며 로마 가톨릭 교황청과 결별하고 영국 국교회를 세우기 직전의 일촉즉발 외교 위기 시점이었다.",
+      "terms": [
+        {
+          "term": "왜상(아나모포시스 · Anamorphosis)",
+          "easy": "정면에서는 형태를 알아볼 수 없게 극단적으로 늘려 놓았다가, 특정 각도나 원통 거울로 비춰 볼 때만 원래 모습이 나타나는 원근 착시 기법",
+          "t": "왜상(아나모포시스 · Anamorphosis)",
+          "d": "정면에서는 형태를 알아볼 수 없게 극단적으로 늘려 놓았다가, 특정 각도나 원통 거울로 비춰 볼 때만 원래 모습이 나타나는 원근 착시 기법"
+        },
+        {
+          "term": "메멘토 모리(Memento Mori)",
+          "easy": "'자신의 죽음을 기억하라'는 라틴어 경구로, 부귀와 권력의 유한함을 성찰하며 겸손하고 진실하게 살라는 르네상스·바로크 미술의 핵심 주제",
+          "t": "메멘토 모리(Memento Mori)",
+          "d": "'자신의 죽음을 기억하라'는 라틴어 경구로, 부귀와 권력의 유한함을 성찰하며 겸손하고 진실하게 살라는 르네상스·바로크 미술의 핵심 주제"
+        },
+        {
+          "term": "줄 끊어진 류트(불협화음의 상징)",
+          "easy": "16세기 유럽 회화에서 화음을 깨뜨린 끊어진 악기 줄은 흔히 국가·종교·인간관계의 분열과 갈등을 암시하는 시각 암호로 쓰였다",
+          "t": "줄 끊어진 류트(불협화음의 상징)",
+          "d": "16세기 유럽 회화에서 화음을 깨뜨린 끊어진 악기 줄은 흔히 국가·종교·인간관계의 분열과 갈등을 암시하는 시각 암호로 쓰였다"
+        }
+      ],
+      "talk": "정면에서 보면 부와 권력, 지식의 절정만 눈에 들어오지만 시선을 살짝 옆으로 옮기는 순간 발밑의 거대한 해골이 드러나는 반전이 소름 돋을 만큼 절묘해요. 「명화와 건축에 숨은 시대의 암호」 7편을 통해 캔버스와 돌기둥 속에 숨겨진 인간의 욕망, 혁명, 과학, 그리고 성찰의 언어까지 흥미롭게 읽어 내셨기를 바랍니다.",
+      "level": "Lv.1",
+      "feed_short_title": "《대사들》 바닥에 옆에서 봐야만 보이는 해골이 숨은 이유는?",
+      "era": "르네상스 (북유럽 · 튜더 왕조)",
+      "period": "16세기 전반 (1533년)",
+      "region": "영국 런던 (내셔널 갤러리)",
+      "prereq_ids": [
+        "ART_005"
+      ],
+      "related_ids": [
+        "ART_001",
+        "LV2_ART_001"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "홀바인 《대사들》(1533): 3층 암호와 왜상 해골의 트릭",
+        "description": "정면에서는 길게 늘어진 회색 얼룩처럼 보이지만, 그림 오른쪽 옆에서 비스듬히 올려다볼 때 비로소 3차원 해골이 드러나는 홀바인 《대사들》의 왜상(아나모포시스) 원리 수첩 도식.",
+        "labels": [
+          "상단 선반 암호: 천구의·해시계·지구본으로 르네상스 지성과 대항해 시대 과시",
+          "하단 선반 암호: 줄 끊어진 류트와 루터 찬송가로 1533년 종교개혁 분열 암시",
+          "왜상(아나모포시스): 정면에선 기괴한 얼룩이지만 옆 각도에서 보면 완벽한 해골",
+          "메멘토 모리: 부귀·권력·과학 아래 죽음의 유한함을 숨겨 둔 16세기 최고의 시각 반전"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrA7n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#0D9488\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Painting plane (left vertical frame) -->\n  <rect x=\"34\" y=\"34\" width=\"128\" height=\"114\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- Distorted stretched skull streak at bottom of canvas -->\n  <ellipse cx=\"98\" cy=\"126\" rx=\"42\" ry=\"7\" transform=\"rotate(-14 98 126)\" fill=\"#DC2626\" fill-opacity=\"0.28\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <!-- Oblique viewing ray from right side -->\n  <path d=\"M294 64 L146 116\" stroke=\"#0D9488\" stroke-width=\"2\" stroke-dasharray=\"5,3\" marker-end=\"url(#arrA7n)\"/>\n  <!-- Eye icon at oblique right position -->\n  <path d=\"M290 54 Q306 42 322 54 Q306 66 290 54 Z\" fill=\"#0D9488\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <circle cx=\"306\" cy=\"54\" r=\"3.5\" fill=\"currentColor\"/>\n  <!-- 4 clean labels (>=11.5px) -->\n  <text x=\"98\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">정면: 부귀·과학</text>\n  <text x=\"98\" y=\"92\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">(바닥은 기괴한 얼룩)</text>\n  <text x=\"276\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">옆 비스듬한 시선</text>\n  <text x=\"262\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">해골 복원 (메멘토 모리)</text>\n</svg>",
+        "public_domain_ref": "Wikimedia Commons / National Gallery London (Hans Holbein, The Ambassadors, 1533, PD-Art)"
+      },
+      "fact_check": [
+        {
+          "claim": "한스 홀바인이 1533년 런던에서 제작한 《대사들(The Ambassadors)》은 프랑스 대사 장 드 댕트빌과 주교 조르주 드 셀브를 그린 작품으로, 바닥에 비스듬한 각도에서 봐야 해골로 보이는 왜상(아나모포시스) 기법이 적용되어 있다.",
+          "sure": true,
+          "source_note": "The National Gallery, London Official Collection Record (Hans Holbein the Younger, The Ambassadors, NG1314)"
+        },
+        {
+          "claim": "선반 위에는 천구의·지구본·해시계와 함께 줄이 끊어진 류트(불협화음 상징) 및 마르틴 루터의 찬송가가 놓여 있어 1533년 종교개혁과 헨리 8세 국면의 긴장을 상징한다.",
+          "sure": true,
+          "source_note": "The National Gallery, London / Susan Foister, Ashok Roy & Martin Wyld (1997), Making and Meaning: Holbein's Ambassadors"
+        }
+      ],
+      "quick_choice": {
+        "question": "한스 홀바인 《대사들》에 숨겨진 암호 중 가장 인상 깊었던 장치는?",
+        "options": [
+          "정면에선 얼룩 같지만 옆에서 비스듬히 보면 해골로 변하는 '왜상(아나모포시스)' 트릭",
+          "종교개혁의 분열을 암시하는 '줄 끊어진 류트'와 '루터 찬송가'의 배치",
+          "관람객이 계단을 지나며 뒤돌아볼 실제 동선까지 계산한 화가의 공간 연출"
+        ]
+      }
+    }
+  }
+}

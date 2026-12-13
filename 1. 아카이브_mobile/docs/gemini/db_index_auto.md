@@ -1,8 +1,8 @@
 # SJ 지식 아카이브 운영 DB 자동 인덱스 (자동 생성)
 
-- **생성 시각:** 2026-12-13 19:27:09
-- **등록 과정 수:** 57개 · **과정 총 편수:** 557편 · **전체 고유 ID:** 1856개
-- **시각 자료 분포:** `none` 410편, `public_domain_image_legacy` 33편, `svg_diagram_legacy` 114편
+- **생성 시각:** 2026-12-13 19:31:14
+- **등록 과정 수:** 59개 · **과정 총 편수:** 578편 · **전체 고유 ID:** 1877개
+- **시각 자료 분포:** `none` 399편, `public_domain_image` 10편, `public_domain_image_legacy` 31편, `svg_diagram` 27편, `svg_diagram_legacy` 111편
 
 > 이 문서는 `python scripts/generate_db_index.py`가 운영 JSON 전체를 스캔해 자동 생성합니다. 수동 편집하지 마세요.
 
@@ -59,14 +59,16 @@
 | `spain_history` | history/west | `HI` | 10 | `HI_546` | none:10 | HI_516 ~ HI_525 |
 | `germany_history` | history/west | `HI` | 10 | `HI_546` | none:10 | HI_526 ~ HI_535 |
 | `latin_america` | history/world | `HI` | 10 | `HI_546` | none:10 | HI_536 ~ HI_545 |
-| `deep_lv2_society` | economy/economy_deep | `LV2_ECO/LV2_FIG/LV2_GEO/LV2_HIS` | 8 | `LV2_ECO_004` | none:8 | LV2_HIS_001 ~ LV2_FIG_001 |
-| `deep_lv2_tech` | mech/mech_mobility | `LV2_BRN/LV2_ENG/LV2_INF/LV2_MAT/LV2_MED/LV2_TRN/LV2_WTH` | 10 | `LV2_ENG_004` | none:10 | LV2_ENG_001 ~ LV2_WTH_001 |
-| `deep_lv3_dilemma` | history/world | `LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_WAR` | 12 | `LV3_WAR_006` | none:12 | LV3_WAR_001 ~ LV3_FIG_001 |
+| `deep_lv2_society` | economy/economy_deep | `LV2_ART/LV2_DSN/LV2_ECO/LV2_FIG/LV2_GEO/LV2_HIS/LV2_PSY` | 11 | `LV2_ECO_004` | none:7, svg_diagram:4 | LV2_HIS_001 ~ LV2_DSN_001 |
+| `deep_lv2_tech` | mech/mech_mobility | `LV2_BRN/LV2_ENG/LV2_INF/LV2_MAT/LV2_MED/LV2_TRN/LV2_WTH` | 10 | `LV2_ENG_004` | none:9, svg_diagram:1 | LV2_ENG_001 ~ LV2_WTH_001 |
+| `deep_lv3_dilemma` | history/world | `LV3_ART/LV3_DSN/LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_PSY/LV3_WAR` | 15 | `LV3_WAR_006` | none:15 | LV3_WAR_001 ~ LV3_DSN_001 |
 | `medical_breakthroughs` | science/science_frontier | `MED` | 10 | `MED_011` | none:6, public_domain_image_legacy:2, svg_diagram_legacy:2 | MED_001 ~ MED_010 |
 | `urban_infrastructure` | mech/mech_mobility | `INF` | 10 | `INF_011` | none:9, svg_diagram_legacy:1 | INF_001 ~ INF_010 |
-| `weather_climate_science` | science/science_frontier | `WTH` | 7 | `WTH_008` | none:7 | WTH_001 ~ WTH_007 |
-| `historical_figures_choices` | history/world | `FIG` | 7 | `FIG_008` | none:5, public_domain_image_legacy:2 | FIG_001 ~ FIG_007 |
-| `mental_models_tools` | economy/economy_deep | `PSY` | 6 | `PSY_007` | none:3, svg_diagram_legacy:3 | PSY_001 ~ PSY_006 |
+| `weather_climate_science` | science/science_frontier | `WTH` | 7 | `WTH_008` | svg_diagram:7 | WTH_001 ~ WTH_007 |
+| `historical_figures_choices` | history/world | `FIG` | 7 | `FIG_008` | public_domain_image:6, svg_diagram:1 | FIG_001 ~ FIG_007 |
+| `mental_models_tools` | economy/economy_deep | `PSY` | 7 | `PSY_008` | none:2, svg_diagram:5 | PSY_001 ~ PSY_007 |
+| `masterpieces_hidden_codes` | art/art_west | `ART` | 7 | `ART_008` | public_domain_image:4, svg_diagram:3 | ART_001 ~ ART_007 |
+| `space_design_secrets` | art/art_design | `DSN` | 7 | `DSN_008` | none:1, svg_diagram:6 | DSN_001 ~ DSN_007 |
 
 ## 2. Prefix별 다음 사용 가능 ID 레지스트리
 
@@ -76,12 +78,14 @@
 | `AI` | 10 | `AI_001` | `AI_010` | `AI_011` |
 | `AM` | 10 | `AM_001` | `AM_010` | `AM_011` |
 | `AR` | 10 | `AR_001` | `AR_010` | `AR_011` |
+| `ART` | 7 | `ART_001` | `ART_007` | `ART_008` |
 | `AVI` | 10 | `AVI_001` | `AVI_010` | `AVI_011` |
 | `BD` | 10 | `BD_001` | `BD_010` | `BD_011` |
 | `BI` | 10 | `BI_001` | `BI_010` | `BI_011` |
 | `BR` | 10 | `BR_001` | `BR_010` | `BR_011` |
 | `CAR` | 10 | `CAR_001` | `CAR_010` | `CAR_011` |
 | `CLQ` | 152 | `CLQ_001` | `CLQ_166` | `CLQ_167` |
+| `DSN` | 7 | `DSN_001` | `DSN_007` | `DSN_008` |
 | `EB` | 10 | `EB_001` | `EB_010` | `EB_011` |
 | `EC` | 20 | `EC_001` | `EC_020` | `EC_021` |
 | `EH` | 10 | `EH_001` | `EH_010` | `EH_011` |
@@ -98,7 +102,9 @@
 | `INF` | 10 | `INF_001` | `INF_010` | `INF_011` |
 | `INS` | 122 | `INS_001` | `INS_124` | `INS_125` |
 | `LD` | 9 | `LD_002` | `LD_010` | `LD_011` |
+| `LV2_ART` | 1 | `LV2_ART_001` | `LV2_ART_001` | `LV2_ART_002` |
 | `LV2_BRN` | 1 | `LV2_BRN_001` | `LV2_BRN_001` | `LV2_BRN_002` |
+| `LV2_DSN` | 1 | `LV2_DSN_001` | `LV2_DSN_001` | `LV2_DSN_002` |
 | `LV2_ECO` | 3 | `LV2_ECO_001` | `LV2_ECO_003` | `LV2_ECO_004` |
 | `LV2_ENG` | 3 | `LV2_ENG_001` | `LV2_ENG_003` | `LV2_ENG_004` |
 | `LV2_FIG` | 1 | `LV2_FIG_001` | `LV2_FIG_001` | `LV2_FIG_002` |
@@ -107,20 +113,24 @@
 | `LV2_INF` | 1 | `LV2_INF_001` | `LV2_INF_001` | `LV2_INF_002` |
 | `LV2_MAT` | 2 | `LV2_MAT_001` | `LV2_MAT_002` | `LV2_MAT_003` |
 | `LV2_MED` | 1 | `LV2_MED_001` | `LV2_MED_001` | `LV2_MED_002` |
+| `LV2_PSY` | 1 | `LV2_PSY_001` | `LV2_PSY_001` | `LV2_PSY_002` |
 | `LV2_TRN` | 1 | `LV2_TRN_001` | `LV2_TRN_001` | `LV2_TRN_002` |
 | `LV2_WTH` | 1 | `LV2_WTH_001` | `LV2_WTH_001` | `LV2_WTH_002` |
+| `LV3_ART` | 1 | `LV3_ART_001` | `LV3_ART_001` | `LV3_ART_002` |
+| `LV3_DSN` | 1 | `LV3_DSN_001` | `LV3_DSN_001` | `LV3_DSN_002` |
 | `LV3_ENG` | 2 | `LV3_ENG_001` | `LV3_ENG_002` | `LV3_ENG_003` |
 | `LV3_FIG` | 1 | `LV3_FIG_001` | `LV3_FIG_001` | `LV3_FIG_002` |
 | `LV3_GEO` | 1 | `LV3_GEO_001` | `LV3_GEO_001` | `LV3_GEO_002` |
 | `LV3_INF` | 2 | `LV3_INF_001` | `LV3_INF_002` | `LV3_INF_003` |
 | `LV3_MED` | 1 | `LV3_MED_001` | `LV3_MED_001` | `LV3_MED_002` |
+| `LV3_PSY` | 1 | `LV3_PSY_001` | `LV3_PSY_001` | `LV3_PSY_002` |
 | `LV3_WAR` | 5 | `LV3_WAR_001` | `LV3_WAR_005` | `LV3_WAR_006` |
 | `MAT` | 10 | `MAT_001` | `MAT_010` | `MAT_011` |
 | `MC` | 10 | `MC_001` | `MC_010` | `MC_011` |
 | `ME` | 10 | `ME_001` | `ME_010` | `ME_011` |
 | `MED` | 10 | `MED_001` | `MED_010` | `MED_011` |
 | `PH` | 10 | `PH_001` | `PH_010` | `PH_011` |
-| `PSY` | 6 | `PSY_001` | `PSY_006` | `PSY_007` |
+| `PSY` | 7 | `PSY_001` | `PSY_007` | `PSY_008` |
 | `SHP` | 10 | `SHP_001` | `SHP_010` | `SHP_011` |
 | `SPC` | 10 | `SPC_001` | `SPC_010` | `SPC_011` |
 | `TRN` | 10 | `TRN_001` | `TRN_010` | `TRN_011` |

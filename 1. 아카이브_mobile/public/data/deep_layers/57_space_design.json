@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "label": "깊이 읽기 + 연재 — 미술 · 공간과 디자인의 비밀(7편)",
+    "updated": "2026-12-13"
+  },
+  "series": [
+    {
+      "id": "space_design_secrets",
+      "lane": "미술",
+      "title": "공간과 디자인의 비밀",
+      "items": [
+        "DSN_001",
+        "DSN_002",
+        "DSN_003",
+        "DSN_004",
+        "DSN_005",
+        "DSN_006",
+        "DSN_007"
+      ]
+    }
+  ],
+  "deep": {
+    "DSN_001": {
+      "lesson": "이케아 매장이 미로처럼 일방통행으로 설계된 진짜 이유는?",
+      "background": "실제 이케아 매장 곳곳에는 단골 고객이 구역을 건너뛸 수 있는 '지름길(Shortcut)' 문이 숨어 있지만, 첫 방문객 대부분은 바닥 화살표와 아늑하게 꾸며진 모델하우스 쇼룸을 따라 전 구역을 완주하게 된다.",
+      "terms": [
+        {
+          "term": "그루엔 전이(Gruen Transfer)",
+          "easy": "구불구불한 동선과 화려한 진열에 몰입한 소비자가 원래 사려던 목적을 잠시 잊고 계획에 없던 충동구매 상태로 넘어가는 공간 심리 현상",
+          "t": "그루엔 전이(Gruen Transfer)",
+          "d": "구불구불한 동선과 화려한 진열에 몰입한 소비자가 원래 사려던 목적을 잠시 잊고 계획에 없던 충동구매 상태로 넘어가는 공간 심리 현상"
+        },
+        {
+          "term": "일방통행 쇼룸 동선(Fixed-path Layout)",
+          "easy": "출구까지 한 방향으로 흐르는 곡선 길을 따라 실제 방처럼 꾸민 전시 공간을 모두 거치게 하여 상품 노출 횟수를 극대화하는 매장 설계",
+          "t": "일방통행 쇼룸 동선(Fixed-path Layout)",
+          "d": "출구까지 한 방향으로 흐르는 곡선 길을 따라 실제 방처럼 꾸민 전시 공간을 모두 거치게 하여 상품 노출 횟수를 극대화하는 매장 설계"
+        },
+        {
+          "term": "피크-엔드 법칙(Peak-End Rule)",
+          "easy": "대니얼 카너먼이 제시한 원리로, 경험의 전체 길이보다 절정(피크)과 마지막(엔드) 순간의 인상이 전체 만족도를 좌우한다는 심리 법칙",
+          "t": "피크-엔드 법칙(Peak-End Rule)",
+          "d": "대니얼 카너먼이 제시한 원리로, 경험의 전체 길이보다 절정(피크)과 마지막(엔드) 순간의 인상이 전체 만족도를 좌우한다는 심리 법칙"
+        }
+      ],
+      "talk": "분명 의자 하나만 보러 갔는데 계산대에 서 보면 노란 쇼핑백이 묵직해져 있는 마법, 그게 바로 발걸음을 이끄는 공간 설계의 힘이었어요. 다음번에 대형 쇼룸에 들를 때는 바닥 화살표와 출구 아이스크림까지 '아, 이게 그루엔 전이와 피크-엔드 법칙이구나!' 하며 한 수 위에서 구경해 보세요.",
+      "level": "Lv.1",
+      "feed_short_title": "이케아 매장이 미로처럼 일방통행으로 설계된 진짜 이유는?",
+      "era": "현대",
+      "period": "20세기 중반 ~ 현재 (1956~현재)",
+      "region": "스웨덴 · 미국 · 전 세계",
+      "prereq_ids": [],
+      "related_ids": [
+        "DSN_002",
+        "PSY_006"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "이케아 일방통행 미로와 그루엔 전이: 동선이 지갑을 여는 법",
+        "description": "쇼룸과 소품 구역을 일방통행 S자 미로로 이어 상품 노출과 그루엔 전이를 유도하고, 출구 직전 초저가 핫도그로 피크-엔드 마무리를 짓는 이케아 동선 수첩 도식.",
+        "labels": [
+          "일반 격자 매장: 직선 통로로 목적 품목만 집고 빠르게 빠져나가 상품 노출 제한",
+          "그루엔 전이(Gruen Transfer): 구불구불한 미로 동선에 몰입해 원래 구매 목록을 잊는 순간",
+          "전 품목 노출: 쇼룸·소품·창고를 순차 통과하며 예상 밖의 필요를 스스로 발견",
+          "피크-엔드 마무리: 출구 초저가 핫도그·아이스크림으로 긴 동선의 피로를 기분 좋게 덮음"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrD1n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Highlighter track along S-maze -->\n  <path d=\"M36 44 L306 44 Q326 44 326 66 Q326 88 306 88 L56 88 Q36 88 36 112 Q36 136 56 136 L306 136\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"10\" stroke-opacity=\"0.20\" stroke-linecap=\"round\"/>\n  <path d=\"M36 44 L306 44 Q326 44 326 66 Q326 88 306 88 L56 88 Q36 88 36 112 Q36 136 56 136 L306 136\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" marker-end=\"url(#arrD1n)\"/>\n  <!-- Nodes -->\n  <circle cx=\"36\" cy=\"44\" r=\"4.5\" fill=\"currentColor\"/>\n  <circle cx=\"180\" cy=\"88\" r=\"5\" fill=\"#D97706\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <circle cx=\"314\" cy=\"136\" r=\"5\" fill=\"#0D9488\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <!-- 4 clean labels (>=11.5px) -->\n  <text x=\"112\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">1. 입구 · 쇼룸 몰입</text>\n  <text x=\"180\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">2. 일방통행 미로 (그루엔 전이)</text>\n  <text x=\"150\" y=\"124\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">전 구역 강제 노출 · 소품 충동</text>\n  <text x=\"242\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">3. 출구 핫도그 (피크-엔드)</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "오스트리아 출신 건축가 빅터 그루엔은 1956년 미국 미네소타에 최초의 밀폐형 쇼핑몰 사우스데일 센터를 설계했으며, 상업 공간 배치로 소비자가 원래 목적을 잊고 충동구매에 빠지는 현상을 '그루엔 전이(Gruen Transfer)'라고 부른다.",
+          "sure": true,
+          "source_note": "M. Jeffrey Hardwick (2004), Mall Maker: Victor Gruen, Architect of an American Dream / Smithsonian Magazine"
+        },
+        {
+          "claim": "유니버시티 칼리지 런던(UCL) 공간구문론 연구진(Alan Penn 등)은 이케아의 일방통행 미로형 쇼룸 동선이 고객의 전 구역 노출과 계획에 없던 구매를 유도하는 공간 구조임을 분석했다.",
+          "sure": true,
+          "source_note": "Alan Penn (UCL Bartlett School of Architecture, 2011) / Space Syntax Retail Layout Studies"
+        }
+      ],
+      "quick_choice": {
+        "question": "이케아 공간 설계의 비밀 중 가장 무릎을 치게 만든 장치는?",
+        "options": [
+          "원래 목적을 잊고 구경에 빠져들게 만드는 구불구불한 '그루엔 전이' 동선",
+          "지친 쇼핑의 피로를 저렴한 핫도그·아이스크림으로 덮어 주는 '피크-엔드 법칙'",
+          "매장 곳곳에 지름길이 있는데도 쇼룸 매력 때문에 끝까지 걷게 되는 심리"
+        ]
+      }
+    },
+    "DSN_002": {
+      "lesson": "마트 입구엔 과일·꽃, 맨 안쪽엔 우유가 놓인 동선 비밀은?",
+      "background": "1937년 미국 오클라호마의 식료품점 주인 실번 골드먼이 세계 최초로 바퀴 달린 쇼핑카트를 발명한 이후, 카트 용량은 수십 년간 꾸준히 커져 왔는데 큰 카트에 물건을 몇 개만 담으면 왠지 텅 비어 보여 자연스레 더 담게 되는 심리 효과가 작동한다.",
+      "terms": [
+        {
+          "term": "감압 구역(Decompression Zone)",
+          "easy": "고객이 매장 문을 열고 들어온 직후 외부의 빠른 속도와 빛에서 실내 쇼핑 모드로 전환하는 입구 첫 2~4미터 구간",
+          "t": "감압 구역(Decompression Zone)",
+          "d": "고객이 매장 문을 열고 들어온 직후 외부의 빠른 속도와 빛에서 실내 쇼핑 모드로 전환하는 입구 첫 2~4미터 구간"
+        },
+        {
+          "term": "골든 존(Golden Zone · 눈높이 법칙)",
+          "easy": "진열대에서 성인 눈높이와 손높이에 해당하는 120~150cm 구간으로, 판매량과 주목도가 가장 높아 핵심·고마진 상품이 배치되는 자리",
+          "t": "골든 존(Golden Zone · 눈높이 법칙)",
+          "d": "진열대에서 성인 눈높이와 손높이에 해당하는 120~150cm 구간으로, 판매량과 주목도가 가장 높아 핵심·고마진 상품이 배치되는 자리"
+        },
+        {
+          "term": "생필품 최심부 배치 전략",
+          "easy": "우유·달걀·생수처럼 누구나 꼭 사는 품목을 매장 가장 안쪽에 두어, 고객이 중앙 통로의 다양한 상품을 거치며 이동하게 만드는 동선 설계",
+          "t": "생필품 최심부 배치 전략",
+          "d": "우유·달걀·생수처럼 누구나 꼭 사는 품목을 매장 가장 안쪽에 두어, 고객이 중앙 통로의 다양한 상품을 거치며 이동하게 만드는 동선 설계"
+        }
+      ],
+      "talk": "장 보러 갈 때 늘 우유 한 팩만 사려고 들어갔다가 계산대에서 3만 원 넘게 결제하고 나오는 이유가 내 의지력 탓만은 아니었어요. 오늘부터 마트에 갈 때는 눈높이 '골든 존'만 보지 말고 고개를 살짝 아래로 내려 최하단 가성비 칸을 먼저 살펴보는 재미를 느껴 보세요.",
+      "level": "Lv.1",
+      "feed_short_title": "마트 입구엔 과일·꽃, 맨 안쪽엔 우유가 놓인 동선 비밀은?",
+      "era": "현대",
+      "period": "20세기 중반 ~ 현재 (1937~현재)",
+      "region": "미국 · 전 세계 대형마트",
+      "prereq_ids": [
+        "DSN_001"
+      ],
+      "related_ids": [
+        "DSN_003",
+        "PSY_006"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "대형마트 동선 설계도: 입구 꽃·과일과 맨 안쪽 우유·달걀",
+        "description": "입구 직후 과일·꽃으로 발걸음을 늦추고 우유·달걀은 매장 맨 안쪽에 두어 중앙 매대를 횡단하게 만드는 대형마트 평면 동선과 골든 존 원리 수첩 도식.",
+        "labels": [
+          "입구 연출: 감압 구역 직후 과일·꽃·빵으로 신선함 인상과 느린 보행 유도",
+          "생필품 최심부: 우유·달걀·생수를 맨 안쪽 벽에 배치해 매장 전체 횡단 유도",
+          "골든 존(120~150cm): 성인 시선과 손이 가장 먼저 닿는 황금 선반에 고마진 배치",
+          "층별 타깃팅: 아이 눈높이엔 과자·시리얼, 최하단엔 가격 비교 대용량 상품 배치"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrD2n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Store outline -->\n  <rect x=\"26\" y=\"24\" width=\"308\" height=\"136\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- Back wall: Milk & Eggs -->\n  <rect x=\"38\" y=\"34\" width=\"284\" height=\"28\" rx=\"5\" fill=\"#0284C7\" fill-opacity=\"0.16\"/>\n  <!-- Middle shelves (Golden Zone) -->\n  <rect x=\"74\" y=\"76\" width=\"212\" height=\"32\" rx=\"5\" fill=\"#D97706\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Entrance (right bottom) & Checkout (left bottom) -->\n  <rect x=\"206\" y=\"122\" width=\"116\" height=\"28\" rx=\"5\" fill=\"#0D9488\" fill-opacity=\"0.18\"/>\n  <rect x=\"38\" y=\"122\" width=\"116\" height=\"28\" rx=\"5\" fill=\"#DC2626\" fill-opacity=\"0.14\"/>\n  <!-- Counter-clockwise flow arrow -->\n  <path d=\"M312 118 L312 68 L48 68 L48 116\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\" stroke-linecap=\"round\" marker-end=\"url(#arrD2n)\"/>\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"180\" y=\"53\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">맨 안쪽: 우유 · 달걀 · 생수</text>\n  <text x=\"180\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">중앙 매대 · 눈높이 골든 존</text>\n  <text x=\"264\" y=\"140\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">입구: 과일·꽃</text>\n  <text x=\"96\" y=\"140\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">계산대 (충동)</text>\n  <text x=\"180\" y=\"179\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">생필품 찾으려 매장 전체를 횡단하는 동선</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "리테일 인류학자 파코 언더힐은 저서 《쇼핑의 과학(Why We Buy)》에서 매장 입구 직후 고객이 속도를 줄이고 적응하는 '감압 구역(Decompression Zone)'과 동선·진열대 높이가 구매 행동에 미치는 영향을 분석했다.",
+          "sure": true,
+          "source_note": "Paco Underhill (1999, rev. 2009), Why We Buy: The Science of Shopping"
+        },
+        {
+          "claim": "1937년 미국 오클라호마시티의 식료품점 경영자 실번 골드먼(Sylvan Goldman)이 접이식 바퀴 쇼핑카트를 발명해 현대 대형마트의 대량 구매 문화를 열었다.",
+          "sure": true,
+          "source_note": "Smithsonian National Museum of American History / Encyclopaedia Britannica (Sylvan Goldman)"
+        }
+      ],
+      "quick_choice": {
+        "question": "대형마트 공간·진열 비밀 중 가장 당장 확인해 보고 싶은 포인트는?",
+        "options": [
+          "우유·달걀을 맨 안쪽 벽에 배치해 매장 전체를 횡단하게 만드는 동선 전략",
+          "성인 눈높이(골든 존)엔 고마진 상품, 아이 눈높이엔 시리얼·과자를 두는 높이 과학",
+          "입구 바로 뒤에 과일·꽃·빵을 배치해 기분과 걸음 속도를 누그러뜨리는 연출"
+        ]
+      }
+    },
+    "DSN_003": {
+      "lesson": "패스트푸드 빨강·노랑과 카페 우드·음악 BPM의 심리 비밀은?",
+      "background": "최근에는 맥도날드 등 일부 패스트푸드 브랜드도 '맥카페(McCafé)' 도입과 함께 기존 원색 인테리어를 차분한 우드·그린 톤으로 리모델링하며, 테이크아웃 고회전과 매장 체류 전략을 구역별로 섞어 쓰고 있다.",
+      "terms": [
+        {
+          "term": "회전율 설계 vs 체류 시간 설계",
+          "easy": "단가가 낮은 매장은 손님이 빨리 식사하고 나가게(회전율) 꾸미고, 라운지·카페는 오래 머물며 추가 소비와 재방문을 유도(체류 시간)하는 공간 전략",
+          "t": "회전율 설계 vs 체류 시간 설계",
+          "d": "단가가 낮은 매장은 손님이 빨리 식사하고 나가게(회전율) 꾸미고, 라운지·카페는 오래 머물며 추가 소비와 재방문을 유도(체류 시간)하는 공간 전략"
+        },
+        {
+          "term": "제3의 공간(The Third Place)",
+          "easy": "사회학자 레이 올든버그가 정의한 개념으로, 집(제1)과 직장(제2) 외에 사람들이 편안히 머물며 교류하는 카페·서점 같은 비공식 휴식 공간",
+          "t": "제3의 공간(The Third Place)",
+          "d": "사회학자 레이 올든버그가 정의한 개념으로, 집(제1)과 직장(제2) 외에 사람들이 편안히 머물며 교류하는 카페·서점 같은 비공식 휴식 공간"
+        },
+        {
+          "term": "배경음악 템포(BPM) 효과",
+          "easy": "매장 음악의 빠르기가 고객의 무의식적 보행·식사 속도에 동조되어, 빠르면 회전율을 높이고 느리면 체류 시간과 음료 지출을 늘리는 음향 심리 현상",
+          "t": "배경음악 템포(BPM) 효과",
+          "d": "매장 음악의 빠르기가 고객의 무의식적 보행·식사 속도에 동조되어, 빠르면 회전율을 높이고 느리면 체류 시간과 음료 지출을 늘리는 음향 심리 현상"
+        }
+      ],
+      "talk": "왜 패스트푸드점에서는 밥만 먹으면 금방 일어서고 싶어지고, 어느 카페에 가면 시간 가는 줄 모르고 케이크까지 하나 더 시키게 되는지 색깔·의자·음악 속도에서 답이 딱 나와요. 우리 집 서재나 공부방도 '집중할 공간'과 '푹 쉴 공간'의 조명과 색감, 음악 BPM을 다르게 세팅해 보면 효과가 바로 체감됩니다.",
+      "level": "Lv.1",
+      "feed_short_title": "패스트푸드 빨강·노랑과 카페 우드·음악 BPM의 심리 비밀은?",
+      "era": "현대",
+      "period": "20세기 후반 ~ 현재 (1982~현재)",
+      "region": "미국 · 글로벌 외식·카페 체인",
+      "prereq_ids": [],
+      "related_ids": [
+        "DSN_001",
+        "DSN_002"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "색채·조명·음악 BPM: 회전율 설계 vs 체류 시간 설계",
+        "description": "레드·옐로와 빠른 음악으로 테이블 회전율을 높이는 패스트푸드(좌)와, 그린·우드 톤과 느린 음악으로 체류 시간을 늘리는 카페(우)의 공간 설계 대비 수첩 도식.",
+        "labels": [
+          "패스트푸드 컬러: 각성·식욕의 레드와 주목도의 옐로로 빠른 주문과 퇴장 유도",
+          "카페·라운지 컬러: 안정감의 그린과 따뜻한 우드·간접조명으로 '제3의 공간' 연출",
+          "밀리먼 BPM 실험: 빠른 음악은 보행·식사 속도를 높이고, 느린 음악은 체류·음료 지출 증대",
+          "비즈니스 본질: 공간의 색·빛·소리는 미적 장식을 넘어 수익 모델(회전 vs 체류)의 설계도"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <!-- Center divider -->\n  <line x1=\"180\" y1=\"22\" x2=\"180\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\" stroke-opacity=\"0.35\"/>\n\n  <!-- Left: Fast Food (High Turnover) -->\n  <circle cx=\"62\" cy=\"54\" r=\"14\" fill=\"#DC2626\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <circle cx=\"118\" cy=\"54\" r=\"14\" fill=\"#D97706\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <text x=\"90\" y=\"96\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">패스트푸드</text>\n  <text x=\"90\" y=\"120\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">빠른 음악 · 밝은 조명</text>\n  <text x=\"90\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">→ 빠른 회전율</text>\n\n  <!-- Right: Cafe (Dwell Time) -->\n  <circle cx=\"242\" cy=\"54\" r=\"14\" fill=\"#0D9488\" fill-opacity=\"0.32\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <circle cx=\"298\" cy=\"54\" r=\"14\" fill=\"#92400E\" fill-opacity=\"0.30\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <text x=\"270\" y=\"96\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">카페 · 라운지</text>\n  <text x=\"270\" y=\"120\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">느린 음악 · 간접조명</text>\n  <text x=\"270\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">→ 체류 시간 연장</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "로널드 밀리먼의 1982년 슈퍼마켓 실험(Journal of Marketing)과 1986년 레스토랑 실험(Journal of Consumer Research)은 느린 템포의 배경음악이 고객의 이동·식사 속도를 늦춰 마트 매출과 레스토랑 음료 지출을 유의미하게 증가시킴을 입증했다.",
+          "sure": true,
+          "source_note": "Ronald E. Milliman (1982), Using Background Music to Affect the Behavior of Supermarket Shoppers, Journal of Marketing / Milliman (1986), Journal of Consumer Research"
+        },
+        {
+          "claim": "도시사회학자 레이 올든버그(Ray Oldenburg)는 1989년 저서 《The Great Good Place》에서 집과 직장 사이의 편안한 사교 공간인 '제3의 공간(Third Place)' 개념을 정립했으며, 이는 현대 카페 공간 브랜딩의 핵심 이론으로 채택되었다.",
+          "sure": true,
+          "source_note": "Ray Oldenburg (1989), The Great Good Place / Starbucks Corporate Brand Philosophy"
+        }
+      ],
+      "quick_choice": {
+        "question": "매장의 색채·조명·음악 설계 중 가장 신기하게 느껴진 원리는?",
+        "options": [
+          "빨강·노랑·밝은 조명·딱딱한 의자로 테이블 회전율을 높이는 패스트푸드 전략",
+          "느린 음악을 틀었을 때 레스토랑 음료 매출이 크게 늘어난 밀리먼의 BPM 실험",
+          "우드·그린 톤과 간접조명으로 오래 머물게 만드는 카페의 '제3의 공간' 디자인"
+        ]
+      }
+    },
+    "DSN_004": {
+      "lesson": "백화점 1층과 카지노에 시계와 창문이 없는 공간 비밀은?",
+      "background": "최근에는 더현대 서울처럼 거대한 천장 채광창과 실내 정원을 도입해 '머물고 싶은 휴식 공원'으로 진화하는 백화점도 늘고 있지만, 1층 핵심 명품·화장품 배치와 층별 분수 효과 원리는 여전히 유효하다.",
+      "terms": [
+        {
+          "term": "무창(無窓)·무시계 설계",
+          "easy": "외부 햇빛과 시간 변화 신호를 차단해 고객의 시간 감각을 무디게 만들고, 일정한 인공조명과 벽면 진열 효율을 극대화하는 상업 공간 기법",
+          "t": "무창(無窓)·무시계 설계",
+          "d": "외부 햇빛과 시간 변화 신호를 차단해 고객의 시간 감각을 무디게 만들고, 일정한 인공조명과 벽면 진열 효율을 극대화하는 상업 공간 기법"
+        },
+        {
+          "term": "후광 효과(Halo Effect)",
+          "easy": "어떤 대상의 가장 눈에 띄는 인상(1층의 화려한 명품·화장품)이 나머지 전체(건물 내 다른 층과 브랜드)의 평가까지 높여 주는 심리 현상",
+          "t": "후광 효과(Halo Effect)",
+          "d": "어떤 대상의 가장 눈에 띄는 인상(1층의 화려한 명품·화장품)이 나머지 전체(건물 내 다른 층과 브랜드)의 평가까지 높여 주는 심리 현상"
+        },
+        {
+          "term": "분수 효과(Fountain Effect)",
+          "easy": "백화점 꼭대기 층에 식당가·영화관·문화센터를 배치해 고객을 맨 위까지 끌어올린 뒤, 에스컬레이터를 타고 내려오며 모든 층 매장을 거치게 하는 전략",
+          "t": "분수 효과(Fountain Effect)",
+          "d": "백화점 꼭대기 층에 식당가·영화관·문화센터를 배치해 고객을 맨 위까지 끌어올린 뒤, 에스컬레이터를 타고 내려오며 모든 층 매장을 거치게 하는 전략"
+        }
+      ],
+      "talk": "백화점에 들어가자마자 기분 좋은 향기가 감돌고, 정신없이 구경하다 나오면 벌써 밤이 되어 있는 경험 뒤에 이렇게 정교한 층별 공식이 숨어 있었어요. 다음에 백화점 에스컬레이터를 탈 때는 '1층은 후광 효과, 꼭대기 식당가는 분수 효과구나' 하며 건물의 숨은 설계도를 읽어 보세요.",
+      "level": "Lv.1",
+      "feed_short_title": "백화점 1층과 카지노에 시계와 창문이 없는 공간 비밀은?",
+      "era": "현대",
+      "period": "20세기 중반 ~ 현재",
+      "region": "미국 라스베이거스 · 전 세계 백화점",
+      "prereq_ids": [
+        "DSN_001",
+        "DSN_002"
+      ],
+      "related_ids": [
+        "DSN_005",
+        "PSY_006"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "백화점·카지노의 무창(無窓) 설계와 1층 후광 효과",
+        "description": "창문과 시계를 없애 시간 감각을 차단하고, 1층 명품·화장품의 후광 효과와 최상층 식당가의 분수 효과로 전 층을 훑게 만드는 백화점 수직 단면 수첩 도식.",
+        "labels": [
+          "시간 감각 차단: 창문과 시계를 없애 해가 지는 귀가 신호를 자연스럽게 지연",
+          "인공조명 통제: 변덕스러운 자연광 대신 일정한 조명으로 상품 색감과 벽면 진열 최적화",
+          "1층 후광 효과: 면적당 고수익 화장품·명품과 향기로 건물 전체의 고급 첫인상 각인",
+          "꼭대기 분수 효과: 식당가·문화센터를 최상층에 배치해 내려오며 전 층 매장 노출"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrD4u\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n    <marker id=\"arrD4d\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Building cross section (no windows!) -->\n  <rect x=\"52\" y=\"24\" width=\"212\" height=\"142\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- Top floor: Fountain effect -->\n  <rect x=\"58\" y=\"30\" width=\"200\" height=\"38\" rx=\"4\" fill=\"#0284C7\" fill-opacity=\"0.16\"/>\n  <line x1=\"52\" y1=\"74\" x2=\"264\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-opacity=\"0.45\"/>\n  <!-- Middle floor -->\n  <line x1=\"52\" y1=\"118\" x2=\"264\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-opacity=\"0.45\"/>\n  <!-- 1F: Halo effect -->\n  <rect x=\"58\" y=\"124\" width=\"200\" height=\"36\" rx=\"4\" fill=\"#D97706\" fill-opacity=\"0.20\"/>\n  <!-- Fountain up & down arrows on right -->\n  <path d=\"M294 148 L294 42\" stroke=\"#0284C7\" stroke-width=\"2\" marker-end=\"url(#arrD4u)\"/>\n  <path d=\"M318 46 L318 144\" stroke=\"#D97706\" stroke-width=\"2\" stroke-dasharray=\"4,3\" marker-end=\"url(#arrD4d)\"/>\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"158\" y=\"53\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">최상층: 식당가 (분수 효과)</text>\n  <text x=\"158\" y=\"100\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">중층: 내려오며 전 층 구경</text>\n  <text x=\"158\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">1층: 화장품·명품 (후광 효과)</text>\n  <text x=\"306\" y=\"28\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">분수 동선</text>\n  <text x=\"158\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">창문·시계 제거로 시간 감각 차단</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "전통적인 카지노와 대형 백화점의 무창(창문 없음)·무시계 설계는 외부 일조량과 시간 경과 인식을 줄여 체류 시간을 늘리고, 상품 변색 방지와 균일한 조명·벽면 진열 면적 확보를 동시에 겨냥한 상업 건축 관행이다.",
+          "sure": true,
+          "source_note": "Bill Friedman (2000), Designing Casinos to Dominate the Competition / Paco Underhill, Why We Buy"
+        },
+        {
+          "claim": "백화점의 최상층 식당가·문화시설 배치를 통한 '분수 효과(Fountain Effect)'와 1층 화장품·명품 배치는 리테일 공간 마케팅의 대표적 층별 동선 공식이다.",
+          "sure": true,
+          "source_note": "Retail Merchandising & Store Planning Principles (Levy, Weitz & Grewal, Retailing Management)"
+        }
+      ],
+      "quick_choice": {
+        "question": "백화점과 카지노의 공간 전략 중 가장 인상 깊었던 비밀은?",
+        "options": [
+          "창문과 시계를 없애 해가 지는 줄도 모르게 만드는 시간 차단·조명 통제 설계",
+          "1층에 화장품·명품을 깔아 건물 전체의 품격을 높이는 '후광 효과'",
+          "식당가와 문화센터를 맨 위층에 두어 아래층까지 훑게 만드는 '분수 효과'"
+        ]
+      }
+    },
+    "DSN_005": {
+      "lesson": "빨간 알림 배지와 무한 스크롤이 손가락을 붙잡는 UX 비밀은?",
+      "background": "무한 스크롤을 처음 발명한 인터페이스 디자이너 아자 래스킨(Aza Raskin)은 훗날 BBC 인터뷰에서 자신의 발명이 전 세계 인류의 시간을 매일 수십만 생애분씩 갉아먹는 데 쓰이고 있다며 공개적으로 깊은 후회를 밝히기도 했다.",
+      "terms": [
+        {
+          "term": "가변 비율 보상(Variable Ratio Reward)",
+          "easy": "매번 똑같은 결과가 아니라 언제 대박(흥미로운 새 알림·게시물)이 나올지 예측할 수 없을 때 뇌의 기대와 반복 행동이 가장 강해지는 심리 원리",
+          "t": "가변 비율 보상(Variable Ratio Reward)",
+          "d": "매번 똑같은 결과가 아니라 언제 대박(흥미로운 새 알림·게시물)이 나올지 예측할 수 없을 때 뇌의 기대와 반복 행동이 가장 강해지는 심리 원리"
+        },
+        {
+          "term": "무한 스크롤(Infinite Scroll)",
+          "easy": "페이지 끝과 '다음' 버튼을 없애 콘텐츠가 끊임없이 이어지게 함으로써, 사용자가 멈출 타이밍을 놓치게 만드는 '바닥 없는 그릇'형 UI 설계",
+          "t": "무한 스크롤(Infinite Scroll)",
+          "d": "페이지 끝과 '다음' 버튼을 없애 콘텐츠가 끊임없이 이어지게 함으로써, 사용자가 멈출 타이밍을 놓치게 만드는 '바닥 없는 그릇'형 UI 설계"
+        },
+        {
+          "term": "다크 패턴(Dark Patterns · 로치 모텔)",
+          "easy": "가입·결제는 한 번의 클릭으로 쉽게 만들면서 해지·취소에는 복잡한 절차를 심어 두는 등 사용자를 교묘히 불리한 선택으로 유도하는 기만적 UX",
+          "t": "다크 패턴(Dark Patterns · 로치 모텔)",
+          "d": "가입·결제는 한 번의 클릭으로 쉽게 만들면서 해지·취소에는 복잡한 절차를 심어 두는 등 사용자를 교묘히 불리한 선택으로 유도하는 기만적 UX"
+        }
+      ],
+      "talk": "자기 전에 '딱 5분만 보고 자야지' 했는데 새벽 2시가 되어 버리는 건 내 의지가 약해서가 아니라, 세계 최고의 심리학자와 디자이너들이 짜 놓은 '바닥 없는 그릇'과 싸우고 있었기 때문이에요. 당장 오늘 밤, 꼭 필요 없는 앱의 빨간 숫자 배지부터 꺼 두는 것만으로도 내 시간의 주도권이 크게 돌아옵니다.",
+      "level": "Lv.1",
+      "feed_short_title": "빨간 알림 배지와 무한 스크롤이 손가락을 붙잡는 UX 비밀은?",
+      "era": "현대 (디지털 시대)",
+      "period": "21세기 (2006년 ~ 현재)",
+      "region": "미국 실리콘밸리 · 글로벌 플랫폼",
+      "prereq_ids": [
+        "DSN_001",
+        "PSY_006"
+      ],
+      "related_ids": [
+        "DSN_006",
+        "PSY_004",
+        "EW_008",
+        "LV2_ECO_002"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": null,
+      "fact_check": [
+        {
+          "claim": "무한 스크롤(Infinite Scroll)은 2006년 인터페이스 디자이너 아자 래스킨(Aza Raskin)이 고안했으며, 그는 이후 BBC 등 언론 인터뷰에서 무한 스크롤이 의도치 않은 중독적 사용을 초래한 점에 대해 유감을 표명했다.",
+          "sure": true,
+          "source_note": "BBC News (2018), 'Infinite scroll inventor regrets addictive design' / Aza Raskin Interviews"
+        },
+        {
+          "claim": "UX 디자이너 해리 브리그널(Harry Brignull)은 2010년 사용자를 기만하거나 원치 않는 선택으로 유도하는 인터페이스 설계를 '다크 패턴(Dark Patterns)'으로 명명·분류했다.",
+          "sure": true,
+          "source_note": "Harry Brignull (2010), Deceptive Design (darkpatterns.org) / FTC Staff Report on Dark Patterns (2022)"
+        }
+      ],
+      "quick_choice": {
+        "question": "스마트폰 UX와 다크 패턴 중 내 일상을 가장 많이 흔드는 장치는?",
+        "options": [
+          "슬롯머신처럼 습관적으로 당겨 보게 되는 '빨간 알림 배지와 새로고침'",
+          "끝이 없어 멈출 타이밍을 놓치게 만드는 '무한 스크롤(바닥 없는 그릇)'",
+          "가입은 1초인데 해지는 5단계 미로로 숨겨 둔 '로치 모텔' 구독 다크 패턴"
+        ]
+      }
+    },
+    "DSN_006": {
+      "lesson": "'미세요' 적힌 문을 자꾸 당겨서 민망해지는 진짜 이유는?",
+      "background": "'어포던스(Affordance)'는 원래 생태심리학자 제임스 깁슨이 1977년 제안한 개념이며, 도널드 노먼이 1988년 디자인 분야에 도입한 뒤 2013년 개정판에서는 디자이너가 의도적으로 심어 두는 시각적 단서를 '시그니파이어(Signifier)'로 더욱 정교하게 구분했다.",
+      "terms": [
+        {
+          "term": "노먼 도어(Norman Door)",
+          "easy": "밀어야 할 문에 당기고 싶은 손잡이를 달아 놓는 등 형태와 실제 작동 방식이 어긋나 '미세요·당기세요' 스티커가 필수인 나쁜 디자인의 대명사",
+          "t": "노먼 도어(Norman Door)",
+          "d": "밀어야 할 문에 당기고 싶은 손잡이를 달아 놓는 등 형태와 실제 작동 방식이 어긋나 '미세요·당기세요' 스티커가 필수인 나쁜 디자인의 대명사"
+        },
+        {
+          "term": "어포던스(Affordance · 행동 유도성)",
+          "easy": "의자는 앉을 수 있고 손잡이는 잡을 수 있는 것처럼, 사물의 물리적 특성과 사용자 사이에서 자연스럽게 성립하는 행동 가능성",
+          "t": "어포던스(Affordance · 행동 유도성)",
+          "d": "의자는 앉을 수 있고 손잡이는 잡을 수 있는 것처럼, 사물의 물리적 특성과 사용자 사이에서 자연스럽게 성립하는 행동 가능성"
+        },
+        {
+          "term": "시그니파이어(Signifier · 기표)",
+          "easy": "평평한 금속판(밀기)이나 오목한 홈(당기기)처럼, 사용자가 '어디를 어떻게 조작해야 하는지' 글자 없이도 즉각 알아채게 해 주는 디자인 신호",
+          "t": "시그니파이어(Signifier · 기표)",
+          "d": "평평한 금속판(밀기)이나 오목한 홈(당기기)처럼, 사용자가 '어디를 어떻게 조작해야 하는지' 글자 없이도 즉각 알아채게 해 주는 디자인 신호"
+        }
+      ],
+      "talk": "문을 잘못 밀고 당길 때마다 괜히 스스로 '내가 왜 이렇게 덜렁대지?' 하고 민망해하셨다면, 이제부터는 당당하게 '아, 이건 노먼 도어네!' 하고 웃어넘기셔도 돼요. 누군가에게 긴 설명서를 쥐여 주지 않아도 한눈에 이해되는 배려, 그게 좋은 디자인이자 좋은 소통의 본질입니다.",
+      "level": "Lv.1",
+      "feed_short_title": "'미세요' 적힌 문을 자꾸 당겨서 민망해지는 진짜 이유는?",
+      "era": "현대",
+      "period": "20세기 후반 ~ 현재 (1988~2013년)",
+      "region": "미국 (UC 샌디에이고)",
+      "prereq_ids": [
+        "DSN_005"
+      ],
+      "related_ids": [
+        "DSN_001",
+        "PSY_003"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "노먼 도어(나쁜 디자인) vs 시그니파이어(직관 디자인)",
+        "description": "당기고 싶은 손잡이에 '미세요'를 붙여 혼란을 주는 노먼 도어(좌)와, 글자 없이 모양만으로 밀기(평판)·당기기(손잡이)를 알려 주는 시그니파이어(우) 수첩 도식.",
+        "labels": [
+          "노먼 도어(Norman Door): 당기고 싶은 손잡이에 '미세요'를 붙여 뇌의 직관과 충돌",
+          "디자인의 책임: 사용자가 반복해서 실수한다면 사람의 부주의가 아니라 설계의 결함",
+          "좋은 시그니파이어: 밀 쪽엔 평평한 판, 당길 쪽엔 손잡이로 글자 없이 행동 안내",
+          "직관성의 기준: 최고의 공간·제품·UX 디자인은 별도 사용 설명서가 필요 없음"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <line x1=\"154\" y1=\"22\" x2=\"154\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\" stroke-opacity=\"0.35\"/>\n\n  <!-- Left: Norman Door (Conflicting) -->\n  <rect x=\"34\" y=\"28\" width=\"90\" height=\"104\" rx=\"4\" fill=\"#DC2626\" fill-opacity=\"0.10\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- Conflicting Pull Handle -->\n  <path d=\"M104 54 L112 54 L112 104 L104 104\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <text x=\"68\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">미세요</text>\n  <text x=\"79\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">노먼 도어</text>\n  <text x=\"79\" y=\"175\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">손잡이↔글자 충돌</text>\n\n  <!-- Right: Intuitive Signifier (Push Plate + Pull Handle) -->\n  <!-- Push door (flat plate) -->\n  <rect x=\"176\" y=\"28\" width=\"70\" height=\"104\" rx=\"4\" fill=\"#0D9488\" fill-opacity=\"0.10\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <rect x=\"218\" y=\"56\" width=\"18\" height=\"46\" rx=\"2\" fill=\"#0D9488\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <!-- Pull door (vertical handle) -->\n  <rect x=\"266\" y=\"28\" width=\"70\" height=\"104\" rx=\"4\" fill=\"#0284C7\" fill-opacity=\"0.10\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <path d=\"M316 56 L324 56 L324 102 L316 102\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n\n  <text x=\"211\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">평판 → 밀기</text>\n  <text x=\"301\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">손잡이 → 당김</text>\n  <text x=\"256\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">글자 없는 직관 (시그니파이어)</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "인지과학자 도널드 노먼은 1988년 저서 《디자인과 인간 심리(The Design of Everyday Things)》에서 형태와 작동이 어긋나 표지판 없이는 쓰기 어려운 문을 비판하며 인간 중심 디자인과 어포던스 개념을 대중화했다.",
+          "sure": true,
+          "source_note": "Donald A. Norman (1988, Revised & Expanded 2013), The Design of Everyday Things"
+        },
+        {
+          "claim": "노먼은 2013년 개정판에서 사물의 물리적 가능성(어포던스)과 사용자가 어디서 어떻게 행동할지 알려 주는 지각 가능한 단서(시그니파이어 · Signifier)를 명확히 구분했다.",
+          "sure": true,
+          "source_note": "Don Norman (2013), The Design of Everyday Things, Chapter 1 (Affordances & Signifiers)"
+        }
+      ],
+      "quick_choice": {
+        "question": "노먼 도어와 직관적 디자인 원리 중 가장 공감되었던 내용은?",
+        "options": [
+          "'미세요' 문에 당기고 싶은 손잡이를 단 건 내 실수가 아니라 '디자인 실패'라는 관점",
+          "밀 쪽엔 평평한 판, 당길 쪽엔 손잡이만 두면 글자 없이 0.1초 만에 열린다는 시그니파이어",
+          "가스레인지 버튼이나 앱 화면에서도 설명서 없이 직관적으로 쓰게 만드는 배려"
+        ]
+      }
+    },
+    "DSN_007": {
+      "lesson": "호텔 로비 향기와 공항 워크스루 면세점이 지갑을 여는 비밀은?",
+      "background": "공항 산업에서는 승객이 보안검색을 마친 뒤 탑승 전까지 긴장이 풀리며 쇼핑·식사에 가장 열려 있는 상태를 '골든 아워(Golden Hour)'라 부르며, 유럽 주요 허브 공항들을 중심으로 워크스루 면세 설계가 전 세계로 확산되었다.",
+      "terms": [
+        {
+          "term": "프루스트 효과(Proust Effect)",
+          "easy": "후각 신경이 뇌의 감정·기억 중추(편도체·해마)와 직접 연결되어 있어, 특정 냄새가 과거의 생생한 추억과 감정을 즉각 불러일으키는 현상",
+          "t": "프루스트 효과(Proust Effect)",
+          "d": "후각 신경이 뇌의 감정·기억 중추(편도체·해마)와 직접 연결되어 있어, 특정 냄새가 과거의 생생한 추억과 감정을 즉각 불러일으키는 현상"
+        },
+        {
+          "term": "시그니처 향기 마케팅(Scent Branding)",
+          "easy": "호텔·패션 매장·자동차 브랜드가 고유한 향을 개발해 공간 공조기에 확산시킴으로써, 로고 없이도 브랜드를 기억하게 만드는 오감 브랜딩",
+          "t": "시그니처 향기 마케팅(Scent Branding)",
+          "d": "호텔·패션 매장·자동차 브랜드가 고유한 향을 개발해 공간 공조기에 확산시킴으로써, 로고 없이도 브랜드를 기억하게 만드는 오감 브랜딩"
+        },
+        {
+          "term": "워크스루 면세점(Walkthrough Duty-Free)",
+          "easy": "출국 보안검색 직후 탑승구로 가는 길목에 곡선형 면세 매장을 배치해 모든 승객이 100% 매장을 가로질러 이동하도록 만든 공항 동선 설계",
+          "t": "워크스루 면세점(Walkthrough Duty-Free)",
+          "d": "출국 보안검색 직후 탑승구로 가는 길목에 곡선형 면세 매장을 배치해 모든 승객이 100% 매장을 가로질러 이동하도록 만든 공항 동선 설계"
+        }
+      ],
+      "talk": "눈에 보이는 간판과 동선뿐 아니라, 코끝을 스치는 향기와 긴장이 풀리는 찰나의 감정 타이밍까지 공간 디자인의 재료가 된다는 사실이 참 놀라워요. 「우리 지갑을 여는 공간과 디자인의 비밀」 7편을 통해 이제 마트·카페·백화점·스마트폰·공항 어디를 걷든 숨겨진 설계의 언어가 한눈에 보이실 겁니다.",
+      "level": "Lv.1",
+      "feed_short_title": "호텔 로비 향기와 공항 워크스루 면세점이 지갑을 여는 비밀은?",
+      "era": "현대",
+      "period": "20세기 후반 ~ 현재",
+      "region": "글로벌 특급 호텔 · 국제공항",
+      "prereq_ids": [
+        "DSN_003",
+        "DSN_004"
+      ],
+      "related_ids": [
+        "DSN_001",
+        "LV2_DSN_001"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "호텔 시그니처 향기(프루스트)와 공항 워크스루 면세점",
+        "description": "후각이 해마로 직결되는 프루스트 향기 각인(좌)과, 보안검색 긴장이 풀린 직후 S자 곡선 면세점을 통과하게 만드는 공항 워크스루 동선(우) 수첩 도식.",
+        "labels": [
+          "후각의 특권: 시각·청각과 달리 후각은 뇌의 감정·기억 중추(편도체·해마)로 직결",
+          "프루스트 효과: 호텔 전용 시그니처 향기가 브랜드 기억과 휴식 감정을 장기 각인",
+          "공항 골든 아워: 보안검색 긴장이 풀린 직후 해방감 타이밍에 면세 매대를 전면 배치",
+          "워크스루 곡선 동선: 탑승구 직전 S자 면세 통로로 모든 출국객에게 100% 상품 노출"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrD7n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <line x1=\"168\" y1=\"22\" x2=\"168\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\" stroke-opacity=\"0.35\"/>\n\n  <!-- Left: Hotel Scent -> Limbic/Hippocampus -->\n  <path d=\"M44 60 Q54 44 64 60 T84 60\" fill=\"none\" stroke=\"#0D9488\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <path d=\"M94 60 L132 60\" stroke=\"currentColor\" stroke-width=\"1.8\" marker-end=\"url(#arrD7n)\"/>\n  <circle cx=\"144\" cy=\"60\" r=\"10\" fill=\"#0D9488\" fill-opacity=\"0.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <text x=\"88\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">프루스트 효과</text>\n  <text x=\"88\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">후각 → 해마 직결</text>\n  <text x=\"88\" y=\"152\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">호텔 시그니처 향</text>\n\n  <!-- Right: Airport S-curve Walkthrough -->\n  <path d=\"M192 50 C236 50 226 96 266 96 C306 96 296 54 334 54\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"10\" stroke-opacity=\"0.18\" stroke-linecap=\"round\"/>\n  <path d=\"M192 50 C236 50 226 96 266 96 C306 96 296 54 334 54\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" marker-end=\"url(#arrD7n)\"/>\n  <text x=\"266\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">보안검색 → S자 면세 → 탑승구</text>\n  <text x=\"266\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">공항 워크스루 동선</text>\n  <text x=\"266\" y=\"154\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">긴장 해소 직후 보상 소비</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "후각 정보는 시상(thalamus)을 거치는 다른 감각과 달리 편도체와 해마 등 변연계로 직접 투사되어 강렬한 감정적 기억을 촉발하며, 이를 마르셀 프루스트의 소설에서 유래해 '프루스트 효과'라 부른다.",
+          "sure": true,
+          "source_note": "Herz (2016), The Role of Odor-Evoked Memory in Psychological and Physiological Health, Brain Sciences / Harvard Gazette"
+        },
+        {
+          "claim": "공항의 워크스루(Walkthrough) 면세점은 보안검색 통과 직후 탑승구로 이어지는 필수 경로를 곡선 매장으로 설계해 승객 노출률을 극대화하고 긴장 해소 직후 소비를 유도하는 글로벌 공항 리테일 전략이다.",
+          "sure": true,
+          "source_note": "Airports Council International (ACI) Commercial Retail Reports / Airport Walkthrough Duty-Free Design Studies"
+        }
+      ],
+      "quick_choice": {
+        "question": "향기 마케팅과 공항 워크스루 동선 중 가장 무릎을 치게 만든 비밀은?",
+        "options": [
+          "후각만 이성을 거치지 않고 기억·감정 중추(해마)로 직결되는 '프루스트 효과'",
+          "보안검색 긴장이 딱 풀린 해방감의 순간을 겨냥한 공항 '워크스루' 면세 동선",
+          "호텔 로비의 시그니처 향기가 디퓨저·캔들 구매로까지 이어지는 오감 브랜딩"
+        ]
+      }
+    }
+  }
+}

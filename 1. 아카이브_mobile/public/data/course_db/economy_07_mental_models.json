@@ -4,62 +4,493 @@
     {
       "id": "PSY_001",
       "field": "경제",
+      "level": "Lv.1",
       "title": "인지부조화와 자기합리화 — 우리는 왜 틀린 선택을 하고도 끝까지 옳다고 우길까?",
+      "feed_short_title": "틀린 선택을 하고도 끝까지 옳다고 우기는 뇌의 심리는?",
       "summary": "비싼 돈을 주고 산 옷이 생각보다 불편하거나, 확신하고 내린 결정이 틀렸다는 증거가 눈앞에 나타나도 사람은 좀처럼 실수를 인정하지 않고 '그래도 이 정도면 괜찮아'라며 스스로를 설득하려 든다. 1957년 사회심리학자 레온 페스팅거는 '나는 현명한 사람이다'라는 기존 신념과 '내가 손해 보는 선택을 했다'는 실제 행동이 충돌할 때 뇌가 극심한 심리적 불편감을 느끼는 현상을 '인지부조화(Cognitive Dissonance)'라고 명명했다.\n\n이 불편함을 증명한 유명한 1959년 실험에서, 페스팅거는 참가자들에게 나무못을 한 시간 동안 돌리는 지독하게 지루한 작업을 시킨 뒤 다음 사람에게 '아주 재미있었다'고 거짓말하게 하면서 한 그룹엔 20달러, 다른 그룹엔 고작 1달러를 주었다. 놀랍게도 20달러를 받은 사람들은 '돈 때문에 거짓말했다'며 솔직히 지루했다고 답했지만, 1달러만 받은 사람들은 '고작 1달러에 거짓말할 순 없으니 정말 재미있었을 거야'라며 스스로의 기억과 믿음까지 바꾸어 버렸다.\n\n이처럼 우리 뇌는 행동이 이미 끝나 되돌리기 어려울 때 고통을 없애는 가장 손쉬운 출구로 사실을 왜곡하는 '자기합리화'를 택하기 쉽다. 인지부조화의 함정에서 벗어나려면 불편함이 올라올 때 '내가 바보라서 틀렸다'가 아니라 '내 판단 가설 하나가 업데이트될 신호가 왔다'고 자아와 선택을 분리해 바라보는 연습이 결정적이다.",
       "behind_story": "인지부조화 원리는 비싼 가입비나 까다로운 입단 절차를 거친 모임일수록 구성원의 충성도가 오히려 높아지는 '노력 정당화(Effort Justification)' 현상으로도 나타나며, 마케팅과 조직 심리 연구에 널리 활용된다.",
       "concept": "인지부조화와 자기합리화",
+      "era": "현대",
       "period": "20세기 중반 (1957~1959년)",
-      "region": "미국 (스탠퍼드 대학교)"
+      "region": "미국 (스탠퍼드 대학교)",
+      "reading_time_min": 3,
+      "order": 1,
+      "prereq_ids": [],
+      "related_ids": [
+        "EB_007",
+        "PSY_002"
+      ],
+      "terms": [
+        {
+          "term": "인지부조화(Cognitive Dissonance)",
+          "easy": "자신이 가진 믿음·가치관과 실제 행동·새로운 사실이 서로 충돌할 때 마음이 느끼는 강한 심리적 불편감과 긴장 상태",
+          "t": "인지부조화(Cognitive Dissonance)",
+          "d": "자신이 가진 믿음·가치관과 실제 행동·새로운 사실이 서로 충돌할 때 마음이 느끼는 강한 심리적 불편감과 긴장 상태"
+        },
+        {
+          "term": "자기합리화(Rationalization)",
+          "easy": "인지부조화의 불편함을 빨리 없애기 위해 행동을 고치는 대신 그럴듯한 핑계를 대거나 현실 인식을 스스로 끼워 맞추는 방어 심리",
+          "t": "자기합리화(Rationalization)",
+          "d": "인지부조화의 불편함을 빨리 없애기 위해 행동을 고치는 대신 그럴듯한 핑계를 대거나 현실 인식을 스스로 끼워 맞추는 방어 심리"
+        },
+        {
+          "term": "노력 정당화(Effort Justification)",
+          "easy": "큰 돈이나 시간·고생을 들여 얻은 결과물일수록 '내가 헛고생했을 리 없다'는 심리 때문에 실제 가치보다 더 높게 평가하는 현상",
+          "t": "노력 정당화(Effort Justification)",
+          "d": "큰 돈이나 시간·고생을 들여 얻은 결과물일수록 '내가 헛고생했을 리 없다'는 심리 때문에 실제 가치보다 더 높게 평가하는 현상"
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "인지부조화: 믿음과 행동이 충돌할 때 뇌의 두 가지 출구",
+        "description": "기존 신념과 실제 행동이 충돌해 인지부조화가 생길 때, 사실을 왜곡하는 자기합리화(좌)와 자아·선택을 분리해 가설을 수정하는 성장 출구(우)를 대비한 수첩 도식.",
+        "labels": [
+          "인지부조화 발생: '나는 합리적이다'라는 신념과 어긋난 선택·행동이 충돌",
+          "페스팅거 1달러 실험: 외부 보상이 작을수록 뇌가 스스로 믿음을 바꿔 정당화",
+          "함정(자기합리화): 사실 왜곡과 핑계로 당장의 불편만 덮어 오류를 반복",
+          "해법(자아·선택 분리): '내가 틀린 게 아니라 가설을 수정한다'로 태도 전환"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrP1n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Top conflict highlight bar -->\n  <rect x=\"52\" y=\"24\" width=\"256\" height=\"32\" rx=\"6\" fill=\"#D97706\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <text x=\"180\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">기존 신념 ↔ 실제 행동 (충돌)</text>\n\n  <!-- Split fork arrows -->\n  <path d=\"M132 58 L92 104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#arrP1n)\"/>\n  <path d=\"M228 58 L268 104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#arrP1n)\"/>\n\n  <!-- Left exit: Rationalization -->\n  <path d=\"M26 128 L158 128\" stroke=\"#DC2626\" stroke-width=\"10\" stroke-opacity=\"0.20\" stroke-linecap=\"round\"/>\n  <text x=\"92\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">자기합리화</text>\n  <text x=\"92\" y=\"156\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">사실 왜곡 · 오류 고착</text>\n\n  <!-- Right exit: Separation & Update -->\n  <path d=\"M202 128 L334 128\" stroke=\"#0D9488\" stroke-width=\"10\" stroke-opacity=\"0.22\" stroke-linecap=\"round\"/>\n  <text x=\"268\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">자아·선택 분리</text>\n  <text x=\"268\" y=\"156\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">가설 수정 · 행동 교정</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "사회심리학자 레온 페스팅거는 1957년 저서 《인지부조화 이론(A Theory of Cognitive Dissonance)》을 발표했고, 1959년 제임스 칼스미스와의 실험에서 20달러보다 1달러를 받은 참가자가 지루한 과제를 더 재미있었다고 평가하는 인지부조화 효과를 입증했다.",
+          "sure": true,
+          "source_note": "Festinger (1957), A Theory of Cognitive Dissonance / Festinger & Carlsmith (1959), Journal of Abnormal and Social Psychology"
+        },
+        {
+          "claim": "인지부조화는 모순되는 신념과 행동을 일치시키기 위해 태도를 바꾸거나 새로운 합리화 근거를 만들어 내는 심리적 동기로 작동한다.",
+          "sure": true,
+          "source_note": "American Psychological Association (APA) Dictionary of Psychology"
+        }
+      ],
+      "quick_choice": {
+        "question": "인지부조화와 자기합리화 이야기에서 가장 뜨끔하거나 공감된 장면은?",
+        "options": [
+          "20달러보다 고작 1달러 받은 사람이 '정말 재미있었다'고 스스로를 속인 실험",
+          "고생을 많이 한 선택일수록 헛고생이 아니라고 믿으려 드는 노력 정당화",
+          "실수를 인정할 때 '내 자아'와 '내 선택'을 분리해서 보라는 해결책"
+        ]
+      }
     },
     {
       "id": "PSY_002",
       "field": "경제",
+      "level": "Lv.1",
       "title": "에픽테토스와 통제의 이분법 — 바꿀 수 없는 일에 화내지 않는 고대 로마의 멘탈 관리법은?",
+      "feed_short_title": "바꿀 수 없는 일에 흔들리지 않는 스토아 통제 이분법은?",
       "summary": "출근길 갑작스러운 폭우, 상사의 기분, 이미 지나가 버린 말실수처럼 내가 애써도 당장 바꿀 수 없는 일 때문에 하루 종일 화를 내며 에너지를 쏟아 본 경험은 누구에게나 있다. 고대 로마의 노예 출신 스토아 철학자 에픽테토스는 대표작 《엔키리디온(편람)》의 첫 문장에서 '세상에는 우리 힘 안에 있는 것과 우리 힘 밖에 있는 것이 있다'는 명쾌한 기준, 즉 '통제의 이분법(Dichotomy of Control)'을 제시했다.\n\n그가 꼽은 '통제 밖의 영역'은 날씨, 타인의 평가와 반응, 과거의 사건, 갑작스러운 질병이나 경기 침체처럼 내가 온전히 좌우할 수 없는 외부 변수들이다. 반면 '통제 안의 영역'은 지금 이 사건을 어떻게 해석할지, 어떤 태도로 말할지, 오늘 내가 준비하고 실행할 행동이 무엇인지처럼 오직 내 선택에 달린 내면과 실천뿐이다.\n\n에픽테토스는 '우리를 괴롭히는 것은 사건 그 자체가 아니라 그 사건을 바라보는 우리의 해석'이라고 갈파하며, 통제할 수 없는 외부 결과에 집착할수록 마음의 자유를 남에게 넘겨주게 된다고 경고했다. 걱정이나 분노가 밀려올 때 딱 10초만 멈춰 '이건 내 통제 안인가, 밖인가' 선을 긋고 내가 바꿀 수 있는 행동 하나에 에너지를 집중하는 이 고대 철학은, 오늘날 현대 인지행동치료(CBT)의 핵심 뿌리로 살아 숨 쉬고 있다.",
       "behind_story": "에픽테토스는 실제로 주인에게 학대를 당해 평생 다리를 절면서도 '내 몸은 묶을 수 있어도 내 의지와 판단은 그 누구도 묶을 수 없다'고 말하며 해방 후 그리스에 철학 학교를 세웠다.",
       "concept": "에픽테토스와 통제의 이분법",
+      "era": "고대 로마",
       "period": "1~2세기 초 (50~135년경)",
-      "region": "로마 제국 · 그리스(니코폴리스)"
+      "region": "로마 제국 · 그리스(니코폴리스)",
+      "reading_time_min": 3,
+      "order": 2,
+      "prereq_ids": [],
+      "related_ids": [
+        "LD_008",
+        "PSY_001"
+      ],
+      "terms": [
+        {
+          "term": "통제의 이분법(Dichotomy of Control)",
+          "easy": "세상의 모든 문제를 '내 힘으로 바꿀 수 있는 것(해석·태도·행동)'과 '바꿀 수 없는 것(날씨·타인·과거)'으로 나누어 에너지를 배분하는 스토아 사고법",
+          "t": "통제의 이분법(Dichotomy of Control)",
+          "d": "세상의 모든 문제를 '내 힘으로 바꿀 수 있는 것(해석·태도·행동)'과 '바꿀 수 없는 것(날씨·타인·과거)'으로 나누어 에너지를 배분하는 스토아 사고법"
+        },
+        {
+          "term": "스토아 철학(Stoicism)",
+          "easy": "기원전 3세기 제논이 창시해 세네카·에픽테토스·마르쿠스 아우렐리우스로 이어진 실천 철학으로, 외부의 흔들림 속에서도 이성과 평정을 지키는 삶의 기술을 다룬다",
+          "t": "스토아 철학(Stoicism)",
+          "d": "기원전 3세기 제논이 창시해 세네카·에픽테토스·마르쿠스 아우렐리우스로 이어진 실천 철학으로, 외부의 흔들림 속에서도 이성과 평정을 지키는 삶의 기술을 다룬다"
+        },
+        {
+          "term": "인지행동치료(CBT)",
+          "easy": "사건 자체가 아니라 사건에 대한 왜곡된 해석(인지)을 점검해 감정과 행동을 건강하게 바꾸는 현대 심리치료 기법으로, 스토아 철학에서 직접 영감을 받았다",
+          "t": "인지행동치료(CBT)",
+          "d": "사건 자체가 아니라 사건에 대한 왜곡된 해석(인지)을 점검해 감정과 행동을 건강하게 바꾸는 현대 심리치료 기법으로, 스토아 철학에서 직접 영감을 받았다"
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "에픽테토스의 통제 이분법: 에너지 집중 동심원",
+        "description": "날씨·타인 반응·과거처럼 바꿀 수 없는 '통제 밖'은 내려놓고, 내 해석·태도·오늘의 행동인 '통제 안'에 에너지를 모으는 에픽테토스의 동심원 수첩 도식.",
+        "labels": [
+          "통제 밖(외부 변수): 날씨·타인의 평가·과거 사건·최종 결과는 온전히 좌우 불가",
+          "통제 안(내부 영역): 사건에 대한 내 해석·말과 태도·오늘의 준비와 실행",
+          "에픽테토스의 통찰: 고통은 사건 자체가 아니라 사건을 해석하는 관점에서 비롯",
+          "현대적 계승: 합리적 정서행동치료(REBT)와 인지행동치료(CBT)의 철학적 토대"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <!-- Outer dashed circle: Outside control -->\n  <circle cx=\"118\" cy=\"96\" r=\"72\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Inner solid circle: Within control -->\n  <circle cx=\"118\" cy=\"96\" r=\"38\" fill=\"#0D9488\" fill-opacity=\"0.22\" stroke=\"currentColor\" stroke-width=\"2\"/>\n\n  <!-- Clean pointer lines to right annotations -->\n  <line x1=\"178\" y1=\"54\" x2=\"218\" y2=\"54\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-opacity=\"0.6\"/>\n  <line x1=\"156\" y1=\"118\" x2=\"218\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"118\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">통제 안</text>\n  <text x=\"118\" y=\"111\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.85\">해석·행동</text>\n  <text x=\"224\" y=\"50\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">통제 밖 → 내려놓기</text>\n  <text x=\"224\" y=\"69\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">날씨 · 타인 · 과거</text>\n  <text x=\"224\" y=\"114\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">통제 안 → 집중하기</text>\n  <text x=\"224\" y=\"133\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">현대 CBT의 뿌리</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "노예 출신 스토아 철학자 에픽테토스의 어록을 제자 아리아노스가 정리한 《엔키리디온(편람)》 제1장은 '우리의 힘 안에 있는 것과 그렇지 않은 것'을 구분하는 통제의 이분법으로 시작한다.",
+          "sure": true,
+          "source_note": "Epictetus, Enchiridion (Handbook), Section 1 & 5 / Stanford Encyclopedia of Philosophy (Epictetus)"
+        },
+        {
+          "claim": "현대 인지행동치료(CBT)와 합리적 정서행동치료(REBT)의 창시자들(앨버트 엘리스, 아론 벡)은 에픽테토스의 '인간은 사물이 아니라 사물에 대한 관점에 흔들린다'는 명제에서 핵심 이론적 영감을 얻었다.",
+          "sure": true,
+          "source_note": "Albert Ellis (1962), Reason and Emotion in Psychotherapy / Aaron T. Beck, Cognitive Therapy and the Emotional Disorders"
+        }
+      ],
+      "quick_choice": {
+        "question": "에픽테토스의 통제 이분법에서 지금 당장 내 마음에 가장 필요한 문장은?",
+        "options": [
+          "우리를 괴롭히는 것은 사건 자체가 아니라 그 사건을 보는 내 해석이다",
+          "통제할 수 없는 타인의 반응과 결과에 집착할수록 내 자유를 잃는다",
+          "걱정 대신 지금 내가 바꿀 수 있는 '오늘의 행동' 하나에만 100% 집중하자"
+        ]
+      }
     },
     {
       "id": "PSY_003",
       "field": "경제",
+      "level": "Lv.1",
       "title": "선택의 역설과 결정 피로 — 메뉴가 30개인 식당보다 3개인 식당이 더 만족스러운 이유는?",
+      "feed_short_title": "메뉴가 30개인 식당보다 3개인 식당이 더 만족스러운 이유는?",
       "summary": "우리는 흔히 선택지가 많을수록 내 취향에 딱 맞는 최고의 물건을 고를 수 있어 더 행복할 것이라 믿는다. 하지만 2000년 심리학자 쉬나 아이엔가와 마크 레퍼가 고급 식료품점에서 진행한 유명한 '잼 시식 실험'에서는, 24가지 잼을 진열한 매대에 손님이 더 많이 몰렸음에도 실제 구매율은 고작 3%에 그친 반면, 단 6가지만 놓은 매대의 구매율은 무려 30%로 10배나 높았다.\n\n심리학자 배리 슈워츠는 저서 《선택의 역설(The Paradox of Choice)》에서 선택지가 적정선을 넘어 과도해지면 자유가 아니라 오히려 마비와 불행이 커지는 이유를 날카롭게 짚어 냈다. 비교해야 할 후보가 수십 개로 늘어나면 뇌의 의사결정 에너지가 바닥나는 '결정 피로(Decision Fatigue)'가 찾아오고, 설령 하나를 골라도 '안 고른 나머지 29개 중 더 맛있는 게 있었을 텐데'라는 기회비용과 후회가 만족감을 갉아먹는다.\n\n특히 늘 세상에 존재하는 '완벽한 최고'를 찾으려 드는 '극대화자(Maximizer)'는 기준만 충족하면 기꺼이 고르고 멈추는 '만족자(Satisficer)'보다 더 오래 고민하고도 결과에 덜 만족하는 경향을 보인다. 일상에서 결정 피로를 줄이려면 옷차림·점심·루틴 같은 사소한 선택지는 미리 3개 이내로 좁혀 두고, 정말 중요한 일에만 나만의 '충분한 기준'을 세워 에너지를 아껴 쓰는 지혜가 필요하다.",
       "behind_story": "스티브 잡스의 검은 터틀넥, 버락 오바마의 회색·남색 정장처럼 많은 리더들이 매일 입는 옷과 아침 식사를 단순하게 고정한 이유 역시, 사소한 선택에 쓸 결정 에너지를 아껴 핵심 판단에 집중하기 위해서였다.",
       "concept": "선택의 역설과 결정 피로",
+      "era": "현대",
       "period": "21세기 초 (2000~2004년)",
-      "region": "미국 (캘리포니아 · 스와스모어)"
+      "region": "미국 (캘리포니아 · 스와스모어)",
+      "reading_time_min": 3,
+      "order": 3,
+      "prereq_ids": [],
+      "related_ids": [
+        "EB_004",
+        "PSY_001"
+      ],
+      "terms": [
+        {
+          "term": "선택의 역설(Paradox of Choice)",
+          "easy": "선택지가 어느 수준을 넘어 지나치게 많아지면 오히려 고르기를 포기하거나 선택 후 후회가 커져 만족도가 떨어지는 심리 현상",
+          "t": "선택의 역설(Paradox of Choice)",
+          "d": "선택지가 어느 수준을 넘어 지나치게 많아지면 오히려 고르기를 포기하거나 선택 후 후회가 커져 만족도가 떨어지는 심리 현상"
+        },
+        {
+          "term": "결정 피로(Decision Fatigue)",
+          "easy": "크고 작은 결정을 반복할수록 뇌의 자기통제력과 판단 에너지가 소진되어 충동적 선택이나 결정 회피로 이어지는 상태",
+          "t": "결정 피로(Decision Fatigue)",
+          "d": "크고 작은 결정을 반복할수록 뇌의 자기통제력과 판단 에너지가 소진되어 충동적 선택이나 결정 회피로 이어지는 상태"
+        },
+        {
+          "term": "만족자(Satisficer) vs 극대화자(Maximizer)",
+          "easy": "자신의 기준을 넘으면 빠르게 선택하고 만족하는 유형(만족자)과 모든 대안을 비교해 무조건 최고만 찾다 지치는 유형(극대화자)",
+          "t": "만족자(Satisficer) vs 극대화자(Maximizer)",
+          "d": "자신의 기준을 넘으면 빠르게 선택하고 만족하는 유형(만족자)과 모든 대안을 비교해 무조건 최고만 찾다 지치는 유형(극대화자)"
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "선택의 역설: 선택지가 너무 많으면 만족도가 꺾이는 이유",
+        "description": "선택지가 적정 수준(6종 구매 30%)을 넘어 과도해지면(24종 구매 3%) 결정 피로와 후회로 만족도가 꺾이는 선택의 역설 역U자 곡선 수첩 도식.",
+        "labels": [
+          "잼 시식 실험(2000): 24종(구매 3%)보다 6종(구매 30%)의 구매율이 10배 높음",
+          "결정 피로(Decision Fatigue): 비교 대상이 과다하면 뇌 에너지 소진 → 선택 포기",
+          "기회비용과 후회: 고르지 못한 수많은 대안이 떠올라 선택한 뒤에도 만족도 하락",
+          "실전 해법: '극대화자'를 내려놓고 나만의 '충분한 기준(만족자)' 설정하기"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <line x1=\"42\" y1=\"148\" x2=\"332\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"42\" y1=\"36\" x2=\"42\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"144\" cy=\"64\" r=\"16\" fill=\"#0D9488\" fill-opacity=\"0.22\"/>\n  <path d=\"M52 136 Q134 20 214 88 T322 138\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"144\" cy=\"64\" r=\"4.5\" fill=\"#0D9488\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <circle cx=\"294\" cy=\"128\" r=\"4.5\" fill=\"#DC2626\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <text x=\"42\" y=\"28\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">만족도</text>\n  <text x=\"172\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">적정 선택 (6종 · 구매 30%)</text>\n  <text x=\"282\" y=\"96\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">결정 피로 (24종 · 3%)</text>\n  <text x=\"186\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">선택지 수 증가 →</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "쉬나 아이엔가와 마크 레퍼의 2000년 잼 시식 실험에서 24종을 진열한 매대는 60%가 멈춰 섰지만 구매율은 3%에 그친 반면, 6종을 진열한 매대는 40%가 멈춰 서서 30%가 구매해 10배 높은 구매율을 기록했다.",
+          "sure": true,
+          "source_note": "Iyengar & Lepper (2000), When Choice Is Demotivating, Journal of Personality and Social Psychology"
+        },
+        {
+          "claim": "심리학자 배리 슈워츠는 2004년 저서 《선택의 역설(The Paradox of Choice)》에서 과도한 선택지가 기회비용 인식과 기대치를 높여 오히려 만족도를 떨어뜨리며, 극대화자보다 만족자가 더 높은 행복감을 보인다고 분석했다.",
+          "sure": true,
+          "source_note": "Barry Schwartz (2004), The Paradox of Choice: Why More Is Less / Schwartz et al. (2002, JPSP)"
+        }
+      ],
+      "quick_choice": {
+        "question": "선택의 역설과 결정 피로를 줄이기 위해 바로 시도해 보고 싶은 습관은?",
+        "options": [
+          "쇼핑·식사 후보를 처음부터 3~5개 이내로 과감하게 줄여 놓고 고르기",
+          "'최고의 정답' 대신 '내 기준을 넘으면 OK' 하는 만족자 태도 연습하기",
+          "평일 아침 루틴·옷차림 같은 사소한 선택을 미리 고정해 에너지 아끼기"
+        ]
+      }
     },
     {
       "id": "PSY_004",
       "field": "경제",
+      "level": "Lv.1",
       "title": "확증편향과 에코챔버 — 알고리즘 시대, 우리는 왜 보고 싶은 증거만 찾아 믿게 될까?",
+      "feed_short_title": "우리는 왜 내가 믿고 싶은 증거만 골라 보게 될까?",
       "summary": "특정 주식이나 건강법, 혹은 어떤 사람에 대해 한 번 마음을 정하고 나면 신기하게도 내 생각을 뒷받침하는 기사와 댓글만 눈에 쏙쏙 들어오고 반대 근거는 괜히 억지처럼 보인다. 1960년 영국 심리학자 피터 웨이슨은 인간이 새로운 정보를 객관적으로 따지기보다 자신의 기존 믿음을 확인해 주는 증거만 편식하고 반대 증거는 외면하는 본능을 '확증편향(Confirmation Bias)'이라 명명했다.\n\n웨이슨의 유명한 '2-4-6 실험'에서 그는 참가자들에게 '2, 4, 6'이라는 숫자열을 보여 주고 숨겨진 규칙을 맞혀 보게 했다. 대부분의 참가자는 '짝수가 2씩 커진다'고 짐작한 뒤 '8-10-12'처럼 자기 가설에 맞는 예만 계속 확인하다 오답을 냈고, 정작 '1-2-3'이나 '5-4-3'처럼 자기 가설을 깨뜨려 보는 '반증 실험'을 시도한 소수만이 진짜 규칙('점점 커지는 아무 세 숫자')을 찾아냈다.\n\n오늘날 유튜브와 SNS의 추천 알고리즘은 사용자가 클릭한 관점과 비슷한 콘텐츠만 끝없이 띄워 주어, 자기 목소리만 울려 퍼지는 디지털 '에코챔버(메아리 방)'를 만들며 확증편향을 극대화한다. 내 생각의 감옥에 갇히지 않으려면 중요한 판단을 내리기 직전 '내가 틀렸다면 어떤 증거가 나타날까?'를 일부러 검색해 보는 반증 습관이 가장 확실한 백신이 된다.",
       "behind_story": "기업과 군사 전략 조직에서는 집단적 확증편향을 깨기 위해 일부러 팀 안에 아군의 계획을 비판하고 허점을 공격하는 전담 역할인 '레드팀(Red Team)'을 두어 의사결정 오류를 줄인다.",
       "concept": "확증편향과 에코챔버",
+      "era": "현대",
       "period": "20세기 중반 ~ 21세기 (1960~현재)",
-      "region": "영국 · 글로벌 디지털 플랫폼"
+      "region": "영국 · 글로벌 디지털 플랫폼",
+      "reading_time_min": 3,
+      "order": 4,
+      "prereq_ids": [
+        "PSY_001"
+      ],
+      "related_ids": [
+        "PSY_005",
+        "PSY_006"
+      ],
+      "terms": [
+        {
+          "term": "확증편향(Confirmation Bias)",
+          "easy": "자신의 기존 신념이나 가설과 일치하는 정보만 선택적으로 받아들이고, 반박되는 증거는 무시하거나 축소 해석하는 인지 편향",
+          "t": "확증편향(Confirmation Bias)",
+          "d": "자신의 기존 신념이나 가설과 일치하는 정보만 선택적으로 받아들이고, 반박되는 증거는 무시하거나 축소 해석하는 인지 편향"
+        },
+        {
+          "term": "에코챔버(Echo Chamber · 메아리 방)",
+          "easy": "비슷한 성향의 사람들과 추천 알고리즘 속에 갇혀 자신의 생각만 반복적으로 되울리며 확신이 극단화되는 정보 환경",
+          "t": "에코챔버(Echo Chamber · 메아리 방)",
+          "d": "비슷한 성향의 사람들과 추천 알고리즘 속에 갇혀 자신의 생각만 반복적으로 되울리며 확신이 극단화되는 정보 환경"
+        },
+        {
+          "term": "반증(Falsification) 점검",
+          "easy": "내 생각이 맞다는 증거를 더 모으는 대신, '내 생각이 틀렸을 가능성을 보여 주는 반례'를 의도적으로 찾아 검증하는 사고법",
+          "t": "반증(Falsification) 점검",
+          "d": "내 생각이 맞다는 증거를 더 모으는 대신, '내 생각이 틀렸을 가능성을 보여 주는 반례'를 의도적으로 찾아 검증하는 사고법"
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "확증편향과 에코챔버: 정보 필터가 시야를 좁히는 구조",
+        "description": "기존 믿음에 맞는 찬성 증거만 통과시키고 반대 증거는 막아 에코챔버를 키우는 확증편향 필터와, 반대 근거를 찾아 깨뜨리는 반증 점검 수첩 도식.",
+        "labels": [
+          "확증편향: 기존 신념에 맞는 찬성 증거만 통과시키고 반대 증거는 차단",
+          "에코챔버(메아리 방): 추천 알고리즘이 비슷한 관점만 반복 노출해 편견 증폭",
+          "웨이슨 2-4-6 실험: 맞는 예시만 확인하면 숨겨진 진짜 규칙을 놓침",
+          "반증 습관: 의사결정 전 일부러 반대 근거 1개를 찾아 균형 잡힌 시야 확보"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrP4n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Horizontal bias filter line -->\n  <line x1=\"28\" y1=\"88\" x2=\"210\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"2.4\" stroke-dasharray=\"6,4\"/>\n  <!-- Left: Confirming evidence passes through -->\n  <path d=\"M74 44 L74 132\" stroke=\"#0D9488\" stroke-width=\"2.2\" marker-end=\"url(#arrP4n)\"/>\n  <!-- Middle: Disconfirming evidence bounces off -->\n  <path d=\"M164 44 L164 80 L192 60\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <!-- Right: Falsification escape -->\n  <rect x=\"232\" y=\"44\" width=\"112\" height=\"96\" rx=\"8\" fill=\"#0D9488\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"74\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">찬성 증거</text>\n  <text x=\"164\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">반대 증거</text>\n  <text x=\"74\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">에코챔버 고착</text>\n  <text x=\"288\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">반증 점검</text>\n  <text x=\"288\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">\"틀릴 조건은?\"</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "영국 인지심리학자 피터 웨이슨은 1960년 '2-4-6 과제' 실험을 통해 사람들이 가설을 반증하기보다 확인하려 드는 경향을 입증하고 '확증편향(Confirmation Bias)' 개념을 정립했다.",
+          "sure": true,
+          "source_note": "Peter C. Wason (1960), On the Failure to Eliminate Hypotheses in a Conceptual Task, Quarterly Journal of Experimental Psychology"
+        },
+        {
+          "claim": "소셜 미디어와 추천 알고리즘 환경에서 이용자가 기존 신념과 유사한 정보에만 반복 노출되어 의견이 강화되는 현상은 에코챔버(Echo Chamber) 및 필터 버블(Filter Bubble) 연구의 핵심 주제다.",
+          "sure": true,
+          "source_note": "Eli Pariser (2011), The Filter Bubble / Cinelli et al. (2021, PNAS), The Echo Chamber Effect on Social Media"
+        }
+      ],
+      "quick_choice": {
+        "question": "확증편향과 에코챔버에서 벗어나기 위해 가장 해 보고 싶은 점검법은?",
+        "options": [
+          "중요한 결정을 내리기 전 '내 생각이 틀렸을 이유'를 일부러 1~2개 찾아보기",
+          "알고리즘 추천 피드 대신 나와 다른 시각의 칼럼·미디어를 가끔 구독해 보기",
+          "웨이슨 2-4-6 실험처럼 '맞는 예'보다 '예외 사례'를 먼저 질문해 보기"
+        ]
+      }
     },
     {
       "id": "PSY_005",
       "field": "경제",
+      "level": "Lv.1",
       "title": "매몰비용의 오류와 콩코드 효과 — 이미 쏟은 시간과 돈이 아까워 왜 더 큰 손해를 키울까?",
+      "feed_short_title": "이미 쏟은 시간과 돈이 아까워 손절 못 하는 심리는?",
       "summary": "재미없는 영화를 티켓값이 아까워 끝까지 앉아 보거나, 수익이 날 가망이 없는 프로젝트에 '지금까지 들인 시간과 비용이 얼마인데'라며 예산을 계속 쏟아붓는 일은 일상과 직장에서 흔히 벌어진다. 경제학에서는 이미 지출해 버려 앞으로 어떤 선택을 하든 결코 되돌려 받을 수 없는 돈·시간·노력을 '매몰비용(Sunk Cost)'이라 부르며, 이 과거 비용에 묶여 손해를 더 키우는 판단 착오를 '매몰비용의 오류'라고 한다.\n\n이 오류의 가장 유명한 역사적 상징이 1960~70년대 영국과 프랑스 정부가 공동 개발한 초음속 여객기 '콩코드(Concorde)' 프로젝트다. 개발 중반 이미 연료비 폭등과 소음 규제 때문에 상업적으로 적자가 확실해졌음에도, 양국 정부는 '지금까지 쏟아부은 천문학적 세금과 자존심이 아깝다'며 중단하지 못했고 결국 2003년 퇴역할 때까지 막대한 손실을 떠안으며 '콩코드 효과'라는 별명까지 남겼다.\n\n합리적인 의사결정에서 이미 엎질러진 과거 비용은 장부에서 완전히 지워야 하며, 오직 '앞으로 들어갈 비용'과 '앞으로 얻을 미래 가치'만 저울질해야 옳다. 손절이 망설여질 때마다 '만약 내가 지금까지 시간과 돈을 한 푼도 쓰지 않은 백지상태라면, 오늘 이 일을 새로 시작할까?'라고 묻는 제로베이스 질문이 매몰비용의 늪에서 빠져나오는 가장 명쾌한 탈출구다.",
       "behind_story": "영화표 1만 5천 원을 내고 30분 만에 지루함을 느꼈을 때, 끝까지 앉아 있으면 이미 잃은 1만 5천 원에 더해 소중한 '남은 90분의 시간'까지 추가로 잃는 셈이 된다.",
       "concept": "매몰비용의 오류와 콩코드 효과",
+      "era": "현대",
       "period": "20세기 후반 (1962~2003년)",
-      "region": "영국 · 프랑스 · 미국"
+      "region": "영국 · 프랑스 · 미국",
+      "reading_time_min": 3,
+      "order": 5,
+      "prereq_ids": [
+        "PSY_001"
+      ],
+      "related_ids": [
+        "EB_007",
+        "PSY_004",
+        "EW_006"
+      ],
+      "terms": [
+        {
+          "term": "매몰비용(Sunk Cost)",
+          "easy": "이미 지불하거나 투입해 버려서 앞으로 어떤 결정을 내리든 다시 회수할 수 없는 과거의 돈·시간·노력",
+          "t": "매몰비용(Sunk Cost)",
+          "d": "이미 지불하거나 투입해 버려서 앞으로 어떤 결정을 내리든 다시 회수할 수 없는 과거의 돈·시간·노력"
+        },
+        {
+          "term": "콩코드 효과(Concorde Effect)",
+          "easy": "영국·프랑스가 초음속 여객기 콩코드의 적자를 예견하고도 기존 투자금이 아까워 멈추지 못한 사례에서 유래한 매몰비용 오류의 별칭",
+          "t": "콩코드 효과(Concorde Effect)",
+          "d": "영국·프랑스가 초음속 여객기 콩코드의 적자를 예견하고도 기존 투자금이 아까워 멈추지 못한 사례에서 유래한 매몰비용 오류의 별칭"
+        },
+        {
+          "term": "제로베이스(Zero-base) 질문",
+          "easy": "과거 투입 비용을 0으로 가정하고 '오늘 처음 시작한다면 이 선택을 할 것인가?'를 물어 미래 가치 중심으로 판단하는 사고 도구",
+          "t": "제로베이스(Zero-base) 질문",
+          "d": "과거 투입 비용을 0으로 가정하고 '오늘 처음 시작한다면 이 선택을 할 것인가?'를 물어 미래 가치 중심으로 판단하는 사고 도구"
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "매몰비용의 오류(콩코드 효과) vs 제로베이스 판단",
+        "description": "현재 시점을 기준으로 이미 회수할 수 없는 과거 매몰비용은 장부에서 지우고, 앞으로의 비용과 미래 가치만 따지는 제로베이스 판단 수첩 도식.",
+        "labels": [
+          "매몰비용(Sunk Cost): 이미 투입해 어떤 선택을 해도 돌려받을 수 없는 과거 비용",
+          "콩코드 효과: 적자가 뻔한데도 기존 투입액이 아까워 손실을 눈덩이처럼 키움",
+          "제로베이스 질문: '오늘 아무것도 안 쓴 백지라면 이걸 새로 시작할까?' 점검",
+          "미래 중심 결단: 과거를 지키려 미래의 시간·돈을 더 태우지 않고 자원 재배치"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrP5n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Past grayed zone vs Future highlighted zone -->\n  <rect x=\"22\" y=\"46\" width=\"136\" height=\"86\" rx=\"8\" fill=\"currentColor\" fill-opacity=\"0.06\"/>\n  <rect x=\"194\" y=\"46\" width=\"144\" height=\"86\" rx=\"8\" fill=\"#0D9488\" fill-opacity=\"0.14\"/>\n  <!-- Vertical \"Today\" cutoff line -->\n  <line x1=\"176\" y1=\"24\" x2=\"176\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <!-- Strike-through on past sunk cost -->\n  <line x1=\"42\" y1=\"84\" x2=\"138\" y2=\"84\" stroke=\"#DC2626\" stroke-width=\"2.2\"/>\n  <!-- Forward arrow on future -->\n  <path d=\"M214 114 L314 114\" stroke=\"#0D9488\" stroke-width=\"2.2\" marker-end=\"url(#arrP5n)\"/>\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"90\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" opacity=\"0.65\">과거 매몰비용</text>\n  <text x=\"90\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.65\">회수 불가 · 지우기</text>\n  <text x=\"176\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">오늘 (제로베이스)</text>\n  <text x=\"266\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">미래 비용 vs 가치</text>\n  <text x=\"266\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">\"백지라면 새로 할까?\"</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "영국과 프랑스 정부가 공동 개발한 초음속 여객기 콩코드(Concorde)는 상업적 채산성 악화가 예견된 뒤에도 막대한 기존 개발비 때문에 프로젝트를 지속한 대표 사례로 꼽히며, 매몰비용 오류를 '콩코드 효과'로 부르는 유래가 되었다.",
+          "sure": true,
+          "source_note": "Arkes & Blumer (1985), The Psychology of Sunk Cost, Organizational Behavior and Human Decision Processes / Encyclopaedia Britannica (Concorde)"
+        },
+        {
+          "claim": "경제학적으로 합리적인 의사결정은 회수 불가능한 매몰비용을 배제하고 향후 발생할 한계 비용과 한계 편익만을 기준으로 이루어져야 한다.",
+          "sure": true,
+          "source_note": "Standard Microeconomics & Behavioral Decision Theory (Arkes & Ayton, 1999)"
+        }
+      ],
+      "quick_choice": {
+        "question": "매몰비용의 오류에서 벗어나기 위해 가장 기억해 두고 싶은 기준은?",
+        "options": [
+          "'백지상태라면 오늘 이걸 새로 시작할까?' 묻는 제로베이스 질문",
+          "이미 쓴 돈·시간은 회수 불가하니 앞으로의 비용과 가치만 따지기",
+          "손절은 과거 노력의 부정이 아니라 '미래 시간'을 지키는 선택으로 보기"
+        ]
+      }
     },
     {
       "id": "PSY_006",
       "field": "경제",
+      "level": "Lv.1",
       "title": "프레이밍 효과와 앵커링 — '지방 10% 함유'보다 '90% 무지방'에 마음이 쏠리는 이유는?",
+      "feed_short_title": "'지방 10%'보다 '90% 무지방'에 끌리는 뇌의 착각은?",
       "summary": "마트에서 똑같은 요거트 두 통을 놓고 한쪽엔 '지방 10% 함유', 다른 쪽엔 '90% 무지방'이라 적으면 수학적으로 완전히 같은 제품인데도 소비자의 손은 압도적으로 '90% 무지방'으로 향한다. 1981년 아모스 트버스키와 대니얼 카너먼이 입증한 '프레이밍 효과(Framing Effect)'는 동일한 사실이라도 긍정적 생존·이득의 액자에 담느냐, 부정적 손실·위험의 액자에 담느냐에 따라 인간의 판단이 정반대로 뒤집히는 현상이다.\n\n실제 의료 의사결정 실험에서도 똑같은 수술을 '수술 후 1개월 생존율 90%'로 설명했을 때는 환자와 의사 대다수가 수술을 택했지만, '수술 후 1개월 사망률 10%'로 바꿔 말하자 수술을 거부하는 비율이 크게 치솟았다. 여기에 더해 1974년 두 학자가 함께 밝혀낸 '앵커링 효과(Anchoring Effect)'는 협상이나 쇼핑에서 맨 처음 눈에 들어온 숫자 하나가 배의 닻처럼 머릿속 기준점으로 박혀 이후의 가치 평가를 끌고 가는 현상이다.\n\n정가 10만 원에 취소선을 긋고 '오늘만 4만 9천 원'을 띄우는 할인 태그나, 연봉·거래 협상에서 먼저 유리한 숫자를 던지는 전략은 모두 이 앵커링과 프레이밍을 정교하게 결합한 기술이다. 말의 액자와 첫 숫자에 휘둘리지 않으려면 중요한 제안을 받을 때마다 '이걸 정반대 표현으로 뒤집어 보면 어떤가?' 리프레이밍하고, 처음 제시된 숫자를 지운 채 본질 가치만 원점에서 따져 보는 습관이 필요하다.",
       "behind_story": "프레이밍은 남을 설득하는 소통 기술로도 쓰인다. 팀원에게 '이대로 하면 실패 확률이 20%야'라고 말할 때와 '이것만 보완하면 성공 확률이 80%야'라고 말할 때 현장의 실행 의지가 확연히 달라진다.",
       "concept": "프레이밍 효과와 앵커링",
+      "era": "현대",
       "period": "20세기 후반 (1974~1981년)",
-      "region": "미국 (스탠퍼드 · 브리티시컬럼비아)"
+      "region": "미국 (스탠퍼드 · 브리티시컬럼비아)",
+      "reading_time_min": 3,
+      "order": 6,
+      "prereq_ids": [
+        "PSY_003"
+      ],
+      "related_ids": [
+        "EB_007",
+        "PSY_004"
+      ],
+      "terms": [
+        {
+          "term": "프레이밍 효과(Framing Effect)",
+          "easy": "본질적으로 완전히 동일한 정보나 선택지라도 어떤 표현과 관점(긍정·부정 틀)으로 제시하느냐에 따라 사람의 결정이 달라지는 현상",
+          "t": "프레이밍 효과(Framing Effect)",
+          "d": "본질적으로 완전히 동일한 정보나 선택지라도 어떤 표현과 관점(긍정·부정 틀)으로 제시하느냐에 따라 사람의 결정이 달라지는 현상"
+        },
+        {
+          "term": "앵커링 효과(Anchoring Effect · 닻 내림 효과)",
+          "easy": "판단 초기에 접한 첫 숫자나 기준 정보가 머릿속에 닻처럼 고정되어, 이후의 가격·가치·확률 추정에 강한 영향을 미치는 심리",
+          "t": "앵커링 효과(Anchoring Effect · 닻 내림 효과)",
+          "d": "판단 초기에 접한 첫 숫자나 기준 정보가 머릿속에 닻처럼 고정되어, 이후의 가격·가치·확률 추정에 강한 영향을 미치는 심리"
+        },
+        {
+          "term": "리프레이밍(Reframing)",
+          "easy": "상대가 제시한 표현의 틀을 의식적으로 반대 관점이나 객관적 숫자로 다시 번역해 착시를 걷어 내는 사고 기술",
+          "t": "리프레이밍(Reframing)",
+          "d": "상대가 제시한 표현의 틀을 의식적으로 반대 관점이나 객관적 숫자로 다시 번역해 착시를 걷어 내는 사고 기술"
+        }
+      ],
+      "visual_aid": null,
+      "fact_check": [
+        {
+          "claim": "아모스 트버스키와 대니얼 카너먼은 1981년 《사이언스》 논문에서 동일한 기대값을 지닌 선택이라도 '생존(이득)'과 '사망(손실)' 중 어떤 프레임으로 표현하느냐에 따라 선호가 역전되는 프레이밍 효과를 입증했다.",
+          "sure": true,
+          "source_note": "Tversky & Kahneman (1981), The Framing of Decisions and the Psychology of Choice, Science / McNeil et al. (1982, NEJM)"
+        },
+        {
+          "claim": "트버스키와 카너먼은 1974년 《사이언스》 논문에서 무작위로 제시된 초기 숫자조차 이후 추정치에 강한 기준점으로 작용하는 앵커링(Anchoring and Adjustment) 휴리스틱을 발표했다.",
+          "sure": true,
+          "source_note": "Tversky & Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases, Science"
+        }
+      ],
+      "quick_choice": {
+        "question": "프레이밍과 앵커링 원리 중 일상에서 가장 자주 마주치는 장면은?",
+        "options": [
+          "'정가 취소선 + 50% 할인'이라는 첫 숫자(앵커링)에 혹해 결제하는 쇼핑 순간",
+          "'90% 무지방'이나 '90% 성공률'처럼 긍정 프레이밍에 마음이 놓이는 순간",
+          "협상이나 회의에서 먼저 기준 숫자를 던져 흐름을 잡는 앵커링 전략"
+        ]
+      }
+    },
+    {
+      "id": "PSY_007",
+      "field": "경제",
+      "level": "Lv.1",
+      "title": "집단사고와 악마의 대변인 — 똑똑한 전문가들이 모인 회의에서 왜 최악의 오판이 나올까?",
+      "feed_short_title": "똑똑한 사람들이 모인 회의에서 최악의 오판이 나오는 이유는?",
+      "summary": "각 분야 최고 엘리트들이 둘러앉은 회의실에서도 개인이라면 결코 저지르지 않을 어이없는 오판이 만장일치로 통과되는 일이 종종 벌어진다. 1972년 예일대 심리학자 어빙 재니스는 응집력이 강한 집단이 '비판적 검증'보다 '내부 화합과 분위기 유지'를 우선시하면서 현실 감각을 잃어 가는 현상을 '집단사고(Groupthink)'라고 명명했다.\n\n1961년 미국의 쿠바 피그스만 침공 실패나 1986년 NASA 챌린저 우주왕복선 폭발 참사처럼, 역사적 대형 사고의 회의록을 열어 보면 현장 실무자 상당수가 이미 치명적 결함을 우려하고 있었음이 드러난다. 하지만 리더가 먼저 결론을 암시하고 '모두 찬성하는 분위기'가 형성되자, 구성원들은 '괜히 초를 쳐서 미움받지 말자'는 자기검열에 빠져 입을 닫았고 침묵은 곧 만장일치로 오해되었다.\n\n이 보이지 않는 동조 압력을 깨뜨리는 가장 검증된 처방이 가톨릭 시성 심사 전통에서 유래한 '악마의 대변인(Devil's Advocate)' 제도다. 회의에서 의도적으로 한 사람에게 공식 반론 역할을 맡기고, 리더는 자기 의견을 가장 마지막에 밝히며, '1년 뒤 이 프로젝트가 완전히 망했다면 원인이 무엇일까?'를 미리 적어 보는 '사전 부검(Pre-mortem)'을 도입하면 건강한 반대가 조직의 생명줄이 된다.",
+      "behind_story": "1961년 피그스만 침공의 뼈아픈 실패를 겪은 케네디 대통령은 이듬해 쿠바 미사일 위기 때 스스로 회의장을 가끔 비우고 동생 로버트 케네디에게 '악마의 대변인' 역할을 맡겨 치열한 반론 끝에 핵전쟁을 막아 냈다.",
+      "concept": "집단사고와 악마의 대변인",
+      "era": "현대",
+      "period": "20세기 후반 ~ 21세기 (1972~현재)",
+      "region": "미국 (예일 대학교 · NASA)",
+      "reading_time_min": 3,
+      "order": 7,
+      "prereq_ids": [
+        "PSY_004"
+      ],
+      "related_ids": [
+        "FIG_002",
+        "LV2_PSY_001"
+      ],
+      "terms": [
+        {
+          "term": "집단사고(Groupthink)",
+          "easy": "팀의 화합과 만장일치를 지키려는 압력 때문에 구성원들이 반대 의견을 스스로 검열해 비합리적인 결론에 이르는 집단 심리 현상",
+          "t": "집단사고(Groupthink)",
+          "d": "팀의 화합과 만장일치를 지키려는 압력 때문에 구성원들이 반대 의견을 스스로 검열해 비합리적인 결론에 이르는 집단 심리 현상"
+        },
+        {
+          "term": "악마의 대변인(Devil's Advocate)",
+          "easy": "집단사고를 막기 위해 다수의 의견이나 유력한 계획에 일부러 날카로운 반론과 허점을 제기하도록 공식 지정된 비판 역할",
+          "t": "악마의 대변인(Devil's Advocate)",
+          "d": "집단사고를 막기 위해 다수의 의견이나 유력한 계획에 일부러 날카로운 반론과 허점을 제기하도록 공식 지정된 비판 역할"
+        },
+        {
+          "term": "사전 부검(Pre-mortem)",
+          "easy": "심리학자 게리 클라인이 제안한 기법으로, 일을 시작하기 전에 '이미 실패했다'고 가정하고 그 원인을 미리 찾아 위험을 차단하는 회의 방식",
+          "t": "사전 부검(Pre-mortem)",
+          "d": "심리학자 게리 클라인이 제안한 기법으로, 일을 시작하기 전에 '이미 실패했다'고 가정하고 그 원인을 미리 찾아 위험을 차단하는 회의 방식"
+        }
+      ],
+      "visual_aid": null,
+      "fact_check": [
+        {
+          "claim": "예일대 심리학자 어빙 재니스(Irving Janis)는 1972년 저서 《집단사고의 희생자들(Victims of Groupthink)》에서 1961년 피그스만 침공 등을 분석하며 집단사고 개념을 정립했다.",
+          "sure": true,
+          "source_note": "Irving L. Janis (1972), Victims of Groupthink / American Psychological Association"
+        },
+        {
+          "claim": "1986년 NASA 챌린저호 참사 조사(로저스 위원회)와 이후 조직심리 연구는 저온에서 O-링 결함을 경고한 엔지니어의 우려가 발사 강행 분위기 속에 묵살된 대표적 집단사고 사례로 지목한다.",
+          "sure": true,
+          "source_note": "Report of the Presidential Commission on the Space Shuttle Challenger Accident (Rogers Commission, 1986)"
+        }
+      ],
+      "quick_choice": {
+        "question": "집단사고를 막기 위해 우리 팀 회의에 가장 먼저 도입해 보고 싶은 규칙은?",
+        "options": [
+          "매 회의마다 돌아가며 공식 반론을 맡는 '악마의 대변인' 역할 지정",
+          "리더나 팀장이 자기 의견을 가장 마지막에 말해 눈치 보기를 줄이기",
+          "실행 전 '1년 뒤 망했다면 원인은?'을 미리 적는 사전 부검(Pre-mortem)"
+        ]
+      }
     }
   ]
 }

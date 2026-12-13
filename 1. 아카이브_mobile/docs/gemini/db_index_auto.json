@@ -1,12 +1,14 @@
 {
-  "generated_at": "2026-12-13 19:27:09",
-  "total_series": 57,
-  "total_course_episodes": 557,
-  "total_unique_ids": 1856,
+  "generated_at": "2026-12-13 19:31:14",
+  "total_series": 59,
+  "total_course_episodes": 578,
+  "total_unique_ids": 1877,
   "visual_type_summary": {
-    "none": 410,
-    "public_domain_image_legacy": 33,
-    "svg_diagram_legacy": 114
+    "none": 399,
+    "public_domain_image": 10,
+    "public_domain_image_legacy": 31,
+    "svg_diagram": 27,
+    "svg_diagram_legacy": 111
   },
   "prefix_registry": {
     "AC": {
@@ -32,6 +34,12 @@
       "min_id": "AR_001",
       "max_id": "AR_010",
       "next_available_id": "AR_011"
+    },
+    "ART": {
+      "count": 7,
+      "min_id": "ART_001",
+      "max_id": "ART_007",
+      "next_available_id": "ART_008"
     },
     "AVI": {
       "count": 10,
@@ -68,6 +76,12 @@
       "min_id": "CLQ_001",
       "max_id": "CLQ_166",
       "next_available_id": "CLQ_167"
+    },
+    "DSN": {
+      "count": 7,
+      "min_id": "DSN_001",
+      "max_id": "DSN_007",
+      "next_available_id": "DSN_008"
     },
     "EB": {
       "count": 10,
@@ -165,11 +179,23 @@
       "max_id": "LD_010",
       "next_available_id": "LD_011"
     },
+    "LV2_ART": {
+      "count": 1,
+      "min_id": "LV2_ART_001",
+      "max_id": "LV2_ART_001",
+      "next_available_id": "LV2_ART_002"
+    },
     "LV2_BRN": {
       "count": 1,
       "min_id": "LV2_BRN_001",
       "max_id": "LV2_BRN_001",
       "next_available_id": "LV2_BRN_002"
+    },
+    "LV2_DSN": {
+      "count": 1,
+      "min_id": "LV2_DSN_001",
+      "max_id": "LV2_DSN_001",
+      "next_available_id": "LV2_DSN_002"
     },
     "LV2_ECO": {
       "count": 3,
@@ -219,6 +245,12 @@
       "max_id": "LV2_MED_001",
       "next_available_id": "LV2_MED_002"
     },
+    "LV2_PSY": {
+      "count": 1,
+      "min_id": "LV2_PSY_001",
+      "max_id": "LV2_PSY_001",
+      "next_available_id": "LV2_PSY_002"
+    },
     "LV2_TRN": {
       "count": 1,
       "min_id": "LV2_TRN_001",
@@ -230,6 +262,18 @@
       "min_id": "LV2_WTH_001",
       "max_id": "LV2_WTH_001",
       "next_available_id": "LV2_WTH_002"
+    },
+    "LV3_ART": {
+      "count": 1,
+      "min_id": "LV3_ART_001",
+      "max_id": "LV3_ART_001",
+      "next_available_id": "LV3_ART_002"
+    },
+    "LV3_DSN": {
+      "count": 1,
+      "min_id": "LV3_DSN_001",
+      "max_id": "LV3_DSN_001",
+      "next_available_id": "LV3_DSN_002"
     },
     "LV3_ENG": {
       "count": 2,
@@ -260,6 +304,12 @@
       "min_id": "LV3_MED_001",
       "max_id": "LV3_MED_001",
       "next_available_id": "LV3_MED_002"
+    },
+    "LV3_PSY": {
+      "count": 1,
+      "min_id": "LV3_PSY_001",
+      "max_id": "LV3_PSY_001",
+      "next_available_id": "LV3_PSY_002"
     },
     "LV3_WAR": {
       "count": 5,
@@ -298,10 +348,10 @@
       "next_available_id": "PH_011"
     },
     "PSY": {
-      "count": 6,
+      "count": 7,
       "min_id": "PSY_001",
-      "max_id": "PSY_006",
-      "next_available_id": "PSY_007"
+      "max_id": "PSY_007",
+      "next_available_id": "PSY_008"
     },
     "SHP": {
       "count": 10,
@@ -1744,8 +1794,8 @@
       "series_title": "중급 심화: 역사와 경제의 구조",
       "field_id": "economy",
       "group_id": "economy_deep",
-      "id_prefix": "LV2_ECO/LV2_FIG/LV2_GEO/LV2_HIS",
-      "episode_count": 8,
+      "id_prefix": "LV2_ART/LV2_DSN/LV2_ECO/LV2_FIG/LV2_GEO/LV2_HIS/LV2_PSY",
+      "episode_count": 11,
       "used_ids": [
         "LV2_HIS_001",
         "LV2_HIS_002",
@@ -1754,7 +1804,10 @@
         "LV2_ECO_003",
         "LV2_GEO_001",
         "LV2_GEO_002",
-        "LV2_FIG_001"
+        "LV2_FIG_001",
+        "LV2_PSY_001",
+        "LV2_ART_001",
+        "LV2_DSN_001"
       ],
       "next_available_id": "LV2_ECO_004",
       "target_db_files": [
@@ -1762,7 +1815,8 @@
       ],
       "deep_layer_file": "50_deep_lv2_lv3.json",
       "visual_type": {
-        "none": 8
+        "none": 7,
+        "svg_diagram": 4
       }
     },
     {
@@ -1790,7 +1844,8 @@
       ],
       "deep_layer_file": "50_deep_lv2_lv3.json",
       "visual_type": {
-        "none": 10
+        "none": 9,
+        "svg_diagram": 1
       }
     },
     {
@@ -1798,8 +1853,8 @@
       "series_title": "고급 심화: 시대의 딜레마",
       "field_id": "history",
       "group_id": "world",
-      "id_prefix": "LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_WAR",
-      "episode_count": 12,
+      "id_prefix": "LV3_ART/LV3_DSN/LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_PSY/LV3_WAR",
+      "episode_count": 15,
       "used_ids": [
         "LV3_WAR_001",
         "LV3_WAR_002",
@@ -1812,7 +1867,10 @@
         "LV3_INF_001",
         "LV3_MED_001",
         "LV3_INF_002",
-        "LV3_FIG_001"
+        "LV3_FIG_001",
+        "LV3_PSY_001",
+        "LV3_ART_001",
+        "LV3_DSN_001"
       ],
       "next_available_id": "LV3_WAR_006",
       "target_db_files": [
@@ -1820,7 +1878,7 @@
       ],
       "deep_layer_file": "50_deep_lv2_lv3.json",
       "visual_type": {
-        "none": 12
+        "none": 15
       }
     },
     {
@@ -1904,7 +1962,7 @@
       ],
       "deep_layer_file": "53_weather_climate.json",
       "visual_type": {
-        "none": 7
+        "svg_diagram": 7
       }
     },
     {
@@ -1929,8 +1987,8 @@
       ],
       "deep_layer_file": "54_historical_figures.json",
       "visual_type": {
-        "none": 5,
-        "public_domain_image_legacy": 2
+        "public_domain_image": 6,
+        "svg_diagram": 1
       }
     },
     {
@@ -1939,23 +1997,76 @@
       "field_id": "economy",
       "group_id": "economy_deep",
       "id_prefix": "PSY",
-      "episode_count": 6,
+      "episode_count": 7,
       "used_ids": [
         "PSY_001",
         "PSY_002",
         "PSY_003",
         "PSY_004",
         "PSY_005",
-        "PSY_006"
+        "PSY_006",
+        "PSY_007"
       ],
-      "next_available_id": "PSY_007",
+      "next_available_id": "PSY_008",
       "target_db_files": [
         "economy_07_mental_models.json"
       ],
       "deep_layer_file": "55_mental_models.json",
       "visual_type": {
-        "none": 3,
-        "svg_diagram_legacy": 3
+        "none": 2,
+        "svg_diagram": 5
+      }
+    },
+    {
+      "series_id": "masterpieces_hidden_codes",
+      "series_title": "명화와 건축에 숨은 시대의 암호",
+      "field_id": "art",
+      "group_id": "art_west",
+      "id_prefix": "ART",
+      "episode_count": 7,
+      "used_ids": [
+        "ART_001",
+        "ART_002",
+        "ART_003",
+        "ART_004",
+        "ART_005",
+        "ART_006",
+        "ART_007"
+      ],
+      "next_available_id": "ART_008",
+      "target_db_files": [
+        "art_03_masterpieces.json"
+      ],
+      "deep_layer_file": "56_masterpieces.json",
+      "visual_type": {
+        "public_domain_image": 4,
+        "svg_diagram": 3
+      }
+    },
+    {
+      "series_id": "space_design_secrets",
+      "series_title": "공간과 디자인의 비밀",
+      "field_id": "art",
+      "group_id": "art_design",
+      "id_prefix": "DSN",
+      "episode_count": 7,
+      "used_ids": [
+        "DSN_001",
+        "DSN_002",
+        "DSN_003",
+        "DSN_004",
+        "DSN_005",
+        "DSN_006",
+        "DSN_007"
+      ],
+      "next_available_id": "DSN_008",
+      "target_db_files": [
+        "design_01_space.json"
+      ],
+      "deep_layer_file": "57_space_design.json",
+      "visual_type": {
+        "none": 1,
+        "svg_diagram": 6
       }
     }
   ]

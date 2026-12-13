@@ -1,7 +1,7 @@
 {
   "meta": {
     "label": "깊이 읽기 + 연재 — 과학 · 하늘을 읽는 기상·기후의 비밀(7편)",
-    "updated": "2026-12-12"
+    "updated": "2026-12-13"
   },
   "series": [
     {
@@ -25,14 +25,20 @@
       "background": "로렌츠는 1972년 미국과학진흥협회(AAAS) 강연 제목으로 '브라질에서 나비가 날갯짓을 하면 텍사스에 토네이도가 일어날까?'를 제시하면서 카오스 이론의 상징인 '나비효과'라는 말이 대중화되었다.",
       "terms": [
         {
+          "term": "수치예보(NWP)",
+          "easy": "지구의 대기를 3차원 격자로 나누고 유체역학·열역학 방정식을 슈퍼컴퓨터로 풀어 미래 날씨를 계산하는 예보 방식",
           "t": "수치예보(NWP)",
           "d": "지구의 대기를 3차원 격자로 나누고 유체역학·열역학 방정식을 슈퍼컴퓨터로 풀어 미래 날씨를 계산하는 예보 방식"
         },
         {
+          "term": "나비효과(초기 조건 민감성)",
+          "easy": "대기 같은 카오스 시스템에서 아주 미세한 초기 관측 오차가 시간이 지날수록 기하급수적으로 커져 결과를 크게 바꾸는 현상",
           "t": "나비효과(초기 조건 민감성)",
           "d": "대기 같은 카오스 시스템에서 아주 미세한 초기 관측 오차가 시간이 지날수록 기하급수적으로 커져 결과를 크게 바꾸는 현상"
         },
         {
+          "term": "앙상블 예보(Ensemble Forecast)",
+          "easy": "초기 관측값에 미세한 변화를 준 여러 모델을 동시에 실행해 결과의 분포와 강수 확률을 산출하는 현대 기상 예측 기법",
           "t": "앙상블 예보(Ensemble Forecast)",
           "d": "초기 관측값에 미세한 변화를 준 여러 모델을 동시에 실행해 결과의 분포와 강수 확률을 산출하는 현대 기상 예측 기법"
         }
@@ -40,11 +46,39 @@
       "talk": "기상청이 가끔 틀리는 건 슈퍼컴퓨터가 부족해서가 아니라, 작은 오차도 크게 번지는 대기 물리학의 카오스 본성 때문이에요. 대신 '비 올 확률 70%'처럼 앙상블 예보가 건네는 확률의 언어를 읽어 내면 불확실한 내일을 훨씬 유연하게 준비할 수 있습니다.",
       "level": "Lv.1",
       "feed_short_title": "슈퍼컴퓨터로도 2주 뒤 날씨를 못 맞히는 물리적 한계는?",
+      "era": "현대",
+      "period": "20세기 중반 ~ 현재 (1961~현재)",
+      "region": "미국(MIT) · 전 지구 대기",
+      "prereq_ids": [],
       "related_ids": [
         "WTH_002",
         "LV2_WTH_001"
       ],
-      "prereq_ids": [],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "수치예보와 카오스(나비효과) · 앙상블 예보 원리",
+        "description": "초기 관측값의 0.000127 미세 차이가 시간이 지날수록 여러 경로로 갈라져 약 14일 예측 한계에 도달하는 카오스(나비효과)와 앙상블 확률 예보 원리를 그린 수첩 도식.",
+        "labels": [
+          "1961 로렌츠 실험: 0.506127과 0.506의 0.000127 차이가 완전히 다른 날씨로 분기",
+          "단기 예보(1~3일): 오차 증폭 전이라 슈퍼컴퓨터 수치예보 정확도 매우 높음",
+          "예측 한계(약 14일): 카오스 대기의 비선형성으로 개별 날씨 확정 불가",
+          "앙상블 예보: 초기값을 살짝 바꾼 수십 개 모델을 동시 실행해 확률 산출"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <rect x=\"44\" y=\"24\" width=\"84\" height=\"122\" rx=\"6\" fill=\"#0D9488\" fill-opacity=\"0.12\"/>\n  <line x1=\"40\" y1=\"146\" x2=\"334\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"44\" y1=\"24\" x2=\"44\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.5\"/>\n  <path d=\"M44 92 C98 91 155 78 215 58 T328 28\" fill=\"none\" stroke=\"#0D9488\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <path d=\"M44 92 C102 92 162 88 224 82 T328 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M44 92 C100 94 160 104 222 118 T328 138\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\" stroke-linecap=\"round\"/>\n  <path d=\"M44 92 C100 93 165 98 225 104 T328 110\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"44\" cy=\"92\" r=\"4.5\" fill=\"#DC2626\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <text x=\"86\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">단기 (정확)</text>\n  <text x=\"234\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">경로 분기 (앙상블)</text>\n  <text x=\"74\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.85\">0.506 vs 0.506127</text>\n  <text x=\"288\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">약 14일 한계</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "1961년 MIT 기상학자 에드워드 로렌츠는 기상 시뮬레이션 재실행 중 0.506127을 0.506으로 반올림해 입력한 미세한 차이가 완전히 다른 기상 패턴으로 이어짐을 발견해 카오스 이론의 토대를 열었다.",
+          "sure": true,
+          "source_note": "MIT News / Edward Lorenz (1963), Deterministic Nonperiodic Flow, Journal of the Atmospheric Sciences"
+        },
+        {
+          "claim": "현대 기상 예보는 초기 조건의 불확실성을 보완하기 위해 미세하게 다른 초기값으로 다수의 수치 모델을 동시 구동하는 앙상블 예보(Ensemble Forecasting)를 표준으로 사용한다.",
+          "sure": true,
+          "source_note": "ECMWF / NOAA National Weather Service Ensemble Forecasting Documentation"
+        }
+      ],
       "quick_choice": {
         "question": "날씨 예보의 2주 한계 이야기에서 가장 새롭게 다가온 점은 무엇인가요?",
         "options": [
@@ -59,14 +93,20 @@
       "background": "적도 바로 위(위도 0도~5도)에서는 지구 자전에 의한 코리올리 힘이 0에 가까워 공기에 회전력이 걸리지 않으므로, 바다 수온이 아무리 뜨거워도 태풍이 거의 발생하지 않는다.",
       "terms": [
         {
+          "term": "코리올리 힘(전향력)",
+          "easy": "지구의 자전 때문에 움직이는 공기나 해수가 북반구에서는 진행 방향의 오른쪽, 남반구에서는 왼쪽으로 휘어지는 겉보기 힘",
           "t": "코리올리 힘(전향력)",
           "d": "지구의 자전 때문에 움직이는 공기나 해수가 북반구에서는 진행 방향의 오른쪽, 남반구에서는 왼쪽으로 휘어지는 겉보기 힘"
         },
         {
+          "term": "눈벽(Eyewall)",
+          "easy": "태풍의 눈을 도넛처럼 둘러싼 두꺼운 적란운 벽으로, 태풍 전체에서 바람과 폭우가 가장 강력한 구역",
           "t": "눈벽(Eyewall)",
           "d": "태풍의 눈을 도넛처럼 둘러싼 두꺼운 적란운 벽으로, 태풍 전체에서 바람과 폭우가 가장 강력한 구역"
         },
         {
+          "term": "잠열(Latent Heat)",
+          "easy": "바닷물이 증발해 수증기가 될 때 품고 있던 열에너지로, 하늘에서 구름 물방울로 응결할 때 방출되어 태풍의 엔진 연료가 된다",
           "t": "잠열(Latent Heat)",
           "d": "바닷물이 증발해 수증기가 될 때 품고 있던 열에너지로, 하늘에서 구름 물방울로 응결할 때 방출되어 태풍의 엔진 연료가 된다"
         }
@@ -74,11 +114,39 @@
       "talk": "가장 거센 폭풍의 정중앙에 오히려 맑고 고요한 구멍이 생긴다는 사실이 자연의 역설처럼 느껴져요. 태풍의 눈이 잠깐의 평온 뒤에 반대쪽 눈벽을 예고하듯, 위기가 잠시 숨을 고를 때도 끝까지 긴장을 놓지 않는 침착함이 안전을 지켜 줍니다.",
       "level": "Lv.1",
       "feed_short_title": "시속 200km 태풍의 한가운데가 파랗고 고요한 물리 원리는?",
+      "era": "현대",
+      "period": "상시 (자연 현상)",
+      "region": "열대 해상 · 북반구/남반구",
+      "prereq_ids": [],
       "related_ids": [
         "WTH_001",
         "WTH_003"
       ],
-      "prereq_ids": [],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "코리올리 힘과 태풍의 눈 단면 구조 (북반구)",
+        "description": "26.5°C 이상 따뜻한 바다의 잠열로 눈벽에서 강한 상승기류(최강풍·폭우)가 치솟고, 정중앙 '태풍의 눈'에는 약한 하강기류가 내려오는 단면 구조를 수첩 잉크 선과 형광펜으로 표현한 도식.",
+        "labels": [
+          "에너지원: 수온 26.5°C+ 따뜻한 바다에서 공급되는 수증기 잠열",
+          "코리올리 힘: 북반구 반시계 회전 유도 (적도 0~5°는 발생 드묾)",
+          "눈벽(Eyewall): 원심력·기압경도력 균형 지점에 최강 돌풍·폭우 집중",
+          "태풍의 눈: 상층 공기의 약한 하강으로 구름 소멸·잠깐의 고요"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"upW2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n    <marker id=\"dnW2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n\n  <!-- Sea surface wave + soft blue highlighter strip -->\n  <rect x=\"20\" y=\"148\" width=\"320\" height=\"10\" rx=\"4\" fill=\"#0284C7\" fill-opacity=\"0.18\"/>\n  <path d=\"M20 148 Q60 143 100 148 T180 148 T260 148 T340 148\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n\n  <!-- Left & Right Eyewall clouds (clean ink arcs + soft red highlighter wash) -->\n  <path d=\"M36 142 C32 98 46 52 90 42 L126 42 C132 76 132 112 126 142 Z\" fill=\"#DC2626\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n  <path d=\"M324 142 C328 98 314 52 270 42 L234 42 C228 76 228 112 234 142 Z\" fill=\"#DC2626\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n\n  <!-- Strong updraft arrows inside Eyewalls -->\n  <path d=\"M90 132 L90 56\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" marker-end=\"url(#upW2)\"/>\n  <path d=\"M270 132 L270 56\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" marker-end=\"url(#upW2)\"/>\n\n  <!-- Calm Eye zone (soft cool wash, unobstructed arrow above labels) -->\n  <rect x=\"140\" y=\"40\" width=\"80\" height=\"102\" rx=\"10\" fill=\"#0284C7\" fill-opacity=\"0.11\"/>\n  <path d=\"M180 46 L180 78\" stroke=\"#0284C7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\" marker-end=\"url(#dnW2)\"/>\n\n  <!-- 5 clean labels, all >= 11.5px, ZERO overlap -->\n  <text x=\"86\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">눈벽 (최강풍)</text>\n  <text x=\"274\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">눈벽 (폭우)</text>\n  <text x=\"180\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">태풍의 눈</text>\n  <text x=\"180\" y=\"122\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">약한 하강기류</text>\n  <text x=\"180\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">26.5°C+ 따뜻한 바다 (잠열 공급)</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "열대성 저기압(태풍)은 보통 해수면 온도 약 26.5°C 이상의 따뜻한 해역에서 수증기 잠열을 에너지원으로 발달하며, 코리올리 힘이 거의 없는 적도 부근(위도 5도 이내)에서는 거의 형성되지 않는다.",
+          "sure": true,
+          "source_note": "NOAA Hurricane Research Division / WMO Tropical Cyclone Formation Guidelines"
+        },
+        {
+          "claim": "태풍의 눈 내부는 상층의 건조한 공기가 천천히 하강(침강)하면서 구름이 소멸해 맑고 바람이 약한 반면, 이를 둘러싼 눈벽(Eyewall)에서 가장 강한 바람과 폭우가 발생한다.",
+          "sure": true,
+          "source_note": "NOAA National Hurricane Center ('Tropical Cyclone Structure')"
+        }
+      ],
       "quick_choice": {
         "question": "태풍의 물리 원리 중 가장 의외였던 사실은 무엇인가요?",
         "options": [
@@ -93,14 +161,20 @@
       "background": "항공기 대권항로 비행시간을 좌우하는 제트기류(AVI_007)는 동시에 중위도 고기압과 저기압의 이동 경로를 결정하는 지구의 핵심 기상 컨베이어 벨트 역할을 한다.",
       "terms": [
         {
+          "term": "제트기류 사행(로스비 파동)",
+          "easy": "상공 10km 부근을 서에서 동으로 흐르는 강한 바람 띠가 남북으로 크게 굽이치며 차가운 공기와 뜨거운 공기를 섞는 현상",
           "t": "제트기류 사행(로스비 파동)",
           "d": "상공 10km 부근을 서에서 동으로 흐르는 강한 바람 띠가 남북으로 크게 굽이치며 차가운 공기와 뜨거운 공기를 섞는 현상"
         },
         {
+          "term": "북극 증폭(Arctic Amplification)",
+          "easy": "북극 해빙이 녹아 어두운 바다가 열을 더 많이 흡수하면서 북극 기온이 지구 평균보다 훨씬 빠르게 오르는 현상",
           "t": "북극 증폭(Arctic Amplification)",
           "d": "북극 해빙이 녹아 어두운 바다가 열을 더 많이 흡수하면서 북극 기온이 지구 평균보다 훨씬 빠르게 오르는 현상"
         },
         {
+          "term": "블로킹(Blocking · 기압 정체)",
+          "easy": "크게 구불거린 제트기류와 고기압이 동쪽으로 이동하지 않고 한 자리에 묶여 폭염·한파·폭우가 장기간 이어지는 현상",
           "t": "블로킹(Blocking · 기압 정체)",
           "d": "크게 구불거린 제트기류와 고기압이 동쪽으로 이동하지 않고 한 자리에 묶여 폭염·한파·폭우가 장기간 이어지는 현상"
         }
@@ -108,12 +182,40 @@
       "talk": "지구가 따뜻해지는데 왜 겨울에 더 매서운 한파가 오느냐는 의문이, 북극의 찬 공기를 묶어 두던 제트기류 울타리가 느슨해진 그림으로 단번에 풀려요. 기후변화는 단순히 매일 조금씩 더워지는 일이 아니라, 날씨의 흔들림 폭 자체가 극단적으로 커지는 변화라는 점을 기억해 두면 뉴스가 훨씬 또렷하게 읽힙니다.",
       "level": "Lv.1",
       "feed_short_title": "지구가 더워지는데 왜 겨울엔 역대급 북극 한파가 쏟아질까?",
+      "era": "현대",
+      "period": "21세기 (기후변화기)",
+      "region": "북극 · 중위도 상공",
+      "prereq_ids": [],
       "related_ids": [
         "AVI_007",
         "WTH_002",
         "LV2_WTH_001"
       ],
-      "prereq_ids": [],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "제트기류의 사행(로스비 파동)과 블로킹 이상기후",
+        "description": "남북 온도차가 커 북극 한기를 가두는 팽팽한 제트기류(좌)와, 북극 온난화로 느슨하게 구불거리며 열돔 폭염·북극 한파를 동시 유발하는 사행·블로킹(우) 비교 수첩 도식.",
+        "labels": [
+          "정상 상태: 남북 온도차 큼 → 팽팽한 제트기류가 북극 한기 차단",
+          "북극 증폭: 해빙 감소로 북극이 지구 평균보다 빠르게 온난화",
+          "제트기류 사행: 온도차 축소로 바람이 약해져 남북으로 크게 구불거림",
+          "블로킹 이상기후: 기압 정체로 중위도 한파·열돔 폭염 장기화"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <!-- Center ink divider -->\n  <line x1=\"176\" y1=\"22\" x2=\"176\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\" stroke-opacity=\"0.35\"/>\n\n  <!-- Left: Normal Strong Jet Stream -->\n  <rect x=\"18\" y=\"34\" width=\"142\" height=\"44\" rx=\"8\" fill=\"#0284C7\" fill-opacity=\"0.13\"/>\n  <path d=\"M18 88 Q54 83 90 88 T160 88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <text x=\"89\" y=\"61\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">북극 한기 차단</text>\n  <text x=\"89\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">강한 제트기류</text>\n  <text x=\"89\" y=\"148\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.78\">팽팽한 직선 흐름</text>\n\n  <!-- Right: Wavy Blocking Jet Stream -->\n  <!-- Warm dome wash & Cold trough wash -->\n  <path d=\"M192 108 Q224 44 256 108 Z\" fill=\"#DC2626\" fill-opacity=\"0.16\"/>\n  <path d=\"M256 80 Q294 148 332 80 Z\" fill=\"#0284C7\" fill-opacity=\"0.16\"/>\n  <path d=\"M190 106 Q224 38 258 96 T334 74\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <text x=\"224\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">열돔 폭염</text>\n  <text x=\"296\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">북극 한파</text>\n  <text x=\"266\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">사행 · 블로킹 정체</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "북극 지역은 해빙 감소에 따른 알베도 저하 등으로 지구 평균보다 2~4배 빠르게 온난화되는 '북극 증폭(Arctic Amplification)'을 겪고 있다.",
+          "sure": true,
+          "source_note": "Rantanen et al. (2022), Communications Earth & Environment (Nature Portfolio) / NOAA Arctic Report Card"
+        },
+        {
+          "claim": "제트기류가 남북으로 크게 사행하거나 동서 이동이 멈추는 블로킹(Blocking)이 발생하면 중위도 지역에 극심한 한파, 열돔 폭염, 집중호우가 장기간 지속될 수 있다.",
+          "sure": true,
+          "source_note": "WMO / NOAA Climate.gov ('Understanding the Arctic Polar Vortex and Jet Stream')"
+        }
+      ],
       "quick_choice": {
         "question": "제트기류와 이상기후의 연결고리 중 가장 와닿았던 원리는?",
         "options": [
@@ -128,14 +230,20 @@
       "background": "스웨덴 기상학자 토르 베르게론(1933)과 독일 기상학자 발터 핀다이젠(1938)이 정립한 빙정설은 오늘날 중·고위도 강수 예보의 가장 기본적인 물리 모델로 쓰인다.",
       "terms": [
         {
+          "term": "빙정설(베르게론 과정)",
+          "easy": "영하의 구름 속에서 과냉각 물방울의 수증기가 작은 얼음 알갱이(빙정)로 옮겨 붙어 무거워진 뒤 비나 눈으로 내리는 강수 원리",
           "t": "빙정설(베르게론 과정)",
           "d": "영하의 구름 속에서 과냉각 물방울의 수증기가 작은 얼음 알갱이(빙정)로 옮겨 붙어 무거워진 뒤 비나 눈으로 내리는 강수 원리"
         },
         {
+          "term": "과냉각 물방울",
+          "easy": "온도가 영하로 떨어졌는데도 얼음 씨앗(빙정핵)이 없어 액체 상태를 유지하고 있는 구름 속 미세 물방울",
           "t": "과냉각 물방울",
           "d": "온도가 영하로 떨어졌는데도 얼음 씨앗(빙정핵)이 없어 액체 상태를 유지하고 있는 구름 속 미세 물방울"
         },
         {
+          "term": "요오드화은(AgI · 구름 씨앗)",
+          "easy": "얼음 결정과 육각형 격자 구조가 매우 비슷해, 인공강우 실험에서 구름 속 빙정 성장을 촉진하는 데 쓰이는 물질",
           "t": "요오드화은(AgI · 구름 씨앗)",
           "d": "얼음 결정과 육각형 격자 구조가 매우 비슷해, 인공강우 실험에서 구름 속 빙정 성장을 촉진하는 데 쓰이는 물질"
         }
@@ -143,12 +251,40 @@
       "talk": "한여름에 쏟아지는 빗줄기조차 출발점은 하늘 위 차가운 얼음 알갱이라는 사실이 꽤 신기하게 다가와요. 인공강우도 자연의 법칙을 거스르는 게 아니라 구름에 작은 씨앗 하나만 보태 주는 기술이라는 점을 알면 기상 뉴스가 훨씬 흥미롭게 읽힙니다.",
       "level": "Lv.1",
       "feed_short_title": "구름 속 얼음 알갱이가 어떻게 한여름 비가 될까?",
+      "era": "현대",
+      "period": "20세기 전반 ~ 현재 (1933~현재)",
+      "region": "중·고위도 대기",
+      "prereq_ids": [
+        "WTH_001"
+      ],
       "related_ids": [
         "WTH_005",
         "WTH_006"
       ],
-      "prereq_ids": [
-        "WTH_001"
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "중위도 강수의 비밀: 빙정설과 인공강우(요오드화은)",
+        "description": "영하의 구름 속에서 과냉각 물방울의 수증기가 육각 빙정으로 옮겨 붙어 무거워진 뒤 떨어져 녹아 비가 되는 빙정설과 요오드화은(AgI) 구름 씨앗 원리 수첩 도식.",
+        "labels": [
+          "과냉각 물방울: 영하에서도 얼지 않고 구름에 떠 있는 미세 액체 방울",
+          "빙정 성장: 얼음의 낮은 포화수증기압 덕분에 수증기를 흡수해 급격히 비대화",
+          "강수 전환: 무거워져 떨어지며 따뜻한 공기를 통과하면 비, 차가우면 눈",
+          "인공강우 원리: 기존 구름에 요오드화은(AgI)을 뿌려 빙정핵을 인위적으로 보충"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrW4n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <!-- Supercooled droplets (left) -->\n  <circle cx=\"52\" cy=\"56\" r=\"10\" fill=\"#0284C7\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <circle cx=\"44\" cy=\"96\" r=\"8\" fill=\"#0284C7\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <circle cx=\"72\" cy=\"112\" r=\"7\" fill=\"#0284C7\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <!-- Vapor transfer arrows -->\n  <path d=\"M68 60 Q106 58 136 70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#arrW4n)\"/>\n  <path d=\"M60 94 Q102 92 136 84\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#arrW4n)\"/>\n  <!-- Hexagon ice crystal (center) -->\n  <polygon points=\"172,50 198,65 198,95 172,110 146,95 146,65\" fill=\"#0284C7\" fill-opacity=\"0.22\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n  <!-- Arrow to raindrop (right) -->\n  <path d=\"M210 80 L258 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" marker-end=\"url(#arrW4n)\"/>\n  <!-- Raindrop falling -->\n  <path d=\"M298 50 C298 50 318 78 318 92 A20 20 0 1 1 278 92 C278 78 298 50 298 50 Z\" fill=\"#0D9488\" fill-opacity=\"0.20\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- 5 labels (>=11.5px) -->\n  <text x=\"58\" y=\"142\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">과냉각 물방울</text>\n  <text x=\"104\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">수증기 흡수</text>\n  <text x=\"172\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">빙정</text>\n  <text x=\"172\" y=\"142\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">AgI 씨앗 촉진</text>\n  <text x=\"298\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">낙하·녹아 비</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "중·고위도 구름에서는 영하 상태의 과냉각 물방울과 빙정이 공존할 때 얼음 표면의 낮은 포화수증기압으로 수증기가 빙정에 응결해 성장하는 베르게론-핀다이젠(빙정설) 과정이 강수의 핵심이다.",
+          "sure": true,
+          "source_note": "WMO Cloud Physics / American Meteorological Society (AMS) Glossary: Bergeron-Findeisen Process"
+        },
+        {
+          "claim": "인공강우(구름 씨뿌리기)는 요오드화은(AgI) 등 얼음과 결정 구조가 유사한 물질을 기존 구름에 살포해 빙정 형성을 촉진하는 방식이며, 구름이 없는 맑은 하늘에서는 비를 만들 수 없다.",
+          "sure": true,
+          "source_note": "NOAA / 국립기상과학원 인공강우 연구 자료"
+        }
       ],
       "quick_choice": {
         "question": "빙정설과 인공강우 원리 중 가장 새롭게 느껴진 부분은 무엇인가요?",
@@ -164,14 +300,20 @@
       "background": "빛(초속 30만 km)은 거의 동시에 보이지만 천둥소리(초속 약 340m)는 3초에 약 1km씩 늦게 들리므로, 번개가 번쩍인 뒤 천둥이 울릴 때까지의 초를 3으로 나누면 낙뢰 지점까지의 대략적 거리를 가늠할 수 있다.",
       "terms": [
         {
+          "term": "적란운(뇌우 구름)",
+          "easy": "강한 상승기류로 수직 10km 이상 거대하게 솟아올라 번개·천둥·우박·돌풍을 일으키는 탑 모양의 구름",
           "t": "적란운(뇌우 구름)",
           "d": "강한 상승기류로 수직 10km 이상 거대하게 솟아올라 번개·천둥·우박·돌풍을 일으키는 탑 모양의 구름"
         },
         {
+          "term": "피뢰침 접지(Grounding)",
+          "easy": "뾰족한 금속 끝으로 낙뢰를 유도한 뒤 저항이 매우 낮은 외부 도선을 통해 전류를 땅속으로 안전하게 분산시키는 장치",
           "t": "피뢰침 접지(Grounding)",
           "d": "뾰족한 금속 끝으로 낙뢰를 유도한 뒤 저항이 매우 낮은 외부 도선을 통해 전류를 땅속으로 안전하게 분산시키는 장치"
         },
         {
+          "term": "패러데이 새장(Faraday Cage)",
+          "easy": "자동차나 비행기처럼 도체 껍질이 내부를 감싸고 있으면, 번개가 맞아도 전류가 바깥 표면을 따라 흘러 안쪽은 안전한 물리 원리",
           "t": "패러데이 새장(Faraday Cage)",
           "d": "자동차나 비행기처럼 도체 껍질이 내부를 감싸고 있으면, 번개가 맞아도 전류가 바깥 표면을 따라 흘러 안쪽은 안전한 물리 원리"
         }
@@ -179,12 +321,40 @@
       "talk": "피뢰침이 번개를 피하는 도구가 아니라 '안전한 길로 먼저 맞아 주는 유도선'이라는 발상이 참 영리해요. 거대한 자연의 힘을 정면으로 막기보다 흘려보내는 공학적 지혜는 우리 일상 속 위기 대응에도 그대로 닮아 있습니다.",
       "level": "Lv.1",
       "feed_short_title": "1억 볼트 번개가 뾰족한 피뢰침으로 떨어지는 원리는?",
+      "era": "근대 · 현대",
+      "period": "18세기 중반 ~ 현재 (1752~현재)",
+      "region": "미국 · 전 지구 대류권",
+      "prereq_ids": [
+        "WTH_004"
+      ],
       "related_ids": [
         "WTH_006",
         "INF_007"
       ],
-      "prereq_ids": [
-        "WTH_004"
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "적란운 전하 분리와 피뢰침의 안전 접지 원리",
+        "description": "적란운 상층(+빙정)·하층(-싸락눈) 전하 분리로 발생한 번개를 뾰족한 피뢰침이 먼저 유도해 건물 바깥 접지선으로 땅속에 흘려보내는 원리 수첩 도식.",
+        "labels": [
+          "전하 분리: 구름 속 빙정(+)과 싸락눈(-) 충돌로 상·하층 정전기 축적",
+          "천둥의 정체: 번개 통로 공기가 순간 3만°C로 팽창하며 내는 충격파",
+          "피뢰침 원리: 뾰족한 끝에 전기장을 모아 낙뢰를 건물 대신 유도",
+          "접지(Grounding): 외부 굵은 도선으로 전류를 땅속으로 안전하게 배출"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <!-- Cloud silhouette -->\n  <path d=\"M40 62 C36 34 72 22 104 28 C126 16 172 20 184 40 C208 42 214 68 192 78 L54 78 C36 78 34 68 40 62 Z\" fill=\"#0284C7\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n  <!-- Lightning bolt to rod -->\n  <path d=\"M150 78 L138 100 L156 100 L144 120\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n  <!-- Building & Rod -->\n  <line x1=\"144\" y1=\"120\" x2=\"144\" y2=\"136\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <rect x=\"108\" y=\"136\" width=\"72\" height=\"36\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n  <!-- External Grounding Wire highlighted in teal -->\n  <path d=\"M144 128 L206 128 L206 170\" fill=\"none\" stroke=\"#0D9488\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <!-- Ground symbol -->\n  <line x1=\"194\" y1=\"170\" x2=\"218\" y2=\"170\" stroke=\"#0D9488\" stroke-width=\"2\"/>\n  <line x1=\"199\" y1=\"175\" x2=\"213\" y2=\"175\" stroke=\"#0D9488\" stroke-width=\"1.6\"/>\n  <!-- 5 clean labels (>=11.5px) -->\n  <text x=\"116\" y=\"45\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">상층 + (빙정)</text>\n  <text x=\"116\" y=\"67\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">하층 - (싸락눈)</text>\n  <text x=\"144\" y=\"159\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">건물 보호</text>\n  <text x=\"278\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">뾰족한 피뢰침 유도</text>\n  <text x=\"278\" y=\"152\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.82\">외부 도선 → 땅속 접지</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "번개 방전 시 전류가 통과하는 좁은 공기 통로는 순간적으로 약 30,000°C(태양 표면 온도의 약 5배)까지 가열되며 급격히 팽창해 천둥(충격파)을 발생시킨다.",
+          "sure": true,
+          "source_note": "NOAA National Weather Service ('Lightning Science: Five Ways Lightning Strikes People & Thunder')"
+        },
+        {
+          "claim": "1752년 벤저민 프랭클린이 발명한 피뢰침은 낙뢰를 차단하는 것이 아니라 저저항 경로를 제공해 전류를 안전하게 땅(접지)으로 흘려보내 건물을 보호하는 장치다.",
+          "sure": true,
+          "source_note": "Encyclopaedia Britannica / NFPA 780 Standard for the Installation of Lightning Protection Systems"
+        }
       ],
       "quick_choice": {
         "question": "번개와 피뢰침 이야기에서 가장 기억에 남는 과학 사실은?",
@@ -200,14 +370,20 @@
       "background": "몬순(Monsoon)이라는 말은 아랍어로 '계절'을 뜻하는 마우심(Mawsim)에서 유래했으며, 인도양과 동아시아를 오가던 고대 해상 상인들이 계절마다 정반대로 바뀌는 바람을 항해에 활용하면서 널리 알려졌다.",
       "terms": [
         {
+          "term": "몬순(계절풍)",
+          "easy": "대륙과 해양의 비열 차이 때문에 여름에는 바다에서 육지로, 겨울에는 육지에서 바다로 방향이 바뀌며 부는 거대한 계절 바람",
           "t": "몬순(계절풍)",
           "d": "대륙과 해양의 비열 차이 때문에 여름에는 바다에서 육지로, 겨울에는 육지에서 바다로 방향이 바뀌며 부는 거대한 계절 바람"
         },
         {
+          "term": "클라우지우스-클라페이롱 관계",
+          "easy": "공기 온도가 1°C 오를 때마다 대기가 품을 수 있는 최대 수증기량이 약 7%씩 증가해 폭우 잠재력이 커지는 열역학 법칙",
           "t": "클라우지우스-클라페이롱 관계",
           "d": "공기 온도가 1°C 오를 때마다 대기가 품을 수 있는 최대 수증기량이 약 7%씩 증가해 폭우 잠재력이 커지는 열역학 법칙"
         },
         {
+          "term": "도심 열섬(Urban Heat Island)",
+          "easy": "아스팔트·콘크리트 축열과 인공 발열, 바람길 차단으로 대도시 중심부 기온이 주변 농촌·녹지보다 눈에 띄게 높은 현상",
           "t": "도심 열섬(Urban Heat Island)",
           "d": "아스팔트·콘크리트 축열과 인공 발열, 바람길 차단으로 대도시 중심부 기온이 주변 농촌·녹지보다 눈에 띄게 높은 현상"
         }
@@ -215,12 +391,40 @@
       "talk": "여름밤 아파트 창문을 열어도 시원한 바람이 들지 않는 이유가 기온 상승만이 아니라 아스팔트와 빌딩이 열을 쥐고 놓지 않는 도심 구조 때문이라는 점이 체감돼요. 동네 작은 공원과 가로수 한 그루가 단순한 조경이 아니라 도시의 온도를 낮추는 천연 에어컨 역할을 해 주고 있습니다.",
       "level": "Lv.1",
       "feed_short_title": "여름 장마 폭우와 대도시 열대야가 갈수록 심해지는 원리는?",
+      "era": "현대",
+      "period": "상시 · 21세기",
+      "region": "동아시아 · 대도시",
+      "prereq_ids": [
+        "WTH_003"
+      ],
       "related_ids": [
         "WTH_007",
         "INF_009"
       ],
-      "prereq_ids": [
-        "WTH_003"
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "동아시아 몬순(장마)과 도심 열섬(UHI) 증폭 구조",
+        "description": "여름 바다에서 육지로 수증기가 몰리는 몬순(좌)과, 아스팔트 축열·인공열로 교외 녹지보다 3~5°C 높아지는 도심 열섬 돔(우) 구조 수첩 도식.",
+        "labels": [
+          "비열 차이: 대륙이 바다보다 빨리 데워져 여름 바다→육지 계절풍(몬순) 형성",
+          "수증기 7% 법칙: 기온 1°C 상승마다 대기 수증기 보유량 약 7% 증가 → 극한 호우",
+          "도심 열섬(UHI): 아스팔트·콘크리트 축열과 에어컨 인공열로 교외 대비 +3~5°C",
+          "완화 해법: 도심 바람길 숲·하천 복원·밝은 쿨루프(반사 지붕) 확충"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrW6n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <line x1=\"172\" y1=\"22\" x2=\"172\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\" stroke-opacity=\"0.35\"/>\n  <rect x=\"18\" y=\"118\" width=\"66\" height=\"26\" rx=\"4\" fill=\"#D97706\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <rect x=\"92\" y=\"118\" width=\"66\" height=\"26\" rx=\"4\" fill=\"#0284C7\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <path d=\"M126 106 Q88 74 52 104\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2.4\" stroke-linecap=\"round\" marker-end=\"url(#arrW6n)\"/>\n  <text x=\"88\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">여름 몬순</text>\n  <text x=\"51\" y=\"135\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">대륙</text>\n  <text x=\"125\" y=\"135\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">바다</text>\n  <path d=\"M188 142 Q226 134 266 56 Q306 134 344 142 Z\" fill=\"#DC2626\" fill-opacity=\"0.14\" stroke=\"#DC2626\" stroke-width=\"1.8\"/>\n  <rect x=\"242\" y=\"110\" width=\"14\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <rect x=\"259\" y=\"96\" width=\"16\" height=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <rect x=\"278\" y=\"114\" width=\"13\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <line x1=\"186\" y1=\"142\" x2=\"346\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <text x=\"266\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">도심 열섬 (+3~5°C)</text>\n  <text x=\"266\" y=\"164\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" opacity=\"0.8\">아스팔트 축열 · 바람길 차단</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "클라우지우스-클라페이롱(Clausius-Clapeyron) 관계에 따라 대기의 포화수증기압은 기온이 1°C 상승할 때마다 약 7% 증가하여 온난화 시 극한 강수 강도를 높이는 물리적 배경이 된다.",
+          "sure": true,
+          "source_note": "IPCC AR6 WG1 Chapter 8 (Water Cycle Changes)"
+        },
+        {
+          "claim": "도심 열섬(Urban Heat Island) 현상은 불투수 포장(아스팔트·콘크리트)의 열 저장, 식생 부족, 인공열 배출 등으로 인해 도시 야간 기온이 주변 교외보다 수 도 이상 높게 유지되는 현상이다.",
+          "sure": true,
+          "source_note": "US EPA ('Learn About Heat Islands') / 기상청 도시기상 연구"
+        }
       ],
       "quick_choice": {
         "question": "몬순과 도심 열섬 원리 중 가장 피부에 와닿았던 내용은?",
@@ -236,14 +440,20 @@
       "background": "기후 티핑포인트 개념은 2008년 팀 렌턴(Tim Lenton) 등 기후학자들이 그린란드·서남극 빙상, AMOC, 아마존 열대우림, 영구동토층 등 핵심 임계 요소(Tipping Elements)를 체계화하면서 국제 기후 정책의 핵심 지표가 되었다.",
       "terms": [
         {
+          "term": "기후 티핑포인트(Tipping Point)",
+          "easy": "지구 기후 시스템이 스스로 회복할 수 있는 한계를 넘어, 작은 추가 변화만으로도 되돌리기 어려운 급격한 전환이 시작되는 임계점",
           "t": "기후 티핑포인트(Tipping Point)",
           "d": "지구 기후 시스템이 스스로 회복할 수 있는 한계를 넘어, 작은 추가 변화만으로도 되돌리기 어려운 급격한 전환이 시작되는 임계점"
         },
         {
+          "term": "알베도(Albedo · 반사율) 되먹임",
+          "easy": "햇빛을 잘 반사하던 하얀 빙하가 녹아 어두운 바다가 드러나면 열 흡수가 늘어 얼음이 더 빨리 녹는 자기증폭 순환",
           "t": "알베도(Albedo · 반사율) 되먹임",
           "d": "햇빛을 잘 반사하던 하얀 빙하가 녹아 어두운 바다가 드러나면 열 흡수가 늘어 얼음이 더 빨리 녹는 자기증폭 순환"
         },
         {
+          "term": "AMOC(대서양 자오선 역전 순환)",
+          "easy": "열대의 따뜻한 표층수를 북대서양으로 보내고 차갑고 짠 물을 심해로 가라앉혀 남쪽으로 돌려보내는 거대한 지구 열 순환 해류",
           "t": "AMOC(대서양 자오선 역전 순환)",
           "d": "열대의 따뜻한 표층수를 북대서양으로 보내고 차갑고 짠 물을 심해로 가라앉혀 남쪽으로 돌려보내는 거대한 지구 열 순환 해류"
         }
@@ -251,12 +461,40 @@
       "talk": "기후 위기가 무서운 진짜 이유는 그래프가 천천히 올라가서가 아니라, 어느 선을 넘으면 자연 스스로가 가속 페달을 밟기 시작하기 때문이에요. 「하늘을 읽는 과학, 기상·기후의 비밀」 7편을 통해 매일 마주하는 바람과 비, 그리고 지구의 거대한 순환 고리가 한눈에 연결되셨기를 바랍니다.",
       "level": "Lv.1",
       "feed_short_title": "지구의 기후 임계선(티핑포인트)을 넘으면 벌어지는 일은?",
-      "related_ids": [
-        "LV2_WTH_001"
-      ],
+      "era": "현대",
+      "period": "21세기 (2008~현재)",
+      "region": "북극 · 북대서양(그린란드) · 전 지구",
       "prereq_ids": [
         "WTH_003",
         "WTH_006"
+      ],
+      "related_ids": [
+        "LV2_WTH_001"
+      ],
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "기후 티핑포인트: 양의 되먹임과 AMOC 약화 리스크",
+        "description": "기온 상승이 빙하·영구동토층 해빙으로 이어져 알베도 저하와 메탄 방출을 부르고 다시 온난화를 가속하는 기후 티핑포인트 양의 되먹임 순환 수첩 도식.",
+        "labels": [
+          "티핑포인트: 임계선 초과 시 배출을 줄여도 원래 상태로 복귀가 극히 어려움",
+          "알베도 되먹임: 하얀 빙하 감소 → 어두운 바다 노출 → 태양열 흡수 증폭",
+          "영구동토층 해빙: 얼어 있던 토양에서 메탄·CO₂ 방출로 온난화 가속",
+          "AMOC 약화 리스크: 그린란드 담수 유입으로 북대서양 심층수 침강 엔진 둔화"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrW7n\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M1,1 L6,3.5 L1,6\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </marker>\n  </defs>\n  <circle cx=\"180\" cy=\"100\" r=\"52\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"10\" stroke-opacity=\"0.14\"/>\n  <path d=\"M180 48 A52 52 0 0 1 230 92\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#arrW7n)\"/>\n  <path d=\"M230 108 A52 52 0 0 1 188 152\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#arrW7n)\"/>\n  <path d=\"M170 152 A52 52 0 0 1 130 108\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#arrW7n)\"/>\n  <path d=\"M130 90 A52 52 0 0 1 172 48\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#arrW7n)\"/>\n  <text x=\"180\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">기온 상승</text>\n  <text x=\"294\" y=\"104\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">빙하·동토 해빙</text>\n  <text x=\"180\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">알베도↓ · 메탄↑</text>\n  <text x=\"64\" y=\"104\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">온난화 가속</text>\n  <text x=\"180\" y=\"104\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">양의 되먹임</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "북극 해빙 감소에 따른 알베도(반사율) 저하와 영구동토층 해빙에 따른 온실가스 방출은 기후 온난화를 스스로 증폭시키는 대표적인 양의 되먹임(Positive Feedback) 및 티핑 요소로 분류된다.",
+          "sure": true,
+          "source_note": "IPCC AR6 WG1 / Lenton et al. (2019, 2023 Global Tipping Points Report)"
+        },
+        {
+          "claim": "대서양 자오선 역전 순환(AMOC)은 그린란드 빙상 융해 등에 따른 북대서양 담수 유입 증가로 표층 해수 밀도가 낮아질 경우 심층 침강이 약화될 위험이 제기되고 있다.",
+          "sure": true,
+          "source_note": "IPCC AR6 WG1 Chapter 9 (Ocean, Cryosphere and Sea Level Change) / NOAA"
+        }
       ],
       "quick_choice": {
         "question": "기후 티핑포인트와 지구의 순환 고리 중 가장 인상 깊었던 메커니즘은?",

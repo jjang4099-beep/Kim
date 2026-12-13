@@ -293,10 +293,99 @@ Object.assign(Mob, {
       ${u.email ? `<p class="set-acct__email">${e(u.email)}</p>` : ''}`;
   },
 
-  /* 발자취 > [돌아보기] 통합 회고 로드 — 연말 특별호 + 분기 편지 + 올해를 돌아보며 */
+  /* 발자취 > [돌아보기] 통합 회고 로드 — 나의 성장 나침반 + 연말 특별호 + 분기 편지 + 올해를 돌아보며 */
   async _loadFootStats() {
+    this._renderFootGrowthCompass();
     this._renderFootSpecialCard();
     this._renderLetterMonths();
+  },
+
+  _renderFootGrowthCompass() {
+    const box = el('footReviewGrowth');
+    if (!box || !this._growth) return;
+    const e = s => this._hmEsc ? this._hmEsc(s) : String(s || '');
+    const g = this._growth.computeGrowth({
+      courses: state.courses,
+      ency: state.ency,
+      items: state.items,
+      lifeItems: state.lifeItems,
+      english: state.english,
+      record: state.record,
+      days: state.days,
+      today: typeof toLocalDateStr === 'function' ? toLocalDateStr(new Date()) : undefined,
+    });
+    const hero = typeof this._studyHeroMeta === 'function' ? this._studyHeroMeta() : { id: 'sera', name: '세라' };
+    const cg = this._growth.companionGrowth(g, hero);
+    const nextStageLabel = g.stage.next
+      ? (this._growth.STAGES.find(s => s.min === g.stage.next)?.label || '다음')
+      : '';
+    const stageFoot = g.stage.next
+      ? `다음 ‘${nextStageLabel}’ 단계까지 ${g.stage.remain}점`
+      : '석학의 서재 단계 도달';
+
+    const facetCards = cg.facetNotes.map(f => {
+      const trendCls = f.trend === 2 ? ' is-fast' : f.trend === 1 ? ' is-up' : '';
+      return `<div class="gr-fcard${trendCls}">
+        <div class="gr-fcard__top">
+          <b>${e(f.label)}</b>
+          <span class="gr-fcard__val">${f.score}${f.trendMark ? ` <i>${e(f.trendMark)}</i>` : ''}</span>
+        </div>
+        <div class="gr-fcard__bar" aria-hidden="true"><i style="width:${f.pct}%"></i></div>
+        <small class="gr-fcard__sub">${e(f.detail)}</small>
+      </div>`;
+    }).join('');
+
+    const doneMs = g.milestones.filter(m => m.done);
+    const nextMs = g.milestones.find(m => !m.done) || null;
+    const msShow = [...doneMs.slice(-4), ...(nextMs ? [nextMs] : [])];
+    const msHtml = msShow.map(m => `<li class="gr-ms-chip${m.done ? ' is-done' : ''}">
+      <span class="gr-ms-chip__mk" aria-hidden="true">${m.done ? '◆' : '◇'}</span>
+      <span class="gr-ms-chip__lbl">${e(m.label)}</span>
+      <small>${e(m.done ? '달성' : m.progressText)}</small>
+    </li>`).join('');
+
+    box.innerHTML = `<div class="ft-rev-block gr-compass-card">
+      <div class="gr-compass-hd">
+        <div>
+          <span class="rd-kicker">항해와 배움의 궤적</span>
+          <h3 class="mvw-block-title">나의 성장 나침반</h3>
+        </div>
+        <span class="gr-stage-pill"><b>${e(g.stage.label)}</b> · 총 ${g.totalScore}</span>
+      </div>
+      <p class="gr-compass-lede">${e(g.summaryLine)}</p>
+
+      <div class="gr-stage-strip">
+        <div class="gr-stage-strip__bar" aria-hidden="true"><i style="width:${g.stage.progressPct}%"></i></div>
+        <div class="gr-stage-strip__meta">
+          <span>${e(g.stage.desc)}</span>
+          <b>${e(stageFoot)}</b>
+        </div>
+      </div>
+
+      <div class="gr-compass-wrap">
+        ${this._growth.radarSVG(g)}
+      </div>
+
+      <div class="gr-facet-grid">
+        ${facetCards}
+      </div>
+
+      <div class="gr-ms-box">
+        <div class="gr-ms-box__hd">
+          <b>성장 이정표</b>
+          <span>${g.doneMilestones} / ${g.milestones.length} 달성</span>
+        </div>
+        <ul class="gr-ms-compact">${msHtml}</ul>
+      </div>
+
+      <button type="button" class="gr-partner-link" onclick="Mob.switchView('home', el('bnHome'));Mob.hmSwitch('record')">
+        <div class="gr-partner-link__txt">
+          <b>${e(cg.partnerTitle)}</b>
+          <small>“${e(cg.quote)}”</small>
+        </div>
+        <span class="gr-partner-link__go">나의 기록 ›</span>
+      </button>
+    </div>`;
   },
 
   _renderFootSpecialCard() {
@@ -314,6 +403,7 @@ Object.assign(Mob, {
   },
 
   async loadFootReview(year) {
+    this._renderFootGrowthCompass();
     this._renderFootSpecialCard();
     this._renderLetterMonths();
     const annBox = el('footReviewAnnual');
@@ -333,10 +423,18 @@ Object.assign(Mob, {
         (state.lifeItems && state.lifeItems.length)
           ? Promise.resolve()
           : fetchJSON('/api/items/life', {}, 15000).then(d => { state.lifeItems = d?.items || []; }).catch(() => {}),
+        state.ency
+          ? Promise.resolve()
+          : fetchJSON(`/api/encyclopedia?year=all&mode=${this._modeEnum()}`, {}, 15000).then(d => { if (d?.success) state.ency = d; }).catch(() => {}),
+        state.courses
+          ? Promise.resolve()
+          : fetchJSON('/api/courses', {}, 15000).then(d => { if (d?.fields) state.courses = d; }).catch(() => {}),
       ]);
       if (rev?.success) state.footReviews[curYear] = rev;
+      this._renderFootGrowthCompass();
       this._renderFootAnnual(curYear, state.footReviews[curYear] || null);
     } catch {
+      this._renderFootGrowthCompass();
       this._renderFootAnnual(curYear, null);
     }
   },

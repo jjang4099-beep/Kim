@@ -11,7 +11,12 @@ Object.assign(Mob, {
     if (!state.ency) box.innerHTML = '<div class="mob-loading"><span class="mob-spin"></span></div>';
     try {
       const y = state.encyYear ? `year=${encodeURIComponent(state.encyYear)}&` : '';
-      const data = await fetchJSON(`/api/encyclopedia?${y}mode=${this._modeEnum()}`, {}, 20000);
+      const [data] = await Promise.all([
+        fetchJSON(`/api/encyclopedia?${y}mode=${this._modeEnum()}`, {}, 20000),
+        state.courses
+          ? Promise.resolve(state.courses)
+          : fetchJSON('/api/courses', {}, 15000).then(c => { if (c?.fields) state.courses = c; }).catch(() => null),
+      ]);
       if (!data.success) throw new Error(data.error || '');
       state.ency = data;
       state.encyYear = data.year;
@@ -31,6 +36,25 @@ Object.assign(Mob, {
     const know = state.encyVol !== 'travel';
     /* 장서표 표지(Gemini 12-06) — 영문 대문자 꼬리표는 규칙(no-ai-look)대로 한국어로, 제목은 공유 페이지와 같은 말로 */
     const coverTitle = state.encyYear === 'all' ? '나의 백과사전' : `나의 ${e(state.encyYear)}년 백과사전`;
+    const g = this._growth
+      ? this._growth.computeGrowth({
+          courses: state.courses,
+          ency: state.ency,
+          items: state.items,
+          lifeItems: state.lifeItems,
+          english: state.english,
+          record: state.record,
+          days: state.days,
+          today: toLocalDateStr(new Date()),
+        })
+      : null;
+    const growthPill = g
+      ? `<button type="button" class="ency-growth-pill" onclick="Mob.footTab('review')">
+          <span class="ency-growth-pill__stage">${e(g.stage.label)}</span>
+          <span class="ency-growth-pill__txt">6대 지성 소양 <b>${g.totalScore}</b>${g.totalScore > 0 ? ` · ${e(g.topFacet.label)} ${g.topFacet.score}` : ''}</span>
+          <span class="ency-growth-pill__go">성장 나침반 ›</span>
+        </button>`
+      : '';
     box.innerHTML = `
       <header class="ency-cover">
         <div class="ency-cover__top">
@@ -42,6 +66,7 @@ Object.assign(Mob, {
             <select onchange="Mob.encySetYear(this.value)">${years.map(y => opt(y, `${y}년`)).join('')}${opt('all', '모든 해')}</select>
           </label>
         </div>
+        ${growthPill}
         <div class="ency-cover__bar">
           <div class="ency-vols" role="tablist" aria-label="권">
             <button type="button" role="tab" aria-selected="${know}" onclick="Mob.encyVol('know')">지식권</button>

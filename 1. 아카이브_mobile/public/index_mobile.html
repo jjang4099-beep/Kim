@@ -40,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=179"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=181"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
 
@@ -263,8 +263,9 @@
       <!-- ② 나의 백과사전 (지식권 · 여행권 + 사진 앨범 슬라이드쇼) -->
       <section id="footEncy" class="ency" hidden></section>
 
-      <!-- ③ 돌아보기 (나의 2026 특별호 · 분기 편지 · 올해를 돌아보며 통합) -->
+      <!-- ③ 돌아보기 (나의 성장 나침반 · 나의 2026 특별호 · 분기 편지 · 올해를 돌아보며 통합) -->
       <section id="footReview" class="ft-rev" hidden>
+        <div id="footReviewGrowth"></div>
         <div id="footReviewSpecial"></div>
         <div class="ft-rev-block" id="summaryBlock">
           <div class="ft-rev-head">
@@ -699,14 +700,15 @@
 <div class="mob-toast" id="mobToast" hidden></div>
 
 <script src="js/core.js?v=30"></script>
+<script src="lib/growth.js?v=2"></script>
 <script src="js/auth.js?v=4"></script>
 <script src="js/home.js?v=77"></script>
 <script src="js/feed.js?v=45"></script>
 <script src="js/library.js?v=15"></script>
-<script src="js/manage.js?v=25"></script>
+<script src="js/manage.js?v=26"></script>
 <script src="js/english.js?v=6"></script>
 <script src="js/days.js?v=10"></script>
-<script src="js/ency.js?v=10"></script>
+<script src="js/ency.js?v=11"></script>
 <script src="js/add.js?v=13"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=10"></script>
@@ -719,7 +721,7 @@
 <script src="js/diagrams/pack_econ_geo.js?v=1"></script>
 <script src="js/diagrams/pack_culture_visuals.js?v=1"></script>
 <script src="js/study_world.js?v=3"></script>
-<script src="js/study.js?v=23"></script>
+<script src="js/study.js?v=25"></script>
 <script src="lib/yearIssue.js?v=2"></script>
 <script src="js/yearissue.js?v=1"></script>
 <script src="js/back.js?v=5"></script>

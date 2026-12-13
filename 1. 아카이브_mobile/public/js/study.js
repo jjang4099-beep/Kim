@@ -14,11 +14,27 @@ Object.assign(Mob, {
   /* 현재 쌓인 기록을 서재 오브제 수치와 분야 비중으로 요약 */
   _studyStats() {
     const items = state.items || [];
-    const diaries = items.filter(i => i && i.contentType === 'life');
+    const lifeList = [...items.filter(i => i && i.contentType === 'life'), ...(state.lifeItems || [])];
+    const seenLife = new Set();
+    const diaries = lifeList.filter(i => {
+      const k = i?.id || `${i?.date || ''}:${String(i?.text || '').slice(0, 16)}`;
+      if (seenLife.has(k)) return false;
+      seenLife.add(k);
+      return true;
+    });
     const books   = items.filter(i => i && (i.contentType === 'book' || i.category === 'book'));
     const ency    = state.ency;
     const fields  = {};
-    (ency?.knowledge || []).forEach(f => { fields[f.id] = f.count || 0; });
+    (ency?.knowledge || []).forEach(f => {
+      const cnt = typeof f.count === 'number'
+        ? f.count
+        : (f.branches || []).reduce((n, b) => n + (b.entries?.length || 0), 0);
+      fields[f.id] = Math.max(fields[f.id] || 0, cnt);
+    });
+    (state.courses?.fields || []).forEach(f => {
+      const doneCnt = (f.groups || []).reduce((n, g) => n + (g.courses || []).reduce((m, c) => m + (c.done || 0), 0), 0);
+      if (doneCnt > (fields[f.id] || 0)) fields[f.id] = doneCnt;
+    });
 
     const entries  = ency?.counts?.entries ?? items.filter(i => i && i.type !== 'daily_delivery' && i.contentType !== 'life').length;
     const mine     = ency?.counts?.mine ?? items.filter(i => i && i.myInsight && !String(i.myInsight).startsWith('[')).length;
@@ -45,6 +61,156 @@ Object.assign(Mob, {
       entries, mine, recalled, books: books.length, diaries: diaries.length,
       countries, relics, streak, lampOn, bookCount, postcardCount, fields,
     };
+  },
+
+  /* 6대 지성 소양 & 현재 선택된 파트너의 동반 성장 계산 */
+  _studyGrowth() {
+    if (!this._growth) return null;
+    return this._growth.computeGrowth({
+      courses: state.courses,
+      ency: state.ency,
+      items: state.items,
+      lifeItems: state.lifeItems,
+      english: state.english,
+      record: state.record,
+      days: state.days,
+      today: typeof toLocalDateStr === 'function' ? toLocalDateStr(new Date()) : undefined,
+    });
+  },
+
+  _studyPmHudOn() {
+    try {
+      const v = localStorage.getItem('study-pm-hud');
+      return v === null ? true : v === '1';
+    } catch { return true; }
+  },
+
+  studyTogglePmHud() {
+    const next = !this._studyPmHudOn();
+    try { localStorage.setItem('study-pm-hud', next ? '1' : '0'); } catch {}
+    document.querySelectorAll('[data-rm-pm-hud]').forEach(hud => { hud.hidden = !next; });
+    document.querySelectorAll('[data-study-room].is-interactive').forEach(rm => { rm.classList.toggle('is-hud-on', next); });
+    document.querySelectorAll('[data-rm-hud-btn]').forEach(btn => {
+      btn.classList.toggle('is-on', next);
+      btn.setAttribute('aria-pressed', String(next));
+      btn.textContent = next ? '소양 창 닫기' : '소양 창';
+    });
+  },
+
+  _studyPmDatePlaqueHTML(dp, cls = '') {
+    if (!dp) return '';
+    const e = s => this._hmEsc(s);
+    return `<div class="rm-pm-cal${cls ? ` ${cls}` : ''}" aria-label="${e(dp.topLabel)} · ${e(dp.monthEng)} ${e(dp.dayNum)}">
+      <div class="rm-pm-cal__top">${e(dp.topLabel)}</div>
+      <div class="rm-pm-cal__body">
+        <span class="rm-pm-cal__md"><em>${e(dp.monthEng)}</em><small>${e(dp.dowEng)}</small></span>
+        <strong class="rm-pm-cal__day">${e(dp.dayNum)}</strong>
+      </div>
+    </div>`;
+  },
+
+  _studyPmStatRowsHTML(facets, mode = 'card') {
+    const e = s => this._hmEsc(s);
+    return `<ul class="pm-stat-list is-${mode}" aria-label="6대 지성 소양 수치">
+      ${(facets || []).map(f => {
+        const chars = [...String(f.label || '').replace(/\s+/g, '')];
+        const labelSpans = chars.map(ch => `<i>${e(ch)}</i>`).join('');
+        const trendCls = f.trend === 2 ? ' is-fast' : f.trend === 1 ? ' is-up' : '';
+        return `<li class="pm-stat-row${trendCls}">
+          <span class="pm-stat-lbl" aria-hidden="true">${labelSpans}</span>
+          <span class="sr-only">${e(f.label)}</span>
+          <span class="pm-stat-colon" aria-hidden="true">:</span>
+          <strong class="pm-stat-val">${f.score}</strong>
+          <span class="pm-stat-track" aria-hidden="true"><i class="pm-stat-fill" style="width:${f.pct}%"></i></span>
+          <span class="pm-stat-trend" aria-label="${e(f.trendLabel)}">${e(f.trendMark)}</span>
+        </li>`;
+      }).join('')}
+    </ul>`;
+  },
+
+  _studyCompanionCardHTML(g, hero) {
+    if (!g || !this._growth) return '';
+    const e = s => this._hmEsc(s);
+    const cg = this._growth.companionGrowth(g, hero);
+    return `<div class="hm-growth-card" data-hm-growth>
+      <div class="hm-growth__top">
+        <div class="hm-growth__who">
+          <img class="hm-growth__av" src="${e(hero.avatar)}" alt="${e(hero.name)}" decoding="async"/>
+          <div class="hm-growth__meta">
+            <span class="hm-growth__kicker">동반 성장 수첩 · ${e(g.stage.label)} 단계</span>
+            <h4 class="hm-growth__title">${e(cg.partnerTitle)}</h4>
+            <p class="hm-growth__sub">${e(cg.headline)}</p>
+          </div>
+        </div>
+        ${this._studyPmDatePlaqueHTML(g.datePlaque, 'is-card')}
+      </div>
+      ${this._studyPmStatRowsHTML(g.facets, 'card')}
+      <p class="hm-growth__quote">“${e(cg.quote)}”</p>
+      <div class="hm-growth__acts">
+        <button type="button" class="rd-save hm-growth__btn" onclick="Mob.studyOpenGrowthSheet(false)">함께 쌓은 성장 일지 (${g.doneMilestones}/${g.milestones.length})</button>
+        <button type="button" class="hm-link hm-growth__compass-btn" onclick="Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">성장 나침반 ›</button>
+      </div>
+    </div>`;
+  },
+
+  studyOpenGrowthSheet(fromInspect = false) {
+    const g = this._studyGrowth();
+    if (!g || !this._growth) return;
+    const e = s => this._hmEsc(s);
+    const hero = this._studyHeroMeta();
+    const cg = this._growth.companionGrowth(g, hero);
+    const nextHint = g.stage.next
+      ? `다음 ‘${this._growth.STAGES.find(s => s.min === g.stage.next)?.label || '심화'}’ 단계까지 ${g.stage.remain}점 남았어요`
+      : '가장 깊은 석학의 서재 단계에 도달했어요';
+
+    const facetRows = cg.facetNotes.map(f => {
+      const trendBadge = f.trend === 2 ? '집중 성장 ||▶' : f.trend === 1 ? '성장 중 |▶' : '';
+      return `<li class="gr-sheet-facet">
+        <div class="gr-sheet-facet__hd">
+          <b>${e(f.label)} <small>${e(f.short)}</small></b>
+          <span class="gr-sheet-facet__num">${f.score}${trendBadge ? ` <em>${e(trendBadge)}</em>` : ''}</span>
+        </div>
+        <div class="pm-stat-track is-sheet" aria-hidden="true"><i class="pm-stat-fill" style="width:${f.pct}%"></i></div>
+        <p class="gr-sheet-facet__desc">${e(f.desc)} — <span>${e(f.detail)}</span></p>
+      </li>`;
+    }).join('');
+
+    const msRows = g.milestones.map(m => `<li class="gr-ms-item${m.done ? ' is-done' : ''}">
+      <span class="gr-ms-mark" aria-hidden="true">${m.done ? '◆' : '◇'}</span>
+      <div class="gr-ms-txt">
+        <b>${e(m.label)}</b>
+        <small>${e(m.desc)}</small>
+      </div>
+      <span class="gr-ms-prog">${e(m.progressText)}</span>
+    </li>`).join('');
+
+    this._dySheet(`
+      <p class="ency-cover__kicker">동반 성장 일지</p>
+      <div class="gr-sheet-hero">
+        <img class="gr-sheet-hero__av" src="${e(hero.avatar)}" alt="${e(hero.name)}" decoding="async"/>
+        <div class="gr-sheet-hero__txt">
+          <h3 class="dy-title">${e(cg.partnerTitle)}</h3>
+          <p class="dy-next">${e(g.stage.label)} 단계 · 총 소양 ${g.totalScore}점</p>
+        </div>
+      </div>
+      <div class="gr-stage-bar">
+        <div class="gr-stage-bar__track" aria-hidden="true"><i style="width:${g.stage.progressPct}%"></i></div>
+        <p class="gr-stage-bar__note">${e(g.stage.desc)} (${e(nextHint)})</p>
+      </div>
+      <blockquote class="gr-sheet-quote">“${e(cg.quote)}”</blockquote>
+
+      <h4 class="gr-sec-hd">6대 지성 소양 상세</h4>
+      <ul class="gr-sheet-facets">${facetRows}</ul>
+
+      <h4 class="gr-sec-hd">함께 이룬 성장 이정표 <small>${g.doneMilestones} / ${g.milestones.length}</small></h4>
+      <ul class="gr-ms-list">${msRows}</ul>
+
+      <div class="en-card-actions">
+        ${fromInspect
+          ? `<button type="button" class="rd-save" onclick="Mob.studyInspect()">‹ 서재 미니 방으로</button>`
+          : `<button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">발자취 성장 나침반 보기</button>`}
+        <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>
+      </div>`, '함께 쌓은 성장 일지');
   },
 
   /* 프린세스 메이커식 '지금의 나' 한 줄 칭호 */
@@ -359,7 +525,11 @@ Object.assign(Mob, {
       try { localStorage.setItem('study-outfit', 'default'); } catch {}
     }
     this._roomState.seq += 1;
-    this._roomState.bubble = hero.lines[this._roomState.seq % hero.lines.length];
+    const gHero = this._studyGrowth();
+    const cgHero = gHero && this._growth ? this._growth.companionGrowth(gHero, hero) : null;
+    this._roomState.bubble = (cgHero && gHero.totalScore > 0)
+      ? cgHero.quote
+      : hero.lines[this._roomState.seq % hero.lines.length];
     this._roomState.dialogWho = '';
     this._roomState.dialogTxt = '';
     this._roomState.expr = 'smile';
@@ -370,6 +540,11 @@ Object.assign(Mob, {
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    const banner = el('stRoomGrowthBanner');
+    if (banner && cgHero) {
+      const e = s => this._hmEsc(s);
+      banner.innerHTML = `<div class="st-gr-bar__txt"><b>${e(cgHero.partnerTitle)}</b><small>${e(cgHero.headline)}</small></div><span class="st-gr-bar__cta">일지 ›</span>`;
+    }
     const rail = el('rmOutfitsRail');
     if (rail) {
       const curO = this._studyOutfitId();
@@ -1883,6 +2058,13 @@ Object.assign(Mob, {
     };
 
     const hero = this._studyHeroMeta();
+    const g = this._studyGrowth();
+    if (g && g.totalScore > 0 && this._growth && this._roomState.seq % 3 === 0) {
+      const cg = this._growth.companionGrowth(g, hero);
+      if (cg.roomLines?.length) {
+        return cg.roomLines[this._roomState.seq % cg.roomLines.length];
+      }
+    }
     let pool = spot === 'desk' ? deskLines
       : spot === 'bookshelf' ? shelfLines
       : spot === 'tea' ? teaLines
@@ -2004,13 +2186,25 @@ Object.assign(Mob, {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const hasDayDark = !!(meta.imgDay && meta.imgDark);
     const darkKind = meta.darkKind || '야간';
-    const timePillHtml = (interactive && hasDayDark)
-      ? `<button type="button" class="rm-time-pill" data-rm-time-pill onclick="event.stopPropagation();Mob.studyToggleRoomLightDark()" aria-label="주간과 ${e(darkKind)} 배경 전환">${isDark ? `${e(darkKind)} · 주간 보기` : `주간 · ${e(darkKind)} 보기`}</button>`
+    const g = this._studyGrowth();
+    const hudOn = this._studyPmHudOn();
+    const topPillsHtml = interactive
+      ? `<div class="rm-top-pills">
+          <button type="button" class="rm-hud-pill${hudOn ? ' is-on' : ''}" data-rm-hud-btn aria-pressed="${hudOn}" onclick="event.stopPropagation();Mob.studyTogglePmHud()">${hudOn ? '소양 창 닫기' : '소양 창'}</button>
+          ${hasDayDark ? `<button type="button" class="rm-time-pill" data-rm-time-pill onclick="event.stopPropagation();Mob.studyToggleRoomLightDark()" aria-label="주간과 ${e(darkKind)} 배경 전환">${isDark ? `${e(darkKind)} · 주간 보기` : `주간 · ${e(darkKind)} 보기`}</button>` : ''}
+        </div>`
+      : '';
+    const pmOverlayHtml = (interactive && g)
+      ? `${this._studyPmDatePlaqueHTML(g.datePlaque, 'is-room')}
+         <div class="rm-pm-hud" data-rm-pm-hud${hudOn ? '' : ' hidden'}>
+           ${this._studyPmStatRowsHTML(g.facets, 'hud')}
+         </div>`
       : '';
 
-    return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
+    return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}${interactive && hudOn ? ' is-hud-on' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
       <img class="rm-bg-img" src="${this._roomBgImg(meta)}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
-      ${timePillHtml}
+      ${topPillsHtml}
+      ${pmOverlayHtml}
       ${npcHtml}
       ${friendHtml}
       ${petActors}
@@ -2907,6 +3101,8 @@ Object.assign(Mob, {
       st.diaries ? `일기 ${st.diaries}` : '',
       st.relics.length ? `보물 ${st.relics.length}` : '',
     ].filter(Boolean);
+    const hero = this._studyHeroMeta();
+    const g = this._studyGrowth();
     setTimeout(() => this._studyRoomEnsure(), 50);
     return `<section class="hm-study" id="hmStudySlot">
       <button type="button" class="hm-study__card" onclick="Mob.studyInspect()">
@@ -2920,6 +3116,7 @@ Object.assign(Mob, {
         <p class="hm-study__sub">${e(p.sub)}</p>
         ${chips.length ? `<p class="hm-study__chips">${e(chips.join(' · '))}</p>` : ''}
       </button>
+      ${this._studyCompanionCardHTML(g, hero)}
     </section>`;
   },
 
@@ -2932,6 +3129,10 @@ Object.assign(Mob, {
     if (!state.courses) {
       tasks.push(fetchJSON('/api/courses', {}, 15000)
         .then(d => { if (d?.fields) state.courses = d; }).catch(() => {}));
+    }
+    if (!state.lifeItems || !state.lifeItems.length) {
+      tasks.push(fetchJSON('/api/items/life', {}, 15000)
+        .then(d => { if (Array.isArray(d?.items)) state.lifeItems = d.items; }).catch(() => {}));
     }
     if (!tasks.length) return;
     await Promise.all(tasks);
@@ -2999,6 +3200,17 @@ Object.assign(Mob, {
       `<button type="button" class="st-scene-chip${scenePick === sp.id ? ' is-on' : ''}" data-scene-pick="${sp.id}" aria-pressed="${scenePick === sp.id}" onclick="Mob.studySetScene('${sp.id}')">${e(sp.label)}</button>`
     ).join('');
     const roomBtns = this._roomActionBtnsHTML();
+    const gInspect = this._studyGrowth();
+    const cgInspect = gInspect && this._growth ? this._growth.companionGrowth(gInspect, this._studyHeroMeta(curHero)) : null;
+    const growthBannerHtml = cgInspect
+      ? `<button type="button" class="st-gr-bar" id="stRoomGrowthBanner" onclick="Mob.studyOpenGrowthSheet(true)">
+          <div class="st-gr-bar__txt">
+            <b>${e(cgInspect.partnerTitle)}</b>
+            <small>${e(cgInspect.headline)}</small>
+          </div>
+          <span class="st-gr-bar__cta">일지 ›</span>
+        </button>`
+      : '';
 
     this._dySheet(`
       <p class="ency-cover__kicker">나의 작은 서재</p>
@@ -3017,6 +3229,7 @@ Object.assign(Mob, {
         <div class="rm-outfits" id="rmOutfitsRail" role="radiogroup" aria-label="옷장 의상 갈아입기"><span class="rm-rail-lbl">옷장</span>${outfitBtns}</div>
         <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기"><span class="rm-rail-lbl">공간</span>${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
+        ${growthBannerHtml}
         ${this._studyPortraitBarHTML(false)}
         <div class="rm-focus-bar" id="stFocusBar"${this._focusState.active ? '' : ' hidden'}>${this._studyFocusBarHTML()}</div>
         <div class="rm-acts" id="rmActsRail" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>

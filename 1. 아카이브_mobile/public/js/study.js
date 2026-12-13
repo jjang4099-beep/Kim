@@ -210,7 +210,7 @@ Object.assign(Mob, {
   _petTapTimer: null,
   _sceneTapIdx: 0,
   _sceneTapTimer: null,
-  _studySheetTab: 'room',
+  _studySheetTab: 'living',
 
   /* ── 아카이브 공식 2.5등신 미니어처 주인공 10인 (여 5인 + 남 5인 · 프메3 수채화) ── */
   _HEROES: [
@@ -2446,19 +2446,39 @@ Object.assign(Mob, {
     }
   },
 
+  _studyMountLiving(tries = 0) {
+    const host = el('stTabLiving');
+    if (!host || host.hidden) return;
+    if (window.LivingStageUI) {
+      window.LivingStageUI.mount(host);
+    } else if (tries < 20) {
+      setTimeout(() => this._studyMountLiving(tries + 1), 80);
+    }
+  },
+
   studySwitchTab(tab) {
-    this._studySheetTab = (tab === 'pet' || tab === 'scene') ? tab : 'room';
-    const pRoom  = el('stTabRoom');
-    const pScene = el('stTabScene');
-    const pPet   = el('stTabPet');
-    if (pRoom)  pRoom.hidden  = this._studySheetTab !== 'room';
-    if (pScene) pScene.hidden = this._studySheetTab !== 'scene';
-    if (pPet)   pPet.hidden   = this._studySheetTab !== 'pet';
+    const valid = ['living', 'room', 'scene', 'pet'];
+    this._studySheetTab = valid.includes(tab) ? tab : 'living';
+    const pLiving = el('stTabLiving');
+    const pRoom   = el('stTabRoom');
+    const pScene  = el('stTabScene');
+    const pPet    = el('stTabPet');
+    if (pLiving) pLiving.hidden = this._studySheetTab !== 'living';
+    if (pRoom)   pRoom.hidden   = this._studySheetTab !== 'room';
+    if (pScene)  pScene.hidden  = this._studySheetTab !== 'scene';
+    if (pPet)    pPet.hidden    = this._studySheetTab !== 'pet';
     document.querySelectorAll('[data-st-tab]').forEach(b => {
       const on = b.getAttribute('data-st-tab') === this._studySheetTab;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', String(on));
     });
+    const sheetPanel = el('dySheet')?.querySelector('.en-sheet__panel');
+    if (sheetPanel) sheetPanel.classList.toggle('is-living-wide', this._studySheetTab === 'living');
+    if (this._studySheetTab === 'living') {
+      this._studyMountLiving();
+    } else {
+      window.LivingStageUI?.unmount?.();
+    }
     if (this._studySheetTab === 'room') this._studyRoomEnsure();
   },
 
@@ -2482,7 +2502,7 @@ Object.assign(Mob, {
       <button type="button" class="hm-study__card" onclick="Mob.studyInspect()">
         <div class="hm-study__head">
           <span class="ency-cover__kicker">나의 작은 서재</span>
-          <span class="hm-study__hint">서재 들여다보기 ›</span>
+          <span class="hm-study__hint">살아있는 공간 · 서재 열기 ›</span>
         </div>
         ${this._studyMiniRoomHTML(st, false)}
         ${this._studyPortraitBarHTML(true)}
@@ -2574,11 +2594,15 @@ Object.assign(Mob, {
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
 
-      <div class="st-tabs is-3" role="tablist" aria-label="서재 보기 전환">
+      <div class="st-tabs is-4" role="tablist" aria-label="서재 보기 전환">
+        <button type="button" class="st-tab${tab === 'living' ? ' is-on' : ''}" role="tab" data-st-tab="living" aria-selected="${tab === 'living'}" onclick="Mob.studySwitchTab('living')">살아있는 공간</button>
         <button type="button" class="st-tab${tab === 'room' ? ' is-on' : ''}" role="tab" data-st-tab="room" aria-selected="${tab === 'room'}" onclick="Mob.studySwitchTab('room')">미니 방</button>
         <button type="button" class="st-tab${tab === 'scene' ? ' is-on' : ''}" role="tab" data-st-tab="scene" aria-selected="${tab === 'scene'}" onclick="Mob.studySwitchTab('scene')">일러스트</button>
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
+
+      <!-- 탭 0: Track C 살아있는 공간 2D 캔버스 스테이지 (7공간 × 10인 × 테마 스킨 · 뽀모도로 · 3지선다 톡) -->
+      <div id="stTabLiving"${tab !== 'living' ? ' hidden' : ''}></div>
 
       <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 10인 미니어처 + 옷장 + 31공간 + 특수 액션 -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
@@ -2639,7 +2663,12 @@ Object.assign(Mob, {
         <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('all')">백과사전 펼치기</button>
         <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>
       </div>`, '나의 작은 서재');
-    setTimeout(() => this._studyRoomEnsure(), 50);
+    const sheetPanel = el('dySheet')?.querySelector('.en-sheet__panel');
+    if (sheetPanel) sheetPanel.classList.toggle('is-living-wide', tab === 'living');
+    setTimeout(() => {
+      if (this._studySheetTab === 'living') this._studyMountLiving();
+      this._studyRoomEnsure();
+    }, 50);
   },
 
 });

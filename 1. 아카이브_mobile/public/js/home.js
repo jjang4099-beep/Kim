@@ -290,6 +290,7 @@ Object.assign(Mob, {
   _applyResolvedTheme(resolved) {
     document.documentElement.setAttribute('data-theme', resolved);
     this._syncThemeColor(resolved);
+    window.LivingStageUI?.syncTheme?.(resolved);
     document.querySelectorAll('iframe.embed-frame').forEach(f => {
       try { f.contentDocument?.documentElement.setAttribute('data-theme', resolved); } catch {}
     });

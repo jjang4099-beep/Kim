@@ -1,0 +1,773 @@
+{
+  "format": "webp",
+  "characters": {
+    "sera": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/sera/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/sera/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/sera/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/sera/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/sera/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/sera/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/sera/study/mini/sit_floor.webp",
+          "public/assets/sliced/characters/sera/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/sera/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "mini": [
+          "public/assets/sliced/characters/sera/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/sera/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/sera/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/sera/sporty/mini/sit_floor.webp",
+          "public/assets/sliced/characters/sera/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/sera/sporty/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/sera/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/sera/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/sera/sporty/standing/blush_reaction.webp"
+        ]
+      },
+      "spa": {
+        "mini": [
+          "public/assets/sliced/characters/sera/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/sera/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/sera/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/sera/spa/mini/sit_floor.webp",
+          "public/assets/sliced/characters/sera/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/sera/spa/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/sera/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/sera/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/sera/spa/standing/blush_reaction.webp"
+        ]
+      },
+      "homewear": {
+        "standing": [
+          "public/assets/sliced/characters/sera/homewear/standing/idle_prop.webp",
+          "public/assets/sliced/characters/sera/homewear/standing/greet_wave.webp",
+          "public/assets/sliced/characters/sera/homewear/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/sera/homewear/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/sera/homewear/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/sera/homewear/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/sera/homewear/mini/sit_floor.webp",
+          "public/assets/sliced/characters/sera/homewear/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/sera/homewear/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/sera/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/sera/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/sera/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/sera/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/sera/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/sera/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/sera/office/mini/sit_floor.webp",
+          "public/assets/sliced/characters/sera/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/sera/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "lina": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/lina/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/lina/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/lina/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/lina/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/lina/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/lina/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/lina/study/mini/sit_floor.webp",
+          "public/assets/sliced/characters/lina/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/lina/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/lina/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/lina/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/lina/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/lina/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/lina/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/lina/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/lina/sporty/mini/sit_floor.webp",
+          "public/assets/sliced/characters/lina/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/lina/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/lina/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/lina/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/lina/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/lina/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/lina/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/lina/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/lina/spa/mini/sit_floor.webp",
+          "public/assets/sliced/characters/lina/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/lina/spa/mini/idle_front.webp"
+        ]
+      },
+      "homewear": {
+        "standing": [
+          "public/assets/sliced/characters/lina/homewear/standing/idle_prop.webp",
+          "public/assets/sliced/characters/lina/homewear/standing/greet_wave.webp",
+          "public/assets/sliced/characters/lina/homewear/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/lina/homewear/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/lina/homewear/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/lina/homewear/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/lina/homewear/mini/sit_floor.webp",
+          "public/assets/sliced/characters/lina/homewear/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/lina/homewear/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/lina/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/lina/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/lina/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/lina/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/lina/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/lina/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/lina/office/mini/sit_floor.webp",
+          "public/assets/sliced/characters/lina/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/lina/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "hayoon": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/hayoon/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/hayoon/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/hayoon/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/hayoon/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/hayoon/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/hayoon/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/hayoon/study/mini/sit_floor.webp",
+          "public/assets/sliced/characters/hayoon/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/hayoon/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/hayoon/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/hayoon/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/hayoon/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/hayoon/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/hayoon/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/hayoon/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/hayoon/sporty/mini/sit_floor.webp",
+          "public/assets/sliced/characters/hayoon/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/hayoon/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/hayoon/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/hayoon/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/hayoon/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/hayoon/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/hayoon/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/hayoon/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/hayoon/spa/mini/sit_floor.webp",
+          "public/assets/sliced/characters/hayoon/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/hayoon/spa/mini/idle_front.webp"
+        ]
+      },
+      "homewear": {
+        "standing": [
+          "public/assets/sliced/characters/hayoon/homewear/standing/idle_prop.webp",
+          "public/assets/sliced/characters/hayoon/homewear/standing/greet_wave.webp",
+          "public/assets/sliced/characters/hayoon/homewear/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/hayoon/homewear/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/hayoon/homewear/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/hayoon/homewear/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/hayoon/homewear/mini/sit_floor.webp",
+          "public/assets/sliced/characters/hayoon/homewear/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/hayoon/homewear/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/hayoon/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/hayoon/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/hayoon/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/hayoon/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/hayoon/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/hayoon/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/hayoon/office/mini/sit_floor.webp",
+          "public/assets/sliced/characters/hayoon/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/hayoon/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "claire": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/claire/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/claire/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/claire/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/claire/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/claire/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/claire/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/claire/study/mini/sit_floor.webp",
+          "public/assets/sliced/characters/claire/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/claire/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/claire/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/claire/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/claire/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/claire/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/claire/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/claire/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/claire/sporty/mini/sit_floor.webp",
+          "public/assets/sliced/characters/claire/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/claire/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/claire/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/claire/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/claire/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/claire/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/claire/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/claire/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/claire/spa/mini/sit_floor.webp",
+          "public/assets/sliced/characters/claire/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/claire/spa/mini/idle_front.webp"
+        ]
+      },
+      "homewear": {
+        "standing": [
+          "public/assets/sliced/characters/claire/homewear/standing/idle_prop.webp",
+          "public/assets/sliced/characters/claire/homewear/standing/greet_wave.webp",
+          "public/assets/sliced/characters/claire/homewear/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/claire/homewear/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/claire/homewear/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/claire/homewear/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/claire/homewear/mini/sit_floor.webp",
+          "public/assets/sliced/characters/claire/homewear/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/claire/homewear/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/claire/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/claire/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/claire/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/claire/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/claire/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/claire/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/claire/office/mini/sit_floor.webp",
+          "public/assets/sliced/characters/claire/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/claire/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "moa": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/moa/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/moa/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/moa/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/moa/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/moa/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/moa/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/moa/study/mini/sit_floor.webp",
+          "public/assets/sliced/characters/moa/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/moa/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/moa/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/moa/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/moa/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/moa/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/moa/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/moa/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/moa/sporty/mini/sit_floor.webp",
+          "public/assets/sliced/characters/moa/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/moa/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/moa/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/moa/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/moa/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/moa/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/moa/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/moa/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/moa/spa/mini/sit_floor.webp",
+          "public/assets/sliced/characters/moa/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/moa/spa/mini/idle_front.webp"
+        ]
+      },
+      "homewear": {
+        "standing": [
+          "public/assets/sliced/characters/moa/homewear/standing/idle_prop.webp",
+          "public/assets/sliced/characters/moa/homewear/standing/greet_wave.webp",
+          "public/assets/sliced/characters/moa/homewear/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/moa/homewear/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/moa/homewear/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/moa/homewear/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/moa/homewear/mini/sit_floor.webp",
+          "public/assets/sliced/characters/moa/homewear/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/moa/homewear/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/moa/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/moa/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/moa/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/moa/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/moa/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/moa/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/moa/office/mini/sit_floor.webp",
+          "public/assets/sliced/characters/moa/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/moa/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "kyle": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/kyle/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/kyle/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/kyle/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/kyle/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/kyle/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/kyle/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/kyle/study/mini/sit_chair.webp",
+          "public/assets/sliced/characters/kyle/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/kyle/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/kyle/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/kyle/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/kyle/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/kyle/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/kyle/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/kyle/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/kyle/sporty/mini/sit_chair.webp",
+          "public/assets/sliced/characters/kyle/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/kyle/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/kyle/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/kyle/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/kyle/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/kyle/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/kyle/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/kyle/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/kyle/spa/mini/sit_chair.webp",
+          "public/assets/sliced/characters/kyle/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/kyle/spa/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/kyle/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/kyle/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/kyle/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/kyle/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/kyle/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/kyle/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/kyle/office/mini/sit_chair.webp",
+          "public/assets/sliced/characters/kyle/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/kyle/office/mini/idle_front.webp"
+        ]
+      }
+    },
+    "noah": {
+      "study": {
+        "mini": [
+          "public/assets/sliced/characters/noah/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/noah/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/noah/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/noah/study/mini/sit_chair.webp",
+          "public/assets/sliced/characters/noah/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/noah/study/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/noah/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/noah/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/noah/study/standing/blush_reaction.webp"
+        ]
+      },
+      "sporty": {
+        "mini": [
+          "public/assets/sliced/characters/noah/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/noah/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/noah/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/noah/sporty/mini/sit_chair.webp",
+          "public/assets/sliced/characters/noah/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/noah/sporty/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/noah/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/noah/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/noah/sporty/standing/blush_reaction.webp"
+        ]
+      },
+      "spa": {
+        "mini": [
+          "public/assets/sliced/characters/noah/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/noah/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/noah/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/noah/spa/mini/sit_chair.webp",
+          "public/assets/sliced/characters/noah/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/noah/spa/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/noah/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/noah/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/noah/spa/standing/blush_reaction.webp"
+        ]
+      },
+      "office": {
+        "mini": [
+          "public/assets/sliced/characters/noah/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/noah/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/noah/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/noah/office/mini/sit_chair.webp",
+          "public/assets/sliced/characters/noah/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/noah/office/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/noah/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/noah/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/noah/office/standing/blush_reaction.webp"
+        ]
+      }
+    },
+    "theo": {
+      "study": {
+        "mini": [
+          "public/assets/sliced/characters/theo/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/theo/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/theo/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/theo/study/mini/sit_chair.webp",
+          "public/assets/sliced/characters/theo/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/theo/study/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/theo/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/theo/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/theo/study/standing/blush_reaction.webp"
+        ]
+      },
+      "sporty": {
+        "mini": [
+          "public/assets/sliced/characters/theo/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/theo/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/theo/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/theo/sporty/mini/sit_chair.webp",
+          "public/assets/sliced/characters/theo/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/theo/sporty/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/theo/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/theo/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/theo/sporty/standing/blush_reaction.webp"
+        ]
+      },
+      "spa": {
+        "mini": [
+          "public/assets/sliced/characters/theo/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/theo/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/theo/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/theo/spa/mini/sit_chair.webp",
+          "public/assets/sliced/characters/theo/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/theo/spa/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/theo/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/theo/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/theo/spa/standing/blush_reaction.webp"
+        ]
+      },
+      "office": {
+        "mini": [
+          "public/assets/sliced/characters/theo/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/theo/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/theo/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/theo/office/mini/sit_chair.webp",
+          "public/assets/sliced/characters/theo/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/theo/office/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/theo/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/theo/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/theo/office/standing/blush_reaction.webp"
+        ]
+      }
+    },
+    "leon": {
+      "study": {
+        "standing": [
+          "public/assets/sliced/characters/leon/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/leon/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/leon/study/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/leon/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/leon/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/leon/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/leon/study/mini/sit_chair.webp",
+          "public/assets/sliced/characters/leon/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/leon/study/mini/idle_front.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/leon/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/leon/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/leon/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/leon/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/leon/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/leon/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/leon/sporty/mini/sit_chair.webp",
+          "public/assets/sliced/characters/leon/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/leon/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/leon/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/leon/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/leon/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/leon/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/leon/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/leon/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/leon/spa/mini/sit_chair.webp",
+          "public/assets/sliced/characters/leon/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/leon/spa/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "mini": [
+          "public/assets/sliced/characters/leon/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/leon/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/leon/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/leon/office/mini/sit_chair.webp",
+          "public/assets/sliced/characters/leon/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/leon/office/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/leon/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/leon/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/leon/office/standing/blush_reaction.webp"
+        ]
+      }
+    },
+    "yujin": {
+      "study": {
+        "mini": [
+          "public/assets/sliced/characters/yujin/study/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/yujin/study/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/yujin/study/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/yujin/study/mini/sit_chair.webp",
+          "public/assets/sliced/characters/yujin/study/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/yujin/study/mini/idle_front.webp"
+        ],
+        "standing": [
+          "public/assets/sliced/characters/yujin/study/standing/idle_prop.webp",
+          "public/assets/sliced/characters/yujin/study/standing/greet_wave.webp",
+          "public/assets/sliced/characters/yujin/study/standing/blush_reaction.webp"
+        ]
+      },
+      "sporty": {
+        "standing": [
+          "public/assets/sliced/characters/yujin/sporty/standing/idle_prop.webp",
+          "public/assets/sliced/characters/yujin/sporty/standing/greet_wave.webp",
+          "public/assets/sliced/characters/yujin/sporty/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/yujin/sporty/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/yujin/sporty/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/yujin/sporty/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/yujin/sporty/mini/sit_chair.webp",
+          "public/assets/sliced/characters/yujin/sporty/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/yujin/sporty/mini/idle_front.webp"
+        ]
+      },
+      "spa": {
+        "standing": [
+          "public/assets/sliced/characters/yujin/spa/standing/idle_prop.webp",
+          "public/assets/sliced/characters/yujin/spa/standing/greet_wave.webp",
+          "public/assets/sliced/characters/yujin/spa/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/yujin/spa/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/yujin/spa/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/yujin/spa/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/yujin/spa/mini/sit_chair.webp",
+          "public/assets/sliced/characters/yujin/spa/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/yujin/spa/mini/idle_front.webp"
+        ]
+      },
+      "office": {
+        "standing": [
+          "public/assets/sliced/characters/yujin/office/standing/idle_prop.webp",
+          "public/assets/sliced/characters/yujin/office/standing/greet_wave.webp",
+          "public/assets/sliced/characters/yujin/office/standing/blush_reaction.webp"
+        ],
+        "mini": [
+          "public/assets/sliced/characters/yujin/office/mini/walk_front_diag.webp",
+          "public/assets/sliced/characters/yujin/office/mini/walk_back_right_diag.webp",
+          "public/assets/sliced/characters/yujin/office/mini/walk_back_left_diag.webp",
+          "public/assets/sliced/characters/yujin/office/mini/sit_chair.webp",
+          "public/assets/sliced/characters/yujin/office/mini/blush_reaction.webp",
+          "public/assets/sliced/characters/yujin/office/mini/idle_front.webp"
+        ]
+      }
+    }
+  },
+  "npcs": {
+    "coworking_lounge": [
+      "public/assets/sliced/npcs/coworking_lounge/npc_barista_f0.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_designer_f0.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_planner_f0.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_cat_latte_f0.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_barista_f1.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_designer_f1.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_planner_f1.webp",
+      "public/assets/sliced/npcs/coworking_lounge/npc_cat_latte_f1.webp"
+    ],
+    "travel_athens_plaka": [
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_philosopher_f0.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_olive_shop_f0.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_musician_f0.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_cat_apollo_f0.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_philosopher_f1.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_olive_shop_f1.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_musician_f1.webp",
+      "public/assets/sliced/npcs/travel_athens_plaka/npc_athens_cat_apollo_f1.webp"
+    ],
+    "travel_paris_seine": [
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_waiter_f0.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_painter_f0.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_bouquiniste_f0.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_cat_macaron_f0.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_waiter_f1.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_painter_f1.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_bouquiniste_f1.webp",
+      "public/assets/sliced/npcs/travel_paris_seine/npc_paris_cat_macaron_f1.webp"
+    ],
+    "travel_newyork_centralpark": [
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_bagel_vendor_f0.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_saxophonist_f0.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_book_sketcher_f0.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_squirrel_peanut_f0.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_bagel_vendor_f1.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_saxophonist_f1.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_book_sketcher_f1.webp",
+      "public/assets/sliced/npcs/travel_newyork_centralpark/npc_ny_squirrel_peanut_f1.webp"
+    ],
+    "travel_tokyo_tower": [
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_master_f0.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_photographer_f0.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_bookclerk_f0.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_shiba_mochi_f0.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_master_f1.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_photographer_f1.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_bookclerk_f1.webp",
+      "public/assets/sliced/npcs/travel_tokyo_tower/npc_tokyo_shiba_mochi_f1.webp"
+    ],
+    "travel_seoul_hangang": [
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_kiosk_owner_f0.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_busker_f0.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_bike_guide_f0.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_jindo_baekgu_f0.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_kiosk_owner_f1.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_busker_f1.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_bike_guide_f1.webp",
+      "public/assets/sliced/npcs/travel_seoul_hangang/npc_seoul_jindo_baekgu_f1.webp"
+    ],
+    "travel_rome_piazza": [
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_gelato_owner_f0.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_accordionist_f0.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_art_historian_f0.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_dachshund_mocha_f0.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_gelato_owner_f1.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_accordionist_f1.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_art_historian_f1.webp",
+      "public/assets/sliced/npcs/travel_rome_piazza/npc_rome_dachshund_mocha_f1.webp"
+    ]
+  },
+  "missing_files": []
+}

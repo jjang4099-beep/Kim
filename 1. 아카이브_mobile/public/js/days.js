@@ -132,6 +132,7 @@ Object.assign(Mob, {
   },
   dyClose() {
     const sheet = el('dySheet'); if (!sheet || sheet.hidden) return;
+    window.LivingStageUI?.unmount?.();
     sheet.classList.remove('is-open');
     setTimeout(() => { sheet.hidden = true; }, 200);
   },

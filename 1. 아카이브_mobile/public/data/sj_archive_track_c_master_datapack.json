@@ -1,0 +1,2634 @@
+{
+  "schema_version": "1.0.0",
+  "project": "SJ 아카이브 (나의 서재 동반자)",
+  "engine": "Antigravity 2D Study & Travel Companion Engine",
+  "generated_date": "2026-12-13",
+  "coordinate_system": {
+    "origin": "top_left",
+    "normalized_range": [
+      0.0,
+      1.0
+    ],
+    "reference_aspect_ratio": "16:9",
+    "mobile_viewport_target_px": 375,
+    "mobile_camera_mode": "pan_horizontal_with_character_follow"
+  },
+  "sprite_slicing_presets": {
+    "standing_5head_1x3": {
+      "rows": 1,
+      "cols": 3,
+      "chroma_key_bg": "#FFFFFF",
+      "frame_map": {
+        "0": "idle_prop",
+        "1": "greet_wave",
+        "2": "blush_reaction"
+      },
+      "default_scale": {
+        "female": 1.0,
+        "male_office_v2": 0.96
+      }
+    },
+    "mini_female_2x3": {
+      "rows": 2,
+      "cols": 3,
+      "chroma_key_bg": "#FFFFFF",
+      "frame_map": {
+        "0": "walk_front_diag",
+        "1": "walk_back_right_diag",
+        "2": "walk_back_left_diag",
+        "3": "sit_floor",
+        "4": "blush_reaction",
+        "5": "idle_front"
+      },
+      "sit_type": "sit_floor",
+      "pivot": [
+        0.5,
+        0.94
+      ]
+    },
+    "mini_male_1x6": {
+      "rows": 1,
+      "cols": 6,
+      "chroma_key_bg": "#FFFFFF",
+      "frame_map": {
+        "0": "walk_front_diag",
+        "1": "walk_back_right_diag",
+        "2": "walk_back_left_diag",
+        "3": "sit_chair",
+        "4": "blush_reaction",
+        "5": "idle_front"
+      },
+      "sit_type": "sit_chair",
+      "pivot": [
+        0.5,
+        0.94
+      ],
+      "frame_overrides": {
+        "3": {
+          "pivot_x_offset": 0.025,
+          "note": "나무 의자 착석 프레임 수평 정렬 여유"
+        }
+      }
+    },
+    "npc_cast_4_2frame": {
+      "rows": 2,
+      "cols": 4,
+      "chroma_key_bg": "#FFFFFF",
+      "frame_order": [
+        "row0_frame1",
+        "row1_frame2"
+      ],
+      "loop_mode": "alternate",
+      "pivot": [
+        0.5,
+        0.95
+      ]
+    },
+    "cg_gallery_4x3": {
+      "aspect_ratio": "4:3",
+      "full_bleed": true,
+      "ui_bottom_safe_zone_ratio": 0.24
+    }
+  },
+  "characters": [
+    {
+      "id": "sera",
+      "name_ko": "세라",
+      "gender": "female",
+      "mini_preset": "mini_female_2x3",
+      "scale_overrides": {},
+      "themes": {
+        "study": {
+          "standing": "sera_study_sprites_5head.jpg",
+          "mini": "sera_study_mini_6pose.jpg",
+          "cg": "sera_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "sera_sporty_dolphin_sprites_5head.jpg",
+          "mini": "sera_sporty_dolphin_mini_6pose.jpg",
+          "cg": "sera_sporty_dolphin_cg.jpg"
+        },
+        "spa": {
+          "standing": "sera_spa_swimsuit_sprites_5head.jpg",
+          "mini": "sera_spa_swimsuit_mini_6pose.jpg",
+          "cg": "sera_spa_swimsuit_cg.jpg"
+        },
+        "homewear": {
+          "standing": "sera_cami_dolphin_sprites_5head.jpg",
+          "mini": "sera_cami_dolphin_mini_6pose.jpg"
+        },
+        "office": {
+          "standing": "sera_office_sprites_5head.jpg",
+          "mini": "sera_office_mini_6pose.jpg",
+          "cg": "sera_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "lina",
+      "name_ko": "리나",
+      "gender": "female",
+      "mini_preset": "mini_female_2x3",
+      "glasses_policy": "optional_lenses_allowed",
+      "scale_overrides": {},
+      "themes": {
+        "study": {
+          "standing": "lina_study_sprites_5head_v2.jpg",
+          "mini": "lina_study_mini_6pose.jpg",
+          "cg": "lina_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "lina_sporty_dolphin_sprites_5head.jpg",
+          "mini": "lina_sporty_dolphin_mini_6pose.jpg",
+          "cg": "lina_sporty_dolphin_cg.jpg"
+        },
+        "spa": {
+          "standing": "lina_spa_swimsuit_sprites_5head.jpg",
+          "mini": "lina_spa_swimsuit_mini_6pose.jpg",
+          "cg": "lina_spa_swimsuit_cg.jpg"
+        },
+        "homewear": {
+          "standing": "lina_cami_dolphin_sprites_5head.jpg",
+          "mini": "lina_cami_dolphin_mini_6pose.jpg"
+        },
+        "office": {
+          "standing": "lina_office_sprites_5head.jpg",
+          "mini": "lina_office_mini_6pose.jpg",
+          "cg": "lina_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "hayoon",
+      "name_ko": "하윤",
+      "gender": "female",
+      "mini_preset": "mini_female_2x3",
+      "scale_overrides": {},
+      "themes": {
+        "study": {
+          "standing": "hayoon_study_sprites_5head.jpg",
+          "mini": "hayoon_study_mini_6pose.jpg",
+          "cg": "hayoon_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "hayoon_sporty_dolphin_sprites_5head.jpg",
+          "mini": "hayoon_sporty_dolphin_mini_6pose.jpg",
+          "cg": "hayoon_sporty_dolphin_cg.jpg"
+        },
+        "spa": {
+          "standing": "hayoon_spa_swimsuit_sprites_5head.jpg",
+          "mini": "hayoon_spa_swimsuit_mini_6pose.jpg",
+          "cg": "hayoon_spa_swimsuit_cg.jpg"
+        },
+        "homewear": {
+          "standing": "hayoon_cami_dolphin_sprites_5head_v2.jpg",
+          "mini": "hayoon_cami_dolphin_mini_6pose_v2.jpg"
+        },
+        "office": {
+          "standing": "hayoon_office_sprites_5head.jpg",
+          "mini": "hayoon_office_mini_6pose.jpg",
+          "cg": "hayoon_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "claire",
+      "name_ko": "클레어",
+      "gender": "female",
+      "mini_preset": "mini_female_2x3",
+      "scale_overrides": {},
+      "themes": {
+        "study": {
+          "standing": "claire_study_sprites_5head.jpg",
+          "mini": "claire_study_mini_6pose.jpg",
+          "cg": "claire_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "claire_sporty_dolphin_sprites_5head.jpg",
+          "mini": "claire_sporty_dolphin_mini_6pose.jpg",
+          "cg": "claire_sporty_dolphin_cg.jpg"
+        },
+        "spa": {
+          "standing": "claire_spa_swimsuit_sprites_5head.jpg",
+          "mini": "claire_spa_swimsuit_mini_6pose.jpg",
+          "cg": "claire_spa_swimsuit_cg.jpg"
+        },
+        "homewear": {
+          "standing": "claire_cami_dolphin_sprites_5head.jpg",
+          "mini": "claire_cami_dolphin_mini_6pose.jpg"
+        },
+        "office": {
+          "standing": "claire_office_sprites_5head.jpg",
+          "mini": "claire_office_mini_6pose.jpg",
+          "cg": "claire_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "moa",
+      "name_ko": "모아",
+      "gender": "female",
+      "mini_preset": "mini_female_2x3",
+      "scale_overrides": {},
+      "themes": {
+        "study": {
+          "standing": "moa_study_sprites_5head_v2.jpg",
+          "mini": "moa_study_mini_6pose.jpg",
+          "cg": "moa_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "moa_sporty_dolphin_sprites_5head.jpg",
+          "mini": "moa_sporty_dolphin_mini_6pose.jpg",
+          "cg": "moa_sporty_dolphin_cg.jpg"
+        },
+        "spa": {
+          "standing": "moa_spa_swimsuit_sprites_5head.jpg",
+          "mini": "moa_spa_swimsuit_mini_6pose.jpg",
+          "cg": "moa_spa_swimsuit_cg_v2.jpg"
+        },
+        "homewear": {
+          "standing": "moa_cami_dolphin_sprites_5head.jpg",
+          "mini": "moa_cami_dolphin_mini_6pose.jpg"
+        },
+        "office": {
+          "standing": "moa_office_sprites_5head.jpg",
+          "mini": "moa_office_mini_6pose.jpg",
+          "cg": "moa_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "kyle",
+      "name_ko": "카일",
+      "gender": "male",
+      "mini_preset": "mini_male_1x6",
+      "scale_overrides": {
+        "office_standing": 0.96
+      },
+      "themes": {
+        "study": {
+          "standing": "kyle_study_sprites_5head_v2.jpg",
+          "mini": "kyle_study_mini_6pose.jpg",
+          "cg": "kyle_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "kyle_sporty_casual_sprites_5head.jpg",
+          "mini": "kyle_sporty_casual_mini_6pose.jpg",
+          "cg": "kyle_sporty_casual_cg.jpg"
+        },
+        "spa": {
+          "standing": "kyle_spa_resort_sprites_5head.jpg",
+          "mini": "kyle_spa_resort_mini_6pose.jpg",
+          "cg": "kyle_spa_resort_cg.jpg"
+        },
+        "office": {
+          "standing": "kyle_office_sprites_5head_v2.jpg",
+          "mini": "kyle_office_mini_6pose.jpg",
+          "cg": "kyle_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "noah",
+      "name_ko": "노아",
+      "gender": "male",
+      "mini_preset": "mini_male_1x6",
+      "scale_overrides": {
+        "office_standing": 0.96
+      },
+      "themes": {
+        "study": {
+          "standing": "noah_study_sprites_5head_v2.jpg",
+          "mini": "noah_study_mini_6pose.jpg",
+          "cg": "noah_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "noah_sporty_casual_sprites_5head.jpg",
+          "mini": "noah_sporty_casual_mini_6pose.jpg",
+          "cg": "noah_sporty_casual_cg.jpg"
+        },
+        "spa": {
+          "standing": "noah_spa_resort_sprites_5head.jpg",
+          "mini": "noah_spa_resort_mini_6pose.jpg",
+          "cg": "noah_spa_resort_cg.jpg"
+        },
+        "office": {
+          "standing": "noah_office_sprites_5head_v2.jpg",
+          "mini": "noah_office_mini_6pose.jpg",
+          "cg": "noah_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "theo",
+      "name_ko": "테오",
+      "gender": "male",
+      "mini_preset": "mini_male_1x6",
+      "scale_overrides": {
+        "office_standing": 0.96
+      },
+      "themes": {
+        "study": {
+          "standing": "theo_study_sprites_5head_v2.jpg",
+          "mini": "theo_study_mini_6pose.jpg",
+          "cg": "theo_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "theo_sporty_casual_sprites_5head.jpg",
+          "mini": "theo_sporty_casual_mini_6pose.jpg",
+          "cg": "theo_sporty_casual_cg.jpg"
+        },
+        "spa": {
+          "standing": "theo_spa_resort_sprites_5head_v2.jpg",
+          "mini": "theo_spa_resort_mini_6pose.jpg",
+          "cg": "theo_spa_resort_cg.jpg"
+        },
+        "office": {
+          "standing": "theo_office_sprites_5head_v2.jpg",
+          "mini": "theo_office_mini_6pose.jpg",
+          "cg": "theo_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "leon",
+      "name_ko": "레온",
+      "gender": "male",
+      "mini_preset": "mini_male_1x6",
+      "scale_overrides": {
+        "office_standing": 0.96
+      },
+      "themes": {
+        "study": {
+          "standing": "leon_study_sprites_5head_v2.jpg",
+          "mini": "leon_study_mini_6pose.jpg",
+          "cg": "leon_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "leon_sporty_casual_sprites_5head.jpg",
+          "mini": "leon_sporty_casual_mini_6pose.jpg",
+          "cg": "leon_sporty_casual_cg.jpg"
+        },
+        "spa": {
+          "standing": "leon_spa_resort_sprites_5head.jpg",
+          "mini": "leon_spa_resort_mini_6pose.jpg",
+          "cg": "leon_spa_resort_cg.jpg"
+        },
+        "office": {
+          "standing": "leon_office_sprites_5head_v2.jpg",
+          "mini": "leon_office_mini_6pose.jpg",
+          "cg": "leon_office_cg.jpg"
+        }
+      }
+    },
+    {
+      "id": "yujin",
+      "name_ko": "유진",
+      "gender": "male",
+      "mini_preset": "mini_male_1x6",
+      "scale_overrides": {
+        "study_mini_scaleY": 0.94,
+        "office_standing": 0.96
+      },
+      "themes": {
+        "study": {
+          "standing": "yujin_study_sprites_5head_v2.jpg",
+          "mini": "yujin_study_mini_6pose_v2.jpg",
+          "cg": "yujin_study_cg.jpg"
+        },
+        "sporty": {
+          "standing": "yujin_sporty_casual_sprites_5head.jpg",
+          "mini": "yujin_sporty_casual_mini_6pose.jpg",
+          "cg": "yujin_sporty_casual_cg.jpg"
+        },
+        "spa": {
+          "standing": "yujin_spa_resort_sprites_5head.jpg",
+          "mini": "yujin_spa_resort_mini_6pose.jpg",
+          "cg": "yujin_spa_resort_cg.jpg"
+        },
+        "office": {
+          "standing": "yujin_office_sprites_5head_v2.jpg",
+          "mini": "yujin_office_mini_6pose.jpg",
+          "cg": "yujin_office_cg.jpg"
+        }
+      }
+    }
+  ],
+  "guardian_pets": [
+    {
+      "id": "bori",
+      "name_ko": "보리",
+      "allowed_spot_types": [
+        "sit_floor",
+        "walkable"
+      ]
+    },
+    {
+      "id": "nox",
+      "name_ko": "녹스",
+      "allowed_spot_types": [
+        "sit_floor",
+        "walkable"
+      ]
+    },
+    {
+      "id": "minerva",
+      "name_ko": "미네르바",
+      "allowed_spot_types": [
+        "sit_floor",
+        "walkable"
+      ]
+    },
+    {
+      "id": "lumen",
+      "name_ko": "루멘",
+      "allowed_spot_types": [
+        "sit_floor",
+        "walkable"
+      ]
+    },
+    {
+      "id": "sol",
+      "name_ko": "솔",
+      "allowed_spot_types": [
+        "sit_floor",
+        "walkable"
+      ]
+    }
+  ],
+  "break_talk_system": {
+    "trigger_timing": "pomodoro_break_start",
+    "tone_mix_ratio": {
+      "slice_of_life_and_culture": 0.7,
+      "charm_and_approach": 0.3
+    },
+    "choice_schema": {
+      "choice_1_cool_support": {
+        "action": "short_outing_state",
+        "duration_min": 10,
+        "reward": "memory_album_souvenir"
+      },
+      "choice_2_practical_advice": {
+        "action": "empathy_dialogue",
+        "reward": "next_session_focus_buff_15pct"
+      },
+      "choice_3_subtle_hold": {
+        "action": "show_standing_frame_2_blush",
+        "ui_cta": "start_next_pomodoro_timer"
+      }
+    }
+  },
+  "qa_retouch_queue": [
+    {
+      "asset": "npc_coworking_cast_4_mini_action_2frame.jpg",
+      "severity": "minor",
+      "note": "1열 바리스타 머그컵 아래 미세 카운터 조각 알파 마스킹 / 2열 노트북 미세 로고 단색 처리"
+    },
+    {
+      "asset": "npc_travel_paris_cast_4_mini_action_2frame.jpg",
+      "severity": "minor",
+      "note": "1열 웨이터 Frame 1 크루아상 제거해 Frame 2(커피잔 단독)와 소품 통일"
+    },
+    {
+      "asset": "npc_travel_rome_cast_4_mini_action_2frame.jpg",
+      "severity": "minor",
+      "note": "3열 미술사 가이드 Frame 2에 가이드북 미표시(두루마리 지도만 유지) — 저속 루프 허용 또는 소품 통일 선택"
+    },
+    {
+      "asset": "event_travel_seoul_postcard_cg.jpg",
+      "severity": "minor",
+      "note": "우측 황동 N서울타워 참 받침대 미세 오타(SOEUL) 단색 황동톤 패치 권장"
+    },
+    {
+      "asset": "event_travel_athens_postcard_cg.jpg",
+      "severity": "low",
+      "note": "올빼미 황동 주화 테두리 장식 각인(EOCE 형태) — 고대 풍화 문양으로 자연스러우나 필요 시 무문자 패치"
+    },
+    {
+      "asset": "kyle_folder_duplicates",
+      "severity": "cleanup",
+      "note": "드라이브 10. 카일 폴더 내 스포티/스파 5등신·미니어처 구 중복본 4종 정리 권장"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "coworking_lounge",
+      "category": "office_daily",
+      "tier": "work_mode_core",
+      "name_ko": "오피스 & 코워킹 라운지",
+      "recommended_theme": "office",
+      "backgrounds": {
+        "day": "bg_coworking_lounge_day.jpg",
+        "night": "bg_coworking_lounge_night.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.5,
+        "pan_bounds_x": [
+          0.18,
+          0.82
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.33,
+          0.59
+        ],
+        [
+          0.63,
+          0.59
+        ],
+        [
+          0.67,
+          0.67
+        ],
+        [
+          0.68,
+          0.88
+        ],
+        [
+          0.74,
+          0.96
+        ],
+        [
+          0.27,
+          0.96
+        ],
+        [
+          0.34,
+          0.74
+        ],
+        [
+          0.29,
+          0.68
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.59,
+        "max_y": 0.96,
+        "scale_min": 0.78,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_rug_cushion_front",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.16,
+            0.86
+          ],
+          "facing": "right",
+          "label": "창가 러그·쿠션"
+        },
+        {
+          "id": "spot_desk_front_right",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.78,
+            0.8
+          ],
+          "facing": "left",
+          "label": "원목 코워킹 데스크"
+        },
+        {
+          "id": "spot_coffee_pickup",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.46,
+            0.61
+          ],
+          "facing": "up",
+          "label": "에스프레소 바"
+        },
+        {
+          "id": "spot_corkboard_travel",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.81,
+            0.58
+          ],
+          "facing": "right",
+          "label": "세계 명소 엽서 보드"
+        }
+      ],
+      "npc_sheet": "npc_coworking_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_barista",
+          "name_ko": "코워킹 바리스타",
+          "col": 0,
+          "pos": [
+            0.45,
+            0.44
+          ],
+          "z_index": "behind_counter",
+          "fps": 1.2
+        },
+        {
+          "id": "npc_designer",
+          "name_ko": "디자이너 동료",
+          "col": 1,
+          "pos": [
+            0.71,
+            0.57
+          ],
+          "z_index": "mid_desk",
+          "fps": 1.5
+        },
+        {
+          "id": "npc_planner",
+          "name_ko": "기획자 동료",
+          "col": 2,
+          "pos": [
+            0.58,
+            0.62
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_cat_latte",
+          "name_ko": "치즈냥 라떼",
+          "col": 3,
+          "pos": [
+            0.22,
+            0.77
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.8
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_coworking_snack_break_cg.jpg",
+        "brass_keepsakes": [
+          "황동 코워킹 책갈피"
+        ],
+        "wall_postcard_id": "postcard_coworking_night"
+      },
+      "random_events": [
+        {
+          "id": "ev_cw_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "바리스타의 원두 시음 서비스",
+          "effect": {
+            "focus_bonus_min": 25,
+            "condition": 5
+          }
+        },
+        {
+          "id": "ev_cw_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "치즈냥 '라떼'의 무릎 점령",
+          "effect": {
+            "healing_pt": 10
+          }
+        },
+        {
+          "id": "ev_cw_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "코르크보드 여행 엽서 발견",
+          "effect": {
+            "unlock_travel_hint": true
+          }
+        },
+        {
+          "id": "ev_cw_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "night": 2.0
+          },
+          "title": "라운지 야근 간식 타임",
+          "effect": {
+            "unlock_cg": "event_coworking_snack_break_cg.jpg",
+            "unlock_item": "황동 코워킹 책갈피"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_cw_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "hayoon",
+            "noah",
+            "moa",
+            "leon"
+          ],
+          "title": "옆 자리 팀이 에그타르트 맛집 공구한대!",
+          "message": "방금 라운지 바리스타님이 알려줬는데, 길 건너 베이커리 갓 구운 에그타르트가 지금 막 나왔대. 줄 서면 15분 걸린다는데 어쩌지?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "기분 전환 겸 사 오고 와!",
+              "souvenir": "따끈한 타르트 영수증 & 크루아상 스티커"
+            },
+            {
+              "slot": 2,
+              "label": "이번 세션만 끝내고 같이 가자고 해.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 가면 나 혼자 집중 안 된단 말이야.",
+              "blush_reply": "에이, 그렇게 말하면 못 가지… 딱 25분만 더 같이 버텨줄게!"
+            }
+          ]
+        },
+        {
+          "id": "bt_cw_02",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "theo",
+            "yujin"
+          ],
+          "title": "아까 커피 픽업하다가 명함 받았는데…",
+          "message": "별일은 아닌데, 라운지 단골인 것 같은 분이 커피 한 잔 사겠다고 명함을 건네주네. 평소엔 그냥 넘기는데 왠지 신경 쓰여서.",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "좋은 기회네! 바람 쐴 겸 잠깐 다녀와.",
+              "souvenir": "전시회 엽서 스텁 / 카페 코스터"
+            },
+            {
+              "slot": 2,
+              "label": "이번 주 마감 정리 끝나고 연락해 보라고 해.",
+              "buff": "organize_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "오늘 저녁엔 나랑 루틴 끝까지 맞추기로 했잖아.",
+              "blush_reply": "…알았어. 그쪽엔 일정 있다고 말해둘게. 대신 이번 25분은 딴짓 금지야."
+            }
+          ]
+        },
+        {
+          "id": "bt_cw_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "lina",
+            "claire",
+            "sera"
+          ],
+          "title": "라운지 복사기 앞에서 번호 물어보더라",
+          "message": "저기… 방금 출력 기다리는데 모르는 분이 연락처를 물어보셨어. 혹시 설문조사일까 봐 일단 급하게 자리로 돌아왔는데…!",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "오, 인기 많네! 기분 좋게 커피 한 잔쯤은 괜찮지 않아?",
+              "souvenir": "핸드드립 원두 카드"
+            },
+            {
+              "slot": 2,
+              "label": "무리하지 말고 오늘 할 일부터 끝내고 생각해.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 나 혼자 두고 어디 가면 반칙이지.",
+              "blush_reply": "그, 그렇게 붙잡으면 나도 딱히 갈 생각 없었거든… 자, 다음 25분 시작하자!"
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_coworking_snack_break_cg.jpg"
+    },
+    {
+      "scene_id": "travel_paris_seine",
+      "category": "world_travel",
+      "tier": "flagship_megacity_1",
+      "season_palette": "early_summer_gold",
+      "name_ko": "파리 · 센 강변 & 에펠탑",
+      "recommended_theme": "sporty",
+      "backgrounds": {
+        "day": "bg_travel_paris_seine_day.jpg",
+        "sunset": "bg_travel_paris_seine_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.5,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.34,
+          0.65
+        ],
+        [
+          0.53,
+          0.65
+        ],
+        [
+          0.73,
+          0.72
+        ],
+        [
+          0.81,
+          0.8
+        ],
+        [
+          0.92,
+          0.97
+        ],
+        [
+          0.27,
+          0.97
+        ],
+        [
+          0.36,
+          0.78
+        ],
+        [
+          0.36,
+          0.7
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.65,
+        "max_y": 0.97,
+        "scale_min": 0.74,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_seine_picnic_blanket",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.21,
+            0.87
+          ],
+          "facing": "right",
+          "label": "센 강변 피크닉 매트"
+        },
+        {
+          "id": "spot_bistro_terrace_table",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.22,
+            0.68
+          ],
+          "facing": "right",
+          "label": "노천 비스트로 테이블"
+        },
+        {
+          "id": "spot_bouquiniste_books",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.58,
+            0.69
+          ],
+          "facing": "up",
+          "label": "부키니스트 고서점"
+        },
+        {
+          "id": "spot_artist_easel_postcards",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.8,
+            0.77
+          ],
+          "facing": "right",
+          "label": "거리 화가 이젤·엽서"
+        }
+      ],
+      "npc_sheet": "npc_travel_paris_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_paris_waiter",
+          "name_ko": "비스트로 웨이터",
+          "col": 0,
+          "pos": [
+            0.28,
+            0.65
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.1
+        },
+        {
+          "id": "npc_paris_painter",
+          "name_ko": "센 강변 화가",
+          "col": 1,
+          "pos": [
+            0.76,
+            0.74
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.3
+        },
+        {
+          "id": "npc_paris_bouquiniste",
+          "name_ko": "부키니스트 상인",
+          "col": 2,
+          "pos": [
+            0.64,
+            0.66
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        },
+        {
+          "id": "npc_paris_cat_macaron",
+          "name_ko": "턱시도냥 마카롱",
+          "col": 3,
+          "pos": [
+            0.13,
+            0.89
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.8
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_paris_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "황동 에펠탑 참",
+          "아르누보 백합 황동 책갈피"
+        ],
+        "wall_postcard_id": "postcard_paris_seine"
+      },
+      "random_events": [
+        {
+          "id": "ev_pa_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "거리 화가의 인상파 빛 노트",
+          "effect": {
+            "knowledge_pt": 10,
+            "focus_refresh": true
+          }
+        },
+        {
+          "id": "ev_pa_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "부키니스트 초판본 보물찾기",
+          "effect": {
+            "archive_bonus": 10
+          }
+        },
+        {
+          "id": "ev_pa_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "턱시도냥 마카롱과 카페오레",
+          "effect": {
+            "condition": 8,
+            "stamp_shard": "paris"
+          }
+        },
+        {
+          "id": "ev_pa_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "매직아워 에펠탑 점등",
+          "effect": {
+            "unlock_cg": "event_travel_paris_postcard_cg.jpg",
+            "unlock_item": "황동 에펠탑 참"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_pa_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "moa",
+            "noah"
+          ],
+          "title": "코너 파티세리에서 방금 피스타치오 마카롱이 나왔대!",
+          "message": "비스트로 웨이터분이 귀띔해 줬는데, 방금 오븐에서 갓 나온 크루아상이랑 마카롱 세트가 딱 몇 개 남았대. 잠깐 사 와서 센 강 보면서 먹을까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "파리 왔는데 갓 구운 크루아상은 못 참지! 다녀와.",
+              "souvenir": "파티세리 리본 영수증 & 마카롱 스티커"
+            },
+            {
+              "slot": 2,
+              "label": "이번 25분만 딱 끝내고 느긋하게 티타임 하자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 자리 비우면 나도 빵 생각나서 집중 못 해.",
+              "blush_reply": "에이, 결국 같이 먹고 싶어서 붙잡는 거잖아… 딱 25분만 참았다가 같이 가자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_pa_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "hayoon",
+            "claire",
+            "yujin"
+          ],
+          "title": "강변 화가분이 배경 수채화 팁을 알려주시네",
+          "message": "이젤 옆에서 화가분하고 말이 통했는데, 몽마르트 쪽 화방에 빈티지 엽서랑 만년필 잉크가 많다더라. 잠깐 들렀다 와도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "완전 취향 저격이네! 예쁜 엽서 구경하고 와.",
+              "souvenir": "센 강변 수채화 미니 엽서"
+            },
+            {
+              "slot": 2,
+              "label": "화방 주소만 메모해 두고 저녁 산책 코스로 넣자.",
+              "buff": "organize_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 혼자 센 강변에 두고 화방 가기 있어?",
+              "blush_reply": "…그렇게 말하면 혼자 못 가지. 좋아, 이번 세션 끝내고 같이 가서 잉크 고르자."
+            }
+          ]
+        },
+        {
+          "id": "bt_pa_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "theo",
+            "lina",
+            "leon"
+          ],
+          "title": "부키니스트 앞에서 현지 대학생이 말을 걸었어",
+          "message": "고서점 구경하는데 현지 미대생이 크로키랑 커피 한 잔 하자고 말을 거네. 별로 관심은 없는데 일단 네한테 보고부터 해.",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "파리 감성 제대로네! 노천 카페면 잠깐 얘기 나누는 것도 재밌겠다.",
+              "souvenir": "에펠탑 연필 크로키 메모"
+            },
+            {
+              "slot": 2,
+              "label": "여행지니까 무리해서 따라가지 말고 우리 페이스대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 에펠탑 불빛 켜지는 거 나랑 같이 보기로 했잖아.",
+              "blush_reply": "…알았어. 선약 있다고 확실히 말해둘게. 자, 매직아워 전에 25분 집중부터 끝내자."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_paris_postcard_cg.jpg"
+    },
+    {
+      "scene_id": "travel_tokyo_tower",
+      "category": "world_travel",
+      "tier": "flagship_megacity_2",
+      "season_palette": "spring_sakura_red",
+      "name_ko": "도쿄 · 시바공원 도쿄타워",
+      "recommended_theme": "sporty",
+      "backgrounds": {
+        "day": "bg_travel_tokyo_tower_day.jpg",
+        "sunset": "bg_travel_tokyo_tower_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.5,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.37,
+          0.59
+        ],
+        [
+          0.53,
+          0.59
+        ],
+        [
+          0.71,
+          0.62
+        ],
+        [
+          0.73,
+          0.72
+        ],
+        [
+          0.86,
+          0.8
+        ],
+        [
+          0.95,
+          0.96
+        ],
+        [
+          0.27,
+          0.96
+        ],
+        [
+          0.33,
+          0.72
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.59,
+        "max_y": 0.96,
+        "scale_min": 0.73,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_sakura_picnic_mat",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.18,
+            0.86
+          ],
+          "facing": "right",
+          "label": "벚꽃 피크닉 매트"
+        },
+        {
+          "id": "spot_kissaten_terrace",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.21,
+            0.61
+          ],
+          "facing": "right",
+          "label": "목조 킷사텐 테라스"
+        },
+        {
+          "id": "spot_matcha_kiosk_vending",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.59,
+            0.62
+          ],
+          "facing": "up",
+          "label": "말차 키오스크·자판기"
+        },
+        {
+          "id": "spot_red_postbox_bench",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.8,
+            0.76
+          ],
+          "facing": "right",
+          "label": "빨간 우체통·엽서 벤치"
+        }
+      ],
+      "npc_sheet": "npc_travel_tokyo_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_tokyo_master",
+          "name_ko": "킷사텐 마스터",
+          "col": 0,
+          "pos": [
+            0.27,
+            0.63
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_tokyo_photographer",
+          "name_ko": "거리 필름 사진가",
+          "col": 1,
+          "pos": [
+            0.76,
+            0.75
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.2
+        },
+        {
+          "id": "npc_tokyo_bookclerk",
+          "name_ko": "동네 서점 점원",
+          "col": 2,
+          "pos": [
+            0.58,
+            0.58
+          ],
+          "z_index": "behind_kiosk",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_tokyo_shiba_mochi",
+          "name_ko": "시바견 모찌",
+          "col": 3,
+          "pos": [
+            0.25,
+            0.89
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_tokyo_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "황동 도쿄타워 참",
+          "벚꽃 황동 책갈피"
+        ],
+        "wall_postcard_id": "postcard_tokyo_tower"
+      },
+      "random_events": [
+        {
+          "id": "ev_tk_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "마스터의 말차 & 레트로 푸딩 추천",
+          "effect": {
+            "condition": 10,
+            "focus_refresh": true
+          }
+        },
+        {
+          "id": "ev_tk_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "거리 사진가의 필름 한 컷",
+          "effect": {
+            "stamp_shard": "tokyo",
+            "archive_bonus": 8
+          }
+        },
+        {
+          "id": "ev_tk_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "시바견 모찌와 빨간 우체통 산책",
+          "effect": {
+            "healing_pt": 10,
+            "pet_affinity": 5
+          }
+        },
+        {
+          "id": "ev_tk_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "도쿄타워 황혼 점등",
+          "effect": {
+            "unlock_cg": "event_travel_tokyo_postcard_cg.jpg",
+            "unlock_item": "황동 도쿄타워 참"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_tk_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "moa",
+            "hayoon",
+            "noah"
+          ],
+          "title": "킷사텐 한정판 체리 푸딩이 딱 2개 남았대!",
+          "message": "마스터 할아버지가 살짝 알려주셨는데, 오늘 아침에 만든 레트로 커스터드 푸딩이 딱 2개 남았대. 모찌 보러 나가는 길에 미리 자리 맡아둘까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "한정판 푸딩은 못 참지! 먼저 가서 찜해 두고 와.",
+              "souvenir": "킷사텐 푸딩 코스터 & 도쿄 우표"
+            },
+            {
+              "slot": 2,
+              "label": "이번 25분만 딱 끝내고 말차 라떼랑 세트로 먹자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 자리 비우면 나도 푸딩 생각나서 집중 못 해.",
+              "blush_reply": "에이, 같이 먹고 싶다고 솔직히 말하면 되잖아… 딱 25분만 집중하고 같이 뛰어 가자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_tk_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "lina",
+            "yujin"
+          ],
+          "title": "서점 점원분이 아날로그 문구점 지도를 그려주셨어",
+          "message": "아자부 골목 안쪽에 만년필 잉크랑 빈티지 책갈피만 모으는 작은 문구점이 있대. 잠깐 들렀다 와도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "완전 보물창고네! 구경하고 와.",
+              "souvenir": "도쿄 문구점 벚꽃 스탬프 카드"
+            },
+            {
+              "slot": 2,
+              "label": "영업시간만 메모해 두고 저녁 산책 코스로 가자.",
+              "buff": "organize_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 두고 혼자 문구점 투어 가기 있어?",
+              "blush_reply": "…그렇게 말하면 당연히 같이 가야지. 좋아, 이번 세션만 마무리하고 바로 출발하자."
+            }
+          ]
+        },
+        {
+          "id": "bt_tk_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "theo",
+            "claire",
+            "leon"
+          ],
+          "title": "벚꽃 아래서 필름 카메라로 사진 찍어주겠다고 말을 걸더라",
+          "message": "벤치에서 메모 정리하고 있었는데, 지나가던 여행객분이 사진 찍고 근처 카페에서 이야기하자고 권하시네. 정중히 거절하는 편이 좋겠지?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "도쿄 벚꽃 아래서 영화 같네! 사진 한 장쯤은 추억 되지 않아?",
+              "souvenir": "벚꽃길 필름 인화 사진"
+            },
+            {
+              "slot": 2,
+              "label": "여행지니까 무리하지 말고 오늘은 우리 리듬대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 도쿄타워 불 켜지는 거 나랑 같이 보기로 했잖아.",
+              "blush_reply": "…알았어, 다른 선약이 있다고 확실히 말해둘게. 해 지기 전에 이번 25분부터 끝내자."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_tokyo_postcard_cg.jpg"
+    },
+    {
+      "scene_id": "travel_seoul_hangang",
+      "category": "world_travel",
+      "tier": "flagship_megacity_3",
+      "season_palette": "summer_night_blue_coral",
+      "name_ko": "서울 · 반포 한강공원",
+      "recommended_theme": "sporty",
+      "backgrounds": {
+        "day": "bg_travel_seoul_hangang_day.jpg",
+        "sunset": "bg_travel_seoul_hangang_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.52,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.34,
+          0.57
+        ],
+        [
+          0.74,
+          0.56
+        ],
+        [
+          0.78,
+          0.72
+        ],
+        [
+          0.9,
+          0.9
+        ],
+        [
+          0.95,
+          0.97
+        ],
+        [
+          0.33,
+          0.97
+        ],
+        [
+          0.46,
+          0.83
+        ],
+        [
+          0.3,
+          0.68
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.56,
+        "max_y": 0.97,
+        "scale_min": 0.73,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_hangang_picnic_mat",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.27,
+            0.85
+          ],
+          "facing": "left",
+          "label": "한강 잔디 피크닉 매트"
+        },
+        {
+          "id": "spot_hangang_cafe_deck",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.23,
+            0.61
+          ],
+          "facing": "right",
+          "label": "한강 목조 카페 데크"
+        },
+        {
+          "id": "spot_bike_bookcart",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.49,
+            0.61
+          ],
+          "facing": "up",
+          "label": "자전거 대여소·강변 북카트"
+        },
+        {
+          "id": "spot_willow_bench_postcards",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.8,
+            0.77
+          ],
+          "facing": "right",
+          "label": "버드나무 벤치·엽서 스탠드"
+        }
+      ],
+      "npc_sheet": "npc_travel_seoul_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_seoul_kiosk_owner",
+          "name_ko": "한강 라면·커피 사장님",
+          "col": 0,
+          "pos": [
+            0.29,
+            0.64
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_seoul_busker",
+          "name_ko": "한강 어쿠스틱 버스커",
+          "col": 1,
+          "pos": [
+            0.72,
+            0.68
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.4
+        },
+        {
+          "id": "npc_seoul_bike_guide",
+          "name_ko": "자전거·피크닉 가이드",
+          "col": 2,
+          "pos": [
+            0.42,
+            0.59
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_seoul_jindo_baekgu",
+          "name_ko": "진돗개 백구",
+          "col": 3,
+          "pos": [
+            0.1,
+            0.86
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_seoul_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "황동 N서울타워 참",
+          "전통 꽃살문 황동 책갈피"
+        ],
+        "wall_postcard_id": "postcard_seoul_hangang"
+      },
+      "random_events": [
+        {
+          "id": "ev_sl_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "즉석 한강 라면 & 아이스아메리카노",
+          "effect": {
+            "condition": 10,
+            "focus_refresh": true
+          }
+        },
+        {
+          "id": "ev_sl_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "강변 어쿠스틱 버스킹 라이브",
+          "effect": {
+            "calm_buff": true,
+            "stamp_shard": "seoul"
+          }
+        },
+        {
+          "id": "ev_sl_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "백구와 한강 산책로 인사",
+          "effect": {
+            "healing_pt": 10,
+            "pet_affinity": 5
+          }
+        },
+        {
+          "id": "ev_sl_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "반포 달빛무지개분수 개시",
+          "effect": {
+            "unlock_cg": "event_travel_seoul_postcard_cg.jpg",
+            "unlock_item": "황동 N서울타워 참"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_sl_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "hayoon",
+            "moa",
+            "leon"
+          ],
+          "title": "방금 강변 키오스크에서 한강 라면 냄새가 미쳤어!",
+          "message": "바람 타고 갓 끓인 한강 라면 냄새랑 호떡 냄새가 여기까지 넘어오네… 피크닉 매트에서 강바람 맞으면서 먹을까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "한강 왔는데 라면이랑 호떡은 국룰이지! 다녀와.",
+              "souvenir": "한강 라면 영수증 & 꿀약과 스티커"
+            },
+            {
+              "slot": 2,
+              "label": "이번 25분만 딱 끝내고 무지개분수 켜질 때 먹자!",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 라면 사 오면 나도 냄새 때문에 집중 못 해.",
+              "blush_reply": "에이, 결국 같이 먹고 싶어서 붙잡는 거잖아… 25분만 참았다가 젓가락 두 개 챙겨서 같이 가자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_sl_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "noah",
+            "yujin"
+          ],
+          "title": "자전거 가이드분이 한강 노을 라이딩 코스를 추천해 줬어",
+          "message": "잠수교 건너서 반포 쪽으로 도는 산책·자전거 코스가 노을 질 때 기가 막히대. 잠깐 코스만 답사하고 와도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "완전 기분 전환 되겠다! 바람 쐬고 와.",
+              "souvenir": "한강 자전거 코스 스탬프 지도"
+            },
+            {
+              "slot": 2,
+              "label": "지도만 챙겨 두고 오늘 목표 세션 끝낸 뒤에 걸어가자.",
+              "buff": "organize_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 혼자 돗자리에 두고 한강 라이딩 가기 있어?",
+              "blush_reply": "…그렇게 말하면 당연히 같이 가야지. 좋아, 이번 25분만 끝내고 2인용 자전거 타러 가자."
+            }
+          ]
+        },
+        {
+          "id": "bt_sl_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "theo",
+            "lina",
+            "claire"
+          ],
+          "title": "버스킹 구경하다가 인디 밴드 멤버가 뒤풀이 치맥 같이 하자고…",
+          "message": "강바람 쐬며 버스킹 듣는데, 공연 끝난 쪽에서 관객들끼리 치맥 잠깐 한다며 같이 어울리자고 하네. 일단 네한테 먼저 얘기해.",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "한강 버스킹 감성 제대로네! 잠깐 인사 나누고 오는 것도 추억 되겠다.",
+              "souvenir": "한강 버스킹 셋리스트 메모"
+            },
+            {
+              "slot": 2,
+              "label": "무리해서 자리 옮기지 말고 오늘은 우리 페이스대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 반포대교 무지개분수 켜지는 거 나랑 같이 보기로 했잖아.",
+              "blush_reply": "…알았어, 선약 있다고 확실히 말해둘게. 분수 켜지기 전에 이번 25분부터 끝내자."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_seoul_postcard_cg.jpg"
+    },
+    {
+      "scene_id": "travel_newyork_centralpark",
+      "category": "world_travel",
+      "tier": "flagship_megacity_4",
+      "season_palette": "autumn_amber_crimson",
+      "name_ko": "뉴욕 · 센트럴파크 보우 브리지",
+      "recommended_theme": "office",
+      "backgrounds": {
+        "day": "bg_travel_newyork_centralpark_day.jpg",
+        "sunset": "bg_travel_newyork_centralpark_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.52,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.38,
+          0.63
+        ],
+        [
+          0.54,
+          0.63
+        ],
+        [
+          0.73,
+          0.65
+        ],
+        [
+          0.72,
+          0.76
+        ],
+        [
+          0.85,
+          0.84
+        ],
+        [
+          0.93,
+          0.96
+        ],
+        [
+          0.39,
+          0.96
+        ],
+        [
+          0.43,
+          0.85
+        ],
+        [
+          0.38,
+          0.78
+        ],
+        [
+          0.25,
+          0.74
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.63,
+        "max_y": 0.96,
+        "scale_min": 0.73,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_centralpark_picnic_blanket",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.18,
+            0.85
+          ],
+          "facing": "right",
+          "label": "단풍 타탄 피크닉 매트"
+        },
+        {
+          "id": "spot_brick_cafe_terrace",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.24,
+            0.61
+          ],
+          "facing": "right",
+          "label": "붉은 벽돌 북카페 테라스"
+        },
+        {
+          "id": "spot_coffee_cart_bookstall",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.64,
+            0.66
+          ],
+          "facing": "up",
+          "label": "베이글 카트·야외 서점"
+        },
+        {
+          "id": "spot_maple_bench_postcards",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.82,
+            0.77
+          ],
+          "facing": "left",
+          "label": "단풍 벤치·엽서 스탠드"
+        }
+      ],
+      "npc_sheet": "npc_travel_newyork_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_ny_bagel_vendor",
+          "name_ko": "베이글·커피 카트 주인",
+          "col": 0,
+          "pos": [
+            0.55,
+            0.63
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_ny_saxophonist",
+          "name_ko": "재즈 색소포니스트",
+          "col": 1,
+          "pos": [
+            0.73,
+            0.7
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.3
+        },
+        {
+          "id": "npc_ny_book_sketcher",
+          "name_ko": "어퍼웨스트 스케처",
+          "col": 2,
+          "pos": [
+            0.69,
+            0.64
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_ny_squirrel_peanut",
+          "name_ko": "청설모 피넛",
+          "col": 3,
+          "pos": [
+            0.28,
+            0.87
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_newyork_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "황동 엠파이어스테이트빌딩 참",
+          "단풍잎 황동 책갈피"
+        ],
+        "wall_postcard_id": "postcard_newyork_centralpark"
+      },
+      "random_events": [
+        {
+          "id": "ev_ny_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "갓 구운 참깨 베이글 & 스파이스 커피",
+          "effect": {
+            "condition": 10,
+            "focus_refresh": true
+          }
+        },
+        {
+          "id": "ev_ny_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "보우 브리지 가을 재즈 색소폰 라이브",
+          "effect": {
+            "calm_buff": true,
+            "stamp_shard": "newyork"
+          }
+        },
+        {
+          "id": "ev_ny_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "도토리 든 청설모 피넛의 방문",
+          "effect": {
+            "healing_pt": 10,
+            "pet_affinity": 5
+          }
+        },
+        {
+          "id": "ev_ny_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "맨해튼 트와일라잇 점등",
+          "effect": {
+            "unlock_cg": "event_travel_newyork_postcard_cg.jpg",
+            "unlock_item": "황동 엠파이어스테이트빌딩 참"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_ny_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "moa",
+            "hayoon",
+            "noah"
+          ],
+          "title": "카트 아저씨가 참깨 베이글이랑 애플사이다 추천해 주셨어!",
+          "message": "단풍 바람이 선선해서 시나몬 애플사이다랑 뉴욕 치즈케이크 냄새가 너무 좋네… 피넛 구경하면서 잠깐 사 올까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "가을 센트럴파크에서 베이글이랑 애플사이다는 못 참지! 다녀와.",
+              "souvenir": "뉴욕 베이글 봉투 스티커 & 단풍잎 압화"
+            },
+            {
+              "slot": 2,
+              "label": "이번 25분만 딱 끝내고 불빛 켜질 때 같이 브레이크 갖자!",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 자리 비우면 나도 치즈케이크 생각나서 집중 못 해.",
+              "blush_reply": "에이, 결국 같이 먹고 싶어서 붙잡는 거잖아… 딱 25분만 집중하고 같이 사러 가자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_ny_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "lina",
+            "yujin"
+          ],
+          "title": "어퍼웨스트 스케처분이 근처 독립서점을 알려줬어",
+          "message": "공원 바로 바깥쪽 붉은 벽돌 건물에 영화 속 배경처럼 예쁜 독립서점이 있대. 잠깐 책 구경만 하고 와도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "뉴욕 독립서점이라니 완전 낭만이네! 구경하고 와.",
+              "souvenir": "뉴욕 독립서점 빈티지 북마크 카드"
+            },
+            {
+              "slot": 2,
+              "label": "서점 위치만 메모해 두고 저녁 산책 코스로 들르자.",
+              "buff": "organize_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 혼자 단풍 벤치에 두고 독립서점 투어 가기 있어?",
+              "blush_reply": "…그렇게 말하면 혼자 갈 수가 없잖아. 좋아, 이번 세션만 마무리하고 같이 가서 구경하자."
+            }
+          ]
+        },
+        {
+          "id": "bt_ny_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "theo",
+            "claire",
+            "leon"
+          ],
+          "title": "재즈 듣다가 현지 컬럼비아대 학생이 전시 같이 보자고 말을 걸었어",
+          "message": "단풍나무 아래서 색소폰 연주 듣는데, 옆에 있던 분이 메트로폴리탄 미술관 야간 티켓이 남았다며 동행을 권하시네. 거절하는 게 좋겠지?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "뉴욕 영화 한 장면 같네! 잠깐 인사 나누는 것도 추억 되겠다.",
+              "souvenir": "메트로폴리탄 미술관 뱃지 & 엽서"
+            },
+            {
+              "slot": 2,
+              "label": "여행지니까 일정 늘리지 말고 오늘은 우리 리듬대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 맨해튼 스카이라인 불 켜지는 거 나랑 같이 보기로 했잖아.",
+              "blush_reply": "…알았어, 선약 있다고 확실히 말해둘게. 황혼 오기 전에 이번 25분부터 끝내자."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_newyork_postcard_cg.jpg"
+    },
+    {
+      "scene_id": "travel_athens_plaka",
+      "category": "world_travel",
+      "tier": "heritage_classic_1",
+      "season_palette": "aegean_white_azure",
+      "name_ko": "아테네 · 플라카 광장 & 아크로폴리스",
+      "knowledge_db_link": "deep_01_greece_rome.json#greece",
+      "recommended_theme": "sporty",
+      "backgrounds": {
+        "day": "bg_travel_athens_plaka_day.jpg",
+        "sunset": "bg_travel_athens_plaka_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.5,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.37,
+          0.64
+        ],
+        [
+          0.64,
+          0.65
+        ],
+        [
+          0.71,
+          0.75
+        ],
+        [
+          0.85,
+          0.9
+        ],
+        [
+          0.86,
+          0.97
+        ],
+        [
+          0.16,
+          0.97
+        ],
+        [
+          0.3,
+          0.78
+        ],
+        [
+          0.38,
+          0.7
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.64,
+        "max_y": 0.97,
+        "scale_min": 0.72,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_terrace_straw_mat",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.13,
+            0.84
+          ],
+          "facing": "right",
+          "label": "부겐빌레아 테라스 돗자리"
+        },
+        {
+          "id": "spot_cafe_table_terrace",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.27,
+            0.73
+          ],
+          "facing": "right",
+          "label": "플라카 카페 테이블"
+        },
+        {
+          "id": "spot_olive_ceramic_stall",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.51,
+            0.68
+          ],
+          "facing": "up",
+          "label": "올리브·도자기 노점"
+        },
+        {
+          "id": "spot_marble_bench_postcard",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.78,
+            0.79
+          ],
+          "facing": "left",
+          "label": "올리브 대리석 벤치·엽서"
+        }
+      ],
+      "npc_sheet": "npc_travel_athens_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_athens_philosopher",
+          "name_ko": "아테네 노학자",
+          "col": 0,
+          "pos": [
+            0.73,
+            0.73
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        },
+        {
+          "id": "npc_athens_olive_shop",
+          "name_ko": "올리브·도자기 상인",
+          "col": 1,
+          "pos": [
+            0.53,
+            0.62
+          ],
+          "z_index": "behind_stall",
+          "fps": 1.1
+        },
+        {
+          "id": "npc_athens_musician",
+          "name_ko": "플라카 거리 악사",
+          "col": 2,
+          "pos": [
+            0.66,
+            0.67
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.5
+        },
+        {
+          "id": "npc_athens_cat_apollo",
+          "name_ko": "삼색냥 아폴로",
+          "col": 3,
+          "pos": [
+            0.21,
+            0.88
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.8
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_athens_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "아테네 올빼미 황동 주화",
+          "황동 올리브 가지 책갈피"
+        ],
+        "wall_postcard_id": "postcard_athens_plaka"
+      },
+      "random_events": [
+        {
+          "id": "ev_at_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "노학자의 '드라코니안' 한마디",
+          "effect": {
+            "knowledge_card": "HI_424",
+            "wisdom_pt": 10
+          }
+        },
+        {
+          "id": "ev_at_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "마라톤 평원의 바람과 선택과 집중",
+          "effect": {
+            "priority_buff": true
+          }
+        },
+        {
+          "id": "ev_at_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "올리브 시식 & 삼색냥 아폴로",
+          "effect": {
+            "condition": 8,
+            "stamp_shard": "athens"
+          }
+        },
+        {
+          "id": "ev_at_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "라우리온 은광의 전설 — 올빼미 주화",
+          "effect": {
+            "knowledge_card": "HI_345",
+            "unlock_cg": "event_travel_athens_postcard_cg.jpg",
+            "unlock_item": "아테네 올빼미 황동 주화"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_at_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "hayoon",
+            "moa",
+            "leon"
+          ],
+          "title": "부주키 악사 아저씨가 즉흥 합주 구경하래!",
+          "message": "분수대 앞에서 거리 악사분이랑 동네 분들이 다 같이 리듬 타는데 분위기가 진짜 좋아! 꿀 페이스트리 사 먹으면서 구경하고 올까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "여행 왔는데 즐겨야지! 맛있는 거 사서 천천히 구경해.",
+              "souvenir": "꿀 페이스트리 영수증 & 아테네 미니 우표"
+            },
+            {
+              "slot": 2,
+              "label": "해 질 녘 노을 타임에 보러 가고 1세션만 딱 끝내자!",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 아크로폴리스 노을은 나랑 같이 보기로 했잖아.",
+              "blush_reply": "흐응, 같이 보고 싶어서 그랬구나? 25분만 집중하고 노을 맞춰서 같이 나가자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_at_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "theo",
+            "yujin"
+          ],
+          "title": "노학자 할아버지가 옛날 아테네 고지도를 보여주셨어",
+          "message": "라우리온 은광이랑 살라미스 해전 이야기를 해주시는데, 골목 헌책방까지 따라가서 고지도 복사본 구경해 봐도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "완전 레어 기회네! 사진 찍고 고지도 구경하고 와.",
+              "souvenir": "아테네 고지도 엽서 스크랩"
+            },
+            {
+              "slot": 2,
+              "label": "가게 위치만 적어두고 오늘 공부 분량 끝낸 뒤에 들르자.",
+              "buff": "history_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 두고 혼자 재미있는 얘기 들으러 가면 반칙이지.",
+              "blush_reply": "…그렇게 말하면 혼자 갈 수가 없잖아. 좋아, 이번 25분만 끝내고 같이 가자."
+            }
+          ]
+        },
+        {
+          "id": "bt_at_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "lina",
+            "claire",
+            "noah"
+          ],
+          "title": "카페 테라스에서 현지 여행객이 같이 저녁 먹자고…",
+          "message": "프레도 커피 마시며 정리 중인데, 옆 테이블 여행객이 아크로폴리스 야경 명당 안다며 같이 저녁 먹자고 말을 걸었어.",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "좋은 추억 될 수도 있겠네! 광장 근처면 잠깐 인사 정도는 괜찮지 않아?",
+              "souvenir": "파르테논 야경 폴라로이드"
+            },
+            {
+              "slot": 2,
+              "label": "여행지니까 무리하지 말고 오늘은 일정대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 아테네 저녁 노을 공부 메이트는 나라고.",
+              "blush_reply": "…알았어, 다른 약속 있다고 확실히 말해둘게. 자, 빨리 다음 25분 타이머 눌러."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_athens_postcard_cg.jpg"
+    },
+    {
+      "scene_id": "travel_rome_piazza",
+      "category": "world_travel",
+      "tier": "heritage_classic_2",
+      "season_palette": "mediterranean_terracotta_amber",
+      "name_ko": "로마 · 몬티 광장 & 콜로세움",
+      "knowledge_db_link": "deep_01_greece_rome.json#rome",
+      "recommended_theme": "office",
+      "backgrounds": {
+        "day": "bg_travel_rome_piazza_day.jpg",
+        "sunset": "bg_travel_rome_piazza_sunset.jpg"
+      },
+      "camera_mobile_375px": {
+        "default_focus_x": 0.5,
+        "pan_bounds_x": [
+          0.16,
+          0.84
+        ]
+      },
+      "walkable_polygon": [
+        [
+          0.35,
+          0.64
+        ],
+        [
+          0.77,
+          0.64
+        ],
+        [
+          0.81,
+          0.76
+        ],
+        [
+          0.88,
+          0.85
+        ],
+        [
+          0.88,
+          0.96
+        ],
+        [
+          0.29,
+          0.96
+        ],
+        [
+          0.35,
+          0.85
+        ],
+        [
+          0.28,
+          0.74
+        ]
+      ],
+      "depth_scale": {
+        "min_y": 0.64,
+        "max_y": 0.96,
+        "scale_min": 0.73,
+        "scale_max": 1.05
+      },
+      "interaction_spots": [
+        {
+          "id": "spot_rome_picnic_blanket",
+          "type": "sit_floor",
+          "allowed": [
+            "female_2x3",
+            "pet"
+          ],
+          "pos": [
+            0.22,
+            0.88
+          ],
+          "facing": "right",
+          "label": "올리브 린넨 테라스 매트"
+        },
+        {
+          "id": "spot_rome_trattoria_table",
+          "type": "sit_chair",
+          "allowed": [
+            "male_1x6"
+          ],
+          "pos": [
+            0.24,
+            0.62
+          ],
+          "facing": "right",
+          "label": "트라토리아 노천 테이블"
+        },
+        {
+          "id": "spot_rome_espresso_fountain",
+          "type": "idle_interact",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.53,
+            0.66
+          ],
+          "facing": "up",
+          "label": "젤라토 카트·사자 분수대"
+        },
+        {
+          "id": "spot_rome_bench_postcards",
+          "type": "inspect_travel",
+          "allowed": [
+            "all_10"
+          ],
+          "pos": [
+            0.83,
+            0.75
+          ],
+          "facing": "left",
+          "label": "레몬나무 석조 벤치·엽서"
+        }
+      ],
+      "npc_sheet": "npc_travel_rome_cast_4_mini_action_2frame.jpg",
+      "npc_anchors": [
+        {
+          "id": "npc_rome_gelato_owner",
+          "name_ko": "젤라토·에스프레소 상인",
+          "col": 0,
+          "pos": [
+            0.42,
+            0.65
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_rome_accordionist",
+          "name_ko": "거리 아코디언 연주자",
+          "col": 1,
+          "pos": [
+            0.69,
+            0.67
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.3
+        },
+        {
+          "id": "npc_rome_art_historian",
+          "name_ko": "로마 미술사 가이드",
+          "col": 2,
+          "pos": [
+            0.78,
+            0.74
+          ],
+          "z_index": "dynamic_y",
+          "fps": 1.0
+        },
+        {
+          "id": "npc_rome_dachshund_mocha",
+          "name_ko": "닥스훈트 모카",
+          "col": 3,
+          "pos": [
+            0.12,
+            0.87
+          ],
+          "z_index": "dynamic_y",
+          "fps": 0.9
+        }
+      ],
+      "rare_reward": {
+        "cg": "event_travel_rome_postcard_cg.jpg",
+        "brass_keepsakes": [
+          "황동 콜로세움 메달 참",
+          "로마 월계관 황동 책갈피"
+        ],
+        "wall_postcard_id": "postcard_rome_piazza"
+      },
+      "random_events": [
+        {
+          "id": "ev_rm_01",
+          "rarity": "common",
+          "weight": 0.1,
+          "title": "로마 미술사 가이드의 '팍스 로마나' 노트",
+          "effect": {
+            "knowledge_db_section": "deep_01_greece_rome.json#rome",
+            "wisdom_pt": 10
+          }
+        },
+        {
+          "id": "ev_rm_02",
+          "rarity": "common",
+          "weight": 0.08,
+          "title": "피스타치오 젤라토 & 아코디언 선율",
+          "effect": {
+            "condition": 10,
+            "stamp_shard": "rome"
+          }
+        },
+        {
+          "id": "ev_rm_03",
+          "rarity": "common",
+          "weight": 0.07,
+          "title": "닥스훈트 '모카'의 테라스 낮잠 합류",
+          "effect": {
+            "healing_pt": 10,
+            "pet_affinity": 5
+          }
+        },
+        {
+          "id": "ev_rm_04",
+          "rarity": "rare",
+          "weight": 0.05,
+          "time_bonus": {
+            "sunset": 2.0
+          },
+          "title": "콜로세움 황금 아치 점등 — 황동 월계관 해금",
+          "effect": {
+            "unlock_cg": "event_travel_rome_postcard_cg.jpg",
+            "unlock_item": "황동 콜로세움 메달 참"
+          }
+        }
+      ],
+      "break_talks": [
+        {
+          "id": "bt_rm_01",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "hayoon",
+            "moa",
+            "noah"
+          ],
+          "title": "카트 사장님이 시칠리아산 피스타치오 젤라토 방금 떴대!",
+          "message": "아코디언 소리 들으면서 에스프레소 한 잔에 피스타치오 젤라토랑 티라미수까지 먹으면 천국일 것 같은데… 잠깐 사 올까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "로마 왔는데 젤라토랑 티라미수는 국룰이지! 다녀와.",
+              "souvenir": "몬티 젤라토 스푼 & 로마 우표"
+            },
+            {
+              "slot": 2,
+              "label": "이번 25분만 딱 끝내고 콜로세움 노을 보면서 먹자!",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 지금 젤라토 얘기 꺼내놓고 혼자 가면 반칙이지.",
+              "blush_reply": "에이, 결국 같이 먹자고 붙잡는 거잖아… 딱 25분만 집중하고 두 컵 사 오자!"
+            }
+          ]
+        },
+        {
+          "id": "bt_rm_02",
+          "tone": "slice_of_life",
+          "cast_pool": [
+            "sera",
+            "theo",
+            "yujin"
+          ],
+          "title": "로마 미술사 가이드분이 포로 로마노 고건축 도면을 보여주셨어",
+          "message": "콜로세움 아치 공학이랑 로마 공화정 원로원 이야기를 엄청 흥미롭게 해주시네. 근처 골목 서점에 고대 로마 화보집 보러 잠깐 다녀와도 될까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "지식DB랑 딱 이어지네! 화보집 구경하고 사진 찍어 와.",
+              "souvenir": "로마 아치 건축 스케치 엽서"
+            },
+            {
+              "slot": 2,
+              "label": "서점 위치만 표시해 두고 오늘 공부 끝낸 뒤 같이 가자.",
+              "buff": "history_bonus"
+            },
+            {
+              "slot": 3,
+              "label": "나 혼자 사자 분수대 앞에 두고 서점 투어 가기 있어?",
+              "blush_reply": "…그렇게 말하면 당연히 같이 가야지. 좋아, 이번 25분만 끝내고 바로 출발하자."
+            }
+          ]
+        },
+        {
+          "id": "bt_rm_03",
+          "tone": "charm_approach",
+          "cast_pool": [
+            "kyle",
+            "lina",
+            "claire",
+            "leon"
+          ],
+          "title": "사자 분수대 앞에서 현지 건축학도가 에스프레소 한 잔 하자고…",
+          "message": "엽서 스탠드 구경하는데 로마 건축학과 학생이라는 분이 콜로세움 야경 스팟 알려주겠다며 저녁 에스프레소를 권하네. 어떻게 할까?",
+          "choices": [
+            {
+              "slot": 1,
+              "label": "로마의 휴일 감성 제대로네! 광장 앞 카페면 잠깐 인사 정도는 괜찮지 않아?",
+              "souvenir": "콜로세움 야경 폴라로이드"
+            },
+            {
+              "slot": 2,
+              "label": "여행지니까 무리해서 일정 늘리지 말고 우리 페이스대로 쉬자.",
+              "buff": "focus_15pct"
+            },
+            {
+              "slot": 3,
+              "label": "안 돼, 오늘 콜로세움 황금빛 켜지는 거 나랑 같이 보기로 했잖아.",
+              "blush_reply": "…알았어, 선약 있다고 확실히 말해둘게. 자, 노을 지기 전에 이번 25분부터 끝내자."
+            }
+          ]
+        }
+      ],
+      "event_cg": "event_travel_rome_postcard_cg.jpg"
+    }
+  ]
+}

@@ -235,7 +235,7 @@
     },
     {
       "id": "art",
-      "label": "미술",
+      "label": "미술·디자인",
       "icon": "🎨",
       "guardian": {
         "kind": "griffin",
@@ -250,7 +250,16 @@
           "lane": "미술",
           "courses": [
             "art_paintings",
-            "art_modern"
+            "art_modern",
+            "masterpieces_hidden_codes"
+          ]
+        },
+        {
+          "id": "art_design",
+          "label": "공간·UX 디자인",
+          "lane": "미술",
+          "courses": [
+            "space_design_secrets"
           ]
         }
       ]
@@ -748,12 +757,30 @@
       }
     },
     "mental_models_tools": {
-      "desc": "확증편향에서 제1원리 사고까지 — 흔들리지 않는 사고의 도구 6편",
+      "desc": "인지부조화와 통제 이분법에서 집단사고까지 — 흔들리지 않는 사고의 도구 7편",
       "sub": "사고 모델 · 판단의 틀",
       "ask": "오늘 익힌 사고의 도구 중 당장 내 결정에 써 보고 싶은 기준 하나는 무엇인가요?",
       "relic": {
         "name": "생각의 프리즘",
         "glyph": "prism"
+      }
+    },
+    "masterpieces_hidden_codes": {
+      "desc": "나폴레옹 대관식과 자유의 여신에서 홀바인 해골까지 — 명화와 건축의 암호 7편",
+      "sub": "다비드 · 들라크루아 · 가우디",
+      "ask": "명화와 건축 속에 숨겨진 시대의 암호 중 가장 새롭게 보인 작품은 무엇인가요?",
+      "relic": {
+        "name": "황금 팔레트",
+        "glyph": "palette"
+      }
+    },
+    "space_design_secrets": {
+      "desc": "이케아 미로와 마트 동선에서 노먼 도어·다크 패턴까지 — 공간과 디자인의 비밀 7편",
+      "sub": "동선 · 색채 · UX 심리",
+      "ask": "일상에서 자주 가는 공간이나 앱 중, 원리를 알고 나니 가장 다르게 보인 설계는 무엇인가요?",
+      "relic": {
+        "name": "설계자의 열쇠",
+        "glyph": "key"
       }
     }
   }

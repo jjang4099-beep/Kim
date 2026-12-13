@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "label": "깊이 읽기 + 연재 — 미술 · 명화와 건축에 숨은 시대의 암호(7편)",
+    "updated": "2026-12-13"
+  },
+  "series": [
+    {
+      "id": "masterpieces_hidden_codes",
+      "lane": "미술",
+      "title": "명화와 건축에 숨은 시대의 암호",
+      "items": [
+        "ART_001",
+        "ART_002",
+        "ART_003",
+        "ART_004",
+        "ART_005",
+        "ART_006",
+        "ART_007"
+      ]
+    }
+  ],
+  "deep": {
+    "ART_001": {
+      "lesson": "《나폴레옹의 대관식》에 불참한 어머니가 그려진 이유는?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [],
+      "related_ids": [
+        "ART_002",
+        "HI_515"
+      ],
+      "feed_short_title": "《나폴레옹의 대관식》에 불참한 어머니가 그려진 이유는?",
+      "background": "다비드는 원래 프랑스 혁명기 자코뱅파의 핵심 화가였으나 나폴레옹 집권 후 수석 궁정 화가가 되어 1805년부터 1807년까지 약 3년에 걸쳐 가로 9.79m, 세로 6.21m 크기의 이 대작을 완성했다.",
+      "terms": [
+        {
+          "t": "신고전주의(Neoclassicism)",
+          "d": "고대 그리스·로마의 균형 잡힌 구도와 웅장한 위엄을 본떠 국가의 권위와 도덕적 메시지를 강조한 18~19세기 초 미술 사조"
+        },
+        {
+          "t": "프로파간다(Propaganda · 선전 예술)",
+          "d": "권력자나 국가가 대중에게 유리한 정치적 이미지와 정통성을 각인시키기 위해 사실 일부를 각색·연출해 전달하는 시각 전략"
+        },
+        {
+          "t": "1804년 노트르담 대관식",
+          "d": "프랑스 혁명의 혼란을 수습한 나폴레옹 보나파르트가 교황 비오 7세가 지켜보는 가운데 스스로 프랑스 황제에 오른 역사적 사건"
+        }
+      ],
+      "talk": "화려한 대관식 그림 한 장 안에 '불참한 어머니 합성'부터 '교황 손짓 수정'까지 황제의 치밀한 홍보 전략이 숨어 있었다니 정말 흥미로워요. 오늘날 SNS와 뉴스 이미지를 볼 때도 '보여지는 장면 뒤에 누가 어떤 의도로 구도를 짰을까?'를 한 번쯤 물어보는 눈을 길러 줍니다.",
+      "quick_choice": {
+        "question": "《나폴레옹의 대관식》 속 숨은 연출 중 가장 놀라웠던 비하인드는?",
+        "options": [
+          "불화로 아예 참석도 안 한 어머니를 정중앙 상석에 그려 넣은 '19세기 포토샵'",
+          "들러리로 앉아 있던 교황의 손을 '축복하는 손짓'으로 고쳐 그리게 한 일화",
+          "스스로 왕관 쓰는 오만한 장면 대신 아내 조제핀에게 씌워 주는 장면을 고른 계산"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "《나폴레옹의 대관식》: 캔버스 속 3대 정치 연출(포토샵)",
+        "description": "좌측 [A. 1804년 실제 대관식: 1. 어머니 레티치아 불참 · 2. 교황 비오 7세 무릎에 손 얹고 침묵 · 3. 스스로 왕관 씀]과 우측 [B. 다비드의 완성작 연출: 1. 어머니 정중앙 상석 합성 · 2. 교황 축복 손짓으로 수정 · 3. 조제핀 대관 장면 선택] 대비 도식.",
+        "labels": [
+          "연출 1 (어머니 합성): 로마에 머물며 불참한 레티치아를 중앙 상석에 배치",
+          "연출 2 (교황 손짓 수정): 불쾌해하던 비오 7세의 손을 축복 자세로 변경",
+          "연출 3 (장면 교체): 스스로 대관하는 대신 조제핀에게 왕관을 씌우는 장면 선택",
+          "숨은 디테일: 가로 9.79m 대작 속 150여 인물 중 화가 다비드 본인도 발코니에 등장"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrA1\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#A67C52\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">《나폴레옹의 대관식》: 캔버스 속 3대 정치 연출(포토샵)</text>\n\n  <!-- Left: Actual 1804 Ceremony -->\n  <rect x=\"14\" y=\"34\" width=\"154\" height=\"152\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shA1)\"/>\n  <text x=\"91\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">A. 1804년 실제 대관식</text>\n  <rect x=\"24\" y=\"61\" width=\"134\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"91\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">1. 어머니 레티치아 불참</text>\n  <text x=\"91\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">가족 불화로 로마에 체류</text>\n  <rect x=\"24\" y=\"100\" width=\"134\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"91\" y=\"113.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">2. 교황 비오 7세 침묵</text>\n  <text x=\"91\" y=\"125.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">무릎에 손 얹은 채 들러리</text>\n  <rect x=\"24\" y=\"139\" width=\"134\" height=\"34\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"91\" y=\"153\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">3. 스스로 왕관 씀</text>\n  <text x=\"91\" y=\"165\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">오만해 보일 수 있는 장면</text>\n\n  <!-- Arrow -->\n  <path d=\"M170 110 L182 110\" stroke=\"#A67C52\" stroke-width=\"2\" marker-end=\"url(#arrA1)\"/>\n\n  <!-- Right: David's Painting Version -->\n  <rect x=\"186\" y=\"34\" width=\"160\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shA1)\"/>\n  <text x=\"266\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">B. 다비드의 완성작 (연출)</text>\n  <rect x=\"196\" y=\"61\" width=\"140\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"266\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">1. 어머니 중앙 상석 합성</text>\n  <text x=\"266\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">화목한 황실 정통성 과시</text>\n  <rect x=\"196\" y=\"100\" width=\"140\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"266\" y=\"113.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">2. 교황의 축복 손짓 수정</text>\n  <text x=\"266\" y=\"125.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">종교적 승인 이미지 연출</text>\n  <rect x=\"196\" y=\"139\" width=\"140\" height=\"34\" rx=\"6\" fill=\"#EFE6D8\"/>\n  <text x=\"266\" y=\"153\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">3. 조제핀 대관 장면 선택</text>\n  <text x=\"266\" y=\"165\" text-anchor=\"middle\" font-size=\"8\" fill=\"#8C6239\">권위와 자애로움 동시 확보</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "자크-루이 다비드가 1805~1807년 제작한 《나폴레옹의 대관식》에는 실제 1804년 12월 2일 대관식에 불참했던 나폴레옹의 어머니 레티치아가 중앙 상단 관람석에 그려져 있다.",
+          "sure": true,
+          "source_note": "Musée du Louvre Official Collection Record (Le Sacre de Napoléon, INV 3699)"
+        },
+        {
+          "claim": "다비드는 당초 나폴레옹이 스스로 왕관을 쓰는 구도를 구상했으나 최종적으로 조제핀에게 왕관을 씌워 주는 장면을 택했고, 교황 비오 7세의 오른손을 축복하는 자세로 수정했다.",
+          "sure": true,
+          "source_note": "Musée du Louvre / Encyclopaedia Britannica (The Coronation of Napoleon)"
+        }
+      ]
+    },
+    "ART_002": {
+      "lesson": "《민중을 이끄는 자유의 여신》에 숨은 진짜 혁명과 암호는?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [],
+      "related_ids": [
+        "ART_001"
+      ],
+      "feed_short_title": "《민중을 이끄는 자유의 여신》에 숨은 진짜 혁명과 암호는?",
+      "background": "1831년 파리 살롱에 처음 공개된 이 그림은 혁명의 열기를 너무 생생하게 자극한다는 우려 때문에 새 국왕 루이 필리프 정부가 사들인 뒤 한동안 일반 관람이 금지된 채 창고에 보관되기도 했다.",
+      "terms": [
+        {
+          "t": "1830년 7월 혁명(영광의 3일)",
+          "d": "1830년 7월 27~29일, 샤를 10세의 의회 해산과 언론 검열에 맞서 파리 시민들이 봉기해 전제 왕정을 무너뜨린 시민 혁명"
+        },
+        {
+          "t": "프리기아 모자(Phrygian Cap)",
+          "d": "끝이 앞으로 살짝 굽은 붉은 원뿔형 모자로, 고대 로마에서 해방된 노예가 쓰던 전통에서 유래해 프랑스 혁명기 '자유'의 상징이 되었다"
+        },
+        {
+          "t": "낭만주의(Romanticism)",
+          "d": "차분한 이성과 대칭을 중시한 신고전주의에 맞서, 격렬한 감정·자유의 열정·역동적 색채와 빛을 강조한 19세기 예술 사조"
+        }
+      ],
+      "talk": "교과서와 앨범 표지로 수십 번이나 봤던 그림이 알고 보니 1789년이 아니라 1830년 7월 혁명이었고, 실크해트 시민부터 권총 든 소년까지 각기 다른 사람들이 한 화면에 모여 있다는 사실을 알고 다시 보면 전혀 다르게 보여요. 명화 속 작은 소품 하나하나가 그 시대가 외치고 싶었던 암호였습니다.",
+      "quick_choice": {
+        "question": "《민중을 이끄는 자유의 여신》 뒷이야기 중 가장 흥미로웠던 포인트는?",
+        "options": [
+          "1789년 대혁명이 아니라 1830년 7월 혁명(영광의 3일)을 그렸다는 사실",
+          "붉은 프리기아 모자(해방 노예)와 계급을 초월한 실크해트·노동자·소년의 연대",
+          "그림 속 소년이 《레 미제라블》 가브로슈와 뉴욕 자유의 여신상 계보로 이어진 점"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "들라크루아 《민중을 이끄는 자유의 여신》 구도와 암호",
+        "description": "좌측 [A. 피라미드 구도와 상징: 꼭대기 삼색기·자유의 여신(마리안) ↔ 중턱 실크해트 시민·권총 든 소년 ↔ 바닥 바리케이드]와 우측 [B. 숨은 역사 암호 3가지: 1830년 7월 혁명 · 붉은 프리기아 모자 · 가브로슈 & 뉴욕 자유의 여신상 원형] 대비 도식.",
+        "labels": [
+          "시대 바로잡기: 1789년 대혁명이 아닌 1830년 7월 혁명(영광의 3일) 현장 기록",
+          "피라미드 구도: 바닥 바리케이드에서 꼭대기 삼색기까지 시선을 끌어올리는 역동성",
+          "숨은 상징: 고대 로마 해방 노예의 붉은 '프리기아 모자'와 계급 초월 시민 연대",
+          "문화적 파급: 《레 미제라블》 가브로슈의 영감이자 뉴욕 자유의 여신상의 사상적 원형"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA2)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">들라크루아 《민중을 이끄는 자유의 여신》 구도와 암호</text>\n\n  <!-- Left: Pyramid Composition Diagram -->\n  <rect x=\"14\" y=\"34\" width=\"160\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shA2)\"/>\n  <text x=\"94\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 피라미드 구도와 상징</text>\n  <!-- Tricolor mini flag at peak -->\n  <rect x=\"81\" y=\"58\" width=\"9\" height=\"14\" fill=\"#4A6B8A\"/>\n  <rect x=\"90\" y=\"58\" width=\"9\" height=\"14\" fill=\"#FFFFFF\"/>\n  <rect x=\"99\" y=\"58\" width=\"9\" height=\"14\" fill=\"#B5655D\"/>\n  <line x1=\"81\" y1=\"58\" x2=\"81\" y2=\"86\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <!-- Pyramid triangle -->\n  <polygon points=\"94,78 32,162 156,162\" fill=\"#DCE8F2\" stroke=\"#4A6B8A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <!-- Apex label -->\n  <rect x=\"54\" y=\"88\" width=\"80\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"94\" y=\"102\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">자유의 여신(마리안)</text>\n  <!-- Mid row -->\n  <rect x=\"24\" y=\"118\" width=\"64\" height=\"20\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"56\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"600\" fill=\"#334155\">실크해트 시민</text>\n  <rect x=\"100\" y=\"118\" width=\"64\" height=\"20\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"132\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"600\" fill=\"#334155\">권총 든 소년</text>\n  <!-- Base -->\n  <rect x=\"34\" y=\"146\" width=\"120\" height=\"18\" rx=\"4\" fill=\"#64748B\"/>\n  <text x=\"94\" y=\"158\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">파리 바리케이드 · 쓰러진 시민</text>\n  <text x=\"94\" y=\"177\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">계급을 넘어선 1830년 연대</text>\n\n  <!-- Right: Historical Background & Misconception -->\n  <rect x=\"184\" y=\"34\" width=\"162\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shA2)\"/>\n  <text x=\"265\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 숨은 역사 암호 3가지</text>\n\n  <rect x=\"194\" y=\"61\" width=\"142\" height=\"34\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"265\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">1789년 X → 1830년 7월 혁명</text>\n  <text x=\"265\" y=\"87\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">샤를 10세 언론 탄압 맞선 3일</text>\n\n  <rect x=\"194\" y=\"102\" width=\"142\" height=\"34\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"265\" y=\"116\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">붉은 프리기아 모자 + 삼색기</text>\n  <text x=\"265\" y=\"128\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">고대 로마 해방 노예의 자유 상징</text>\n\n  <rect x=\"194\" y=\"143\" width=\"142\" height=\"34\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"265\" y=\"157\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">가브로슈 &amp; 뉴욕 자유의 여신상</text>\n  <text x=\"265\" y=\"169\" text-anchor=\"middle\" font-size=\"8\" fill=\"#E1EEEC\">문학·세계적 자유 아이콘의 원형</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "외젠 들라크루아의 《민중을 이끄는 자유의 여신》(1830)은 1789년 프랑스 대혁명이 아니라 샤를 10세를 축출한 1830년 7월 혁명(영광의 3일)을 기념해 그린 작품이다.",
+          "sure": true,
+          "source_note": "Musée du Louvre Official Collection Record (La Liberté guidant le peuple, RF 129)"
+        },
+        {
+          "claim": "여신이 쓴 붉은 프리기아 모자는 고대 로마 해방 노예의 자유 상징에서 유래했으며, 들라크루아는 1830년 10월 형 샤를에게 '조국을 위해 싸우지 못했다면 최소한 조국을 위해 그리겠다'는 편지를 남겼다.",
+          "sure": true,
+          "source_note": "Musée du Louvre / Correspondance générale d'Eugène Delacroix (Oct 28, 1830)"
+        }
+      ]
+    },
+    "ART_003": {
+      "lesson": "가우디가 실과 모래주머니를 거꾸로 매달아 성당을 설계한 비밀은?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [],
+      "related_ids": [
+        "AC_004",
+        "ART_001"
+      ],
+      "feed_short_title": "가우디가 실과 모래주머니를 거꾸로 매달아 성당을 설계한 비밀은?",
+      "background": "1882년 착공해 1883년부터 가우디가 총괄한 사그라다 파밀리아는 가우디가 1926년 전차 사고로 세상을 떠난 뒤에도 후대 건축가들이 그의 모형과 기하학 원리를 복원해 140년 넘게 공사를 이어 온 세계적 건축 유산이다.",
+      "terms": [
+        {
+          "t": "현수선(Catenary · 쇠사슬 곡선)",
+          "d": "양끝을 고정한 줄이나 사슬이 중력을 받아 자연스럽게 처질 때 그리는 곡선으로, 이를 거꾸로 뒤집으면 가장 튼튼한 압축 아치가 된다"
+        },
+        {
+          "t": "압축력 vs 인장력",
+          "d": "돌·콘크리트처럼 누르는 힘(압축력)에는 강하지만 잡아당기는 힘(인장력)에는 약한 건축 재료의 성질을 고려해 하중 경로를 맞추는 구조 원리"
+        },
+        {
+          "t": "거꾸로 매단 모형(Hanging Chain Model)",
+          "d": "가우디가 컴퓨터 없이 복잡한 3차원 곡선 성당의 하중과 기둥 각도를 계산하기 위해 실과 무게추를 천장에 매달아 만든 아날로그 시뮬레이터"
+        }
+      ],
+      "talk": "화려한 조각과 스테인드글라스 뒤에 '실에 모래주머니를 매달아 중력에게 직접 답을 물어본' 가우디의 치밀한 과학이 숨어 있었다는 게 참 멋져요. 억지로 자연을 이기려 애쓰기보다, 힘의 흐름을 그대로 따라갈 때 가장 단단하고 아름다운 해답이 나옵니다.",
+      "quick_choice": {
+        "question": "가우디와 사그라다 파밀리아의 설계 비밀 중 가장 감탄스러웠던 점은?",
+        "options": [
+          "실과 모래주머니를 천장에 매달아 중력으로 직접 아치 곡선을 구한 아날로그 시뮬레이터",
+          "줄이 처지는 '현수선'을 180도 뒤집으면 버팀벽 없는 완벽한 아치가 된다는 역발상",
+          "나무가 가지를 뻗듯 기둥을 기울여 천장 무게를 분산시킨 자연 모방 구조"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "가우디의 현수선(Catenary) 역발상: 거꾸로 매단 성당",
+        "description": "좌측 [A. 거꾸로 매단 실·모래주머니: 중력이 만든 현수선 곡선 · 오직 인장력만 작용 · 바닥 거울 확인]에서 180° 반전해 우측 [B. 뒤집어 세운 포물선 아치: 오직 압축력만 분산 · 나뭇가지형 기둥 · 외부 버팀벽 없이 스스로 지탱]으로 전환되는 구조 도식.",
+        "labels": [
+          "아날로그 컴퓨터: 실과 모래주머니를 천장에 매달아 중력으로 최적 곡선 도출",
+          "현수선(Catenary): 늘어진 줄에 작용하는 순수 인장력이 만든 자연의 균형 곡선",
+          "180° 역발상: 현수선을 그대로 뒤집으면 돌에 유리한 순수 압축력 아치로 전환",
+          "구조적 혁신: 중세 고딕의 무거운 외부 버팀벽 없이 숲속 나무형 기둥으로 지탱"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrA3\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA3)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">가우디의 현수선(Catenary) 역발상: 거꾸로 매단 성당</text>\n\n  <!-- Left: Hanging chain model (Tension) -->\n  <rect x=\"14\" y=\"34\" width=\"152\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shA3)\"/>\n  <text x=\"90\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">A. 거꾸로 매단 실·모래주머니</text>\n  <!-- Ceiling bar -->\n  <line x1=\"28\" y1=\"68\" x2=\"152\" y2=\"68\" stroke=\"#64748B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <!-- Hanging catenary curves -->\n  <path d=\"M36 68 Q90 154 144 68\" fill=\"none\" stroke=\"#A67C52\" stroke-width=\"2.2\"/>\n  <path d=\"M56 68 Q90 128 124 68\" fill=\"none\" stroke=\"#8C6239\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <!-- Weight bags -->\n  <circle cx=\"90\" cy=\"113\" r=\"4\" fill=\"#7C5A38\"/>\n  <circle cx=\"64\" cy=\"98\" r=\"3.5\" fill=\"#7C5A38\"/>\n  <circle cx=\"116\" cy=\"98\" r=\"3.5\" fill=\"#7C5A38\"/>\n  <text x=\"90\" y=\"138\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">중력이 만든 현수선 곡선</text>\n  <text x=\"90\" y=\"152\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">오직 당기는 힘(인장력)만 작용</text>\n  <text x=\"90\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"600\" fill=\"#8C6239\">바닥 거울로 완성형 확인</text>\n\n  <!-- Flip arrow -->\n  <path d=\"M168 106 L182 106\" stroke=\"#4A6B8A\" stroke-width=\"2\" marker-end=\"url(#arrA3)\"/>\n  <text x=\"175\" y=\"96\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#355570\">180°</text>\n  <text x=\"175\" y=\"121\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#355570\">반전</text>\n\n  <!-- Right: Inverted Arch (Compression) -->\n  <rect x=\"186\" y=\"34\" width=\"160\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shA3)\"/>\n  <text x=\"266\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">B. 뒤집어 세운 포물선 아치</text>\n  <!-- Floor bar -->\n  <line x1=\"202\" y1=\"142\" x2=\"330\" y2=\"142\" stroke=\"#64748B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <!-- Inverted catenary arch -->\n  <path d=\"M210 142 Q266 48 322 142\" fill=\"none\" stroke=\"#4A6B8A\" stroke-width=\"3.2\"/>\n  <path d=\"M232 142 Q266 78 300 142\" fill=\"none\" stroke=\"#4D7C7B\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/>\n  <!-- Tree column branching inside -->\n  <line x1=\"266\" y1=\"142\" x2=\"266\" y2=\"108\" stroke=\"#355570\" stroke-width=\"2.5\"/>\n  <line x1=\"266\" y1=\"108\" x2=\"248\" y2=\"88\" stroke=\"#355570\" stroke-width=\"1.8\"/>\n  <line x1=\"266\" y1=\"108\" x2=\"284\" y2=\"88\" stroke=\"#355570\" stroke-width=\"1.8\"/>\n  <text x=\"266\" y=\"158\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">오직 누르는 힘(압축력)만 분산</text>\n  <text x=\"266\" y=\"173\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"600\" fill=\"#355570\">외부 버팀벽 없이도 스스로 지탱</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "안토니 가우디는 콜로니아 구엘 성당 설계(1898년~)에서 실과 납탄(모래) 주머니를 천장에 거꾸로 매단 현수선(Catenary) 모형으로 압축 아치와 기울어진 기둥 각도를 찾았고, 이 원리를 사그라다 파밀리아의 기둥 설계로 발전시켰다.",
+          "sure": true,
+          "source_note": "Basílica de la Sagrada Família Official Architecture Archive / Huerta (2006), Structural Design in the Work of Gaudí, Architectural Science Review / Claude 검수(12-13): 거꾸로 매단 실 모형은 콜로니아 구엘 성당의 것 — 사그라다 파밀리아에 직접 쓴 것처럼 읽히던 문장을 고침"
+        },
+        {
+          "claim": "사그라다 파밀리아는 1882년 착공해 1883년부터 가우디가 총괄했으며, 1926년 가우디가 전차 사고로 사망한 뒤에도 그의 모형과 기하학 원리를 바탕으로 건설이 이어져 왔다.",
+          "sure": true,
+          "source_note": "UNESCO World Heritage Centre (Works of Antoni Gaudí) / Basílica de la Sagrada Família"
+        }
+      ]
+    },
+    "ART_004": {
+      "lesson": "렘브란트 《야경》이 사실은 대낮이고 사방이 잘려 나갔다고?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [],
+      "related_ids": [
+        "HI_001",
+        "ART_006"
+      ],
+      "feed_short_title": "렘브란트 《야경》이 사실은 대낮이고 사방이 잘려 나갔다고?",
+      "background": "원래 제목은 《프란스 반닝 코크 대장의 민병대》였으며, 17세기 네덜란드 공화국은 왕이나 귀족이 아니라 부유한 시민들이 직접 도시를 지키는 민병대(스휘테레이)를 조직하고 회비를 모아 단체 초상화를 주문하는 문화가 발달했다.",
+      "terms": [
+        {
+          "t": "네덜란드 시민 민병대(스휘테레이)",
+          "d": "17세기 네덜란드 황금기에 왕실 군대 대신 부유한 시민들이 자발적으로 조직해 도시 치안과 방어를 맡았던 자치 수비대"
+        },
+        {
+          "t": "바니시(Varnish) 변색",
+          "d": "유화 표면을 보호하려고 바른 송진·수지 코팅층이 세월이 흐르며 누렇게 산화·변색해 대낮 장면이 밤처럼 어둡게 보이게 만든 현상"
+        },
+        {
+          "t": "오퍼레이션 나이트워치(2021 AI 복원)",
+          "d": "암스테르담 국립미술관이 17세기 룬덴스의 모사화와 렘브란트 화풍 AI 분석을 결합해 1715년 잘려 나간 네 면을 시각화한 복원 프로젝트"
+        }
+      ],
+      "talk": "벽 크기에 안 맞는다고 국보급 걸작의 사방을 싹둑 잘라 버렸다니, 지금 들으면 말도 안 되는 일이 실제로 1715년에 벌어졌어요. 300년 넘게 '밤'으로 오해받던 그림이 과학과 복원 기술 덕분에 마침내 원래의 대낮 빛과 구도를 되찾은 이야기가 한 편의 추리소설 같습니다.",
+      "quick_choice": {
+        "question": "렘브란트 《야경》의 숨은 미스터리 중 가장 놀랐던 반전은?",
+        "options": [
+          "제목이 '야경'인데 사실은 변색된 바니시 때문에 밤으로 오해받은 '대낮' 장면이었다는 점",
+          "1715년 시청 벽 두 문 사이에 맞추려고 그림 사방을 칼로 잘라 인물 2명이 사라진 사건",
+          "17세기 모사화와 AI 기술로 300년 만에 잘려 나간 네 가장자리를 되살려 낸 복원"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "렘브란트 《야경》: 300년 오해와 잘려 나간 캔버스",
+        "description": "좌측 [A. 1715년 시청 이설·절단: 원본 점선 테두리 중 왼쪽 60cm를 포함한 사방 절단 → 인물 2명·다리 난간 소실]과 우측 [B. 두 가지 반전 진실: 1. 밤(야경) X → 바니시 변색이 만든 대낮 착시 · 2. 17세기 룬덴스 모사화 발견 → 2021년 AI로 잘린 4면 복원 전시] 대비 도식.",
+        "labels": [
+          "300년 오해: 제목과 달리 밤이 아니라 변색된 바니시 때문에 어두워진 대낮 출동 장면",
+          "1715년 절단 사건: 시청 벽 두 문 사이에 맞추려 사방(좌측 약 60cm)을 칼로 잘라냄",
+          "소실된 디테일: 왼쪽 끝 인물 2명과 다리 난간이 사라져 원래의 비대칭 역동성 훼손",
+          "2021년 AI 복원: 17세기 헤리트 룬덴스 모사화를 토대로 잘려 나간 4면 원형 재현"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA4\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA4)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">렘브란트 《야경》: 300년 오해와 잘려 나간 캔버스</text>\n\n  <!-- Left: Cropped Canvas Diagram -->\n  <rect x=\"14\" y=\"34\" width=\"160\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shA4)\"/>\n  <text x=\"94\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">A. 1715년 시청 이설 · 절단</text>\n  <!-- Original full frame (dashed) -->\n  <rect x=\"28\" y=\"60\" width=\"132\" height=\"86\" rx=\"4\" fill=\"#F8F0EE\" stroke=\"#B5655D\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\"/>\n  <!-- Surviving frame -->\n  <rect x=\"52\" y=\"68\" width=\"98\" height=\"72\" rx=\"3\" fill=\"#EAF0F5\" stroke=\"#4A6B8A\" stroke-width=\"1.8\"/>\n  <!-- Cut zone highlights -->\n  <text x=\"40\" y=\"103\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#9A5049\">좌측</text>\n  <text x=\"40\" y=\"113\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#9A5049\">60cm</text>\n  <text x=\"40\" y=\"123\" text-anchor=\"middle\" font-size=\"7\" fill=\"#9A5049\">절단</text>\n  <!-- Center figures -->\n  <circle cx=\"96\" cy=\"100\" r=\"10\" fill=\"#4A6B8A\"/>\n  <circle cx=\"114\" cy=\"103\" r=\"9\" fill=\"#A67C52\"/>\n  <text x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#355570\">대장 · 부관</text>\n  <text x=\"102\" y=\"134\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#475569\">현존 캔버스</text>\n  <text x=\"94\" y=\"162\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">두 문 사이에 맞추려 사방 절단</text>\n  <text x=\"94\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">왼쪽 인물 2명 · 다리 난간 소실</text>\n\n  <!-- Right: Misconception & AI Restoration -->\n  <rect x=\"184\" y=\"34\" width=\"162\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shA4)\"/>\n  <text x=\"265\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 두 가지 반전 진실</text>\n\n  <rect x=\"194\" y=\"61\" width=\"142\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"265\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">1. 밤(야경) X → 대낮 출동</text>\n  <text x=\"265\" y=\"88\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">오래된 바니시 변색이 만든 착시</text>\n\n  <rect x=\"194\" y=\"104\" width=\"142\" height=\"36\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"265\" y=\"118\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">2. 17세기 모사화로 원형 확인</text>\n  <text x=\"265\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">헤리트 룬덴스 축소 복제본 발견</text>\n\n  <rect x=\"194\" y=\"147\" width=\"142\" height=\"28\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"265\" y=\"164.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">2021년 AI로 잘린 4면 복원 전시</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "렘브란트의 《야경》(1642)은 원래 대낮 장면이었으나 오랜 세월 어둡게 변색된 바니시와 먼지 때문에 18세기 이후 '야경'이라는 별명으로 불리게 되었다.",
+          "sure": true,
+          "source_note": "Rijksmuseum Amsterdam Official Collection (The Night Watch, SK-C-5)"
+        },
+        {
+          "claim": "1715년 암스테르담 시청으로 이설될 당시 두 문 사이 공간에 맞추기 위해 네 면(특히 왼쪽)이 잘려 나갔으며, 2021년 암스테르담 국립미술관은 헤리트 룬덴스의 17세기 모사화와 AI를 활용해 잘린 부분을 복원 전시했다.",
+          "sure": true,
+          "source_note": "Rijksmuseum Operation Night Watch (2021 AI Reconstruction Report)"
+        }
+      ]
+    },
+    "ART_005": {
+      "lesson": "《아테네 학당》에 다빈치·미켈란젤로 얼굴이 숨은 이유는?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [
+        "AR_001"
+      ],
+      "related_ids": [
+        "HI_194",
+        "ART_004"
+      ],
+      "feed_short_title": "《아테네 학당》에 다빈치·미켈란젤로 얼굴이 숨은 이유는?",
+      "background": "교황 율리오 2세의 서재 네 벽면에는 각각 신학(성체 논쟁), 철학(아테네 학당), 시(파르나소스), 법학(추덕과 법)이 그려져 있으며, 당시 스물여섯 살이던 라파엘로는 이 작업으로 로마 최고의 거장 반열에 올랐다.",
+      "terms": [
+        {
+          "t": "1점 투시 원근법(소실점)",
+          "d": "화면의 모든 건축 직선을 중앙의 한 점(소실점)으로 모아 깊은 공간감을 만들고 관람자의 시선을 주인공에게 집중시키는 르네상스 기법"
+        },
+        {
+          "t": "이데아(플라톤) vs 경험론(아리스토텔레스)",
+          "d": "하늘을 가리키며 완전한 이성과 이상을 강조한 플라톤과, 땅을 향해 손바닥을 펼치며 현실 관찰과 과학적 경험을 중시한 아리스토텔레스의 철학 대비"
+        },
+        {
+          "t": "프레스코(Fresco) 벽화",
+          "d": "덜 마른 젖은 회반죽 벽 위에 물에 갠 안료로 빠르게 그려, 석회가 마르며 색이 벽면과 일체화되어 수백 년을 버티는 벽화 기법"
+        }
+      ],
+      "talk": "천재 라이벌 미켈란젤로의 작품을 보고 질투로 끝내지 않고, 이미 거의 다 그린 벽면의 회반죽을 깎아 내면서까지 그에게 존경의 자리를 만들어 준 라파엘로의 품격이 참 멋져요. 고대 철학자들 사이에서 정면을 살짝 쳐다보는 화가의 눈빛을 찾아보는 재미도 쏠쏠합니다.",
+      "quick_choice": {
+        "question": "라파엘로 《아테네 학당》 속 숨은 암호 중 가장 인상 깊었던 디테일은?",
+        "options": [
+          "하늘을 가리키는 플라톤(이상)과 땅을 향한 아리스토텔레스(현실)의 손짓 대비",
+          "플라톤에 다빈치를, 턱 괸 헤라클레이토스에 라이벌 미켈란젤로를 그려 넣은 오마주",
+          "오른쪽 구석에서 유일하게 우리와 눈을 맞추며 슬쩍 등장한 화가 라파엘로의 카메오"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "라파엘로 《아테네 학당》: 소실점과 숨은 거장들의 얼굴",
+        "description": "1점 투시 아치 소실점 아래 정중앙 [플라톤(↑하늘·이데아·다빈치 얼굴) ↔ 아리스토텔레스(↓땅·경험·현실)]과 전경 3대 포인트 [좌측 헤라클레이토스(미켈란젤로 오마주 추가) · 중앙 계단 디오게네스 · 우측 구석 정면 응시 라파엘로 자화상] 배치 도식.",
+        "labels": [
+          "소실점 중앙: 플라톤(하늘·이데아)과 아리스토텔레스(땅·경험)의 손짓으로 서양 철학 압축",
+          "숨은 다빈치: 정중앙 플라톤의 얼굴에 당시 노년 거장 레오나르도 다빈치를 투영",
+          "미켈란젤로 오마주: 시스티나 천장화에 감명받아 턱 괸 헤라클레이토스를 완성 직전 추가",
+          "화가의 카메오: 오른쪽 끝 검은 모자를 쓰고 유일하게 관람객을 바라보는 라파엘로 본인"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA5\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA5)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">라파엘로 《아테네 학당》: 소실점과 숨은 거장들의 얼굴</text>\n\n  <!-- Perspective Arch Frame -->\n  <rect x=\"14\" y=\"34\" width=\"332\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shA5)\"/>\n  <!-- Perspective lines to vanishing point (180, 92) -->\n  <path d=\"M96 154 L96 76 A84 40 0 0 1 264 76 L264 154\" fill=\"#FFFFFF\" fill-opacity=\"0.65\" stroke=\"#CBB9A4\" stroke-width=\"1.5\"/>\n  <line x1=\"20\" y1=\"40\" x2=\"180\" y2=\"92\" stroke=\"#D5C8B8\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"340\" y1=\"40\" x2=\"180\" y2=\"92\" stroke=\"#D5C8B8\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"20\" y1=\"178\" x2=\"180\" y2=\"92\" stroke=\"#D5C8B8\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"340\" y1=\"178\" x2=\"180\" y2=\"92\" stroke=\"#D5C8B8\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/>\n\n  <!-- Center Left: Plato (Da Vinci) -->\n  <rect x=\"104\" y=\"54\" width=\"72\" height=\"44\" rx=\"7\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\"/>\n  <text x=\"140\" y=\"69\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">플라톤 ↑ 하늘</text>\n  <text x=\"140\" y=\"81\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">이데아 · 이상</text>\n  <text x=\"140\" y=\"92\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#475569\">(다빈치 얼굴)</text>\n\n  <!-- Center Right: Aristotle -->\n  <rect x=\"184\" y=\"54\" width=\"72\" height=\"44\" rx=\"7\" fill=\"#EAF0F5\" stroke=\"#B8CADB\"/>\n  <text x=\"220\" y=\"69\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">아리스토텔레스</text>\n  <text x=\"220\" y=\"81\" text-anchor=\"middle\" font-size=\"8\" fill=\"#355570\">손바닥 ↓ 땅</text>\n  <text x=\"220\" y=\"92\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#475569\">경험 · 현실</text>\n\n  <!-- Vanishing point dot -->\n  <circle cx=\"180\" cy=\"76\" r=\"3.5\" fill=\"#A67C52\"/>\n  <text x=\"180\" y=\"48\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#8C6239\">원근법 소실점 (시선 집중)</text>\n\n  <!-- Bottom Left: Heraclitus (Michelangelo) -->\n  <rect x=\"24\" y=\"116\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"79\" y=\"130\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">헤라클레이토스 (추가)</text>\n  <text x=\"79\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">턱 괸 미켈란젤로 오마주</text>\n\n  <!-- Bottom Center: Diogenes -->\n  <rect x=\"142\" y=\"116\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#EFF5F4\" stroke=\"#B7D1CE\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">디오게네스</text>\n  <text x=\"180\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">계단 위 무소유</text>\n\n  <!-- Bottom Right: Raphael Self-portrait -->\n  <rect x=\"226\" y=\"116\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"281\" y=\"130\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">오른쪽 구석 카메오</text>\n  <text x=\"281\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">정면 응시 라파엘로 본인</text>\n\n  <!-- Bottom caption -->\n  <rect x=\"24\" y=\"159\" width=\"312\" height=\"20\" rx=\"5\" fill=\"#4A6B8A\"/>\n  <text x=\"180\" y=\"172.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">고대 철학자 50여 명에 르네상스 동시대 거장들을 겹친 지성사</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "라파엘로는 1509~1511년 바티칸 사도 궁전 '서명의 방'에 《아테네 학당》을 프레스코화로 제작했으며, 중앙의 플라톤은 하늘을, 아리스토텔레스는 땅을 가리키는 구도로 배치했다.",
+          "sure": true,
+          "source_note": "Musei Vaticani (Vatican Museums) Official Collection: The School of Athens"
+        },
+        {
+          "claim": "라파엘로는 예비 밑그림(암브로시아나 미술관 소장 카르톤)에는 없던 턱을 괸 헤라클레이토스(미켈란젤로 초상)를 시스티나 천장화를 본 뒤 벽면에 추가했으며, 우측 가장자리에 자신의 자화상을 그려 넣었다.",
+          "sure": true,
+          "source_note": "Vatican Museums / Pinacoteca Ambrosiana (Cartoon for the School of Athens)"
+        }
+      ]
+    },
+    "ART_006": {
+      "lesson": "《진주 귀걸이를 한 소녀》 파란 터번과 진주의 반전 비밀은?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [
+        "ART_004"
+      ],
+      "related_ids": [
+        "HI_001",
+        "AR_002"
+      ],
+      "feed_short_title": "《진주 귀걸이를 한 소녀》 파란 터번과 진주의 반전 비밀은?",
+      "background": "원래 제목조차 《터번을 쓴 소녀》였던 이 그림은 1881년 헤이그 경매에서 단돈 2길더(당시 커피 몇 잔 값 수준)에 낙찰된 뒤 미술사학자들의 재발견을 거쳐 오늘날 네덜란드 마우리츠하위스 미술관의 최고 보물이 되었다.",
+      "terms": [
+        {
+          "t": "울트라마린(Ultramarine)",
+          "d": "'바다 너머에서 온 색'이라는 뜻으로, 아프가니스탄산 보석 청금석(라피스 라줄리)을 빻아 만든 17세기 금값 이상의 최고가 파란 안료"
+        },
+        {
+          "t": "트로니(Tronie)",
+          "d": "17세기 네덜란드에서 유행한 회화 형식으로, 특정인의 주문을 받은 초상화가 아니라 이국적 의상·빛·감정 표현을 실험한 인물 습작"
+        },
+        {
+          "t": "빛의 착시(하이라이트 기법)",
+          "d": "사물의 테두리를 꼼꼼히 그리지 않고 창문 빛과 옷깃 반사광을 두 점의 밝은 붓질로만 찍어 뇌가 스스로 둥근 진주로 인식하게 만드는 베르메르의 화법"
+        }
+      ],
+      "talk": "가까이 확대해 보면 고리도 테두리도 없는 하얀 물감 두 점뿐인데, 한 걸음 떨어져 보면 영롱한 진주로 살아나는 베르메르의 빛 마법이 정말 놀라워요. 명화 한 점의 파란색 속에 아프가니스탄 광산에서 네덜란드 항구까지 이어진 17세기 세계 무역사가 숨어 있다는 점도 오래 기억에 남습니다.",
+      "quick_choice": {
+        "question": "《진주 귀걸이를 한 소녀》 비하인드 중 가장 의외였던 사실은?",
+        "options": [
+          "파란 터번의 울트라마린 물감이 아프가니스탄 청금석으로 만든 금보다 비싼 안료였다는 점",
+          "귓불의 진주가 고리도 윤곽도 없는 흰 붓질 두 점이며, 모조 은·유리구슬일 수 있다는 반전",
+          "1881년 경매에서 단돈 2길더에 팔렸다가 재발견된 드라마틱한 운명"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "베르메르 《진주 귀걸이를 한 소녀》: 물감과 진주의 비밀",
+        "description": "좌측 [A. 금보다 비싼 '울트라마린': 아프가니스탄 청금석 채굴 → 17세기 해상 무역 → 델프트 도착 · 파란 터번 완성]과 우측 [B. 트로니 & 진주 착시의 비밀: 1. 초상화 아닌 이국적 습작 '트로니' · 2. 고리·윤곽 없는 흰 붓질 두 점 → 천연 진주 아닌 은·유리구슬 가설] 대비 도식.",
+        "labels": [
+          "울트라마린 무역사: 아프가니스탄 청금석이 바다를 건너 네덜란드 델프트에 닿은 최고가 안료",
+          "트로니(Tronie): 특정 실존 인물의 초상화가 아니라 빛과 이국적 복장을 실험한 습작",
+          "빛의 마법: 윤곽선과 고리 없이 흰 물감 점 두 개만으로 뇌에 둥근 진주 착시 유도",
+          "진주의 정체: 천연 진주로는 비현실적 크기 → 당시 유행한 광택 은·유리구슬 가설 유력"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA6\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA6\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrA6\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA6)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">베르메르 《진주 귀걸이를 한 소녀》: 물감과 진주의 비밀</text>\n\n  <!-- Left: Ultramarine trade route -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shA6)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 금보다 비싼 '울트라마린'</text>\n  <rect x=\"24\" y=\"61\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"93\" y=\"74\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">아프가니스탄 청금석 원석</text>\n  <text x=\"93\" y=\"85\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">라피스 라줄리 채굴</text>\n  <path d=\"M93 91 L93 105\" stroke=\"#4A6B8A\" stroke-width=\"1.8\" marker-end=\"url(#arrA6)\"/>\n  <rect x=\"24\" y=\"109\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"93\" y=\"122\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">17세기 해상 무역 → 델프트</text>\n  <text x=\"93\" y=\"133\" text-anchor=\"middle\" font-size=\"8\" fill=\"#355570\">'바다 너머(Ultramarine)' 도착</text>\n  <rect x=\"24\" y=\"145\" width=\"138\" height=\"30\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"93\" y=\"158\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">파란 터번 = 당시 최고가 안료</text>\n  <text x=\"93\" y=\"170\" text-anchor=\"middle\" font-size=\"8\" fill=\"#DCE8F2\">글로벌 무역망이 낳은 색채</text>\n\n  <!-- Right: Tronie & Pearl Illusion -->\n  <rect x=\"184\" y=\"34\" width=\"162\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shA6)\"/>\n  <text x=\"265\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 트로니 &amp; 진주 착시의 비밀</text>\n\n  <rect x=\"194\" y=\"61\" width=\"142\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"265\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">1. 초상화 X → '트로니(Tronie)'</text>\n  <text x=\"265\" y=\"88\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">특정 인물 아닌 이국적 표정 습작</text>\n\n  <rect x=\"194\" y=\"104\" width=\"142\" height=\"36\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"265\" y=\"118\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">2. 귓불의 대형 진주 미스터리</text>\n  <text x=\"265\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">고리도 윤곽도 없는 흰 붓질 두 점</text>\n\n  <rect x=\"194\" y=\"147\" width=\"142\" height=\"28\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"265\" y=\"164.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">천연 진주 아닌 은·유리구슬 가설</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "베르메르는 《진주 귀걸이를 한 소녀》의 파란 터번에 아프가니스탄산 라피스 라줄리(청금석)에서 추출한 초고가 천연 울트라마린 안료를 사용했으며, 이 작품은 특정인 초상화가 아닌 '트로니(Tronie)' 장르다.",
+          "sure": true,
+          "source_note": "Mauritshuis Museum ('The Girl in the Spotlight' Technical Research Project, 2018–2020)"
+        },
+        {
+          "claim": "마우리츠하위스 미술관의 정밀 조사 결과, 귀걸이는 고리나 뚜렷한 윤곽선 없이 몇 번의 밝은 붓질로 묘사된 착시 표현이며 크기를 고려할 때 천연 진주가 아닌 광택 유리나 은구슬일 가능성이 제기되었고, 1881년 경매에서 2길더(수수료 포함 2.30길더)에 거래된 기록이 있다.",
+          "sure": true,
+          "source_note": "Mauritshuis Official Archive & The Girl in the Spotlight (2020)"
+        }
+      ]
+    },
+    "ART_007": {
+      "lesson": "《대사들》 바닥에 옆에서 봐야만 보이는 해골이 숨은 이유는?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [
+        "ART_005"
+      ],
+      "related_ids": [
+        "ART_001",
+        "LV2_ART_001"
+      ],
+      "feed_short_title": "《대사들》 바닥에 옆에서 봐야만 보이는 해골이 숨은 이유는?",
+      "background": "그림이 그려진 1533년은 영국 국왕 헨리 8세가 앤 불린과의 재혼을 강행하며 로마 가톨릭 교황청과 결별하고 영국 국교회를 세우기 직전의 일촉즉발 외교 위기 시점이었다.",
+      "terms": [
+        {
+          "t": "왜상(아나모포시스 · Anamorphosis)",
+          "d": "정면에서는 형태를 알아볼 수 없게 극단적으로 늘려 놓았다가, 특정 각도나 원통 거울로 비춰 볼 때만 원래 모습이 나타나는 원근 착시 기법"
+        },
+        {
+          "t": "메멘토 모리(Memento Mori)",
+          "d": "'자신의 죽음을 기억하라'는 라틴어 경구로, 부귀와 권력의 유한함을 성찰하며 겸손하고 진실하게 살라는 르네상스·바로크 미술의 핵심 주제"
+        },
+        {
+          "t": "줄 끊어진 류트(불협화음의 상징)",
+          "d": "16세기 유럽 회화에서 화음을 깨뜨린 끊어진 악기 줄은 흔히 국가·종교·인간관계의 분열과 갈등을 암시하는 시각 암호로 쓰였다"
+        }
+      ],
+      "talk": "정면에서 보면 부와 권력, 지식의 절정만 눈에 들어오지만 시선을 살짝 옆으로 옮기는 순간 발밑의 거대한 해골이 드러나는 반전이 소름 돋을 만큼 절묘해요. 「명화와 건축에 숨은 시대의 암호」 7편을 통해 캔버스와 돌기둥 속에 숨겨진 인간의 욕망, 혁명, 과학, 그리고 성찰의 언어까지 흥미롭게 읽어 내셨기를 바랍니다.",
+      "quick_choice": {
+        "question": "한스 홀바인 《대사들》에 숨겨진 암호 중 가장 인상 깊었던 장치는?",
+        "options": [
+          "정면에선 얼룩 같지만 옆에서 비스듬히 보면 해골로 변하는 '왜상(아나모포시스)' 트릭",
+          "종교개혁의 분열을 암시하는 '줄 끊어진 류트'와 '루터 찬송가'의 배치",
+          "관람객이 계단을 지나며 뒤돌아볼 실제 동선까지 계산한 화가의 공간 연출"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "홀바인 《대사들》(1533): 3층 암호와 왜상 해골의 트릭",
+        "description": "좌측 [A. 선반 위 시대의 암호: 상단 천구의·해시계(과학·지성) · 하단 줄 끊어진 류트·루터 찬송가(종교개혁 갈등) · 바닥 길게 늘어진 얼룩]과 우측 [B. 왜상(아나모포시스) 원리: 정면 시선(부귀만 보이고 바닥 왜곡) → 우측 비스듬한 시선 이동 → 완벽한 해골 복원('메멘토 모리')] 대비 도식.",
+        "labels": [
+          "상단 선반 암호: 천구의·해시계·지구본으로 르네상스 지성과 대항해 시대 과시",
+          "하단 선반 암호: 줄 끊어진 류트와 루터 찬송가로 1533년 종교개혁 분열 암시",
+          "왜상(아나모포시스): 정면에선 기괴한 얼룩이지만 옆 각도에서 보면 완벽한 해골",
+          "메멘토 모리: 부귀·권력·과학 아래 죽음의 유한함을 숨겨 둔 16세기 최고의 시각 반전"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgA7\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shA7\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrA7\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgA7)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">홀바인 《대사들》(1533): 3층 암호와 왜상 해골의 트릭</text>\n\n  <!-- Left: 3 Layers of the Painting -->\n  <rect x=\"14\" y=\"34\" width=\"166\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shA7)\"/>\n  <text x=\"97\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">A. 선반 위 시대의 암호</text>\n\n  <rect x=\"24\" y=\"60\" width=\"146\" height=\"32\" rx=\"6\" fill=\"#EAF0F5\" stroke=\"#B8CADB\"/>\n  <text x=\"97\" y=\"73.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">상단 선반: 천구의 · 해시계</text>\n  <text x=\"97\" y=\"85\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">하늘의 과학 · 대항해의 지성</text>\n\n  <rect x=\"24\" y=\"99\" width=\"146\" height=\"34\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"97\" y=\"113\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">하단 선반: 줄 끊어진 류트</text>\n  <text x=\"97\" y=\"125\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">종교개혁 갈등 · 루터 찬송가</text>\n\n  <rect x=\"24\" y=\"140\" width=\"146\" height=\"36\" rx=\"6\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\"/>\n  <ellipse cx=\"97\" cy=\"153\" rx=\"34\" ry=\"5\" transform=\"rotate(-14 97 153)\" fill=\"#9A5049\" fill-opacity=\"0.35\" stroke=\"#9A5049\"/>\n  <text x=\"97\" y=\"170\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#843F39\">바닥: 길게 늘어진 의문의 얼룩</text>\n\n  <!-- Right: Anamorphosis Optical Trick -->\n  <rect x=\"190\" y=\"34\" width=\"156\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shA7)\"/>\n  <text x=\"268\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 왜상(아나모포시스) 원리</text>\n\n  <rect x=\"200\" y=\"61\" width=\"136\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"268\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">정면에서 볼 때</text>\n  <text x=\"268\" y=\"86\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">부귀·권력만 보이고 바닥은 왜곡</text>\n\n  <path d=\"M268 95 L268 109\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrA7)\"/>\n\n  <rect x=\"200\" y=\"113\" width=\"136\" height=\"34\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"268\" y=\"127\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">우측 비스듬한 시선 이동</text>\n  <text x=\"268\" y=\"139\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">정확한 '해골'로 완벽 복원</text>\n\n  <rect x=\"200\" y=\"154\" width=\"136\" height=\"22\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"268\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">메멘토 모리: 죽음을 기억하라</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "한스 홀바인이 1533년 런던에서 제작한 《대사들(The Ambassadors)》은 프랑스 대사 장 드 댕트빌과 주교 조르주 드 셀브를 그린 작품으로, 바닥에 비스듬한 각도에서 봐야 해골로 보이는 왜상(아나모포시스) 기법이 적용되어 있다.",
+          "sure": true,
+          "source_note": "The National Gallery, London Official Collection Record (Hans Holbein the Younger, The Ambassadors, NG1314)"
+        },
+        {
+          "claim": "선반 위에는 천구의·지구본·해시계와 함께 줄이 끊어진 류트(불협화음 상징) 및 마르틴 루터의 찬송가가 놓여 있어 1533년 종교개혁과 헨리 8세 국면의 긴장을 상징한다.",
+          "sure": true,
+          "source_note": "The National Gallery, London / Susan Foister, Ashok Roy & Martin Wyld (1997), Making and Meaning: Holbein's Ambassadors"
+        }
+      ]
+    }
+  }
+}

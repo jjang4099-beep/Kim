@@ -1,5 +1,228 @@
 {
   "_comment": "드라이브 99_신규_초안_대기실 파일의 상태 장부. 상태는 draft → reviewed → approved → merged (버리면 rejected). merged로 바꿀 때 merged_in에 반영 커밋/버전을 적는다. 규칙: docs/knowledge/README.md 4번. 같은 내용을 드라이브 00_대기실_장부.md에도 옮겨 둔다.",
-  "statuses": ["draft", "reviewed", "approved", "merged", "rejected"],
-  "entries": []
+  "statuses": [
+    "draft",
+    "reviewed",
+    "approved",
+    "merged",
+    "rejected"
+  ],
+  "entries": [
+    {
+      "file": "2026-12-12_기상기후_WTH001_003.json",
+      "ids": [
+        "WTH_001",
+        "WTH_002",
+        "WTH_003"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 3"
+    },
+    {
+      "file": "2026-12-12_기상기후_WTH004_007.json",
+      "ids": [
+        "WTH_004",
+        "WTH_005",
+        "WTH_006",
+        "WTH_007"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 4"
+    },
+    {
+      "file": "2026-12-12_명화건축_ART001_003.json",
+      "ids": [
+        "ART_001",
+        "ART_002",
+        "ART_003"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 3 · 복구 0"
+    },
+    {
+      "file": "2026-12-12_명화건축_ART004_006.json",
+      "ids": [
+        "ART_004",
+        "ART_005",
+        "ART_006"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 3 · 복구 0"
+    },
+    {
+      "file": "2026-12-12_심리철학_PSY001_003.json",
+      "ids": [
+        "PSY_001",
+        "PSY_002",
+        "PSY_003"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 3"
+    },
+    {
+      "file": "2026-12-12_심리철학_PSY004_006.json",
+      "ids": [
+        "PSY_004",
+        "PSY_005",
+        "PSY_006"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 3"
+    },
+    {
+      "file": "2026-12-12_심리철학_PSY007_완결.json",
+      "ids": [
+        "PSY_007"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 1 · 복구 0"
+    },
+    {
+      "file": "2026-12-12_역사인물_FIG001_003.json",
+      "ids": [
+        "FIG_001",
+        "FIG_002",
+        "FIG_003"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 3"
+    },
+    {
+      "file": "2026-12-12_역사인물_FIG004_006.json",
+      "ids": [
+        "FIG_004",
+        "FIG_005",
+        "FIG_006"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 3"
+    },
+    {
+      "file": "2026-12-12_역사인물_FIG007_완결.json",
+      "ids": [
+        "FIG_007"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 1"
+    },
+    {
+      "file": "2026-12-12_중고급_심화배치9_2편.json",
+      "ids": [
+        "LV2_WTH_001",
+        "LV3_INF_002"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 2"
+    },
+    {
+      "file": "2026-12-12_중고급_심화배치10_2편.json",
+      "ids": [
+        "LV2_FIG_001",
+        "LV3_FIG_001"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 0 · 복구 2"
+    },
+    {
+      "file": "2026-12-12_중고급_심화배치11_2편.json",
+      "ids": [
+        "LV2_PSY_001",
+        "LV3_PSY_001"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 2 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_공간디자인_DSN001_003.json",
+      "ids": [
+        "DSN_001",
+        "DSN_002",
+        "DSN_003"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 3 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_공간디자인_DSN004_006.json",
+      "ids": [
+        "DSN_004",
+        "DSN_005",
+        "DSN_006"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 3 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_공간디자인_DSN007_완결.json",
+      "ids": [
+        "DSN_007"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 1 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_명화건축_ART007_완결.json",
+      "ids": [
+        "ART_007"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 1 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_중고급_심화배치12_2편.json",
+      "ids": [
+        "LV2_ART_001",
+        "LV3_ART_001"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 2 · 복구 0"
+    },
+    {
+      "file": "2026-12-13_중고급_심화배치13_2편.json",
+      "ids": [
+        "LV2_DSN_001",
+        "LV3_DSN_001"
+      ],
+      "status": "merged",
+      "merged_in": "2026-12-13",
+      "date": "2026-12-13",
+      "note": "새 글 2 · 복구 0"
+    }
+  ]
 }

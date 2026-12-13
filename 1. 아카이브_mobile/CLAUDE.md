@@ -289,7 +289,8 @@ idiom_daily→ 📜 고사성어    #c2410c
 
 ## 📚 지식 콘텐츠(public/data) 다룰 때
 - 구조·형식·상태값·ID 규칙의 기준은 **`docs/knowledge/README.md`**. 콘텐츠를 합치기 전에 읽을 것.
-- 합치기 전후: `npm run kb:drafts -- "<대기실 폴더>"` → `npm run kb:check`(오류 0) → `npm test` → `npm run kb:index`(현황표·중복방지 목록 갱신 후 커밋에 포함).
+- 합치기: `npm run kb:drafts -- "<대기실 폴더>"`(v2.1 검사) → `npm run kb:promote -- "<폴더>" [--apply]`(본문·깊이 읽기·연재로 나눠 넣기, 있는 글은 빠진 필드만 복구) → `npm run kb:check`(오류 0) → `npm test` → `npm run kb:index`(현황표·중복방지 목록·index.json, 커밋에 포함).
+- 깊이 읽기는 `public/lib/deepLayer.js normalizeDeep`을 거쳐 읽힌다(terms `{term,easy}`→`{t,d}`). deep 항목의 `visual_aid`·`fact_check` 등 낯선 필드도 지우지 말 것.
 - `scripts/tests/kb-check.test.js`가 실제 `public/data`를 검사한다 — ID 중복, 깊이 읽기 덮어쓰기(`loadDeepLayers`의 Object.assign은 뒤 파일이 말없이 이긴다), 연재·분류표 어긋남, 깨진 prereq/related, terms `{t,d}` 형식.
 - 새 시리즈 접두어는 `scripts/knowledge/id_registry.json`에 먼저 예약. 앱에 들어간 ID는 번호를 바꾸지 않는다.
 

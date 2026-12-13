@@ -39,10 +39,12 @@ test('checkDB: 본문 ID 중복·깊이 읽기 중복·깨진 관련 ID·연재 
   for (const c of ['DUP_ID', 'DUP_DEEP', 'BROKEN_LINK', 'SERIES_MISSING']) assert.ok(codes.includes(c), c);
 });
 
-test('checkDB: terms {term, easy} 옛 형식은 오류', () => {
+test('checkDB: terms는 {t,d}·{term,easy} 둘 다 받고, 읽을 수 없는 항목만 오류', () => {
   const db = fakeDB();
-  db.deep[0].item.terms = [{ term: '가', easy: '나' }];
-  assert.ok(KB.checkDB(db).errors.some(e => e.code === 'TERMS_SHAPE' && e.msg.includes('옛 형식')));
+  db.deep[0].item.terms = [{ term: '가', easy: '나' }, { t: '다', d: '라' }, { term: '마', easy: '바' }];
+  assert.ok(!KB.checkDB(db).errors.some(e => e.code === 'TERMS_SHAPE'));
+  db.deep[0].item.terms = [{ term: '가' }, { t: '다', d: '라' }, { t: '마', d: '바' }];
+  assert.ok(KB.checkDB(db).errors.some(e => e.code === 'TERMS_SHAPE'));
 });
 
 test('prefixStats: 다음 ID는 마지막 번호 + 1 (빈 번호는 다시 쓰지 않음)', () => {

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "label": "깊이 읽기 + 연재 — 경제 · 흔들리지 않는 사고의 도구들(6편)",
-    "updated": "2026-12-12"
+    "label": "깊이 읽기 + 연재 — 경제 · 흔들리지 않는 사고의 도구들(7편)",
+    "updated": "2026-12-13"
   },
   "series": [
     {
@@ -14,7 +14,8 @@
         "PSY_003",
         "PSY_004",
         "PSY_005",
-        "PSY_006"
+        "PSY_006",
+        "PSY_007"
       ]
     }
   ],
@@ -51,7 +52,32 @@
           "고생을 많이 한 선택일수록 헛고생이 아니라고 믿으려 드는 노력 정당화",
           "실수를 인정할 때 '내 자아'와 '내 선택'을 분리해서 보라는 해결책"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "인지부조화: 믿음과 행동이 충돌할 때 뇌의 두 가지 출구",
+        "description": "상단 [충돌 발생: 기존 신념('난 현명해') ⚡ 실제 행동(손해·실수)]에서 좌우 두 출구 [A. 자기합리화: 사실 왜곡·핑계 찾기 → 당장은 편하지만 오류 고착]과 [B. 오류 인정·수정: 자아와 선택 분리 → 불편함을 신호로 행동 교정·성장]으로 갈라지는 흐름도.",
+        "labels": [
+          "인지부조화 발생: '나는 합리적이다'라는 신념과 어긋난 선택·행동이 충돌",
+          "페스팅거 1달러 실험: 외부 보상이 작을수록 뇌가 스스로 믿음을 바꿔 정당화",
+          "함정(자기합리화): 사실 왜곡과 핑계로 당장의 불편만 덮어 오류를 반복",
+          "해법(자아·선택 분리): '내가 틀린 게 아니라 가설을 수정한다'로 태도 전환"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrP1R\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#B5655D\"/>\n    </marker>\n    <marker id=\"arrP1T\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">인지부조화: 믿음과 행동이 충돌할 때 뇌의 두 가지 출구</text>\n\n  <!-- Top Conflict Box -->\n  <rect x=\"24\" y=\"32\" width=\"312\" height=\"36\" rx=\"8\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shP1)\"/>\n  <rect x=\"34\" y=\"39\" width=\"112\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#CBB9A4\"/>\n  <text x=\"90\" y=\"53.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#7C5A38\">기존 신념 (\"난 현명해\")</text>\n  <text x=\"180\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">↔ 충돌</text>\n  <rect x=\"214\" y=\"39\" width=\"112\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#CBB9A4\"/>\n  <text x=\"270\" y=\"53.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#7C5A38\">실제 행동 (손해·실수)</text>\n\n  <!-- Split arrows -->\n  <path d=\"M136 69 L94 84\" stroke=\"#B5655D\" stroke-width=\"1.8\" marker-end=\"url(#arrP1R)\"/>\n  <path d=\"M224 69 L266 84\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrP1T)\"/>\n\n  <!-- Left: Rationalization -->\n  <rect x=\"14\" y=\"88\" width=\"158\" height=\"98\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shP1)\"/>\n  <text x=\"93\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">A. 자기합리화 (쉬운 출구)</text>\n  <rect x=\"24\" y=\"114\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"93\" y=\"126.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#843F39\">사실 왜곡 · 핑계 찾기</text>\n  <text x=\"93\" y=\"137.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">\"저 포도는 원래 실 거야\"</text>\n  <text x=\"93\" y=\"159\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">당장은 편하지만 오류 고착</text>\n  <text x=\"93\" y=\"174\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">페스팅거 1달러 실험 원리</text>\n\n  <!-- Right: Growth / Update -->\n  <rect x=\"188\" y=\"88\" width=\"158\" height=\"98\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shP1)\"/>\n  <text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 오류 인정 · 수정 (성장)</text>\n  <rect x=\"198\" y=\"114\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"267\" y=\"126.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#2F5453\">자아와 선택을 분리하기</text>\n  <text x=\"267\" y=\"137.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">\"나 대신 가설을 수정하자\"</text>\n  <text x=\"267\" y=\"159\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">불편함을 신호로 행동 교정</text>\n  <text x=\"267\" y=\"174\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">손절·피드백 수용력 상승</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "사회심리학자 레온 페스팅거는 1957년 저서 《인지부조화 이론(A Theory of Cognitive Dissonance)》을 발표했고, 1959년 제임스 칼스미스와의 실험에서 20달러보다 1달러를 받은 참가자가 지루한 과제를 더 재미있었다고 평가하는 인지부조화 효과를 입증했다.",
+          "sure": true,
+          "source_note": "Festinger (1957), A Theory of Cognitive Dissonance / Festinger & Carlsmith (1959), Journal of Abnormal and Social Psychology"
+        },
+        {
+          "claim": "인지부조화는 모순되는 신념과 행동을 일치시키기 위해 태도를 바꾸거나 새로운 합리화 근거를 만들어 내는 심리적 동기로 작동한다.",
+          "sure": true,
+          "source_note": "American Psychological Association (APA) Dictionary of Psychology"
+        }
+      ]
     },
     "PSY_002": {
       "lesson": "바꿀 수 없는 일에 흔들리지 않는 스토아 통제 이분법은?",
@@ -85,7 +111,32 @@
           "통제할 수 없는 타인의 반응과 결과에 집착할수록 내 자유를 잃는다",
           "걱정 대신 지금 내가 바꿀 수 있는 '오늘의 행동' 하나에만 100% 집중하자"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "에픽테토스의 통제 이분법: 에너지 집중 동심원",
+        "description": "좌측 [동심원 분류: 바깥 원 '통제 밖(날씨·타인 반응·과거·결과)' vs 안쪽 원 '통제 안(내 해석·태도·오늘의 행동)']과 우측 [스토아 멘탈 관리 3단계 공식: 1. 경계선 긋기 → 2. 통제 밖 내려놓기 → 3. 통제 안 100% 집중(현대 CBT 뿌리)] 도식.",
+        "labels": [
+          "통제 밖(외부 변수): 날씨·타인의 평가·과거 사건·최종 결과는 온전히 좌우 불가",
+          "통제 안(내부 영역): 사건에 대한 내 해석·말과 태도·오늘의 준비와 실행",
+          "에픽테토스의 통찰: 고통은 사건 자체가 아니라 사건을 해석하는 관점에서 비롯",
+          "현대적 계승: 합리적 정서행동치료(REBT)와 인지행동치료(CBT)의 철학적 토대"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP2)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">에픽테토스의 통제 이분법: 에너지 집중 동심원</text>\n\n  <!-- Left: Concentric Circles -->\n  <rect x=\"14\" y=\"34\" width=\"170\" height=\"152\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#D5DEE6\" filter=\"url(#shP2)\"/>\n  <text x=\"99\" y=\"51\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#9A5049\">통제 밖 (외부 변수)</text>\n  <!-- Outer circle -->\n  <circle cx=\"99\" cy=\"108\" r=\"50\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <!-- Inner circle -->\n  <circle cx=\"99\" cy=\"108\" r=\"30\" fill=\"#EFF5F4\" stroke=\"#4D7C7B\" stroke-width=\"2\"/>\n  <text x=\"99\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#2F5453\">통제 안</text>\n  <text x=\"99\" y=\"114\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">해석 · 태도</text>\n  <text x=\"99\" y=\"125\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">오늘의 행동</text>\n  <rect x=\"24\" y=\"163\" width=\"150\" height=\"17\" rx=\"5\" fill=\"#F8F0EE\"/>\n  <text x=\"99\" y=\"174.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"600\" fill=\"#9A5049\">날씨 · 타인 반응 · 과거 · 결과</text>\n\n  <!-- Right: Mental Formula -->\n  <rect x=\"194\" y=\"34\" width=\"152\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shP2)\"/>\n  <text x=\"270\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">스토아 멘탈 관리 공식</text>\n\n  <rect x=\"204\" y=\"62\" width=\"132\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"270\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">1. 경계선 긋기</text>\n  <text x=\"270\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">\"내 힘으로 바꿀 수 있나?\"</text>\n\n  <rect x=\"204\" y=\"99\" width=\"132\" height=\"30\" rx=\"6\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\"/>\n  <text x=\"270\" y=\"112\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">2. 통제 밖 → 내려놓기</text>\n  <text x=\"270\" y=\"123.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">걱정·분노 에너지 소모 차단</text>\n\n  <rect x=\"204\" y=\"136\" width=\"132\" height=\"38\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"270\" y=\"151\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">3. 통제 안 → 100% 집중</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"8\" fill=\"#E1EEEC\">해석·실행 (현대 CBT 뿌리)</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "노예 출신 스토아 철학자 에픽테토스의 어록을 제자 아리아노스가 정리한 《엔키리디온(편람)》 제1장은 '우리의 힘 안에 있는 것과 그렇지 않은 것'을 구분하는 통제의 이분법으로 시작한다.",
+          "sure": true,
+          "source_note": "Epictetus, Enchiridion (Handbook), Section 1 & 5 / Stanford Encyclopedia of Philosophy (Epictetus)"
+        },
+        {
+          "claim": "현대 인지행동치료(CBT)와 합리적 정서행동치료(REBT)의 창시자들(앨버트 엘리스, 아론 벡)은 에픽테토스의 '인간은 사물이 아니라 사물에 대한 관점에 흔들린다'는 명제에서 핵심 이론적 영감을 얻었다.",
+          "sure": true,
+          "source_note": "Albert Ellis (1962), Reason and Emotion in Psychotherapy / Aaron T. Beck, Cognitive Therapy and the Emotional Disorders"
+        }
+      ]
     },
     "PSY_003": {
       "lesson": "메뉴가 30개인 식당보다 3개인 식당이 더 만족스러운 이유는?",
@@ -119,7 +170,32 @@
           "'최고의 정답' 대신 '내 기준을 넘으면 OK' 하는 만족자 태도 연습하기",
           "평일 아침 루틴·옷차림 같은 사소한 선택을 미리 고정해 에너지 아끼기"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "선택의 역설: 선택지가 너무 많으면 만족도가 꺾이는 이유",
+        "description": "좌측 [A. 2000년 잼 시식 실험: 24종 진열(관심 60% → 구매 3%) vs 6종 진열(관심 40% → 구매 30%, 10배 차이)]과 우측 [B. 선택지 수 vs 만족도 역U자 곡선: 적정 선택(3~6개) 정점 이후 과다 선택 시 결정 피로·후회로 급락] 대비 도식.",
+        "labels": [
+          "잼 시식 실험(2000): 24종(구매 3%)보다 6종(구매 30%)의 구매율이 10배 높음",
+          "결정 피로(Decision Fatigue): 비교 대상이 과다하면 뇌 에너지 소진 → 선택 포기",
+          "기회비용과 후회: 고르지 못한 수많은 대안이 떠올라 선택한 뒤에도 만족도 하락",
+          "실전 해법: '극대화자'를 내려놓고 나만의 '충분한 기준(만족자)' 설정하기"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP3)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">선택의 역설: 선택지가 너무 많으면 만족도가 꺾이는 이유</text>\n\n  <!-- Left: Jam Experiment Bar Comparison -->\n  <rect x=\"14\" y=\"34\" width=\"154\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shP3)\"/>\n  <text x=\"91\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 2000년 잼 시식 실험</text>\n  <text x=\"26\" y=\"74\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">24종 진열 (관심 60%)</text>\n  <rect x=\"26\" y=\"80\" width=\"130\" height=\"14\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <rect x=\"26\" y=\"80\" width=\"14\" height=\"14\" rx=\"4\" fill=\"#B5655D\"/>\n  <text x=\"94\" y=\"90.5\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">실제 구매 3%</text>\n  <text x=\"26\" y=\"114\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">6종 진열 (관심 40%)</text>\n  <rect x=\"26\" y=\"120\" width=\"130\" height=\"14\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <rect x=\"26\" y=\"120\" width=\"90\" height=\"14\" rx=\"4\" fill=\"#4D7C7B\"/>\n  <text x=\"122\" y=\"130.5\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">30%</text>\n  <rect x=\"24\" y=\"146\" width=\"134\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"91\" y=\"159\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">구매율 무려 10배 차이</text>\n  <text x=\"91\" y=\"170.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">선택 과부하 → 결정 포기</text>\n\n  <!-- Right: Inverted U-Curve -->\n  <rect x=\"178\" y=\"34\" width=\"168\" height=\"152\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#D5DEE6\" filter=\"url(#shP3)\"/>\n  <text x=\"262\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#334155\">B. 선택지 수 vs 만족도 곡선</text>\n  <line x1=\"196\" y1=\"142\" x2=\"336\" y2=\"142\" stroke=\"#CBD5E1\" stroke-width=\"1.3\"/>\n  <line x1=\"196\" y1=\"68\" x2=\"196\" y2=\"142\" stroke=\"#CBD5E1\" stroke-width=\"1.3\"/>\n  <path d=\"M200 134 Q246 66 286 92 T332 132\" fill=\"none\" stroke=\"#4A6B8A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"248\" cy=\"84\" r=\"4.5\" fill=\"#4D7C7B\"/>\n  <text x=\"248\" y=\"75\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2F5453\">적정 선택(3~6개)</text>\n  <circle cx=\"318\" cy=\"122\" r=\"4\" fill=\"#B5655D\"/>\n  <text x=\"314\" y=\"112\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#9A5049\">결정 피로</text>\n  <text x=\"214\" y=\"155\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">적음</text>\n  <text x=\"266\" y=\"155\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">선택지 수</text>\n  <text x=\"322\" y=\"155\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">과다</text>\n  <rect x=\"190\" y=\"162\" width=\"144\" height=\"18\" rx=\"5\" fill=\"#EFF5F4\"/>\n  <text x=\"262\" y=\"174\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2F5453\">해법: '최고' 대신 '충분한 기준'</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "쉬나 아이엔가와 마크 레퍼의 2000년 잼 시식 실험에서 24종을 진열한 매대는 60%가 멈춰 섰지만 구매율은 3%에 그친 반면, 6종을 진열한 매대는 40%가 멈춰 서서 30%가 구매해 10배 높은 구매율을 기록했다.",
+          "sure": true,
+          "source_note": "Iyengar & Lepper (2000), When Choice Is Demotivating, Journal of Personality and Social Psychology"
+        },
+        {
+          "claim": "심리학자 배리 슈워츠는 2004년 저서 《선택의 역설(The Paradox of Choice)》에서 과도한 선택지가 기회비용 인식과 기대치를 높여 오히려 만족도를 떨어뜨리며, 극대화자보다 만족자가 더 높은 행복감을 보인다고 분석했다.",
+          "sure": true,
+          "source_note": "Barry Schwartz (2004), The Paradox of Choice: Why More Is Less / Schwartz et al. (2002, JPSP)"
+        }
+      ]
     },
     "PSY_004": {
       "lesson": "우리는 왜 내가 믿고 싶은 증거만 골라 보게 될까?",
@@ -155,7 +231,32 @@
           "알고리즘 추천 피드 대신 나와 다른 시각의 칼럼·미디어를 가끔 구독해 보기",
           "웨이슨 2-4-6 실험처럼 '맞는 예'보다 '예외 사례'를 먼저 질문해 보기"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "확증편향과 에코챔버: 정보 필터가 시야를 좁히는 구조",
+        "description": "좌측 [A. 확증편향·에코챔버: 찬성 증거만 필터 통과 · 반대 증거 차단 → 알고리즘 추천 반복 → 메아리 방·확신 과잉]과 우측 [B. 반증 점검: 1960 웨이슨 2-4-6 실험 교훈 → '내가 틀릴 조건은 뭘까?' 반대 근거 탐색 → 균형 잡힌 판단력 회복] 대비 도식.",
+        "labels": [
+          "확증편향: 기존 신념에 맞는 찬성 증거만 통과시키고 반대 증거는 차단",
+          "에코챔버(메아리 방): 추천 알고리즘이 비슷한 관점만 반복 노출해 편견 증폭",
+          "웨이슨 2-4-6 실험: 맞는 예시만 확인하면 숨겨진 진짜 규칙을 놓침",
+          "반증 습관: 의사결정 전 일부러 반대 근거 1개를 찾아 균형 잡힌 시야 확보"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP4\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrP4R\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#B5655D\"/>\n    </marker>\n    <marker id=\"arrP4T\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP4)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">확증편향과 에코챔버: 정보 필터가 시야를 좁히는 구조</text>\n\n  <!-- Left: Confirmation Bias & Echo Chamber -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shP4)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">A. 확증편향 · 에코챔버</text>\n  <rect x=\"24\" y=\"62\" width=\"64\" height=\"24\" rx=\"5\" fill=\"#EFF5F4\" stroke=\"#B7D1CE\"/>\n  <text x=\"56\" y=\"77.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2F5453\">찬성 증거 O</text>\n  <rect x=\"98\" y=\"62\" width=\"64\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"130\" y=\"77.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#9A5049\">반대 증거 X</text>\n  <!-- Filter bar -->\n  <line x1=\"24\" y1=\"98\" x2=\"162\" y2=\"98\" stroke=\"#B5655D\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>\n  <path d=\"M56 87 L56 112\" stroke=\"#B5655D\" stroke-width=\"1.8\" marker-end=\"url(#arrP4R)\"/>\n  <text x=\"130\" y=\"111\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#9A5049\">무시 · 차단</text>\n  <rect x=\"24\" y=\"118\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"93\" y=\"131.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">알고리즘 추천 반복</text>\n  <text x=\"93\" y=\"143.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">메아리 방 → 확신 과잉</text>\n  <text x=\"93\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">내 편견만 증폭되는 구조</text>\n\n  <!-- Right: Falsification Mindset -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shP4)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 반증 점검 (탈출 습관)</text>\n  <rect x=\"198\" y=\"62\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"267\" y=\"75.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">1960 웨이슨 2-4-6 실험</text>\n  <text x=\"267\" y=\"87\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">\"맞는 예\"만 넣으면 오답 고착</text>\n  <path d=\"M267 96 L267 110\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrP4T)\"/>\n  <rect x=\"198\" y=\"114\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">\"내가 틀릴 조건은 뭘까?\"</text>\n  <text x=\"267\" y=\"141\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">반대 근거 1개 일부러 탐색</text>\n  <rect x=\"198\" y=\"156\" width=\"138\" height=\"22\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"267\" y=\"170.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">균형 잡힌 판단력 회복</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "영국 인지심리학자 피터 웨이슨은 1960년 '2-4-6 과제' 실험을 통해 사람들이 가설을 반증하기보다 확인하려 드는 경향을 입증하고 '확증편향(Confirmation Bias)' 개념을 정립했다.",
+          "sure": true,
+          "source_note": "Peter C. Wason (1960), On the Failure to Eliminate Hypotheses in a Conceptual Task, Quarterly Journal of Experimental Psychology"
+        },
+        {
+          "claim": "소셜 미디어와 추천 알고리즘 환경에서 이용자가 기존 신념과 유사한 정보에만 반복 노출되어 의견이 강화되는 현상은 에코챔버(Echo Chamber) 및 필터 버블(Filter Bubble) 연구의 핵심 주제다.",
+          "sure": true,
+          "source_note": "Eli Pariser (2011), The Filter Bubble / Cinelli et al. (2021, PNAS), The Echo Chamber Effect on Social Media"
+        }
+      ]
     },
     "PSY_005": {
       "lesson": "이미 쏟은 시간과 돈이 아까워 손절 못 하는 심리는?",
@@ -191,7 +292,32 @@
           "이미 쓴 돈·시간은 회수 불가하니 앞으로의 비용과 가치만 따지기",
           "손절은 과거 노력의 부정이 아니라 '미래 시간'을 지키는 선택으로 보기"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "매몰비용의 오류(콩코드 효과) vs 제로베이스 판단",
+        "description": "좌측 [A. 매몰비용 함정: 이미 쓴 시간·돈 집착 → 추가 투자·손절 지연 → 콩코드식 적자 확대]와 우측 [B. 제로베이스 판단: 과거 지출 장부 삭제 → '백지라면 오늘 새로 할까?' 미래 가치 평가 → 단호한 손절·자원 재배치] 대비 도식.",
+        "labels": [
+          "매몰비용(Sunk Cost): 이미 투입해 어떤 선택을 해도 돌려받을 수 없는 과거 비용",
+          "콩코드 효과: 적자가 뻔한데도 기존 투입액이 아까워 손실을 눈덩이처럼 키움",
+          "제로베이스 질문: '오늘 아무것도 안 쓴 백지라면 이걸 새로 시작할까?' 점검",
+          "미래 중심 결단: 과거를 지키려 미래의 시간·돈을 더 태우지 않고 자원 재배치"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP5\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrP5R\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#B5655D\"/>\n    </marker>\n    <marker id=\"arrP5B\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP5)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">매몰비용의 오류(콩코드 효과) vs 제로베이스 판단</text>\n\n  <!-- Left: Sunk Cost Trap -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shP5)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">A. 매몰비용 함정 (과거 집착)</text>\n  <rect x=\"24\" y=\"62\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"93\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">이미 쓴 시간 · 돈 (회수 불가)</text>\n  <text x=\"93\" y=\"85.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">\"여기까지 쏟은 게 아까워\"</text>\n  <path d=\"M93 92 L93 106\" stroke=\"#B5655D\" stroke-width=\"1.8\" marker-end=\"url(#arrP5R)\"/>\n  <rect x=\"24\" y=\"110\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"93\" y=\"124\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">추가 투자 · 손절 지연</text>\n  <text x=\"93\" y=\"137\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">콩코드 여객기식 적자 확대</text>\n  <text x=\"93\" y=\"172\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A5049\">과거 비용이 미래를 인질로 잡음</text>\n\n  <!-- Right: Zero-base Decision -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shP5)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">B. 제로베이스 판단 (미래 기준)</text>\n  <rect x=\"198\" y=\"62\" width=\"138\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"267\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">과거 지출은 장부에서 지움</text>\n  <text x=\"267\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">어차피 돌려받을 수 없는 비용</text>\n  <path d=\"M267 94 L267 108\" stroke=\"#4A6B8A\" stroke-width=\"1.8\" marker-end=\"url(#arrP5B)\"/>\n  <rect x=\"198\" y=\"112\" width=\"138\" height=\"34\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"267\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">\"백지라면 오늘 새로 할까?\"</text>\n  <text x=\"267\" y=\"138.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#355570\">앞으로의 비용 vs 미래 가치</text>\n  <rect x=\"198\" y=\"154\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"267\" y=\"169.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">단호한 손절 · 자원 재배치</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "영국과 프랑스 정부가 공동 개발한 초음속 여객기 콩코드(Concorde)는 상업적 채산성 악화가 예견된 뒤에도 막대한 기존 개발비 때문에 프로젝트를 지속한 대표 사례로 꼽히며, 매몰비용 오류를 '콩코드 효과'로 부르는 유래가 되었다.",
+          "sure": true,
+          "source_note": "Arkes & Blumer (1985), The Psychology of Sunk Cost, Organizational Behavior and Human Decision Processes / Encyclopaedia Britannica (Concorde)"
+        },
+        {
+          "claim": "경제학적으로 합리적인 의사결정은 회수 불가능한 매몰비용을 배제하고 향후 발생할 한계 비용과 한계 편익만을 기준으로 이루어져야 한다.",
+          "sure": true,
+          "source_note": "Standard Microeconomics & Behavioral Decision Theory (Arkes & Ayton, 1999)"
+        }
+      ]
     },
     "PSY_006": {
       "lesson": "'지방 10%'보다 '90% 무지방'에 끌리는 뇌의 착각은?",
@@ -227,7 +353,93 @@
           "'90% 무지방'이나 '90% 성공률'처럼 긍정 프레이밍에 마음이 놓이는 순간",
           "협상이나 회의에서 먼저 기준 숫자를 던져 흐름을 잡는 앵커링 전략"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "프레이밍 효과와 앵커링: 같은 사실, 다른 선택의 심리",
+        "description": "좌측 [A. 프레이밍(표현의 액자): '생존율 90%·무지방 90%(긍정 틀→수용↑)' = 수학적 동일 = '사망률 10%·지방 10%(부정 틀→회피↑)']과 우측 [B. 앵커링(첫 숫자의 닻): 1. 정가 10만 원 취소선 닻 투하 → 2. 할인가 4.9만 원 싸게 착각 → 해법: 첫 숫자 지우고 원점 평가] 대비 도식.",
+        "labels": [
+          "프레이밍 효과: 똑같은 90% 생존과 10% 사망 표현만으로 선택이 정반대로 갈림",
+          "앵커링(닻 내림): 정가 10만 원 같은 첫 숫자가 기준점이 되어 이후 판단을 지배",
+          "리프레이밍 방어: 제안을 받으면 반대 표현(성공↔실패)으로 뒤집어 다시 읽기",
+          "원점 평가 습관: 취소선 정가나 상대 첫 제안을 머릿속에서 지우고 본질 가치 계산"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP6\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP6\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrP6\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#A67C52\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP6)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">프레이밍 효과와 앵커링: 같은 사실, 다른 선택의 심리</text>\n\n  <!-- Left: Framing Effect -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shP6)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">A. 프레이밍 (표현의 액자)</text>\n  <rect x=\"24\" y=\"62\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"93\" y=\"76\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">\"생존율 90% · 무지방 90%\"</text>\n  <text x=\"93\" y=\"89\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">긍정 틀 → 안심 · 수용률 높음</text>\n  <text x=\"93\" y=\"111\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#475569\">= 수학적으로 100% 동일 =</text>\n  <rect x=\"24\" y=\"120\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\"/>\n  <text x=\"93\" y=\"134\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">\"사망률 10% · 지방 10%\"</text>\n  <text x=\"93\" y=\"147\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">부정 틀 → 불안 · 회피율 급증</text>\n  <text x=\"93\" y=\"174\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">해법: 반대 표현으로 뒤집어 읽기</text>\n\n  <!-- Right: Anchoring Effect -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shP6)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">B. 앵커링 (첫 숫자의 닻)</text>\n  <rect x=\"198\" y=\"62\" width=\"138\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"267\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">1. 높은 기준점(닻) 제시</text>\n  <text x=\"267\" y=\"87\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">정가 100,000원 (취소선)</text>\n  <path d=\"M267 94 L267 108\" stroke=\"#A67C52\" stroke-width=\"1.8\" marker-end=\"url(#arrP6)\"/>\n  <rect x=\"198\" y=\"112\" width=\"138\" height=\"34\" rx=\"6\" fill=\"#EFE6D8\"/>\n  <text x=\"267\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">2. 할인가 49,000원 노출</text>\n  <text x=\"267\" y=\"139\" text-anchor=\"middle\" font-size=\"8\" fill=\"#8C6239\">본질 가치 대신 닻과 비교해 착각</text>\n  <rect x=\"198\" y=\"154\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#A67C52\"/>\n  <text x=\"267\" y=\"169.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">해법: 첫 숫자 지우고 원점 평가</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "아모스 트버스키와 대니얼 카너먼은 1981년 《사이언스》 논문에서 동일한 기대값을 지닌 선택이라도 '생존(이득)'과 '사망(손실)' 중 어떤 프레임으로 표현하느냐에 따라 선호가 역전되는 프레이밍 효과를 입증했다.",
+          "sure": true,
+          "source_note": "Tversky & Kahneman (1981), The Framing of Decisions and the Psychology of Choice, Science / McNeil et al. (1982, NEJM)"
+        },
+        {
+          "claim": "트버스키와 카너먼은 1974년 《사이언스》 논문에서 무작위로 제시된 초기 숫자조차 이후 추정치에 강한 기준점으로 작용하는 앵커링(Anchoring and Adjustment) 휴리스틱을 발표했다.",
+          "sure": true,
+          "source_note": "Tversky & Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases, Science"
+        }
+      ]
+    },
+    "PSY_007": {
+      "lesson": "똑똑한 사람들이 모인 회의에서 최악의 오판이 나오는 이유는?",
+      "level": "Lv.1",
+      "reading_time_min": 3,
+      "prereq_ids": [
+        "PSY_004"
+      ],
+      "related_ids": [
+        "FIG_002",
+        "LV2_PSY_001"
+      ],
+      "feed_short_title": "똑똑한 사람들이 모인 회의에서 최악의 오판이 나오는 이유는?",
+      "background": "'악마의 대변인(Advocatus Diaboli)'은 1587년 가톨릭 교회가 성인 추대 심사를 엄격히 하기 위해 후보자의 결점과 반대 증거만 전문적으로 찾아 제기하는 공식 직책을 둔 데서 유래했다.",
+      "terms": [
+        {
+          "t": "집단사고(Groupthink)",
+          "d": "팀의 화합과 만장일치를 지키려는 압력 때문에 구성원들이 반대 의견을 스스로 검열해 비합리적인 결론에 이르는 집단 심리 현상"
+        },
+        {
+          "t": "악마의 대변인(Devil's Advocate)",
+          "d": "집단사고를 막기 위해 다수의 의견이나 유력한 계획에 일부러 날카로운 반론과 허점을 제기하도록 공식 지정된 비판 역할"
+        },
+        {
+          "t": "사전 부검(Pre-mortem)",
+          "d": "심리학자 게리 클라인이 제안한 기법으로, 일을 시작하기 전에 '이미 실패했다'고 가정하고 그 원인을 미리 찾아 위험을 차단하는 회의 방식"
+        }
+      ],
+      "talk": "회의실에서 아무도 반대하지 않고 5분 만에 통과된 안건이야말로 실은 가장 위험한 신호일지 몰라요. 「흔들리지 않는 사고의 도구들」 7편을 통해 인지부조화·통제 이분법·선택의 역설·확증편향·매몰비용·프레이밍·집단사고까지, 내 판단을 지키는 일곱 개의 렌즈를 일상에서 단단히 활용해 보시길 바랍니다.",
+      "quick_choice": {
+        "question": "집단사고를 막기 위해 우리 팀 회의에 가장 먼저 도입해 보고 싶은 규칙은?",
+        "options": [
+          "매 회의마다 돌아가며 공식 반론을 맡는 '악마의 대변인' 역할 지정",
+          "리더나 팀장이 자기 의견을 가장 마지막에 말해 눈치 보기를 줄이기",
+          "실행 전 '1년 뒤 망했다면 원인은?'을 미리 적는 사전 부검(Pre-mortem)"
+        ]
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "집단사고(Groupthink)의 함정 vs 악마의 대변인 제도",
+        "description": "좌측 [A. 집단사고: 침묵의 동조·자기검열 → 치명적 결함 검증 누락 → 피그스만·챌린저호 참사]와 우측 [B. 악마의 대변인 제도화: 공식 반론 역할·리더 마지막 발언 → 사전 부검(Pre-mortem) → 건강한 반대로 결정 품질 상승] 대비 도식.",
+        "labels": [
+          "집단사고 함정: 화합과 눈치 때문에 반대 의견을 검열해 침묵을 만장일치로 착각",
+          "역사적 경고: 1961년 피그스만 침공·1986년 챌린저호 참사 모두 침묵의 대가",
+          "악마의 대변인: 공식 반론자를 지정하고 리더는 가장 마지막에 의견을 제시",
+          "사전 부검(Pre-mortem): '이미 실패했다'고 가정해 숨은 치명적 위험을 사전 발굴"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgP7\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shP7\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrP7R\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#B5655D\"/>\n    </marker>\n    <marker id=\"arrP7T\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgP7)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">집단사고(Groupthink)의 함정 vs 악마의 대변인 제도</text>\n\n  <!-- Left: Groupthink -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shP7)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">A. 집단사고 (만장일치 착각)</text>\n  <rect x=\"24\" y=\"62\" width=\"138\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"93\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">침묵의 동조 · 자기검열</text>\n  <text x=\"93\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">\"분위기 깨기 싫어 찬성\"</text>\n  <path d=\"M93 94 L93 108\" stroke=\"#B5655D\" stroke-width=\"1.8\" marker-end=\"url(#arrP7R)\"/>\n  <rect x=\"24\" y=\"112\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"93\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">치명적 결함 검증 누락</text>\n  <text x=\"93\" y=\"139\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">피그스만 침공 · 챌린저호 참사</text>\n  <text x=\"93\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">화합이 진실을 덮는 구조</text>\n\n  <!-- Right: Devil's Advocate / Red Team -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shP7)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">B. 악마의 대변인 (제도화)</text>\n  <rect x=\"198\" y=\"62\" width=\"138\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"267\" y=\"75\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">공식 반론 역할 지정</text>\n  <text x=\"267\" y=\"86.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">리더 의견은 가장 마지막에</text>\n  <path d=\"M267 94 L267 108\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrP7T)\"/>\n  <rect x=\"198\" y=\"112\" width=\"138\" height=\"34\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"267\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">사전 부검 (Pre-mortem)</text>\n  <text x=\"267\" y=\"138.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">\"1년 뒤 망했다면 원인은?\"</text>\n  <rect x=\"198\" y=\"154\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"267\" y=\"169.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">건강한 반대 → 결정 품질 상승</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "예일대 심리학자 어빙 재니스(Irving Janis)는 1972년 저서 《집단사고의 희생자들(Victims of Groupthink)》에서 1961년 피그스만 침공 등을 분석하며 집단사고 개념을 정립했다.",
+          "sure": true,
+          "source_note": "Irving L. Janis (1972), Victims of Groupthink / American Psychological Association"
+        },
+        {
+          "claim": "1986년 NASA 챌린저호 참사 조사(로저스 위원회)와 이후 조직심리 연구는 저온에서 O-링 결함을 경고한 엔지니어의 우려가 발사 강행 분위기 속에 묵살된 대표적 집단사고 사례로 지목한다.",
+          "sure": true,
+          "source_note": "Report of the Presidential Commission on the Space Shuttle Challenger Accident (Rogers Commission, 1986)"
+        }
+      ]
     }
   }
 }

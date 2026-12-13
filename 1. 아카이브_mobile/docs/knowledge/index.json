@@ -1,0 +1,2536 @@
+{
+  "generated": "2026-12-13",
+  "note": "npm run kb:index 가 public/data 를 읽어 만든다. 손으로 고치지 않는다.",
+  "series": [
+    {
+      "series_id": "greece",
+      "title": "고대 그리스",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_424",
+        "HI_344",
+        "HI_345",
+        "HI_315",
+        "HI_346",
+        "HI_347",
+        "HI_348",
+        "HI_349",
+        "HI_350",
+        "HI_194"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_66_world_people9.json",
+        "knowledge_db/batch_56_greece.json",
+        "knowledge_db/batch_54_world_people8.json",
+        "knowledge_db/batch_37_world_stories.json"
+      ],
+      "deep_file": "deep_layers/01_greece_rome.json"
+    },
+    {
+      "series_id": "rome",
+      "title": "로마 공화정",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_425",
+        "HI_355",
+        "HI_356",
+        "HI_357",
+        "HI_358",
+        "HI_426",
+        "HI_314",
+        "HI_359",
+        "HI_427",
+        "HI_360",
+        "HI_361",
+        "HI_362",
+        "HI_363",
+        "HI_364"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 14,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_66_world_people9.json",
+        "knowledge_db/batch_57_rome.json",
+        "knowledge_db/batch_54_world_people8.json"
+      ],
+      "deep_file": "deep_layers/01_greece_rome.json"
+    },
+    {
+      "series_id": "goryeo",
+      "title": "고려, 북방과 맞서다",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_242",
+        "HI_281",
+        "HI_438",
+        "HI_282",
+        "HI_439",
+        "HI_335",
+        "HI_400",
+        "HI_334",
+        "HI_440",
+        "HI_155"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_43_korea_people.json",
+        "knowledge_db/batch_47_korea_people3.json",
+        "knowledge_db/batch_67_korea_people7.json",
+        "knowledge_db/batch_55_korea_people4.json",
+        "knowledge_db/batch_61_korea_people6.json",
+        "knowledge_db/batch_29_korea_ancient.json"
+      ],
+      "deep_file": "deep_layers/02_goryeo_sengoku.json"
+    },
+    {
+      "series_id": "sengoku",
+      "title": "일본 전국시대",
+      "lane": "일본",
+      "field_id": "history",
+      "group_id": "japan",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_381",
+        "HI_374",
+        "HI_377",
+        "HI_376",
+        "HI_375",
+        "HI_202",
+        "HI_378",
+        "HI_379",
+        "HI_380",
+        "HI_382",
+        "HI_383",
+        "HI_203"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 12,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_59_sengoku.json",
+        "knowledge_db/batch_37_world_stories.json"
+      ],
+      "deep_file": "deep_layers/02_goryeo_sengoku.json"
+    },
+    {
+      "series_id": "chunqiu",
+      "title": "춘추전국",
+      "lane": "중국",
+      "field_id": "history",
+      "group_id": "china",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_411",
+        "HI_412",
+        "HI_410",
+        "HI_413",
+        "HI_302",
+        "HI_414",
+        "HI_448",
+        "HI_415",
+        "HI_449",
+        "HI_198"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_62_china_stories2.json",
+        "knowledge_db/batch_53_china_stories.json",
+        "knowledge_db/batch_68_china_stories3.json",
+        "knowledge_db/batch_37_world_stories.json"
+      ],
+      "deep_file": "deep_layers/04_china.json"
+    },
+    {
+      "series_id": "qinhan",
+      "title": "진과 한, 천하를 묶다",
+      "lane": "중국",
+      "field_id": "history",
+      "group_id": "china",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_303",
+        "HI_304",
+        "HI_416",
+        "HI_305",
+        "HI_451",
+        "HI_452",
+        "HI_417"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 7,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_53_china_stories.json",
+        "knowledge_db/batch_62_china_stories2.json",
+        "knowledge_db/batch_68_china_stories3.json"
+      ],
+      "deep_file": "deep_layers/04_china.json"
+    },
+    {
+      "series_id": "joseon_early",
+      "title": "조선 전기",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_245",
+        "HI_163",
+        "HI_159",
+        "HI_246",
+        "HI_284",
+        "HI_401",
+        "HI_158",
+        "HI_389",
+        "HI_390",
+        "HI_402",
+        "HI_260",
+        "HI_285",
+        "HI_391"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 13,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_43_korea_people.json",
+        "knowledge_db/batch_30_korea_joseon.json",
+        "knowledge_db/batch_47_korea_people3.json",
+        "knowledge_db/batch_61_korea_people6.json",
+        "knowledge_db/batch_60_korea_people5.json",
+        "knowledge_db/batch_44_korea_people2.json"
+      ],
+      "deep_file": "deep_layers/05_joseon_tudor.json"
+    },
+    {
+      "series_id": "tudor",
+      "title": "튜더 왕조",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_178",
+        "HI_179",
+        "HI_180",
+        "HI_182",
+        "HI_181"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 5,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_36_world_royals.json"
+      ],
+      "deep_file": "deep_layers/05_joseon_tudor.json"
+    },
+    {
+      "series_id": "samguk",
+      "title": "삼국시대",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_396",
+        "HI_330",
+        "HI_436",
+        "HI_149",
+        "HI_384",
+        "HI_398",
+        "HI_254",
+        "HI_280",
+        "HI_278",
+        "HI_385",
+        "HI_279",
+        "HI_333"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 12,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_61_korea_people6.json",
+        "knowledge_db/batch_55_korea_people4.json",
+        "knowledge_db/batch_67_korea_people7.json",
+        "knowledge_db/batch_29_korea_ancient.json",
+        "knowledge_db/batch_60_korea_people5.json",
+        "knowledge_db/batch_44_korea_people2.json",
+        "knowledge_db/batch_47_korea_people3.json"
+      ],
+      "deep_file": "deep_layers/07_samguk_voyage.json"
+    },
+    {
+      "series_id": "voyage",
+      "title": "대항해와 합스부르크",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_201",
+        "HI_185",
+        "HI_221",
+        "HI_205",
+        "HI_186",
+        "HI_275",
+        "HI_204"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 7,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_37_world_stories.json",
+        "knowledge_db/batch_36_world_royals.json",
+        "knowledge_db/batch_38_world_medieval.json",
+        "knowledge_db/batch_46_world_people5.json"
+      ],
+      "deep_file": "deep_layers/07_samguk_voyage.json"
+    },
+    {
+      "series_id": "modern_korea",
+      "title": "근대 한국",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_394",
+        "HI_341",
+        "HI_407",
+        "HI_263",
+        "HI_168",
+        "HI_446",
+        "HI_408",
+        "HI_169",
+        "HI_251",
+        "HI_252",
+        "HI_264",
+        "HI_170"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 12,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_60_korea_people5.json",
+        "knowledge_db/batch_55_korea_people4.json",
+        "knowledge_db/batch_61_korea_people6.json",
+        "knowledge_db/batch_44_korea_people2.json",
+        "knowledge_db/batch_31_korea_modern.json",
+        "knowledge_db/batch_67_korea_people7.json",
+        "knowledge_db/batch_43_korea_people.json"
+      ],
+      "deep_file": "deep_layers/08_modern_usa.json"
+    },
+    {
+      "series_id": "usa",
+      "title": "미국, 나라를 만들다",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_323",
+        "HI_227",
+        "HI_226",
+        "HI_228",
+        "HI_276",
+        "HI_298",
+        "HI_209",
+        "HI_229",
+        "HI_299"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 9,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_54_world_people8.json",
+        "knowledge_db/batch_39_world_modern.json",
+        "knowledge_db/batch_46_world_people5.json",
+        "knowledge_db/batch_52_world_fun_west.json",
+        "knowledge_db/batch_37_world_stories.json"
+      ],
+      "deep_file": "deep_layers/08_modern_usa.json"
+    },
+    {
+      "series_id": "science",
+      "title": "세상을 바꾼 과학자들",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_people",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_291",
+        "HI_435",
+        "HI_317",
+        "HI_223",
+        "HI_206",
+        "HI_434",
+        "HI_231",
+        "HI_232",
+        "HI_233",
+        "HI_327"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_52_world_fun_west.json",
+        "knowledge_db/batch_66_world_people9.json",
+        "knowledge_db/batch_54_world_people8.json",
+        "knowledge_db/batch_38_world_medieval.json",
+        "knowledge_db/batch_37_world_stories.json",
+        "knowledge_db/batch_39_world_modern.json"
+      ],
+      "deep_file": "deep_layers/09_science.json"
+    },
+    {
+      "series_id": "econ_money",
+      "title": "돈은 어떻게 굴러가나",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_basic",
+      "id_prefix": [
+        "EC"
+      ],
+      "used_ids": [
+        "EC_001",
+        "EC_002",
+        "EC_003",
+        "EC_004",
+        "EC_005",
+        "EC_006",
+        "EC_007",
+        "EC_008",
+        "EC_009",
+        "EC_010"
+      ],
+      "next_available_id": "EC_021",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/economy_01_money.json"
+      ],
+      "deep_file": "deep_layers/11_economy.json"
+    },
+    {
+      "series_id": "marie_antoinette",
+      "title": "마리 앙투아네트",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_458",
+        "HI_459",
+        "HI_460",
+        "HI_461",
+        "HI_462",
+        "HI_463",
+        "HI_464",
+        "HI_465",
+        "HI_466"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 9,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_69_marie_antoinette.json"
+      ],
+      "deep_file": "deep_layers/12_france.json"
+    },
+    {
+      "series_id": "france",
+      "title": "프랑스사",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_467",
+        "HI_468",
+        "HI_469",
+        "HI_470",
+        "HI_471",
+        "HI_472",
+        "HI_473",
+        "HI_474",
+        "HI_475",
+        "HI_476",
+        "HI_477",
+        "HI_478"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 12,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_70_france_history.json"
+      ],
+      "deep_file": "deep_layers/13_france_history.json"
+    },
+    {
+      "series_id": "yisunsin",
+      "title": "이순신",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_479",
+        "HI_480",
+        "HI_481",
+        "HI_482",
+        "HI_483",
+        "HI_484",
+        "HI_485",
+        "HI_486",
+        "HI_487",
+        "HI_488"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_71_yi_sunsin.json"
+      ],
+      "deep_file": "deep_layers/14_yi_sunsin.json"
+    },
+    {
+      "series_id": "sejong",
+      "title": "세종",
+      "lane": "한국",
+      "field_id": "history",
+      "group_id": "korea",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_489",
+        "HI_490",
+        "HI_491",
+        "HI_492",
+        "HI_493",
+        "HI_494",
+        "HI_495",
+        "HI_496",
+        "HI_497",
+        "HI_498"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_72_sejong.json"
+      ],
+      "deep_file": "deep_layers/15_sejong.json"
+    },
+    {
+      "series_id": "econ_crisis",
+      "title": "위기의 시대",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_basic",
+      "id_prefix": [
+        "EC"
+      ],
+      "used_ids": [
+        "EC_011",
+        "EC_012",
+        "EC_013",
+        "EC_014",
+        "EC_015",
+        "EC_016",
+        "EC_017",
+        "EC_018",
+        "EC_019",
+        "EC_020"
+      ],
+      "next_available_id": "EC_021",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/economy_02_crisis.json"
+      ],
+      "deep_file": "deep_layers/16_economy_crisis.json"
+    },
+    {
+      "series_id": "mech_machines",
+      "title": "기계는 어떻게 움직이나",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_basic",
+      "id_prefix": [
+        "ME"
+      ],
+      "used_ids": [
+        "ME_001",
+        "ME_002",
+        "ME_003",
+        "ME_004",
+        "ME_005",
+        "ME_006",
+        "ME_007",
+        "ME_008",
+        "ME_009",
+        "ME_010"
+      ],
+      "next_available_id": "ME_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 5,
+      "base_files": [
+        "course_db/mech_01_machines.json"
+      ],
+      "deep_file": "deep_layers/17_mech.json"
+    },
+    {
+      "series_id": "elec_story",
+      "title": "번개를 길들인 사람들",
+      "lane": "전기",
+      "field_id": "elec",
+      "group_id": "elec_basic",
+      "id_prefix": [
+        "EL"
+      ],
+      "used_ids": [
+        "EL_001",
+        "EL_002",
+        "EL_003",
+        "EL_004",
+        "EL_005",
+        "EL_006",
+        "EL_007",
+        "EL_008",
+        "EL_009",
+        "EL_010"
+      ],
+      "next_available_id": "EL_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 8,
+      "base_files": [
+        "course_db/elec_01_electricity.json"
+      ],
+      "deep_file": "deep_layers/18_elec.json"
+    },
+    {
+      "series_id": "science_body",
+      "title": "몸을 이해한 사람들",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_people",
+      "id_prefix": [
+        "BI"
+      ],
+      "used_ids": [
+        "BI_001",
+        "BI_002",
+        "BI_003",
+        "BI_004",
+        "BI_005",
+        "BI_006",
+        "BI_007",
+        "BI_008",
+        "BI_009",
+        "BI_010"
+      ],
+      "next_available_id": "BI_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 7,
+      "base_files": [
+        "course_db/science_02_body.json"
+      ],
+      "deep_file": "deep_layers/19_science_body.json"
+    },
+    {
+      "series_id": "elec_phone",
+      "title": "손 안의 스마트폰",
+      "lane": "전기",
+      "field_id": "elec",
+      "group_id": "elec_daily",
+      "id_prefix": [
+        "PH"
+      ],
+      "used_ids": [
+        "PH_001",
+        "PH_002",
+        "PH_003",
+        "PH_004",
+        "PH_005",
+        "PH_006",
+        "PH_007",
+        "PH_008",
+        "PH_009",
+        "PH_010"
+      ],
+      "next_available_id": "PH_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 7,
+      "base_files": [
+        "course_db/elec_02_phone.json"
+      ],
+      "deep_file": "deep_layers/27_life_phone.json"
+    },
+    {
+      "series_id": "bio_daily",
+      "title": "내 몸의 하루",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_daily",
+      "id_prefix": [
+        "BD"
+      ],
+      "used_ids": [
+        "BD_001",
+        "BD_002",
+        "BD_003",
+        "BD_004",
+        "BD_005",
+        "BD_006",
+        "BD_007",
+        "BD_008",
+        "BD_009",
+        "BD_010"
+      ],
+      "next_available_id": "BD_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/science_03_bio_daily.json"
+      ],
+      "deep_file": "deep_layers/28_life_body.json"
+    },
+    {
+      "series_id": "sci_home",
+      "title": "부엌과 집 안의 과학",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_daily",
+      "id_prefix": [
+        "HM"
+      ],
+      "used_ids": [
+        "HM_001",
+        "HM_002",
+        "HM_003",
+        "HM_004",
+        "HM_005",
+        "HM_006",
+        "HM_007",
+        "HM_008",
+        "HM_009",
+        "HM_010"
+      ],
+      "next_available_id": "HM_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 7,
+      "base_files": [
+        "course_db/science_04_home.json"
+      ],
+      "deep_file": "deep_layers/29_life_home.json"
+    },
+    {
+      "series_id": "mech_commute",
+      "title": "출근길의 공학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_daily",
+      "id_prefix": [
+        "MC"
+      ],
+      "used_ids": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006",
+        "MC_007",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "next_available_id": "MC_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/mech_02_commute.json"
+      ],
+      "deep_file": "deep_layers/30_life_commute.json"
+    },
+    {
+      "series_id": "art_paintings",
+      "title": "그림 한 점의 이야기",
+      "lane": "미술",
+      "field_id": "art",
+      "group_id": "art_west",
+      "id_prefix": [
+        "AR"
+      ],
+      "used_ids": [
+        "AR_001",
+        "AR_002",
+        "AR_003",
+        "AR_004",
+        "AR_005",
+        "AR_006",
+        "AR_007",
+        "AR_008",
+        "AR_009",
+        "AR_010"
+      ],
+      "next_available_id": "AR_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 10,
+      "base_files": [
+        "course_db/art_01_paintings.json"
+      ],
+      "deep_file": "deep_layers/31_art_paintings.json"
+    },
+    {
+      "series_id": "art_modern",
+      "title": "현대 미술, 이게 왜 예술일까",
+      "lane": "미술",
+      "field_id": "art",
+      "group_id": "art_west",
+      "id_prefix": [
+        "AM"
+      ],
+      "used_ids": [
+        "AM_001",
+        "AM_002",
+        "AM_003",
+        "AM_004",
+        "AM_005",
+        "AM_006",
+        "AM_007",
+        "AM_008",
+        "AM_009",
+        "AM_010"
+      ],
+      "next_available_id": "AM_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 10,
+      "base_files": [
+        "course_db/art_02_modern.json"
+      ],
+      "deep_file": "deep_layers/32_art_modern.json"
+    },
+    {
+      "series_id": "econ_news",
+      "title": "뉴스가 읽히는 경제",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_q",
+      "id_prefix": [
+        "EQ"
+      ],
+      "used_ids": [
+        "EQ_001",
+        "EQ_002",
+        "EQ_003",
+        "EQ_004",
+        "EQ_005",
+        "EQ_006",
+        "EQ_007",
+        "EQ_008",
+        "EQ_009",
+        "EQ_010"
+      ],
+      "next_available_id": "EQ_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/economy_03_news.json"
+      ],
+      "deep_file": "deep_layers/33_econ_news.json"
+    },
+    {
+      "series_id": "econ_wallet",
+      "title": "지갑 속 경제의 수수께끼",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_q",
+      "id_prefix": [
+        "EW"
+      ],
+      "used_ids": [
+        "EW_001",
+        "EW_002",
+        "EW_003",
+        "EW_004",
+        "EW_005",
+        "EW_006",
+        "EW_007",
+        "EW_008",
+        "EW_009",
+        "EW_010"
+      ],
+      "next_available_id": "EW_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/economy_04_wallet.json"
+      ],
+      "deep_file": "deep_layers/34_econ_wallet.json"
+    },
+    {
+      "series_id": "arch_city",
+      "title": "집과 도시의 건축",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "AC"
+      ],
+      "used_ids": [
+        "AC_001",
+        "AC_002",
+        "AC_003",
+        "AC_004",
+        "AC_005",
+        "AC_006",
+        "AC_007",
+        "AC_008",
+        "AC_009",
+        "AC_010"
+      ],
+      "next_available_id": "AC_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 10,
+      "base_files": [
+        "course_db/arch_01_city.json"
+      ],
+      "deep_file": "deep_layers/35_arch_city.json"
+    },
+    {
+      "series_id": "food_history",
+      "title": "식탁의 세계사",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "FD"
+      ],
+      "used_ids": [
+        "FD_001",
+        "FD_002",
+        "FD_003",
+        "FD_004",
+        "FD_005",
+        "FD_006",
+        "FD_007",
+        "FD_008",
+        "FD_009",
+        "FD_010"
+      ],
+      "next_available_id": "FD_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 5,
+      "base_files": [
+        "course_db/food_01_world.json"
+      ],
+      "deep_file": "deep_layers/36_food_history.json"
+    },
+    {
+      "series_id": "digital_ai",
+      "title": "손 안의 AI와 디지털 원리",
+      "lane": "전기",
+      "field_id": "elec",
+      "group_id": "elec_daily",
+      "id_prefix": [
+        "AI"
+      ],
+      "used_ids": [
+        "AI_001",
+        "AI_002",
+        "AI_003",
+        "AI_004",
+        "AI_005",
+        "AI_006",
+        "AI_007",
+        "AI_008",
+        "AI_009",
+        "AI_010"
+      ],
+      "next_available_id": "AI_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 8,
+      "base_files": [
+        "course_db/elec_03_digital_ai.json"
+      ],
+      "deep_file": "deep_layers/37_digital_ai.json"
+    },
+    {
+      "series_id": "geopolitics",
+      "title": "지도로 읽는 지정학",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "GP"
+      ],
+      "used_ids": [
+        "GP_001",
+        "GP_002",
+        "GP_003",
+        "GP_004",
+        "GP_005",
+        "GP_006",
+        "GP_007",
+        "GP_008",
+        "GP_009",
+        "GP_010"
+      ],
+      "next_available_id": "GP_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/geo_01_geopolitics.json"
+      ],
+      "deep_file": "deep_layers/38_geopolitics.json"
+    },
+    {
+      "series_id": "space_astronomy",
+      "title": "우주와 천문의 원리",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_frontier",
+      "id_prefix": [
+        "SPC"
+      ],
+      "used_ids": [
+        "SPC_001",
+        "SPC_002",
+        "SPC_003",
+        "SPC_004",
+        "SPC_005",
+        "SPC_006",
+        "SPC_007",
+        "SPC_008",
+        "SPC_009",
+        "SPC_010"
+      ],
+      "next_available_id": "SPC_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/science_05_space.json"
+      ],
+      "deep_file": "deep_layers/39_space_astronomy.json"
+    },
+    {
+      "series_id": "brain_daily",
+      "title": "내 머릿속의 일상 뇌과학",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_frontier",
+      "id_prefix": [
+        "BR"
+      ],
+      "used_ids": [
+        "BR_001",
+        "BR_002",
+        "BR_003",
+        "BR_004",
+        "BR_005",
+        "BR_006",
+        "BR_007",
+        "BR_008",
+        "BR_009",
+        "BR_010"
+      ],
+      "next_available_id": "BR_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/science_06_brain.json"
+      ],
+      "deep_file": "deep_layers/40_brain_daily.json"
+    },
+    {
+      "series_id": "material_science",
+      "title": "세상을 바꾼 소재 과학",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_frontier",
+      "id_prefix": [
+        "MAT"
+      ],
+      "used_ids": [
+        "MAT_001",
+        "MAT_002",
+        "MAT_003",
+        "MAT_004",
+        "MAT_005",
+        "MAT_006",
+        "MAT_007",
+        "MAT_008",
+        "MAT_009",
+        "MAT_010"
+      ],
+      "next_available_id": "MAT_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/science_07_materials.json"
+      ],
+      "deep_file": "deep_layers/41_material_science.json"
+    },
+    {
+      "series_id": "car_science",
+      "title": "자동차의 과학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "CAR"
+      ],
+      "used_ids": [
+        "CAR_001",
+        "CAR_002",
+        "CAR_003",
+        "CAR_004",
+        "CAR_005",
+        "CAR_006",
+        "CAR_007",
+        "CAR_008",
+        "CAR_009",
+        "CAR_010"
+      ],
+      "next_available_id": "CAR_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 10,
+      "base_files": [
+        "course_db/mech_03_car.json"
+      ],
+      "deep_file": "deep_layers/42_car_science.json"
+    },
+    {
+      "series_id": "ship_science",
+      "title": "선박의 과학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "SHP"
+      ],
+      "used_ids": [
+        "SHP_001",
+        "SHP_002",
+        "SHP_003",
+        "SHP_004",
+        "SHP_005",
+        "SHP_006",
+        "SHP_007",
+        "SHP_008",
+        "SHP_009",
+        "SHP_010"
+      ],
+      "next_available_id": "SHP_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 5,
+      "base_files": [
+        "course_db/mech_04_ship.json"
+      ],
+      "deep_file": "deep_layers/43_ship_science.json"
+    },
+    {
+      "series_id": "aviation_science",
+      "title": "항공의 과학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "AVI"
+      ],
+      "used_ids": [
+        "AVI_001",
+        "AVI_002",
+        "AVI_003",
+        "AVI_004",
+        "AVI_005",
+        "AVI_006",
+        "AVI_007",
+        "AVI_008",
+        "AVI_009",
+        "AVI_010"
+      ],
+      "next_available_id": "AVI_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/mech_05_aviation.json"
+      ],
+      "deep_file": "deep_layers/44_aviation_science.json"
+    },
+    {
+      "series_id": "train_science",
+      "title": "철도·기차의 과학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "TRN"
+      ],
+      "used_ids": [
+        "TRN_001",
+        "TRN_002",
+        "TRN_003",
+        "TRN_004",
+        "TRN_005",
+        "TRN_006",
+        "TRN_007",
+        "TRN_008",
+        "TRN_009",
+        "TRN_010"
+      ],
+      "next_available_id": "TRN_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/mech_06_train.json"
+      ],
+      "deep_file": "deep_layers/45_train_science.json"
+    },
+    {
+      "series_id": "behavioral_econ",
+      "title": "일상의 행동경제학",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_deep",
+      "id_prefix": [
+        "EB"
+      ],
+      "used_ids": [
+        "EB_001",
+        "EB_002",
+        "EB_003",
+        "EB_004",
+        "EB_005",
+        "EB_006",
+        "EB_007",
+        "EB_008",
+        "EB_009",
+        "EB_010"
+      ],
+      "next_available_id": "EB_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/economy_05_behavioral.json"
+      ],
+      "deep_file": "deep_layers/46_behavioral_econ.json"
+    },
+    {
+      "series_id": "econ_history",
+      "title": "역사적 사건으로 읽는 경제학",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_deep",
+      "id_prefix": [
+        "EH"
+      ],
+      "used_ids": [
+        "EH_001",
+        "EH_002",
+        "EH_003",
+        "EH_004",
+        "EH_005",
+        "EH_006",
+        "EH_007",
+        "EH_008",
+        "EH_009",
+        "EH_010"
+      ],
+      "next_available_id": "EH_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 2,
+      "base_files": [
+        "course_db/economy_06_history.json"
+      ],
+      "deep_file": "deep_layers/47_econ_history.json"
+    },
+    {
+      "series_id": "history_leadership",
+      "title": "역사 속 리더십",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "HI",
+        "LD"
+      ],
+      "used_ids": [
+        "HI_514",
+        "LD_002",
+        "LD_003",
+        "LD_004",
+        "LD_005",
+        "LD_006",
+        "LD_007",
+        "LD_008",
+        "LD_009",
+        "LD_010"
+      ],
+      "next_available_id": "LD_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 4,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json",
+        "course_db/hist_01_leadership.json"
+      ],
+      "deep_file": "deep_layers/48_history_leadership.json"
+    },
+    {
+      "series_id": "industrial_rev",
+      "title": "산업혁명, 기계가 세상을 바꾸다",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_499",
+        "HI_500",
+        "HI_501",
+        "HI_502",
+        "HI_503",
+        "HI_504",
+        "HI_505",
+        "HI_506",
+        "HI_507",
+        "HI_508",
+        "HI_509",
+        "HI_510"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 12,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json"
+      ],
+      "deep_file": "deep_layers/49_season1_history.json"
+    },
+    {
+      "series_id": "world_empires",
+      "title": "비서구 제국의 흥망",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_511",
+        "HI_512",
+        "HI_513"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 3,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json"
+      ],
+      "deep_file": "deep_layers/49_season1_history.json"
+    },
+    {
+      "series_id": "spain_history",
+      "title": "스페인사 입문",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_516",
+        "HI_517",
+        "HI_518",
+        "HI_519",
+        "HI_520",
+        "HI_521",
+        "HI_522",
+        "HI_523",
+        "HI_524",
+        "HI_525"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json"
+      ],
+      "deep_file": "deep_layers/49_season1_history.json"
+    },
+    {
+      "series_id": "germany_history",
+      "title": "독일사 입문",
+      "lane": "서양",
+      "field_id": "history",
+      "group_id": "west",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_526",
+        "HI_527",
+        "HI_528",
+        "HI_529",
+        "HI_530",
+        "HI_531",
+        "HI_532",
+        "HI_533",
+        "HI_534",
+        "HI_535"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json"
+      ],
+      "deep_file": "deep_layers/49_season1_history.json"
+    },
+    {
+      "series_id": "latin_america",
+      "title": "라틴아메리카사 입문",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "HI"
+      ],
+      "used_ids": [
+        "HI_536",
+        "HI_537",
+        "HI_538",
+        "HI_539",
+        "HI_540",
+        "HI_541",
+        "HI_542",
+        "HI_543",
+        "HI_544",
+        "HI_545"
+      ],
+      "next_available_id": "HI_546",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 0,
+      "base_files": [
+        "knowledge_db/batch_73_season1_history.json"
+      ],
+      "deep_file": "deep_layers/49_season1_history.json"
+    },
+    {
+      "series_id": "deep_lv2_society",
+      "title": "중급 심화: 역사와 경제의 구조",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_deep",
+      "id_prefix": [
+        "LV2_HIS",
+        "LV2_ECO",
+        "LV2_GEO",
+        "LV2_FIG",
+        "LV2_PSY",
+        "LV2_ART",
+        "LV2_DSN"
+      ],
+      "used_ids": [
+        "LV2_HIS_001",
+        "LV2_HIS_002",
+        "LV2_ECO_001",
+        "LV2_ECO_002",
+        "LV2_ECO_003",
+        "LV2_GEO_001",
+        "LV2_GEO_002",
+        "LV2_FIG_001",
+        "LV2_PSY_001",
+        "LV2_ART_001",
+        "LV2_DSN_001"
+      ],
+      "next_available_id": "LV2_DSN_002",
+      "episode_count": 11,
+      "has_svg_count": 4,
+      "has_diagram_count": 2,
+      "base_files": [
+        "course_db/deep_01_lv2_lv3.json"
+      ],
+      "deep_file": "deep_layers/50_deep_lv2_lv3.json"
+    },
+    {
+      "series_id": "deep_lv2_tech",
+      "title": "중급 심화: 공학과 과학의 비교",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "LV2_ENG",
+        "LV2_TRN",
+        "LV2_MAT",
+        "LV2_BRN",
+        "LV2_MED",
+        "LV2_INF",
+        "LV2_WTH"
+      ],
+      "used_ids": [
+        "LV2_ENG_001",
+        "LV2_ENG_002",
+        "LV2_ENG_003",
+        "LV2_TRN_001",
+        "LV2_MAT_001",
+        "LV2_BRN_001",
+        "LV2_MAT_002",
+        "LV2_MED_001",
+        "LV2_INF_001",
+        "LV2_WTH_001"
+      ],
+      "next_available_id": "LV2_WTH_002",
+      "episode_count": 10,
+      "has_svg_count": 1,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/deep_01_lv2_lv3.json"
+      ],
+      "deep_file": "deep_layers/50_deep_lv2_lv3.json"
+    },
+    {
+      "series_id": "deep_lv3_dilemma",
+      "title": "고급 심화: 시대의 딜레마",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "LV3_WAR",
+        "LV3_GEO",
+        "LV3_ENG",
+        "LV3_INF",
+        "LV3_MED",
+        "LV3_FIG",
+        "LV3_PSY",
+        "LV3_ART",
+        "LV3_DSN"
+      ],
+      "used_ids": [
+        "LV3_WAR_001",
+        "LV3_WAR_002",
+        "LV3_WAR_003",
+        "LV3_WAR_004",
+        "LV3_GEO_001",
+        "LV3_ENG_001",
+        "LV3_ENG_002",
+        "LV3_WAR_005",
+        "LV3_INF_001",
+        "LV3_MED_001",
+        "LV3_INF_002",
+        "LV3_FIG_001",
+        "LV3_PSY_001",
+        "LV3_ART_001",
+        "LV3_DSN_001"
+      ],
+      "next_available_id": "LV3_DSN_002",
+      "episode_count": 15,
+      "has_svg_count": 5,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/deep_01_lv2_lv3.json"
+      ],
+      "deep_file": "deep_layers/50_deep_lv2_lv3.json"
+    },
+    {
+      "series_id": "medical_breakthroughs",
+      "title": "의학의 결정적 발견",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_frontier",
+      "id_prefix": [
+        "MED"
+      ],
+      "used_ids": [
+        "MED_001",
+        "MED_002",
+        "MED_003",
+        "MED_004",
+        "MED_005",
+        "MED_006",
+        "MED_007",
+        "MED_008",
+        "MED_009",
+        "MED_010"
+      ],
+      "next_available_id": "MED_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 6,
+      "base_files": [
+        "course_db/science_08_medical.json"
+      ],
+      "deep_file": "deep_layers/51_medical_breakthroughs.json"
+    },
+    {
+      "series_id": "urban_infrastructure",
+      "title": "보이지 않는 도시·토목의 과학",
+      "lane": "기계",
+      "field_id": "mech",
+      "group_id": "mech_mobility",
+      "id_prefix": [
+        "INF"
+      ],
+      "used_ids": [
+        "INF_001",
+        "INF_002",
+        "INF_003",
+        "INF_004",
+        "INF_005",
+        "INF_006",
+        "INF_007",
+        "INF_008",
+        "INF_009",
+        "INF_010"
+      ],
+      "next_available_id": "INF_011",
+      "episode_count": 10,
+      "has_svg_count": 0,
+      "has_diagram_count": 7,
+      "base_files": [
+        "course_db/mech_07_urban_infra.json"
+      ],
+      "deep_file": "deep_layers/52_urban_infrastructure.json"
+    },
+    {
+      "series_id": "weather_climate_science",
+      "title": "하늘을 읽는 기상·기후의 비밀",
+      "lane": "과학",
+      "field_id": "science",
+      "group_id": "science_frontier",
+      "id_prefix": [
+        "WTH"
+      ],
+      "used_ids": [
+        "WTH_001",
+        "WTH_002",
+        "WTH_003",
+        "WTH_004",
+        "WTH_005",
+        "WTH_006",
+        "WTH_007"
+      ],
+      "next_available_id": "WTH_008",
+      "episode_count": 7,
+      "has_svg_count": 7,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/science_09_weather.json"
+      ],
+      "deep_file": "deep_layers/53_weather_climate.json"
+    },
+    {
+      "series_id": "historical_figures_choices",
+      "title": "역사 속 인물, 선택의 기술",
+      "lane": "세계",
+      "field_id": "history",
+      "group_id": "world",
+      "id_prefix": [
+        "FIG"
+      ],
+      "used_ids": [
+        "FIG_001",
+        "FIG_002",
+        "FIG_003",
+        "FIG_004",
+        "FIG_005",
+        "FIG_006",
+        "FIG_007"
+      ],
+      "next_available_id": "FIG_008",
+      "episode_count": 7,
+      "has_svg_count": 7,
+      "has_diagram_count": 4,
+      "base_files": [
+        "course_db/hist_02_figures.json"
+      ],
+      "deep_file": "deep_layers/54_historical_figures.json"
+    },
+    {
+      "series_id": "mental_models_tools",
+      "title": "흔들리지 않는 사고의 도구들",
+      "lane": "경제",
+      "field_id": "economy",
+      "group_id": "economy_deep",
+      "id_prefix": [
+        "PSY"
+      ],
+      "used_ids": [
+        "PSY_001",
+        "PSY_002",
+        "PSY_003",
+        "PSY_004",
+        "PSY_005",
+        "PSY_006",
+        "PSY_007"
+      ],
+      "next_available_id": "PSY_008",
+      "episode_count": 7,
+      "has_svg_count": 7,
+      "has_diagram_count": 3,
+      "base_files": [
+        "course_db/economy_07_mental_models.json"
+      ],
+      "deep_file": "deep_layers/55_mental_models.json"
+    },
+    {
+      "series_id": "masterpieces_hidden_codes",
+      "title": "명화와 건축에 숨은 시대의 암호",
+      "lane": "미술",
+      "field_id": "art",
+      "group_id": "art_west",
+      "id_prefix": [
+        "ART"
+      ],
+      "used_ids": [
+        "ART_001",
+        "ART_002",
+        "ART_003",
+        "ART_004",
+        "ART_005",
+        "ART_006",
+        "ART_007"
+      ],
+      "next_available_id": "ART_008",
+      "episode_count": 7,
+      "has_svg_count": 7,
+      "has_diagram_count": 0,
+      "base_files": [
+        "course_db/art_03_masterpieces_hidden_codes.json"
+      ],
+      "deep_file": "deep_layers/56_masterpieces_hidden_codes.json"
+    },
+    {
+      "series_id": "space_design_secrets",
+      "title": "우리 지갑을 여는 공간과 디자인의 비밀",
+      "lane": "미술",
+      "field_id": "art",
+      "group_id": "art_design",
+      "id_prefix": [
+        "DSN"
+      ],
+      "used_ids": [
+        "DSN_001",
+        "DSN_002",
+        "DSN_003",
+        "DSN_004",
+        "DSN_005",
+        "DSN_006",
+        "DSN_007"
+      ],
+      "next_available_id": "DSN_008",
+      "episode_count": 7,
+      "has_svg_count": 7,
+      "has_diagram_count": 0,
+      "base_files": [
+        "course_db/art_04_space_design_secrets.json"
+      ],
+      "deep_file": "deep_layers/57_space_design_secrets.json"
+    }
+  ],
+  "prefixes": [
+    {
+      "prefix": "AC",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "AC_001",
+      "last": "AC_010",
+      "next": "AC_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "AI",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "AI_001",
+      "last": "AI_010",
+      "next": "AI_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "AM",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "AM_001",
+      "last": "AM_010",
+      "next": "AM_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "AR",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "AR_001",
+      "last": "AR_010",
+      "next": "AR_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "ART",
+      "pools": "course_db.lessons",
+      "count": 7,
+      "first": "ART_001",
+      "last": "ART_007",
+      "next": "ART_008",
+      "gaps": 0
+    },
+    {
+      "prefix": "AVI",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "AVI_001",
+      "last": "AVI_010",
+      "next": "AVI_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "BD",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "BD_001",
+      "last": "BD_010",
+      "next": "BD_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "BI",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "BI_001",
+      "last": "BI_010",
+      "next": "BI_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "BR",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "BR_001",
+      "last": "BR_010",
+      "next": "BR_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "CAR",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "CAR_001",
+      "last": "CAR_010",
+      "next": "CAR_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "CLQ",
+      "pools": "work_db.classic_quotes",
+      "count": 152,
+      "first": "CLQ_001",
+      "last": "CLQ_166",
+      "next": "CLQ_167",
+      "gaps": 14
+    },
+    {
+      "prefix": "DSN",
+      "pools": "course_db.lessons",
+      "count": 7,
+      "first": "DSN_001",
+      "last": "DSN_007",
+      "next": "DSN_008",
+      "gaps": 0
+    },
+    {
+      "prefix": "EB",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "EB_001",
+      "last": "EB_010",
+      "next": "EB_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "EC",
+      "pools": "course_db.lessons",
+      "count": 20,
+      "first": "EC_001",
+      "last": "EC_020",
+      "next": "EC_021",
+      "gaps": 0
+    },
+    {
+      "prefix": "EH",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "EH_001",
+      "last": "EH_010",
+      "next": "EH_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "EL",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "EL_001",
+      "last": "EL_010",
+      "next": "EL_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "EN",
+      "pools": "knowledge_db.english_expressions",
+      "count": 359,
+      "first": "EN_001",
+      "last": "EN_635",
+      "next": "EN_636",
+      "gaps": 276
+    },
+    {
+      "prefix": "en-business-b1",
+      "pools": "english_db.items",
+      "count": 25,
+      "first": "en-business-b1-001",
+      "last": "en-business-b1-030",
+      "next": "en-business-b1-031",
+      "gaps": 5
+    },
+    {
+      "prefix": "en-business-b2",
+      "pools": "english_db.items",
+      "count": 26,
+      "first": "en-business-b2-001",
+      "last": "en-business-b2-030",
+      "next": "en-business-b2-031",
+      "gaps": 4
+    },
+    {
+      "prefix": "en-business-c1",
+      "pools": "english_db.items",
+      "count": 27,
+      "first": "en-business-c1-001",
+      "last": "en-business-c1-030",
+      "next": "en-business-c1-031",
+      "gaps": 3
+    },
+    {
+      "prefix": "en-culture-b1",
+      "pools": "english_db.items",
+      "count": 17,
+      "first": "en-culture-b1-001",
+      "last": "en-culture-b1-028",
+      "next": "en-culture-b1-029",
+      "gaps": 11
+    },
+    {
+      "prefix": "en-culture-b2",
+      "pools": "english_db.items",
+      "count": 22,
+      "first": "en-culture-b2-001",
+      "last": "en-culture-b2-030",
+      "next": "en-culture-b2-031",
+      "gaps": 8
+    },
+    {
+      "prefix": "en-culture-c1",
+      "pools": "english_db.items",
+      "count": 21,
+      "first": "en-culture-c1-001",
+      "last": "en-culture-c1-028",
+      "next": "en-culture-c1-029",
+      "gaps": 7
+    },
+    {
+      "prefix": "en-daily-b1",
+      "pools": "english_db.items",
+      "count": 28,
+      "first": "en-daily-b1-001",
+      "last": "en-daily-b1-030",
+      "next": "en-daily-b1-031",
+      "gaps": 2
+    },
+    {
+      "prefix": "en-daily-b2",
+      "pools": "english_db.items",
+      "count": 27,
+      "first": "en-daily-b2-001",
+      "last": "en-daily-b2-030",
+      "next": "en-daily-b2-031",
+      "gaps": 3
+    },
+    {
+      "prefix": "en-daily-c1",
+      "pools": "english_db.items",
+      "count": 24,
+      "first": "en-daily-c1-001",
+      "last": "en-daily-c1-030",
+      "next": "en-daily-c1-031",
+      "gaps": 6
+    },
+    {
+      "prefix": "en-travel-b1",
+      "pools": "english_db.items",
+      "count": 29,
+      "first": "en-travel-b1-001",
+      "last": "en-travel-b1-030",
+      "next": "en-travel-b1-031",
+      "gaps": 1
+    },
+    {
+      "prefix": "en-travel-b2",
+      "pools": "english_db.items",
+      "count": 26,
+      "first": "en-travel-b2-001",
+      "last": "en-travel-b2-030",
+      "next": "en-travel-b2-031",
+      "gaps": 4
+    },
+    {
+      "prefix": "en-travel-c1",
+      "pools": "english_db.items",
+      "count": 26,
+      "first": "en-travel-c1-001",
+      "last": "en-travel-c1-030",
+      "next": "en-travel-c1-031",
+      "gaps": 4
+    },
+    {
+      "prefix": "EQ",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "EQ_001",
+      "last": "EQ_010",
+      "next": "EQ_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "EW",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "EW_001",
+      "last": "EW_010",
+      "next": "EW_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "FD",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "FD_001",
+      "last": "FD_010",
+      "next": "FD_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "FIG",
+      "pools": "course_db.lessons",
+      "count": 7,
+      "first": "FIG_001",
+      "last": "FIG_007",
+      "next": "FIG_008",
+      "gaps": 0
+    },
+    {
+      "prefix": "GP",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "GP_001",
+      "last": "GP_010",
+      "next": "GP_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "HI",
+      "pools": "knowledge_db.history_facts",
+      "count": 545,
+      "first": "HI_001",
+      "last": "HI_545",
+      "next": "HI_546",
+      "gaps": 0
+    },
+    {
+      "prefix": "HM",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "HM_001",
+      "last": "HM_010",
+      "next": "HM_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "IDC",
+      "pools": "work_db.idiom_cards",
+      "count": 122,
+      "first": "IDC_001",
+      "last": "IDC_162",
+      "next": "IDC_163",
+      "gaps": 40
+    },
+    {
+      "prefix": "INF",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "INF_001",
+      "last": "INF_010",
+      "next": "INF_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "INS",
+      "pools": "work_db.daily_insights",
+      "count": 122,
+      "first": "INS_001",
+      "last": "INS_124",
+      "next": "INS_125",
+      "gaps": 2
+    },
+    {
+      "prefix": "IQ",
+      "pools": "knowledge_db.idioms_and_quotes",
+      "count": 78,
+      "first": "IQ_001",
+      "last": "IQ_078",
+      "next": "IQ_079",
+      "gaps": 0
+    },
+    {
+      "prefix": "LD",
+      "pools": "course_db.lessons",
+      "count": 9,
+      "first": "LD_002",
+      "last": "LD_010",
+      "next": "LD_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_ART",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_ART_001",
+      "last": "LV2_ART_001",
+      "next": "LV2_ART_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_BRN",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_BRN_001",
+      "last": "LV2_BRN_001",
+      "next": "LV2_BRN_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_DSN",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_DSN_001",
+      "last": "LV2_DSN_001",
+      "next": "LV2_DSN_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_ECO",
+      "pools": "course_db.lessons",
+      "count": 3,
+      "first": "LV2_ECO_001",
+      "last": "LV2_ECO_003",
+      "next": "LV2_ECO_004",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_ENG",
+      "pools": "course_db.lessons",
+      "count": 3,
+      "first": "LV2_ENG_001",
+      "last": "LV2_ENG_003",
+      "next": "LV2_ENG_004",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_FIG",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_FIG_001",
+      "last": "LV2_FIG_001",
+      "next": "LV2_FIG_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_GEO",
+      "pools": "course_db.lessons",
+      "count": 2,
+      "first": "LV2_GEO_001",
+      "last": "LV2_GEO_002",
+      "next": "LV2_GEO_003",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_HIS",
+      "pools": "course_db.lessons",
+      "count": 2,
+      "first": "LV2_HIS_001",
+      "last": "LV2_HIS_002",
+      "next": "LV2_HIS_003",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_INF",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_INF_001",
+      "last": "LV2_INF_001",
+      "next": "LV2_INF_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_MAT",
+      "pools": "course_db.lessons",
+      "count": 2,
+      "first": "LV2_MAT_001",
+      "last": "LV2_MAT_002",
+      "next": "LV2_MAT_003",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_MED",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_MED_001",
+      "last": "LV2_MED_001",
+      "next": "LV2_MED_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_PSY",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_PSY_001",
+      "last": "LV2_PSY_001",
+      "next": "LV2_PSY_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_TRN",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_TRN_001",
+      "last": "LV2_TRN_001",
+      "next": "LV2_TRN_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV2_WTH",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV2_WTH_001",
+      "last": "LV2_WTH_001",
+      "next": "LV2_WTH_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_ART",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_ART_001",
+      "last": "LV3_ART_001",
+      "next": "LV3_ART_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_DSN",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_DSN_001",
+      "last": "LV3_DSN_001",
+      "next": "LV3_DSN_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_ENG",
+      "pools": "course_db.lessons",
+      "count": 2,
+      "first": "LV3_ENG_001",
+      "last": "LV3_ENG_002",
+      "next": "LV3_ENG_003",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_FIG",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_FIG_001",
+      "last": "LV3_FIG_001",
+      "next": "LV3_FIG_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_GEO",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_GEO_001",
+      "last": "LV3_GEO_001",
+      "next": "LV3_GEO_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_INF",
+      "pools": "course_db.lessons",
+      "count": 2,
+      "first": "LV3_INF_001",
+      "last": "LV3_INF_002",
+      "next": "LV3_INF_003",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_MED",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_MED_001",
+      "last": "LV3_MED_001",
+      "next": "LV3_MED_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_PSY",
+      "pools": "course_db.lessons",
+      "count": 1,
+      "first": "LV3_PSY_001",
+      "last": "LV3_PSY_001",
+      "next": "LV3_PSY_002",
+      "gaps": 0
+    },
+    {
+      "prefix": "LV3_WAR",
+      "pools": "course_db.lessons",
+      "count": 5,
+      "first": "LV3_WAR_001",
+      "last": "LV3_WAR_005",
+      "next": "LV3_WAR_006",
+      "gaps": 0
+    },
+    {
+      "prefix": "MAT",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "MAT_001",
+      "last": "MAT_010",
+      "next": "MAT_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "MC",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "MC_001",
+      "last": "MC_010",
+      "next": "MC_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "ME",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "ME_001",
+      "last": "ME_010",
+      "next": "ME_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "MED",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "MED_001",
+      "last": "MED_010",
+      "next": "MED_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "PACK_EN",
+      "pools": "knowledge_db.english_theme_packs",
+      "count": 94,
+      "first": "PACK_EN_001",
+      "last": "PACK_EN_094",
+      "next": "PACK_EN_095",
+      "gaps": 0
+    },
+    {
+      "prefix": "PH",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "PH_001",
+      "last": "PH_010",
+      "next": "PH_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "PSY",
+      "pools": "course_db.lessons",
+      "count": 7,
+      "first": "PSY_001",
+      "last": "PSY_007",
+      "next": "PSY_008",
+      "gaps": 0
+    },
+    {
+      "prefix": "PT",
+      "pools": "knowledge_db.english_patterns",
+      "count": 30,
+      "first": "PT_001",
+      "last": "PT_030",
+      "next": "PT_031",
+      "gaps": 0
+    },
+    {
+      "prefix": "SHP",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "SHP_001",
+      "last": "SHP_010",
+      "next": "SHP_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "SPC",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "SPC_001",
+      "last": "SPC_010",
+      "next": "SPC_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "TRN",
+      "pools": "course_db.lessons",
+      "count": 10,
+      "first": "TRN_001",
+      "last": "TRN_010",
+      "next": "TRN_011",
+      "gaps": 0
+    },
+    {
+      "prefix": "WD",
+      "pools": "knowledge_db.english_words",
+      "count": 160,
+      "first": "WD_001",
+      "last": "WD_160",
+      "next": "WD_161",
+      "gaps": 0
+    },
+    {
+      "prefix": "WTH",
+      "pools": "course_db.lessons",
+      "count": 7,
+      "first": "WTH_001",
+      "last": "WTH_007",
+      "next": "WTH_008",
+      "gaps": 0
+    },
+    {
+      "prefix": "ZH",
+      "pools": "knowledge_db.chinese_expressions",
+      "count": 217,
+      "first": "ZH_001",
+      "last": "ZH_217",
+      "next": "ZH_218",
+      "gaps": 0
+    }
+  ],
+  "reserved": []
+}

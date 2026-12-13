@@ -1,7 +1,7 @@
 {
   "meta": {
     "label": "깊이 읽기 + 연재 — 중급(Lv.2)·고급(Lv.3) 심화 과정(30편)",
-    "updated": "2026-12-12"
+    "updated": "2026-12-13"
   },
   "series": [
     {
@@ -16,7 +16,10 @@
         "LV2_ECO_003",
         "LV2_GEO_001",
         "LV2_GEO_002",
-        "LV2_FIG_001"
+        "LV2_FIG_001",
+        "LV2_PSY_001",
+        "LV2_ART_001",
+        "LV2_DSN_001"
       ]
     },
     {
@@ -52,7 +55,10 @@
         "LV3_INF_001",
         "LV3_MED_001",
         "LV3_INF_002",
-        "LV3_FIG_001"
+        "LV3_FIG_001",
+        "LV3_PSY_001",
+        "LV3_ART_001",
+        "LV3_DSN_001"
       ]
     }
   ],
@@ -2101,6 +2107,31 @@
           "answer_index": 0,
           "explanation": "양(+)의 인도양 다이폴(IOD)은 동부 인도양(호주·인도네시아 쪽) 수온을 낮춰 대류를 억제하므로, 단독으로도 호주 가뭄과 산불 위험을 크게 높입니다."
         }
+      ],
+      "reading_time_min": 4,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "적도 해양 3대 진동: 엘니뇨 · 라니냐 · 인도양 다이폴(IOD)",
+        "description": "3열 비교 카드: [1. 엘니뇨: 무역풍 약화 → 동태평양 고온 → 남미 폭우·호주 가뭄·한반도 온난 겨울], [2. 라니냐: 무역풍 강화 → 서태평양 고온 → 동남아 홍수·한반도 초겨울 한파], [3. 인도양 다이폴(양+): 서부 고온·동부 저온 → 동아프리카 폭우·호주 가뭄/산불 증폭] 대비 도식.",
+        "labels": [
+          "엘니뇨: 무역풍 약화 → 동태평양 고수온 → 남미 폭우 · 호주 가뭄",
+          "라니냐: 무역풍 강화 → 서태평양 고수온 → 동남아 홍수 · 한반도 한파 경향",
+          "인도양 다이폴(+IOD): 서부 고온·동부 저온 → 동아프리카 폭우 · 호주 산불 증폭",
+          "원격상관: 적도 바다 1~2°C 변화가 전 지구 제트기류와 계절 기후를 좌우"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL2W1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL2W1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL2W1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">적도 해양 3대 진동: 엘니뇨 · 라니냐 · 인도양 다이폴(IOD)</text>\n\n  <!-- Card 1: El Nino -->\n  <rect x=\"12\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shL2W1)\"/>\n  <text x=\"66\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">엘니뇨 (태평양)</text>\n  <rect x=\"20\" y=\"60\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"66\" y=\"75.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"600\" fill=\"#843F39\">무역풍 약화</text>\n  <!-- Ocean bar -->\n  <rect x=\"20\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#B8D0DF\"/>\n  <rect x=\"66\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#C97E76\"/>\n  <text x=\"43\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" fill=\"#2A445C\">서(서늘)</text>\n  <text x=\"89\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">동(고온↑)</text>\n  <text x=\"66\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">동태평양 폭우</text>\n  <text x=\"66\" y=\"139\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">동남아·호주 가뭄</text>\n  <rect x=\"20\" y=\"150\" width=\"92\" height=\"28\" rx=\"5\" fill=\"#F0DFDC\"/>\n  <text x=\"66\" y=\"162\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#843F39\">한반도 경향</text>\n  <text x=\"66\" y=\"173\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">온난·다습 겨울</text>\n\n  <!-- Card 2: La Nina -->\n  <rect x=\"126\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL2W1)\"/>\n  <text x=\"180\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#355570\">라니냐 (태평양)</text>\n  <rect x=\"134\" y=\"60\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"180\" y=\"75.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"600\" fill=\"#355570\">무역풍 강화</text>\n  <rect x=\"134\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#C97E76\"/>\n  <rect x=\"180\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#4A6B8A\"/>\n  <text x=\"157\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">서(고온↑)</text>\n  <text x=\"203\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">동(저온↓)</text>\n  <text x=\"180\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">동남아·호주 홍수</text>\n  <text x=\"180\" y=\"139\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">남미 서안 가뭄</text>\n  <rect x=\"134\" y=\"150\" width=\"92\" height=\"28\" rx=\"5\" fill=\"#DCE8F2\"/>\n  <text x=\"180\" y=\"162\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2A445C\">한반도 경향</text>\n  <text x=\"180\" y=\"173\" text-anchor=\"middle\" font-size=\"8\" fill=\"#355570\">초겨울 한파·건조</text>\n\n  <!-- Card 3: IOD -->\n  <rect x=\"240\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL2W1)\"/>\n  <text x=\"294\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">인도양 다이폴</text>\n  <rect x=\"248\" y=\"60\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"294\" y=\"75.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"600\" fill=\"#2F5453\">동서 수온 시소</text>\n  <rect x=\"248\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#C97E76\"/>\n  <rect x=\"294\" y=\"92\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#4D7C7B\"/>\n  <text x=\"271\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">서(고온↑)</text>\n  <text x=\"317\" y=\"103\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">동(저온↓)</text>\n  <text x=\"294\" y=\"126\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">양(+) 위상 기준</text>\n  <text x=\"294\" y=\"139\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">동아프리카 폭우</text>\n  <rect x=\"248\" y=\"150\" width=\"92\" height=\"28\" rx=\"5\" fill=\"#E1EEEC\"/>\n  <text x=\"294\" y=\"162\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2F5453\">호주·아시아 영향</text>\n  <text x=\"294\" y=\"173\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">호주 가뭄·산불 증폭</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "엘니뇨는 적도 태평양 무역풍 약화로 동·중태평양 해수면 온도가 평년보다 높아지는 현상이며, 라니냐는 반대로 무역풍 강화로 동태평양 수온이 낮아지는 현상이다.",
+          "sure": true,
+          "source_note": "NOAA Climate.gov ('ENSO: El Niño and La Niña') / WMO"
+        },
+        {
+          "claim": "인도양 다이폴(IOD)은 서부·동부 적도 인도양의 해수면 온도 차이에 따른 진동으로, 2019년 강력한 양(+)의 IOD는 호주의 극심한 가뭄과 2019~2020년 블랙 서머 산불의 핵심 기상 배경으로 분석된다.",
+          "sure": true,
+          "source_note": "Australian Bureau of Meteorology (BOM) / Nature (2020 Indian Ocean Dipole Analysis)"
+        }
       ]
     },
     "LV2_FIG_001": {
@@ -2194,6 +2225,31 @@
           ],
           "answer_index": 0,
           "explanation": "서희의 담판으로 얻은 강동 6주는 이후 고려가 흥화진 등 요새를 구축하고 군사 대비를 병행했기에 2·3차 거란 침입을 막아 내는 방패가 되었습니다."
+        }
+      ],
+      "reading_time_min": 4,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "강대국 사이 3대 외교 선택: 서희 · 광해군 · 척화파 비교",
+        "description": "3열 비교 카드: [1. 서희(993): 니즈 타결형 협상 → 무혈 강동 6주·주도적 실리 획득], [2. 광해군(1619): 양면 균형 외교 → 10년 전란 회피 ↔ 내부 반발(반정)], [3. 척화파(1636): 원칙·명분 항전 → 도덕적 자존심 ↔ 준비 부족·참패] 대비 도식.",
+        "labels": [
+          "서희(993): 상대 속내 간파 + 명분·실리 교환 → 무혈 강동 6주 확보",
+          "광해군(1619): 명·후금 사이 균형 외교 → 10년 전쟁 회피 ↔ 내부 설득 실패",
+          "척화파(1636): 대의명분 원칙 고수 → 도덕적 정통성 ↔ 군사 준비 부족 참패",
+          "핵심 교훈: 모든 외교 전략은 '현실적 역량'과 '내부 합의'가 뒷받침되어야 지속"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL2F1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL2F1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL2F1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">강대국 사이 3대 외교 선택: 서희 · 광해군 · 척화파 비교</text>\n\n  <!-- Card 1: Seo Hui -->\n  <rect x=\"12\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL2F1)\"/>\n  <text x=\"66\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">서희 (993년)</text>\n  <rect x=\"20\" y=\"60\" width=\"92\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"66\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">니즈 타결형 협상</text>\n  <text x=\"66\" y=\"99\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">상대 속내 간파</text>\n  <text x=\"66\" y=\"113\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">명분↔실리 교환</text>\n  <text x=\"66\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#4D7C7B\">+ 무혈 강동 6주</text>\n  <text x=\"66\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">- 후속 군비 필수</text>\n  <rect x=\"20\" y=\"153\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#E1EEEC\"/>\n  <text x=\"66\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">주도적 실리 획득</text>\n\n  <!-- Card 2: Gwanghaegun -->\n  <rect x=\"126\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL2F1)\"/>\n  <text x=\"180\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#355570\">광해군 (1619년)</text>\n  <rect x=\"134\" y=\"60\" width=\"92\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"180\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">양면 균형 외교</text>\n  <text x=\"180\" y=\"99\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">명·후금 사이 관망</text>\n  <text x=\"180\" y=\"113\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">전쟁 말려듦 차단</text>\n  <text x=\"180\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#355570\">+ 10년 전란 회피</text>\n  <text x=\"180\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">- 내부 반발(반정)</text>\n  <rect x=\"134\" y=\"153\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#DCE8F2\"/>\n  <text x=\"180\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">외교 성공 · 내부 과제</text>\n\n  <!-- Card 3: Cheokhwapa -->\n  <rect x=\"240\" y=\"34\" width=\"108\" height=\"152\" rx=\"9\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shL2F1)\"/>\n  <text x=\"294\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">척화파 (1636년)</text>\n  <rect x=\"248\" y=\"60\" width=\"92\" height=\"22\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"294\" y=\"74.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">원칙·명분 항전</text>\n  <text x=\"294\" y=\"99\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">대의·의리 고수</text>\n  <text x=\"294\" y=\"113\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">굴복 거부 결전</text>\n  <text x=\"294\" y=\"131\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#8C6239\">+ 도덕적 자존심</text>\n  <text x=\"294\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">- 준비 부족·참패</text>\n  <rect x=\"248\" y=\"153\" width=\"92\" height=\"24\" rx=\"5\" fill=\"#F0DFDC\"/>\n  <text x=\"294\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">힘 없는 명분의 대가</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "광해군은 1619년 명나라의 원병 요청으로 강홍립을 사르후 전투에 파병하면서 상황에 따라 유연하게 대처하라는 밀지를 내려 후금과의 전면 충돌을 피하는 균형 외교를 펼쳤으나, 1623년 인조반정으로 폐위되었다.",
+          "sure": true,
+          "source_note": "《광해군일기》 / 국사편찬위원회 한국사데이터베이스"
+        },
+        {
+          "claim": "993년 서희의 담판으로 확보된 강동 6주는 이후 거란의 2·3차 침입(1010, 1018) 당시 고려 서북 방어선의 핵심 거점 역할을 했다.",
+          "sure": true,
+          "source_note": "《고려사》 세가 · 서희 열전 / 한국민족문화대백과사전"
         }
       ]
     },
@@ -2475,7 +2531,37 @@
           "C. 단전을 보류하고 양수발전·ESS·비상 가스터빈을 총동원해 15분간 무정전 돌파를 시도한다"
         ],
         "reflection_note": "전력망 블랙아웃 워룸은 '확실한 국지적 피해(선제 단전)'와 '낮은 확률이지만 회복 불가능한 치명적 파국(광역 블랙아웃)' 사이에서 리스크를 어떻게 배분할지 묻는 인프라 위기관리의 정석입니다."
-      }
+      },
+      "reading_time_min": 6,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "60Hz 전력망 블랙아웃 워룸: 주파수 하락과 3대 위기 대응",
+        "description": "상단 [계통 주파수 위기 게이지: 60.0Hz 정상 → 59.8Hz 경보 → 59.2Hz↓ 연쇄 붕괴], 하단 3대 워룸 선택지 [A. 선제 순환 단전: 광역 붕괴 차단 ↔ 시민 불편·민원 폭주], [B. 산업 DR + 전압 강하: 가정 정전 최소화 ↔ 정밀공정 손실·시간 지연], [C. 비상발전 풀가동 버티기: 무정전 통과 기대 ↔ 실패 시 전국 블랙아웃] 도식.",
+        "labels": [
+          "위기 임계선: 공급 부족 시 60.0Hz → 59.8Hz 경보 → 59.2Hz 이하 연쇄 붕괴",
+          "선택 A (선제 순환 단전): 전국 블랙아웃 원천 차단 ↔ 승강기·민원 즉각 폭주",
+          "선택 B (산업 DR + 전압강하): 가정 정전 회피 ↔ 반도체·정밀공정 손실 위험",
+          "선택 C (비상발전 버티기): 성공 시 무정전 ↔ 실패 시 수일간 Black Start 재앙"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL3I2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL3I2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL3I2)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">60Hz 전력망 블랙아웃 워룸: 주파수 하락과 3대 위기 대응</text>\n\n  <!-- Top crisis bar -->\n  <rect x=\"14\" y=\"32\" width=\"332\" height=\"44\" rx=\"8\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\" filter=\"url(#shL3I2)\"/>\n  <text x=\"26\" y=\"49\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9A5049\">위기 상황: 예비력 1.5GW↓ · 계통 주파수 59.8Hz 급락</text>\n  <rect x=\"26\" y=\"56\" width=\"308\" height=\"12\" rx=\"6\" fill=\"#E2E8F0\"/>\n  <rect x=\"26\" y=\"56\" width=\"120\" height=\"12\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <rect x=\"146\" y=\"56\" width=\"90\" height=\"12\" fill=\"#A67C52\"/>\n  <rect x=\"236\" y=\"56\" width=\"98\" height=\"12\" rx=\"6\" fill=\"#B5655D\"/>\n  <text x=\"86\" y=\"65\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">60.0Hz 정상</text>\n  <text x=\"191\" y=\"65\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">59.8Hz 경보</text>\n  <text x=\"285\" y=\"65\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">59.2Hz↓ 연쇄 붕괴</text>\n\n  <!-- 3 Options -->\n  <rect x=\"14\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL3I2)\"/>\n  <text x=\"67\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">A. 선제 순환 단전</text>\n  <text x=\"67\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">비핵심 구역 30분 차단</text>\n  <text x=\"67\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">+ 광역 블랙아웃 방어</text>\n  <text x=\"67\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 승강기·민원 즉각 폭주</text>\n  <text x=\"67\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">계통 생존 최우선</text>\n\n  <rect x=\"127\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL3I2)\"/>\n  <text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">B. 산업 DR + 전압강하</text>\n  <text x=\"180\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">대형 공장 감축 + 5% 강하</text>\n  <text x=\"180\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">+ 가정 정전 최소화</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 반도체·정밀공정 손실</text>\n  <text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">단계적 완충 전략</text>\n\n  <rect x=\"240\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL3I2)\"/>\n  <text x=\"293\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">C. 비상발전 풀가동 버티기</text>\n  <text x=\"293\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">단전 보류 · 예비기 투입</text>\n  <text x=\"293\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#8C6239\">+ 성공 시 무정전 통과</text>\n  <text x=\"293\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 실패 시 전국 블랙아웃</text>\n  <text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">고위험 도박 시나리오</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "2011년 9월 15일 한국 전력거래소는 이상 고온과 발전기 정비 중첩으로 공급 예비력이 급락하자 전국 광역 정전을 막기 위해 지역별 순환 정전을 긴급 시행했다.",
+          "sure": true,
+          "source_note": "한국전력거래소(KPX) / 산업통상자원부 2011년 9·15 정전 백서"
+        },
+        {
+          "claim": "2021년 2월 미국 텍사스(ERCOT) 한파 정전 당시 계통 주파수가 59.4Hz 이하로 4분 37초간 머물러, 수 분만 더 지연되었으면 주 전체 전력망이 붕괴해 복구에 수주가 걸릴 뻔한 위기를 겪었다.",
+          "sure": true,
+          "source_note": "ERCOT Official Review (2021) / FERC-NERC Joint Inquiry Report on Winter Storm Uri"
+        },
+        {
+          "claim": "광역 블랙아웃 발생 시 대형 발전소도 외부 제어 전력이 없어 즉시 재가동이 불가하므로, 자체 기동(Black Start) 발전소부터 단계적으로 계통을 복구해야 해 장시간이 소요된다.",
+          "sure": true,
+          "source_note": "NERC Blackstart Resource Standards / IEEE Power & Energy Society"
+        }
+      ]
     },
     "LV3_FIG_001": {
       "lesson": "고립된 남한산성 47일, 주화(최명길)인가 척화(김상헌)인가?",
@@ -2545,7 +2631,664 @@
           "C. 조건부 지연전 — 협상을 최대한 늦추며 청군 보급 한계와 지방 구원군의 반격에 마지막 승부를 건다"
         ],
         "reflection_note": "남한산성 47일 워룸은 '정답 없는 극한 위기'에서 생존(실리)과 가치(명분) 중 무엇을 우선할지 묻는 동시에, 평시에 준비하지 않은 조직이 결국 얼마나 가혹한 선택지 앞에 서게 되는지 성찰하게 합니다."
-      }
+      },
+      "reading_time_min": 6,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "1636년 남한산성 워룸: 혹한 고립 47일의 3대 결단",
+        "description": "상단 [위기 상황: 청군 12만 포위 · 조선군 약 1.3만 · 식량 수십 일 · 강화도 위태], 하단 3대 워룸 선택지 [A. 주화(최명길): 백성·종사 생존 ↔ 군신관계 굴욕·볼모], [B. 척화(김상헌): 대의·정통성 수호 ↔ 성 함락·대규모 참살], [C. 지연전+근왕 반격: 유리한 협상 기대 ↔ 보급 고갈·강화도 함락] 도식.",
+        "labels": [
+          "극한 고립: 청군 12만 포위 · 조선군 1.3만 · 영하 20도 혹한 · 군량 고갈 임박",
+          "선택 A (최명길 주화): 백성·왕조 생존 보전 ↔ 삼전도 굴욕·왕자 볼모 감수",
+          "선택 B (김상헌 척화): 대의명분·자존심 수호 ↔ 성 함락 및 국가 붕괴 리스크",
+          "선택 C (지연·반격): 조건부 협상력 확보 시도 ↔ 강화도 함락 시 최악 결과"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL3F1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL3F1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL3F1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">1636년 남한산성 워룸: 혹한 고립 47일의 3대 결단</text>\n\n  <!-- Top crisis banner -->\n  <rect x=\"14\" y=\"32\" width=\"332\" height=\"44\" rx=\"8\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\" filter=\"url(#shL3F1)\"/>\n  <text x=\"180\" y=\"49\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9A5049\">청군 12만 포위 · 군량 고갈 임박 · 영하 20도 혹한</text>\n  <rect x=\"26\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"74\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">조선군 약 1.3만</text>\n  <rect x=\"132\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#A67C52\"/>\n  <text x=\"180\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">식량 잔여 수십 일</text>\n  <rect x=\"238\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#B5655D\"/>\n  <text x=\"286\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">강화도 피란지 위태</text>\n\n  <!-- 3 Options -->\n  <rect x=\"14\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL3F1)\"/>\n  <text x=\"67\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">A. 주화(실리 화의)</text>\n  <text x=\"67\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">최명길 노선 · 성문 개방</text>\n  <text x=\"67\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">+ 백성·종사 생존 보전</text>\n  <text x=\"67\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 굴욕적 군신관계·볼모</text>\n  <text x=\"67\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">생존 우선 현실주의</text>\n\n  <rect x=\"127\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shL3F1)\"/>\n  <text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">B. 척화(결사 항전)</text>\n  <text x=\"180\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">김상헌 노선 · 화의 찢음</text>\n  <text x=\"180\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">+ 대의·정통성 수호</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 성 함락·대규모 참살</text>\n  <text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">명분 수호 원칙주의</text>\n\n  <rect x=\"240\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL3F1)\"/>\n  <text x=\"293\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">C. 지연전 + 근왕 반격</text>\n  <text x=\"293\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">협상 지연 · 외곽 구원군</text>\n  <text x=\"293\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">+ 유리한 조건 협상 기대</text>\n  <text x=\"293\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 보급 고갈·강화도 함락</text>\n  <text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">조건부 지구전 전략</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "1636년 12월 병자호란 발발 후 인조와 조선 조정은 남한산성에서 약 47일간 농성하며 최명길 중심의 주화파와 김상헌 중심의 척화파가 치열하게 대립했으나, 1637년 1월 강화도 함락 후 삼전도에서 항복했다.",
+          "sure": true,
+          "source_note": "《인조실록》 / 국사편찬위원회 한국사데이터베이스(병자호란)"
+        },
+        {
+          "claim": "주화파 최명길과 척화파 김상헌은 훗날 모두 청나라 심양에 압송되어 감금 생활을 함께하며 서로의 충정을 인정하고 화해의 시를 나누었다.",
+          "sure": true,
+          "source_note": "한국민족문화대백과사전(최명길·김상헌) / 《청음집》·《지천집》"
+        }
+      ]
+    },
+    "LV3_PSY_001": {
+      "lesson": "자율주행차 충돌 직전 0.3초, 탑승자 vs 보행자 선택은?",
+      "level": "Lv.3",
+      "reading_time_min": 6,
+      "prereq_ids": [
+        "PSY_006",
+        "LV2_PSY_001"
+      ],
+      "related_ids": [
+        "PSY_007",
+        "LV3_MED_001"
+      ],
+      "feed_short_title": "자율주행차 충돌 직전 0.3초, 탑승자 vs 보행자 선택은?",
+      "dilemma_brief": {
+        "situation": "완전 자율주행차 국가 안전·윤리 표준 제정 위원회 최종 의결. 제동 불가 극한 사고(직진 시 보행자 4명 충돌 ↔ 벽면 회피 시 탑승자 1명 중상)에서 AI가 따라야 할 충돌 대응 원칙을 출고 전 코드 표준으로 확정해야 한다.",
+        "constraints": [
+          "공리주의(전체 피해 최소화)를 법제화하면 이론상 사망자가 줄지만, '나를 희생시킬 수 있는 차'에 대한 소비자 거부로 자율주행 보급 자체가 지연될 수 있다.",
+          "탑승자 최우선 보호를 허용하면 시장 보급은 빨라지지만, 도로 위 보행자 안전 침해와 거센 사회적·윤리적 반발 및 소송 폭탄을 피하기 어렵다.",
+          "생명 선별 자체를 금지하고 차선 유지·최대 급제동만 허용하면 인명 차별 논란은 피하지만, 물리적으로 피할 수 있었던 다수 보행자 피해를 방치했다는 비판이 제기된다."
+        ],
+        "core_question": "당신이 자율주행차 윤리 표준 위원장이라면, 충돌 직전 0.3초의 AI 판단 원칙으로 어떤 선택지를 공식 채택하겠는가?"
+      },
+      "tradeoff_options": [
+        {
+          "option_id": "A",
+          "label": "전체 인명 피해 최소화 알고리즘 법제화 (공리주의 · 공공 안전형)",
+          "pros": "모든 자율주행차가 일관되게 총 사상자 수를 최소화하도록 설계되어, 도로 전체의 인명 피해와 사회적 비용을 가장 낮추는 윤리적 정당성을 확보한다.",
+          "cons": "소비자가 '위급할 때 차가 나를 희생시킬 수 있다'는 공포로 구매를 기피해 자율주행 보급이 늦어지고, 결과적으로 인간 운전자의 음주·졸음 사고 감소 시점이 미뤄지는 역설이 발생한다.",
+          "historical_or_real_note": "2016년 장-프랑수아 본퐁 연구팀이 《사이언스》에 발표한 '자율주행차의 사회적 딜레마' 연구는 사람들이 공리주의 AI를 도덕적으로 지지하면서도 본인 구매는 거부하는 모순을 실증했다."
+        },
+        {
+          "option_id": "B",
+          "label": "탑승자 보호 최우선 허용 + 안전 주행 보급 가속 (시장·신뢰 우선형)",
+          "pros": "차량 구매자와 탑승자의 심리적 신뢰를 확보해 완전 자율주행 보급을 앞당기며, 전체 교통사고의 90% 이상을 차지하는 인간 운전자 과실 사고를 빠르게 줄일 수 있다.",
+          "cons": "'돈을 내고 차를 탄 사람만 살리고 외부 보행자를 희생시킨다'는 강한 사회적 공분과 도덕적 비난, 그리고 제조사에 대한 천문학적 징벌적 손해배상 소송 리스크를 안게 된다.",
+          "historical_or_real_note": "2016년 일부 완성차 임원이 '자사 자율주행차는 탑승자를 우선 보호할 것'이라 발언했다가 거센 윤리적 역풍을 맞고 공식 해명한 사건이 있었다."
+        },
+        {
+          "option_id": "C",
+          "label": "생명 선별 계산 금지 · 차선 유지 최대 급제동 원칙 (의무론 · 독일 윤리위형)",
+          "pros": "기계가 나이·성별·인원수로 생명의 경중을 계산해 특정인을 의도적으로 겨냥하는 반인권적 코딩을 원천 금지하고, 명확한 법적·책임 기준을 세울 수 있다.",
+          "cons": "물리적으로 핸들을 틀어 다수를 구할 수 있었던 상황에서도 AI가 차선만 지키다 더 많은 사상자가 발생할 수 있어, 결과론적 관점에서 비효율적이라는 비판을 받는다.",
+          "historical_or_real_note": "2017년 독일 연방교통부 자율주행 윤리위원회는 세계 최초의 정부 가이드라인을 통해 '인간 생명을 나이·성별 등 개인 특성으로 상쇄하거나 의도적 희생을 프로그래밍하는 행위 금지' 원칙을 공식 채택했다."
+        }
+      ],
+      "background": "MIT 미디어랩이 전 세계 233개국 수백만 명을 대상으로 진행한 '모럴 머신(Moral Machine)' 실험에서는 국가·문화권마다 젊은이·노인·보행자·규칙 준수자 중 누구를 우선할지 윤리적 선호가 크게 다르다는 사실이 밝혀졌다.",
+      "terms": [
+        {
+          "t": "자율주행의 사회적 딜레마",
+          "d": "공공 전체를 위해서는 피해 최소화(공리주의) 자율주행차가 바람직하지만, 개인 소비자는 자신을 지켜 주는 차를 원해 보급이 막히는 모순"
+        },
+        {
+          "t": "모럴 머신(Moral Machine)",
+          "d": "MIT 연구진이 자율주행차의 극한 사고 시나리오에 대한 전 세계 시민들의 윤리적 선택 데이터를 수집·분석한 대규모 글로벌 프로젝트"
+        },
+        {
+          "t": "독일 자율주행 윤리 가이드라인(2017)",
+          "d": "재산 피해보다 인명 보호를 우선하되, AI가 개인의 특성이나 생명의 숫자를 저울질해 누군가를 의도적으로 희생하도록 코딩하는 것을 금지한 세계 최초 국가 원칙"
+        }
+      ],
+      "talk": "자율주행차 윤리 워룸은 기술의 문제가 결국 '우리가 어떤 사회 규칙에 합의할 것인가'라는 철학의 문제로 돌아온다는 사실을 보여 줘요. AI 시대에 철학과 사고의 도구가 낡은 교양이 아니라 가장 첨단의 실용 지식이 된 이유가 바로 여기에 있습니다.",
+      "vote_prompt": {
+        "question": "국가 자율주행 윤리 표준 위원장이라면, 충돌 직전 0.3초의 AI 판단 원칙으로 어떤 선택지에 서명하시겠습니까?",
+        "options": [
+          "A. 전체 피해 최소화(공리주의) — 소비자 저항이 있더라도 사회 전체 사망자를 가장 줄이는 기준을 법제화한다",
+          "B. 탑승자 보호 우선(보급 가속) — 구매 신뢰를 확보해 인간 과실 사고를 줄이는 자율주행 보급을 앞당긴다",
+          "C. 생명 선별 금지·차선 유지 급제동(의무론) — 기계가 생명을 저울질하는 코딩을 금지하고 최대 감속 원칙만 둔다"
+        ],
+        "reflection_note": "자율주행차 윤리 워룸은 공리주의·시장 현실·의무론이 현실 기술과 충돌할 때 어느 하나도 완벽한 정답이 없음을 보여 주며, 사후 희생 선택보다 '사전 예방 안전 마진' 설계가 왜 최우선인지 성찰하게 합니다."
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "자율주행차 윤리 워룸: 충돌 직전 0.3초, 3대 알고리즘",
+        "description": "상단 [위기 상황: 제동 불가 비상 · 직진 시 보행자 4명 ↔ 회피 시 탑승자 1명 충돌 · 반응 0.3초 · 사전 코딩 필수], 하단 3대 워룸 선택지 [A. 전체 피해 최소화(공리주의): 사회 전체 사망 최소 ↔ 소비자 구매 거부 역설], [B. 탑승자 보호 우선: 빠른 상용화·안전 보급 ↔ 보행자 희생 윤리 반발], [C. 차선 유지·급제동(의무론): 인명 등급 계산 배제 ↔ 회피 가능한 다수 피해] 도식.",
+        "labels": [
+          "극한 시나리오: 제동 불가 0.3초, 직진(보행자 4명) vs 회피(탑승자 1명) 사전 코딩 필수",
+          "선택 A (전체 피해 최소화): 총 사상자 최소화 ↔ '나를 희생하는 차' 구매 거부 역설",
+          "선택 B (탑승자 보호 우선): 시장 보급·신뢰 가속 ↔ 보행자 희생에 대한 거센 윤리 반발",
+          "선택 C (차선 유지·급제동): 독일 윤리위형 생명 선별 금지 ↔ 회피 가능 피해 방치 논란"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL3P1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL3P1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL3P1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">자율주행차 윤리 워룸: 충돌 직전 0.3초, 3대 알고리즘</text>\n\n  <!-- Top crisis bar -->\n  <rect x=\"14\" y=\"32\" width=\"332\" height=\"44\" rx=\"8\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\" filter=\"url(#shL3P1)\"/>\n  <text x=\"180\" y=\"49\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9A5049\">제동 불가 비상 상황: 직진 시 보행자 4명 ↔ 회피 시 탑승자 1명 충돌</text>\n  <rect x=\"26\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#B5655D\"/>\n  <text x=\"74\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">반응 시간 0.3초</text>\n  <rect x=\"132\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"180\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">사전 코딩 필수</text>\n  <rect x=\"238\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#A67C52\"/>\n  <text x=\"286\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">사회적 신뢰 시험</text>\n\n  <!-- 3 Options -->\n  <rect x=\"14\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL3P1)\"/>\n  <text x=\"67\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 전체 피해 최소화</text>\n  <text x=\"67\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">공리주의 · 다수 구제</text>\n  <text x=\"67\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">+ 사회 전체 사망 최소</text>\n  <text x=\"67\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 소비자 구매 거부 역설</text>\n  <text x=\"67\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">공공 이익 최우선형</text>\n\n  <rect x=\"127\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL3P1)\"/>\n  <text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">B. 탑승자 보호 우선</text>\n  <text x=\"180\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">계약 신뢰 · 시장 보급</text>\n  <text x=\"180\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#8C6239\">+ 빠른 상용화·안전 보급</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 보행자 희생 윤리 반발</text>\n  <text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">제조사·탑승자 보호형</text>\n\n  <rect x=\"240\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL3P1)\"/>\n  <text x=\"293\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">C. 차선 유지·급제동</text>\n  <text x=\"293\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">의무론 · 생명 선별 금지</text>\n  <text x=\"293\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">+ 인명 등급 계산 배제</text>\n  <text x=\"293\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 회피 가능한 다수 피해</text>\n  <text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">독일 윤리위 원칙형</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "2016년 《사이언스》에 발표된 Bonnefon, Shariff, Rahwan의 연구('The social dilemma of autonomous vehicles')는 참가자들이 공리주의적 자율주행차를 도덕적으로 지지하면서도 본인 스스로는 탑승자 보호 차량을 선호하는 사회적 딜레마를 실증했다.",
+          "sure": true,
+          "source_note": "Bonnefon, Shariff & Rahwan (2016), The social dilemma of autonomous vehicles, Science"
+        },
+        {
+          "claim": "2017년 독일 연방교통부 산하 자율주행 윤리위원회는 자율주행 시스템이 나이·성별 등 개인적 특징에 근거해 인명을 차별하거나 특정 생명을 상쇄하도록 사전 프로그래밍하는 것을 금지하는 20개 윤리 원칙을 발표했다.",
+          "sure": true,
+          "source_note": "German Federal Ministry of Transport and Digital Infrastructure (BMVI), Ethics Commission Report on Automated and Connected Driving (2017)"
+        },
+        {
+          "claim": "MIT 미디어랩의 '모럴 머신(Moral Machine)' 연구(Nature, 2018)는 233개국에서 수집된 약 4,000만 건의 응답을 분석해 자율주행 윤리 선호가 문화권에 따라 뚜렷한 차이를 보임을 밝혔다.",
+          "sure": true,
+          "source_note": "Awad et al. (2018), The Moral Machine experiment, Nature"
+        }
+      ]
+    },
+    "LV2_PSY_001": {
+      "lesson": "1명을 희생해 5명을 구하는 선택, 공리주의 vs 의무론은?",
+      "level": "Lv.2",
+      "reading_time_min": 4,
+      "prereq_ids": [
+        "PSY_002",
+        "PSY_006"
+      ],
+      "related_ids": [
+        "PSY_007",
+        "LV3_PSY_001"
+      ],
+      "feed_short_title": "1명을 희생해 5명을 구하는 선택, 공리주의 vs 의무론은?",
+      "comparison_matrix": {
+        "columns": [
+          "비교 항목",
+          "공리주의 (Utilitarianism)",
+          "의무론 (Deontology)"
+        ],
+        "rows": [
+          [
+            "대표 철학자",
+            "제러미 벤담 · 존 스튜어트 밀",
+            "이마누엘 칸트 (정언명령)"
+          ],
+          [
+            "도덕적 판단 기준",
+            "행위의 '결과' (최대 다수의 행복 · 피해 최소화)",
+            "행위의 '원칙·동기' (보편적 도덕 법칙 준수)"
+          ],
+          [
+            "트롤리 · 육교 딜레마",
+            "5명을 살리기 위해 1명 희생 허용 경향",
+            "무고한 인간을 수단으로 삼는 행위 원칙 금지"
+          ],
+          [
+            "강점 vs 한계",
+            "실용적 위기 대응 ↔ 소수 희생 정당화 위험",
+            "인권·존엄 절대 수호 ↔ 예외 상황 경직성"
+          ]
+        ]
+      },
+      "background": "심리학 및 신경과학 실험(조슈아 그린 등)에 따르면 사람들은 '레버를 당기는 트롤리 딜레마'에서는 약 80~90%가 공리주의적 선택을 하지만, '육교에서 사람을 직접 미는 상황'에서는 정서적·의무론적 거부감이 급증해 대부분 반대한다.",
+      "terms": [
+        {
+          "t": "공리주의(Utilitarianism)",
+          "d": "행위의 도덕적 가치를 그 행위가 산출하는 전체 효용(행복 극대화 · 고통 최소화)이라는 결과로 판단하는 윤리 사상"
+        },
+        {
+          "t": "의무론(Deontology · 정언명령)",
+          "d": "결과나 이익과 무관하게 보편적으로 지켜야 할 도덕적 의무가 존재하며, 인간을 결코 수단이 아닌 목적으로 대우해야 한다는 칸트 윤리학"
+        },
+        {
+          "t": "트롤리 딜레마(Trolley Problem)",
+          "d": "다수의 생명을 구하기 위해 소수를 의도적으로 희생시켜도 되는지 묻는 철학 사고실험으로, AI·의료·자율주행 윤리 토론의 핵심 모델이다"
+        }
+      ],
+      "talk": "뉴스 속 정책 갈등이나 회사 안의 크고 작은 의사결정들을 가만히 들여다보면, 결국 '전체 효율을 우선할까(공리주의), 개인의 권리와 원칙을 지킬까(의무론)'의 충돌인 경우가 정말 많아요. 두 렌즈를 함께 꺼내어 보면 내 생각과 다른 상대방의 입장도 훨씬 입체적으로 이해됩니다. 여러분은 위기 상황에서 결과 중심과 원칙 중심 중 어느 쪽에 더 무게를 두시는 편인가요?",
+      "quick_choice": {
+        "question": "공리주의와 의무론 비교에서 오늘 가장 흥미롭게 다가온 지점은?",
+        "options": [
+          "레버 당기기(공리주의)와 육교에서 밀기(의무론)에서 사람 마음이 갈리는 이유",
+          "의무론으로 인권의 바닥선을 지키고 그 안에서 공리주의로 해법을 찾는 균형"
+        ]
+      },
+      "quiz": [
+        {
+          "question": "이마누엘 칸트의 의무론(정언명령) 관점에서 '육교 위 무고한 1명을 밀어 전차를 멈춰 5명을 구하는 행위'를 거부하는 가장 핵심적인 이유는?",
+          "options": [
+            "5명보다 1명의 경제적 가치가 더 높을 수 있기 때문이다",
+            "아무리 결과가 좋아도 무고한 인간을 다른 사람을 살리기 위한 단순 수단(도구)으로 취급해서는 안 되기 때문이다",
+            "전차의 속도를 정확히 계산할 슈퍼컴퓨터가 없기 때문이다",
+            "공리주의 계산상 5명을 살리는 것이 오히려 불행을 늘리기 때문이다"
+          ],
+          "answer_index": 1,
+          "explanation": "칸트의 의무론은 결과와 무관하게 인간 자체를 언제나 목적으로 대우해야 하며, 타인을 구하기 위한 수단으로 무고한 생명을 희생시키는 행위를 도덕 원칙상 금지합니다."
+        },
+        {
+          "question": "재난 구호나 한정된 백신 배분처럼 공공 정책 현장에서 공리주의가 널리 활용되지만, 단독으로만 적용할 때 경계해야 하는 대표적 한계는?",
+          "options": [
+            "행위의 결과를 전혀 고려하지 않아 비현실적이다",
+            "다수의 효용과 이익을 극대화한다는 명분 아래 소수자나 약자의 기본 인권이 침해될 위험이 있다",
+            "어떤 상황에서도 거짓말을 절대 허용하지 않는다",
+            "다수결 투표를 법적으로 전면 금지한다"
+          ],
+          "answer_index": 1,
+          "explanation": "공리주의는 총량적 효율과 피해 최소화에 강점이 있지만, 인권이라는 최소한의 의무론적 안전장치가 없으면 다수를 위해 소수의 권리를 희생시키는 오류로 이어질 수 있습니다."
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "윤리학의 두 기둥: 공리주의(결과) vs 의무론(원칙)",
+        "description": "좌측 [A. 공리주의(벤담·밀): 기준 '결과·최대 다수의 행복' → 트롤리 선로 전환 허용 → 강점: 실용적 피해 최소화 ↔ 한계: 소수 인권 침해 위험]과 우측 [B. 의무론(칸트): 기준 '동기·보편적 도덕 법칙' → 육교 밀기 불가 → 강점: 개인 존엄·인권 절대 방어 ↔ 한계: 예외 상황 경직성] 대비 도식.",
+        "labels": [
+          "공리주의(벤담·밀): 결과의 총합(최대 다수의 행복 · 피해 최소화)으로 옳고 그름 판단",
+          "의무론(칸트): 결과보다 보편적 도덕 법칙 준수와 인간 존엄(목적 대우)을 절대 우선",
+          "트롤리 vs 육교: 레버 전환은 공리주의, 직접 밀기는 의무론적 거부감이 강하게 작동",
+          "현대적 균형: 의무론으로 인권의 바닥선을 지키고 그 안에서 공리주의적 최선 탐색"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL2P1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL2P1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL2P1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">윤리학의 두 기둥: 공리주의(결과) vs 의무론(원칙)</text>\n\n  <!-- Left: Utilitarianism -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL2P1)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 공리주의 (벤담 · 밀)</text>\n  <rect x=\"24\" y=\"61\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"93\" y=\"76.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">기준: 결과 · 최대 다수의 행복</text>\n  <rect x=\"24\" y=\"92\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"93\" y=\"106\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">트롤리 딜레마: 선로 전환 O</text>\n  <text x=\"93\" y=\"118\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">1명 희생으로 5명 생명 구제</text>\n  <text x=\"93\" y=\"142\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#3B6463\">+ 위기 시 실용적 피해 최소화</text>\n  <text x=\"93\" y=\"155\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">- 소수 인권 침해 정당화 위험</text>\n  <text x=\"93\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#355570\">\"결과가 수단을 정당화할 수 있다\"</text>\n\n  <!-- Right: Deontology -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL2P1)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">B. 의무론 (이마누엘 칸트)</text>\n  <rect x=\"198\" y=\"61\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"267\" y=\"76.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">기준: 동기 · 보편적 도덕 법칙</text>\n  <rect x=\"198\" y=\"92\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#EFE6D8\"/>\n  <text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">육교 딜레마: 밀기 불가 X</text>\n  <text x=\"267\" y=\"118\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">인간을 단순 수단으로 취급 금지</text>\n  <text x=\"267\" y=\"142\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#3B6463\">+ 개인 존엄·인권의 절대 방어선</text>\n  <text x=\"267\" y=\"155\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">- 예외 없는 원칙의 경직성 한계</text>\n  <text x=\"267\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#8C6239\">\"인간은 언제나 목적으로 대우\"</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "트롤리 딜레마는 1967년 철학자 필리파 풋(Philippa Foot)이 처음 제시했고, 1976년·1985년 주디스 자비스 톰슨(Judith Jarvis Thomson)이 '육교 딜레마(Footbridge)' 변형을 통해 공리주의와 의무론의 직관 충돌을 심화시켰다.",
+          "sure": true,
+          "source_note": "Philippa Foot (1967), The Problem of Abortion and the Doctrine of the Double Effect / Judith Jarvis Thomson (1985), The Trolley Problem, Yale Law Journal"
+        },
+        {
+          "claim": "칸트의 정언명령 제2정식(인간성 정식)은 자신과 타인의 인격을 결코 단순한 수단으로만 대우하지 말고 언제나 동시에 목적으로 대우할 것을 요구한다.",
+          "sure": true,
+          "source_note": "Immanuel Kant (1785), Groundwork of the Metaphysics of Morals / Stanford Encyclopedia of Philosophy (Kant's Moral Philosophy)"
+        }
+      ]
+    },
+    "LV3_ART_001": {
+      "lesson": "파르테논 조각 200년 분쟁, 대영박물관 유지 vs 아테네 반환?",
+      "level": "Lv.3",
+      "reading_time_min": 6,
+      "prereq_ids": [
+        "ART_004",
+        "ART_006"
+      ],
+      "related_ids": [
+        "LV2_ART_001",
+        "FIG_005"
+      ],
+      "feed_short_title": "파르테논 조각 200년 분쟁, 대영박물관 유지 vs 아테네 반환?",
+      "dilemma_brief": {
+        "situation": "200년 넘게 평행선을 달리는 영국 대영박물관과 그리스 정부 간 파르테논 조각(엘긴 마블스) 반환 협상 최종 중재 테이블. 법적 소유권, 식민지 시기 반출의 도덕성, 전 세계 박물관 생태계 파장이 정면으로 충돌하고 있다.",
+        "constraints": [
+          "영구 반환을 택하려면 영국 의회가 '1963년 영국박물관법'을 개정해야 하며, 로제타스톤 등 세계 주요 박물관 소장품 전반으로 반환 도미노가 확산될 수 있다.",
+          "현재 소장을 고수하면 '제국주의 문화재 약탈을 정당화한다'는 국제 여론 악화와 그리스와의 지속적인 외교 갈등, 예술품 원형 분단 상태가 영구화된다.",
+          "장기 순환 대여(파트너십)는 아테네 재회를 현실화할 수 있지만, '대여'라는 형식 자체가 영국의 법적 소유권을 전제한다는 점에서 그리스 국내 여론의 강한 저항에 직면한다."
+        ],
+        "core_question": "당신이 영국·그리스 문화외교 최종 중재 위원장이라면, 파르테논 조각 200년 분쟁을 끝낼 해법으로 어떤 선택지를 채택하겠는가?"
+      },
+      "tradeoff_options": [
+        {
+          "option_id": "A",
+          "label": "특별법 제정을 통한 아테네 영구 원위치 반환 (문화 주권 · 역사 정의형)",
+          "pros": "원주민 동의 없이 반출된 제국주의 시대의 상처를 치유하고, 두 동강 난 파르테논 조각 전체를 신전이 내려다보이는 아크로폴리스 박물관에서 본래의 맥락대로 통합 복원한다.",
+          "cons": "영국 내 보수 여론의 극심한 반발과 의회 입법 난관을 넘어야 하며, 대영박물관·루브르 등 세계 주요 박물관의 유물 반환 도미노로 '보편적 세계사 비교 전시' 기능이 약화될 우려가 있다.",
+          "historical_or_real_note": "2023년 바티칸 박물관은 소장하던 파르테논 조각 파편 3점을 그리스 정교회에 영구 기증(반환)하며 아테네 통합 복원의 상징적 선례를 남겼다."
+        },
+        {
+          "option_id": "B",
+          "label": "대영박물관 소장 유지 + 최첨단 디지털·복제본 협력 (보편적 박물관형)",
+          "pros": "200년간 런던에서 보존·연구된 인류 공동 유산을 전 세계 관람객이 이집트·메소포타미아 문명과 나란히 무료로 비교 감상할 수 있는 '보편적 박물관'의 공익을 지킨다.",
+          "cons": "21세기 탈식민·문화 주권 흐름에 역행한다는 국제적 비판을 피할 수 없으며, 원래 신전의 건축적 일체감을 회복하려는 그리스 국민의 염원을 영구히 좌절시킨다.",
+          "historical_or_real_note": "대영박물관은 1963년 영국박물관법상 영구 반출 불가 원칙과 '인류 전체의 문명을 한곳에서 비교하는 보편적 박물관' 사명을 공식 입장으로 유지해 왔다."
+        },
+        {
+          "option_id": "C",
+          "label": "소유권 문구 유보 + 장기 순환 전시 '파르테논 파트너십' (현실 절충형)",
+          "pros": "법 개정 없이도 조각의 상당 부분을 아테네 아크로폴리스 박물관으로 보내 사실상 원위치 통합 전시를 구현하고, 대신 그리스의 진귀한 유물을 런던에서 특별 전시해 양국 관람객 모두에게 이득을 준다.",
+          "cons": "그리스 내부에서는 '내 유물을 빌려 오는 굴욕'이라는 반발이, 영국 내부에서는 '사실상 영구 반환의 꼼수'라는 비판이 동시에 터져 나와 협상이 쉽게 좌초될 수 있다.",
+          "historical_or_real_note": "조지 오즈번 대영박물관 이사장과 그리스 정부는 실제로 2023~2025년 사이 소유권 분쟁을 보류한 '장기 문화 파트너십(교차 전시)' 모델을 놓고 비공개 논의를 진행해 왔다."
+        }
+      ],
+      "background": "파르테논 신전은 기원전 447~432년 페리클레스 시대에 건립되어 고대 아테네의 황금기를 상징하며, 1687년 오스만-베네치아 전쟁 당시 신전 내부 화약고가 폭발해 크게 파손된 뒤 1801년 엘긴 경에 의해 남은 조각 다수가 영국으로 반출되었다.",
+      "terms": [
+        {
+          "t": "엘긴 마블스(파르테논 마블스)",
+          "d": "1801~1812년 영국 대사 엘긴 경이 아테네 파르테논 신전에서 떼어 영국으로 옮겨 현재 대영박물관에 소장된 고대 그리스 대리석 조각군"
+        },
+        {
+          "t": "보편적 박물관(Universal Museum)",
+          "d": "특정 국가의 유물이라도 세계 주요 박물관에 모아 인류 문명 전체를 한눈에 비교 연구·전시하는 것이 공익에 부합한다는 서구 대형 박물관의 논리"
+        },
+        {
+          "t": "원위치 보존 원칙(In Situ)",
+          "d": "문화유산은 박물관 진열장이 아니라 원래 만들어지고 놓였던 역사적·지리적 맥락(원위치)에 있을 때 온전한 예술적·역사적 가치를 지닌다는 원칙"
+        }
+      ],
+      "talk": "파르테논 조각 반환 워룸은 남의 나라 이야기가 아니라, 외규장각 의궤와 수많은 해외 반출 문화재를 품고 있는 우리에게도 매우 익숙한 질문이에요. 예술품의 진정한 주인은 '가장 잘 보관할 수 있는 곳'인지, 아니면 '그 예술이 태어난 땅과 사람들'인지 각자의 기준을 세워 보게 됩니다.",
+      "vote_prompt": {
+        "question": "영국·그리스 파르테논 조각 협상의 최종 중재 위원장이라면, 어떤 해법을 권고하시겠습니까?",
+        "options": [
+          "A. 영구 원위치 반환 — 특별법을 제정해 제국주의 시기 반출된 조각을 아테네 아크로폴리스로 온전히 돌려보낸다",
+          "B. 대영박물관 유지 — 인류 공동 유산의 보편적 비교 전시를 지키되, 3D 정밀 복제와 공동 연구로 협력한다",
+          "C. 장기 순환 파트너십 — 소유권 논쟁은 유보한 채 아테네 통합 전시와 런던 교차 특별전을 결합한 현실 타협을 택한다"
+        ],
+        "reflection_note": "파르테논 조각 워룸은 역사적 정의(문화 주권), 인류 공유 전시(보편적 박물관), 그리고 외교적 현실 타협(장기 파트너십)이 부딪히는 21세기 문화외교의 핵심 딜레마를 보여 줍니다."
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "파르테논 조각(엘긴 마블스) 반환 워룸: 200년 분쟁",
+        "description": "상단 [배경: 1801년 오스만 시기 반출 → 런던 대영박물관(1963 박물관법) vs 아테네 아크로폴리스 박물관 · 전 세계 반환 도미노 쟁점], 하단 3대 워룸 선택지 [A. 영구 원위치 반환: 역사 정의·원형 회복 ↔ 세계 박물관 연쇄 요구], [B. 대영박물관 유지: 세계 무료 비교 관람 ↔ 제국주의 약탈 비판], [C. 장기 순환 파트너십: 실질적 아테네 재회 ↔ 소유권 인정 양측 갈등] 도식.",
+        "labels": [
+          "200년 분쟁 배경: 1801년 엘긴 경이 오스만 치하 아테네에서 파르테논 조각 반출",
+          "선택 A (영구 원위치 반환): 역사 정의·신전 원형 회복 ↔ 세계 박물관 반환 도미노 우려",
+          "선택 B (대영박물관 유지): 보편적 박물관 무료 비교 전시 ↔ 문화 약탈 비판 지속",
+          "선택 C (장기 순환 파트너십): 법 개정 없이 아테네 통합 전시 ↔ 소유권 해석 양측 반발"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL3A1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL3A1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL3A1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">파르테논 조각(엘긴 마블스) 반환 워룸: 200년 분쟁</text>\n\n  <!-- Top crisis bar -->\n  <rect x=\"14\" y=\"32\" width=\"332\" height=\"44\" rx=\"8\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL3A1)\"/>\n  <text x=\"180\" y=\"49\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7C5A38\">1801년 오스만 시기 반출 → 런던 대영박물관 소장 vs 아테네 반환 요구</text>\n  <rect x=\"26\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"74\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">영국 1963 박물관법</text>\n  <rect x=\"132\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"180\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">아크로폴리스 박물관</text>\n  <rect x=\"238\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#B5655D\"/>\n  <text x=\"286\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">전 세계 도미노 쟁점</text>\n\n  <!-- 3 Options -->\n  <rect x=\"14\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL3A1)\"/>\n  <text x=\"67\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">A. 영구 원위치 반환</text>\n  <text x=\"67\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">아테네 통합 복원</text>\n  <text x=\"67\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">+ 역사 정의·원형 회복</text>\n  <text x=\"67\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 세계 박물관 연쇄 요구</text>\n  <text x=\"67\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">문화 주권 최우선형</text>\n\n  <rect x=\"127\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL3A1)\"/>\n  <text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">B. 대영박물관 유지</text>\n  <text x=\"180\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">보편적 박물관 논리</text>\n  <text x=\"180\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">+ 세계 무료 비교 관람</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 제국주의 약탈 비판</text>\n  <text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">기존 소장 원칙형</text>\n\n  <rect x=\"240\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL3A1)\"/>\n  <text x=\"293\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">C. 장기 순환 파트너십</text>\n  <text x=\"293\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">소유권 보류 · 교차 대여</text>\n  <text x=\"293\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#8C6239\">+ 실질적 아테네 재회</text>\n  <text x=\"293\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 소유권 인정 양측 갈등</text>\n  <text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">현실적 절충 협상형</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "1801~1812년 오스만 제국 주재 영국 대사였던 엘긴 경이 아테네 파르테논 신전 조각을 영국으로 반출해 1816년 영국 정부가 매입·대영박물관에 이관했으며, 그리스는 2009년 아크로폴리스 박물관을 개관하고 영구 반환을 요구하고 있다.",
+          "sure": true,
+          "source_note": "The British Museum ('The Parthenon Sculptures') / Acropolis Museum Athens Official History"
+        },
+        {
+          "claim": "영국 '1963년 영국박물관법(British Museum Act 1963)'은 소장품의 영구 처분을 원칙적으로 제한하고 있으며, 2023년 바티칸 박물관은 소장하던 파르테논 조각 파편 3점을 그리스에 영구 기증했다.",
+          "sure": true,
+          "source_note": "UK Legislation (British Museum Act 1963) / Vatican News (March 2023 Parthenon Fragments Transfer)"
+        }
+      ]
+    },
+    "LV2_ART_001": {
+      "lesson": "다비드(신고전) vs 들라크루아(낭만), 왜 정반대로 그렸을까?",
+      "level": "Lv.2",
+      "reading_time_min": 4,
+      "prereq_ids": [
+        "ART_001",
+        "ART_002"
+      ],
+      "related_ids": [
+        "ART_007",
+        "LV3_ART_001"
+      ],
+      "feed_short_title": "다비드(신고전) vs 들라크루아(낭만), 왜 정반대로 그렸을까?",
+      "comparison_matrix": {
+        "columns": [
+          "비교 항목",
+          "신고전주의 (Neoclassicism)",
+          "낭만주의 (Romanticism)"
+        ],
+        "rows": [
+          [
+            "대표 화가 · 작품",
+            "다비드 《나폴레옹의 대관식》 · 앵그르",
+            "들라크루아 《민중을 이끄는 자유의 여신》 · 제리코"
+          ],
+          [
+            "조형 핵심 무기",
+            "명확한 윤곽선(데생) · 매끈한 표면",
+            "격렬한 색채·빛 대비 · 거친 붓질"
+          ],
+          [
+            "구도와 분위기",
+            "수평·수직 대칭 · 정적이고 장엄함",
+            "대각선·피라미드 · 역동적이고 뜨거움"
+          ],
+          [
+            "추구한 시대 가치",
+            "이성 · 질서 · 도덕적 의무 · 국가 권위",
+            "감정 · 자유 · 개인의 열정 · 저항 정신"
+          ]
+        ]
+      },
+      "background": "실제 19세기 파리 살롱에서 신고전주의 거장 앵그르가 '데생(선)은 미술의 정직함이다'라고 외치자, 낭만주의 기수 들라크루아는 '색채야말로 그림에 생명을 불어넣는 영혼'이라며 정면으로 맞선 일화가 유명하다.",
+      "terms": [
+        {
+          "t": "데생(선) 중심주의",
+          "d": "색채보다 정확한 형태·비례·윤곽선과 매끈한 마감을 회화의 가장 고귀한 토대로 본 신고전주의의 미학 원칙"
+        },
+        {
+          "t": "색채·명암 중심주의",
+          "d": "뚜렷한 선을 누그러뜨리고 강렬한 색 대비와 살아 있는 붓 터치로 현장감과 감정의 울림을 극대화한 낭만주의 화법"
+        },
+        {
+          "t": "파리 살롱(Salon de Paris)",
+          "d": "18~19세기 프랑스 왕립·국립 미술 아카데미가 주관하던 공식 전시회로, 신고전주의와 낭만주의의 치열한 미학 논쟁 무대였다"
+        }
+      ],
+      "talk": "미술관에 가서 그림을 볼 때 '이 화가는 차분한 선과 질서(신고전)로 말하고 있나, 뜨거운 색과 움직임(낭만)으로 말하고 있나'만 짚어 봐도 감상의 깊이가 확 달라져요. 심지어 현대의 브랜드 디자인이나 발표 자료에서도 정갈한 구조가 먹히는 순간과 감정의 열기가 먹히는 순간이 딱 이렇게 갈립니다. 여러분은 정돈된 질서의 미학과 역동적인 감정의 미학 중 어느 쪽에 더 끌리시나요?",
+      "quick_choice": {
+        "question": "신고전주의와 낭만주의 비교에서 오늘 가장 선명하게 정리된 관점은?",
+        "options": [
+          "매끈한 선·질서(다비드) vs 거친 붓질·색채 폭발(들라크루아)의 조형 대비",
+          "같은 혁명기를 살면서도 국가 권위(이성)와 시민 자유(감정)로 갈린 시선 차이"
+        ]
+      },
+      "quiz": [
+        {
+          "question": "다비드·앵그르로 대표되는 신고전주의(Neoclassicism) 회화의 가장 핵심적인 조형 특징으로 알맞은 것은?",
+          "options": [
+            "거친 붓자국을 그대로 드러내며 강렬한 원색과 대각선 구도를 사용한다",
+            "고대 그리스·로마의 균형을 본떠 명확한 윤곽선(선)과 매끈한 표면, 안정적인 구도로 이성과 권위를 표현한다",
+            "모든 형태를 해체해 기하학적 입방체로만 그린다",
+            "원근법을 완전히 배제하고 평면적인 장식 패턴만 강조한다"
+          ],
+          "answer_index": 1,
+          "explanation": "신고전주의는 고대 조각처럼 뚜렷한 윤곽선(데생), 매끈한 마감, 수평·수직의 안정된 구도를 통해 이성·질서·국가 권위를 표현했습니다."
+        },
+        {
+          "question": "들라크루아 등 낭만주의 화가들이 신고전주의에 반기를 들며 강조한 표현 방식과, 이후 미술사에 미친 영향으로 옳은 것은?",
+          "options": [
+            "감정과 자유의 열기를 격렬한 색채와 거친 붓질로 담아냈으며, 이는 훗날 인상주의와 표현주의의 색채 혁명으로 이어졌다",
+            "색채를 완전히 배제하고 흑백 판화만 제작해 사진술 발명을 대체했다",
+            "모든 회화 주제를 왕실의 공식 대관식 기록으로만 제한했다",
+            "붓 대신 자와 컴퍼스만 사용하는 기계적 제도법을 정착시켰다"
+          ],
+          "answer_index": 0,
+          "explanation": "낭만주의의 과감한 색채 대비와 역동적 붓 터치는 인상주의(모네 등)와 후기인상주의·표현주의(반 고흐 등)로 이어지는 근대 미술의 출발점이 되었습니다."
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "19세기 프랑스 양대 사조: 신고전주의 vs 낭만주의",
+        "description": "좌측 [A. 신고전주의(다비드): 핵심 무기 '명확한 선(윤곽)' · 수평/수직 균형·매끈한 표면 · 가치 '이성·질서·국가 권위' · 《나폴레옹의 대관식》]과 우측 [B. 낭만주의(들라크루아): 핵심 무기 '격렬한 색채·빛' · 대각선/피라미드 역동·거친 붓질 · 가치 '감정·자유·열정' · 《자유의 여신》] 대비 도식.",
+        "labels": [
+          "신고전주의(다비드): 명확한 윤곽선(데생)과 매끈한 표면으로 이성·질서·권위 강조",
+          "낭만주의(들라크루아): 격렬한 색채·명암과 거친 붓질로 자유·감정·열정 폭발",
+          "구도의 대결: 정적인 수평·수직 균형(신고전) vs 화면을 뚫는 대각선·피라미드(낭만)",
+          "미술사 계승: 낭만주의의 색채 해방은 훗날 인상주의와 반 고흐의 색채 혁명으로 연결"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL2A1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL2A1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL2A1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">19세기 프랑스 양대 사조: 신고전주의 vs 낭만주의</text>\n\n  <!-- Left: Neoclassicism (David) -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL2A1)\"/>\n  <text x=\"93\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 신고전주의 (다비드)</text>\n  <rect x=\"24\" y=\"61\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"93\" y=\"76.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">핵심 무기: 명확한 '선(윤곽)'</text>\n  <rect x=\"24\" y=\"92\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"93\" y=\"106\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">구도: 수평·수직 · 고전 균형</text>\n  <text x=\"93\" y=\"118\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">매끈한 표면 · 붓자국 숨김</text>\n  <text x=\"93\" y=\"142\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#355570\">가치: 이성 · 질서 · 국가 권위</text>\n  <text x=\"93\" y=\"156\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">대표: 《나폴레옹의 대관식》</text>\n  <text x=\"93\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#2A445C\">\"이성과 영웅적 질서의 예술\"</text>\n\n  <!-- Right: Romanticism (Delacroix) -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shL2A1)\"/>\n  <text x=\"267\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#9A5049\">B. 낭만주의 (들라크루아)</text>\n  <rect x=\"198\" y=\"61\" width=\"138\" height=\"24\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"267\" y=\"76.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">핵심 무기: 격렬한 '색채·빛'</text>\n  <rect x=\"198\" y=\"92\" width=\"138\" height=\"32\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">구도: 대각선 · 소용돌이 역동</text>\n  <text x=\"267\" y=\"118\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">거친 붓질 · 연기·열기 강조</text>\n  <text x=\"267\" y=\"142\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#9A5049\">가치: 감정 · 자유 · 개인 열정</text>\n  <text x=\"267\" y=\"156\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">대표: 《자유의 여신》</text>\n  <text x=\"267\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#843F39\">\"색채와 자유 감정의 폭발\"</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "18세기 말~19세기 전반 프랑스 미술계에서는 다비드·앵그르가 대표하는 신고전주의(선·이성·고전 질서 중시)와 제리코·들라크루아가 대표하는 낭만주의(색채·감정·역동적 구도 중시)가 핵심 미학 대립을 이루었다.",
+          "sure": true,
+          "source_note": "Musée du Louvre / Metropolitan Museum of Art Heilbrunn Timeline of Art History (Neoclassicism & Romanticism)"
+        },
+        {
+          "claim": "들라크루아의 강렬한 색채 대비와 자유로운 붓질은 이후 인상주의 화가들과 빈센트 반 고흐 등 후대 현대 회화의 색채 표현에 직접적인 영향을 주었다.",
+          "sure": true,
+          "source_note": "Musée d'Orsay / National Gallery London (Eugène Delacroix Biography)"
+        }
+      ]
+    },
+    "LV3_DSN_001": {
+      "lesson": "온라인 다크 패턴 규제, 강력한 법정 표준화인가 UX 자율인가?",
+      "level": "Lv.3",
+      "reading_time_min": 6,
+      "prereq_ids": [
+        "DSN_005",
+        "DSN_006"
+      ],
+      "related_ids": [
+        "LV2_DSN_001",
+        "LV3_PSY_001"
+      ],
+      "feed_short_title": "온라인 다크 패턴 규제, 강력한 법정 표준화인가 UX 자율인가?",
+      "dilemma_brief": {
+        "situation": "디지털 상거래 공정거래위원회 온라인 다크 패턴 최종 규제안 의결. 숨은 자동갱신·순차공개 가격·복잡한 해지 미로 등 기만적 UX로부터 소비자를 보호해야 하지만, '정당한 설득 디자인'과 '불법 기만 디자인'의 경계 설정 및 스타트업 규제 부담이 정면 충돌하고 있다.",
+        "constraints": [
+          "버튼 크기·색상·해지 클릭 수까지 세세히 법정 표준화하면 소비자 피해는 크게 줄지만, 정상적 UX 실험과 스타트업의 법무·개발 부담이 급증해 빅테크 쏠림을 키울 수 있다.",
+          "핵심 금전 기만(숨은 갱신·가격 분할·해지 방해)만 금지하고 나머지를 가이드라인에 맡기면 유연하지만, 기업들이 법망을 비껴가는 '회색지대 편법 UX'를 계속 만들어 낼 우려가 크다.",
+          "사전 규제를 최소화하고 시장 평판과 사후 징벌적 과징금에만 의존하면 기업 자율은 보장되지만, 고령층·디지털 취약계층에 누적되는 소액 다수 피해를 제때 막지 못한다."
+        ],
+        "core_question": "당신이 디지털 상거래 규제 위원장이라면, 온라인 다크 패턴을 다루는 최종 정책 원칙으로 어떤 모델을 채택하겠는가?"
+      },
+      "tradeoff_options": [
+        {
+          "option_id": "A",
+          "label": "원클릭 해지 · 총액 표시 · 버튼 대칭 강력 법정 표준화 (소비자 주권 최우선형)",
+          "pros": "가입과 동일한 난이도의 즉시 해지, 첫 화면 총결제액 표시, 동의·거절 버튼의 시각적 대칭을 법으로 강제해 소비자의 인지 피로와 금전 피해를 가장 확실하게 차단한다.",
+          "cons": "모든 업종에 획일적 UI 잣대를 적용하면 정당한 마케팅 설득까지 위축되고, 사전 법무 검토 비용을 감당하기 어려운 중소·스타트업의 진입 장벽이 높아진다.",
+          "historical_or_real_note": "EU 디지털서비스법(DSA) 제25조는 이용자의 자유로운 의사결정을 왜곡·훼손하는 다크 패턴 인터페이스 자체를 포괄 금지하고, 한국은 2025년 개정 전자상거래법으로 6대 대표 다크 패턴을 명시적 규제 대상으로 도입했다."
+        },
+        {
+          "option_id": "B",
+          "label": "금전 직결 핵심 6대 기만만 엄격 금지 + 시각·설득 UX는 자율 가이드라인 (비례 규제 절충형)",
+          "pros": "숨은 자동갱신·결제 직전 추가요금·고의적 해지 방해 등 금전 피해가 명백한 행위만 정밀 타격하고, 일반 추천·디자인 영역은 업계 자율에 맡겨 보호와 혁신의 균형을 맞춘다.",
+          "cons": "법 조문에 정확히 걸리지 않는 교묘한 감정 자극 문구('할인 포기하기')나 알림 유도 같은 회색지대 다크 패턴이 끊임없이 변종으로 등장하는 '두더지 잡기'가 반복된다.",
+          "historical_or_real_note": "한국 공정거래위원회와 OECD 디지털경제정책위원회는 전면 획일 규제 대신 '금전적 피해가 명백한 유형은 입법 금지, 회색지대는 사업자 자율준수 가이드라인'이라는 단계적 접근을 핵심 권고안으로 논의해 왔다."
+        },
+        {
+          "option_id": "C",
+          "label": "사전 UI 규정 최소화 + 소비자 신고 기반 사후 징벌적 과징금 · 공개 망신 (시장 자율형)",
+          "pros": "스타트업과 플랫폼의 자유로운 UX 실험과 빠른 서비스 개선을 막지 않으면서, 실제로 소비자를 기만해 부당이득을 챙긴 악덕 기업에만 사후에 막대한 과징금과 명단 공개로 책임을 묻는다.",
+          "cons": "다크 패턴은 1인당 피해액이 소액이라 소비자가 신고조차 포기하는 경우가 많아, 사후 제재가 작동하기 전까지 수백만 명의 돈과 시간이 이미 빠져나간 뒤가 되기 쉽다.",
+          "historical_or_real_note": "실제 미국 FTC는 2023년 아마존 프라임의 복잡한 해지 절차를 사후 제소하는 동시에, 개별 소송만으로는 한계가 크다며 2024년 사전 규칙('클릭 투 캔슬') 제정을 병행 추진했으나 업계 소송 끝에 2025년 7월 항소법원에서 절차 결함(예비 규제 분석 누락)으로 무효화됐다."
+        }
+      ],
+      "background": "경제협력개발기구(OECD)와 유럽연합 집행위원회(EC) 실태조사에 따르면, 주요 글로벌 쇼핑몰과 구독 앱의 대다수에서 최소 1개 이상의 다크 패턴(숨은 비용, 카운트다운 압박, 해지 방해 등)이 발견될 만큼 온라인 눈속임 UX는 이미 산업 전반의 이슈가 되었다.",
+      "terms": [
+        {
+          "t": "클릭 투 캔슬(Click-to-Cancel)",
+          "d": "온라인 구독 서비스를 가입할 때 걸린 절차만큼 해지도 같은 화면에서 쉽고 단순하게 끝낼 수 있어야 한다는 소비자 보호 원칙"
+        },
+        {
+          "t": "순차공개 가격 책정(Drip Pricing)",
+          "d": "검색 첫 화면에는 세금·수수료·배송비를 뺀 저렴한 기본가만 띄워 유인한 뒤, 결제 마지막 단계에서야 숨겨 둔 비용을 덧붙여 총액을 키우는 기만 상술"
+        },
+        {
+          "t": "설득 디자인 vs 기만 디자인(다크 패턴)",
+          "d": "사용자가 원하는 정보를 쉽게 찾고 만족스러운 선택을 돕는 선의의 UX(설득)와, 사용자의 착각·피로를 이용해 원치 않는 지출을 끌어내는 악의적 UX(기만)의 경계"
+        }
+      ],
+      "talk": "다크 패턴 규제 워룸은 '지갑을 여는 똑똑한 디자인'과 '소비자를 속이는 나쁜 디자인'의 선을 사회가 어디에 그어야 하는지 묻는 아주 현실적인 문제예요. 결국 오래 살아남는 위대한 브랜드는 눈속임으로 한 번 지갑을 여는 곳이 아니라, 투명하고 정직한 경험으로 소비자가 기꺼이 다시 찾게 만드는 곳입니다.",
+      "vote_prompt": {
+        "question": "디지털 상거래 규제 위원장이라면, 온라인 다크 패턴을 규제할 최종 원칙으로 어떤 안을 선택하시겠습니까?",
+        "options": [
+          "A. 강력 법정 표준화 — 원클릭 해지·첫 화면 총액 표시·버튼 대칭까지 법으로 명확히 의무화해 소비자를 철저히 보호한다",
+          "B. 핵심 금지 + 자율 병행 — 숨은 갱신·가격 분할·해지 방해 등 명백한 금전 기만만 법으로 막고 나머지는 자율 가이드라인에 맡긴다",
+          "C. 시장 자율 + 사후 징벌 — 사전 UI 간섭을 최소화해 UX 혁신을 보장하되, 적발된 기만 기업에는 막대한 과징금과 공개 제재를 가한다"
+        ],
+        "reflection_note": "온라인 다크 패턴 워룸은 소비자 보호(명확한 사전 규제), 산업 혁신(UX 설계 자율), 그리고 장기적 시장 신뢰 사이의 팽팽한 균형점을 고민하게 합니다."
+      },
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "온라인 다크 패턴 규제 워룸: 소비자 보호 vs UX 자율",
+        "description": "상단 [쟁점: 숨은 자동결제·5단계 해지 미로·결제 직전 수수료 공개 · EU DSA/韓 전상법 · 설득 vs 기만 경계 · 스타트업 규제 비용], 하단 3대 워룸 선택지 [A. 강력 법정 표준화: 기만 피해 원천 차단 ↔ UX 획일화·법무 부담], [B. 핵심 금지·자율 병행: 혁신·보호 균형 ↔ 회색지대 편법 지속], [C. 시장 자율·사후 제재: 빠른 실험·비용 최소 ↔ 취약계층 피해 누적] 도식.",
+        "labels": [
+          "핵심 쟁점: 숨은 자동갱신·순차공개 가격·5단계 해지 미로 등 온라인 눈속임 UX 확산",
+          "선택 A (강력 법정 표준화): 원클릭 해지·총액 의무로 피해 차단 ↔ UX 획일화·스타트업 부담",
+          "선택 B (핵심 금지·자율 병행): 금전 기만만 정밀 규제 ↔ 법망 피하는 회색지대 변종 지속",
+          "선택 C (시장 자율·사후 제재): 설계 혁신·자율 극대화 ↔ 소액 다수 소비자 피해 누적 위험"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL3D1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL3D1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL3D1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">온라인 다크 패턴 규제 워룸: 소비자 보호 vs UX 자율</text>\n\n  <!-- Top crisis banner -->\n  <rect x=\"14\" y=\"32\" width=\"332\" height=\"44\" rx=\"8\" fill=\"#F8F0EE\" stroke=\"#DFC5C0\" filter=\"url(#shL3D1)\"/>\n  <text x=\"180\" y=\"49\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9A5049\">숨은 자동결제 · 5단계 해지 미로 · 결제 직전 수수료 공개 갈등</text>\n  <rect x=\"26\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"74\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">EU DSA · 韓 전상법</text>\n  <rect x=\"132\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#A67C52\"/>\n  <text x=\"180\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">설득 vs 기만 경계</text>\n  <rect x=\"238\" y=\"56\" width=\"96\" height=\"13\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"286\" y=\"65.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">스타트업 규제 비용</text>\n\n  <!-- 3 Options -->\n  <rect x=\"14\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shL3D1)\"/>\n  <text x=\"67\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#3B6463\">A. 강력 법정 표준화</text>\n  <text x=\"67\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">원클릭 해지·총액 의무</text>\n  <text x=\"67\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">+ 기만 피해 원천 차단</text>\n  <text x=\"67\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- UX 획일화·법무 부담</text>\n  <text x=\"67\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">소비자 주권 최우선형</text>\n\n  <rect x=\"127\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL3D1)\"/>\n  <text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">B. 핵심 금지·자율 병행</text>\n  <text x=\"180\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">금전 기만만 엄격 금지</text>\n  <text x=\"180\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">+ 혁신·보호 균형 추구</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 회색지대 편법 지속</text>\n  <text x=\"180\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">비례 규제 절충형</text>\n\n  <rect x=\"240\" y=\"86\" width=\"106\" height=\"100\" rx=\"9\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL3D1)\"/>\n  <text x=\"293\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">C. 시장 자율·사후 제재</text>\n  <text x=\"293\" y=\"121\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">UX 자율 · 평판 경쟁</text>\n  <text x=\"293\" y=\"135\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#8C6239\">+ 빠른 실험·비용 최소</text>\n  <text x=\"293\" y=\"150\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">- 취약계층 피해 누적</text>\n  <text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">자율 혁신 우선형</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "유럽연합(EU) 디지털서비스법(DSA)은 온라인 플랫폼의 기만적 인터페이스(다크 패턴)를 금지하고 있으며, 한국 역시 개정 전자상거래법 시행(2025년 2월)을 통해 숨은 갱신·순차공개 가격·취소/탈퇴 방해 등 6개 유형의 다크 패턴을 규제 대상에 포함했다.",
+          "sure": true,
+          "source_note": "EU Digital Services Act (Regulation (EU) 2022/2065, Article 25) / 대한민국 공정거래위원회 전자상거래법 개정(2025.02.14 시행)"
+        },
+        {
+          "claim": "미국 연방거래위원회(FTC)는 2023년 아마존 프라임 해지 절차(다크 패턴)를 제소하고 2024년 '클릭 투 캔슬(Negative Option Rule)' 개정안을 발표하는 등 구독 해지 간소화를 추진해 왔으며, 업계는 과도한 규제라며 법적 대응에 나섰다; 2025년 7월 8일 연방 제8순회항소법원은 FTC가 예비 규제 분석을 하지 않은 절차 결함을 이유로 이 규칙을 무효화했다.",
+          "sure": true,
+          "source_note": "U.S. Federal Trade Commission (FTC Negative Option Rule / Click-to-Cancel Press Release, Oct 2024) / Custom Communications v. FTC (8th Cir. 2025-07-08) — Claude 검수(12-13) 추가"
+        }
+      ]
+    },
+    "LV2_DSN_001": {
+      "lesson": "텅 빈 애플스토어 vs 꽉 찬 돈키호테, 정반대 공간의 성공 비밀은?",
+      "level": "Lv.2",
+      "reading_time_min": 4,
+      "prereq_ids": [
+        "DSN_001",
+        "DSN_002"
+      ],
+      "related_ids": [
+        "DSN_004",
+        "LV3_DSN_001"
+      ],
+      "feed_short_title": "텅 빈 애플스토어 vs 꽉 찬 돈키호테, 정반대 공간의 성공 비밀은?",
+      "comparison_matrix": {
+        "columns": [
+          "비교 항목",
+          "애플스토어 (여백의 미학)",
+          "돈키호테 (압축 진열 정글)"
+        ],
+        "rows": [
+          [
+            "공간 밀도 · 시각 톤",
+            "극단적 여백 · 유리·우드·균일한 백색광",
+            "천장까지 빽빽한 진열 · 형광 손글씨 POP"
+          ],
+          [
+            "핵심 작동 심리",
+            "갤러리형 희소성 · 직접 만지는 소유효과",
+            "초저가 창고 신호 · 우연한 보물찾기 쾌감"
+          ],
+          [
+            "고객 동선 · 행동",
+            "시야 개방 · 천천히 만지고 체험·상담",
+            "좁은 미로 탐색 · 발견 즉시 바구니 담기"
+          ],
+          [
+            "적합 비즈니스 모델",
+            "소수 정예 고단가 · 브랜드 충성도 극대화",
+            "수만 종 박리다매 · 체류 시간·충동구매 극대화"
+          ]
+        ]
+      },
+      "background": "애플스토어는 2001년 스티브 잡스와 론 존슨이 기존 전자제품 양판점의 빽빽한 진열을 완전히 뒤집고 '제품을 파는 가게가 아니라 체험하는 광장'으로 설계하며 현대 프리미엄 리테일의 기준을 새로 썼다.",
+      "terms": [
+        {
+          "t": "여백 효과(Whitespace Effect)",
+          "d": "전시 공간이나 화면에서 비워 둔 면적이 넓을수록 소비자가 그 안에 놓인 상품의 희소성·품질·고급스러움을 더 높게 인식하는 디자인 심리"
+        },
+        {
+          "t": "압축 진열(Compression Display)",
+          "d": "매장 통로를 좁히고 천장 가까이까지 수만 종의 상품을 빼곡히 쌓아 올려 '압도적 물량과 저렴한 가격, 보물찾기 재미'를 연출하는 돈키호테식 기법"
+        },
+        {
+          "t": "심리적 소유효과(Touch & Endowment Effect)",
+          "d": "소비자가 제품을 직접 손으로 만지고 화면 각도를 조절해 보는 짧은 접촉만으로도 심리적 애착과 지불 의사가 높아지는 행동경제학 현상"
+        }
+      ],
+      "talk": "애플스토어에 가면 왠지 고상하게 만져 봐야 할 것 같고, 돈키호테에 들어가면 어느새 바구니를 가득 채우며 보물찾기에 빠져드는 이유가 '공간이 나에게 기대하는 행동'을 정반대로 설계했기 때문이에요. 발표 자료나 가게, 심지어 내 방 인테리어도 '고급스럽게 비울 것인가, 풍성하게 채울 것인가'를 목적에 맞춰 고르는 눈이 중요합니다. 여러분은 여백이 넓은 미니멀 공간과 볼거리가 가득한 보물창고 공간 중 어느 쪽에서 더 즐거움을 느끼시나요?",
+      "quick_choice": {
+        "question": "애플스토어와 돈키호테의 공간 전략 비교에서 가장 흥미로웠던 포인트는?",
+        "options": [
+          "노트북 화면을 살짝 닫아 두어 손으로 열어 보게 만드는 애플의 심리적 소유효과",
+          "복잡하고 좁은 압축 진열 자체가 '여긴 싸다·득템할 수 있다'는 신호가 되는 돈키호테 전략"
+        ]
+      },
+      "quiz": [
+        {
+          "question": "애플스토어에서 매장 직원들이 진열된 노트북(맥북) 화면을 완전히 젖혀 두지 않고 약 76도 안팎으로 살짝 닫아 두는 핵심 심리적 의도는?",
+          "options": [
+            "매장 전기 요금을 아끼기 위해 화면을 절전 모드로 두려는 것이다",
+            "고객이 화면을 잘 보려고 직접 손을 대어 각도를 조절하게 유도함으로써 '심리적 소유효과'를 높이기 위함이다",
+            "화면이 눈부셔서 고객이 매장에 오래 머물지 못하게 하려는 것이다",
+            "재고가 부족하다는 인상을 주어 긴급 구매를 압박하기 위함이다"
+          ],
+          "answer_index": 1,
+          "explanation": "고객이 스스로 노트북 화면에 손을 대어 열어 보는 짧은 물리적 접촉이 제품에 대한 심리적 애착(소유효과)과 구매 의향을 높인다는 행동 심리 전략입니다."
+        },
+        {
+          "question": "일본 돈키호테의 좁은 통로와 천장까지 빽빽한 '압축 진열(Compression Display)'이 오히려 높은 매출로 이어지는 핵심 원리로 가장 알맞은 것은?",
+          "options": [
+            "선택지를 극도로 줄여 고객의 결정 피로를 완전히 없애 주기 때문이다",
+            "미술관 같은 고급 희소성 이미지를 주어 제품 단가를 두 배로 올릴 수 있기 때문이다",
+            "혼잡한 창고 분위기가 직관적인 저가 신호를 주고, 미로 속에서 뜻밖의 상품을 발견하는 '보물찾기 쾌감'이 충동구매를 자극하기 때문이다",
+            "고객이 최단 거리로 목적 품목만 집어 1분 만에 퇴장하게 돕기 때문이다"
+          ],
+          "answer_index": 2,
+          "explanation": "압축 진열은 '비싼 인테리어 대신 가격을 낮췄다'는 저가 신호와 함께 우연한 발견의 즐거움(보물찾기 효과)을 통해 체류 시간과 충동구매를 크게 늘립니다."
+        }
+      ],
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "정반대 공간 전략의 성공: 애플스토어 vs 돈키호테",
+        "description": "좌측 [A. 애플스토어(여백의 미학): 넓은 여백·소수 정예 전시 · 76° 화면 각도로 직접 만짐 유도 · 갤러리형 희소성·소유효과 → 고단가·프리미엄 각인]과 우측 [B. 돈키호테(압축 진열 정글): 천장까지 꽉 채운 미로·손글씨 POP · 보물찾기 쾌감·저가 신호 → 우연한 발견·대량 충동구매] 대비 도식.",
+        "labels": [
+          "애플스토어(여백의 미학): 비워 둔 공간 자체가 희소성과 프리미엄 가치의 증거로 작동",
+          "직접 체험 유도: 살짝 닫아 둔 화면 각도로 고객의 터치와 심리적 소유효과 촉발",
+          "돈키호테(압축 진열): 천장까지 빽빽한 상품과 손글씨 POP로 직관적인 초저가 신호 전달",
+          "보물찾기 쾌감: 정글 같은 미로에서 뜻밖의 상품을 발견하는 즐거움이 대량 충동구매 유도"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgL2D1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shL2D1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgL2D1)\"/>\n  <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">정반대 공간 전략의 성공: 애플스토어 vs 돈키호테</text>\n\n  <!-- Left: Apple Store (Whitespace / Minimal) -->\n  <rect x=\"14\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shL2D1)\"/>\n  <text x=\"93\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#355570\">A. 애플스토어 (여백의 미학)</text>\n  <!-- Sparse clean display visual -->\n  <rect x=\"26\" y=\"59\" width=\"134\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <rect x=\"46\" y=\"70\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#DCE8F2\" stroke=\"#4A6B8A\"/>\n  <rect x=\"82\" y=\"70\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#DCE8F2\" stroke=\"#4A6B8A\"/>\n  <rect x=\"118\" y=\"70\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#DCE8F2\" stroke=\"#4A6B8A\"/>\n  <text x=\"93\" y=\"109\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">넓은 여백 · 소수 정예 전시</text>\n  <text x=\"93\" y=\"122\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">76° 화면 각도 → 직접 만짐 유도</text>\n  <text x=\"93\" y=\"138\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#3B6463\">심리: 갤러리형 희소성 · 소유효과</text>\n  <rect x=\"24\" y=\"148\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"93\" y=\"160.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">고단가 · 프리미엄 브랜드 각인</text>\n  <text x=\"93\" y=\"171.5\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#DCE8F2\">여백이 곧 가격의 설득력</text>\n\n  <!-- Right: Don Quijote (Compression Display) -->\n  <rect x=\"188\" y=\"34\" width=\"158\" height=\"152\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shL2D1)\"/>\n  <text x=\"267\" y=\"51\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#8C6239\">B. 돈키호테 (압축 진열 정글)</text>\n  <!-- Dense packed display visual -->\n  <rect x=\"200\" y=\"59\" width=\"134\" height=\"36\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <rect x=\"205\" y=\"63\" width=\"20\" height=\"12\" rx=\"2\" fill=\"#EFE6D8\" stroke=\"#A67C52\"/>\n  <rect x=\"228\" y=\"63\" width=\"20\" height=\"12\" rx=\"2\" fill=\"#F0DFDC\" stroke=\"#B5655D\"/>\n  <rect x=\"251\" y=\"63\" width=\"20\" height=\"12\" rx=\"2\" fill=\"#E1EEEC\" stroke=\"#4D7C7B\"/>\n  <rect x=\"274\" y=\"63\" width=\"20\" height=\"12\" rx=\"2\" fill=\"#EFE6D8\" stroke=\"#A67C52\"/>\n  <rect x=\"297\" y=\"63\" width=\"32\" height=\"12\" rx=\"2\" fill=\"#F0DFDC\" stroke=\"#B5655D\"/>\n  <rect x=\"205\" y=\"78\" width=\"28\" height=\"12\" rx=\"2\" fill=\"#E1EEEC\" stroke=\"#4D7C7B\"/>\n  <rect x=\"236\" y=\"78\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#EFE6D8\" stroke=\"#A67C52\"/>\n  <rect x=\"263\" y=\"78\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#F0DFDC\" stroke=\"#B5655D\"/>\n  <rect x=\"290\" y=\"78\" width=\"39\" height=\"12\" rx=\"2\" fill=\"#DCE8F2\" stroke=\"#4A6B8A\"/>\n  <text x=\"267\" y=\"109\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">천장까지 꽉 채운 미로 진열</text>\n  <text x=\"267\" y=\"122\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">손글씨 POP · 수만 종 빽빽 배치</text>\n  <text x=\"267\" y=\"138\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#9A5049\">심리: 보물찾기 쾌감 · 저가 신호</text>\n  <rect x=\"198\" y=\"148\" width=\"138\" height=\"28\" rx=\"6\" fill=\"#A67C52\"/>\n  <text x=\"267\" y=\"160.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">우연한 발견 · 대량 충동구매</text>\n  <text x=\"267\" y=\"171.5\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#F7F3EC\">혼잡함이 곧 '득템'의 신호</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "애플스토어는 넓은 여백의 미니멀 진열과 함께 진열된 맥북 화면을 약 70~76도 각도로 살짝 닫아 두어 방문객이 직접 화면을 조절하며 제품을 만져 보도록 유도하는 리테일 체험 전략으로 잘 알려져 있다.",
+          "sure": true,
+          "source_note": "Carmine Gallo (2012), The Apple Experience / Peck & Shu (2009), The Effect of Mere Touch on Perceived Ownership, Journal of Consumer Research"
+        },
+        {
+          "claim": "일본 팬퍼시픽인터내셔널홀딩스(PPIH)의 돈키호테는 통로를 좁히고 천장 가까이 상품을 빽빽하게 쌓는 '압축 진열(Compression Display)'과 수기 POP를 통해 '보물찾기(Treasure Hunt)' 쇼핑 경험을 핵심 경쟁력으로 삼고 있다.",
+          "sure": true,
+          "source_note": "Pan Pacific International Holdings (PPIH) Official Business Model ('CV+D+A' & Compression Display)"
+        }
+      ]
     }
   }
 }

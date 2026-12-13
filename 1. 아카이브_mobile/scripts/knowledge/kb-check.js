@@ -23,6 +23,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const DATA = path.join(ROOT, 'public', 'data');
 const DOCS = path.join(ROOT, 'docs', 'knowledge');
 const REGISTRY = path.join(__dirname, 'id_registry.json');
+const { normalizeTerm } = require('../../public/lib/deepLayer');
+const V21 = require('./v21');
 const LEDGER = path.join(__dirname, 'drafts_ledger.json');
 
 const DRAFT_STATUSES = ['draft', 'reviewed', 'approved', 'merged', 'rejected'];
@@ -111,16 +113,15 @@ function checkDB(db) {
   // 3) 깊이 읽기만 있고 본문이 없는 것
   for (const d of deepById.values()) if (!baseById.has(d.id)) W('ORPHAN_DEEP', `${d.id} — 깊이 읽기(${d.file})는 있는데 본문 항목이 없음`);
 
-  // 4) 깊이 읽기 형식 — terms는 [{t,d}] 3개가 표준
+  // 4) 깊이 읽기 형식 — terms는 3개. {t,d}·{term,easy} 둘 다 받는다(server.js가 lib/deepLayer.js로 {t,d}로 바꿔 읽음)
   for (const d of deepById.values()) {
     const t = d.item.terms;
     if (t === undefined) continue;
     if (!Array.isArray(t)) { E('TERMS_SHAPE', `${d.id} — terms가 배열이 아님`); continue; }
-    const bad = t.filter(x => !x || typeof x !== 'object' || !x.t || !x.d);
-    if (bad.length) {
-      const old = bad.some(x => x && (x.term || x.easy));
-      E('TERMS_SHAPE', `${d.id} — terms 항목은 {t, d}여야 함${old ? ' ({term, easy} 옛 형식 발견)' : ''} (${d.file})`);
-    } else if (t.length !== 3) W('TERMS_COUNT', `${d.id} — terms ${t.length}개(표준 3개)`);
+    if (t.some(x => !normalizeTerm(x))) E('TERMS_SHAPE', `${d.id} — terms 항목은 {t, d} 또는 {term, easy}여야 함 (${d.file})`);
+    else if (t.length !== 3) W('TERMS_COUNT', `${d.id} — terms ${t.length}개(표준 3개)`);
+    const va = d.item.visual_aid;
+    if (va && va.svg_code) V21.checkSvg(va.svg_code).forEach(m => E('SVG', `${d.id} — ${m} (${d.file})`));
   }
   // 5) 연재
   const seriesById = new Map();
@@ -188,6 +189,48 @@ function prefixStats(db, registry = { reserved: [] }) {
   return { rows, reserved };
 }
 
+/* ── 연재별 인덱스 (중복방지표 대체 — docs/knowledge/index.json) ───────────── */
+/** 화면 도식 팩(public/js/diagrams.js · diagrams/*.js)에 붙은 글 번호들 */
+function diagramIds(rootDir = ROOT) {
+  const ids = new Set();
+  const js = path.join(rootDir, 'public', 'js');
+  const files = [path.join(js, 'diagrams.js')];
+  const packDir = path.join(js, 'diagrams');
+  if (fs.existsSync(packDir)) fs.readdirSync(packDir).filter(f => f.endsWith('.js')).forEach(f => files.push(path.join(packDir, f)));
+  for (const f of files) {
+    if (!fs.existsSync(f)) continue;
+    const re = /["']?([A-Z][A-Z0-9_]*_\d{3})["']?\s*:\s*\{/g;
+    const txt = fs.readFileSync(f, 'utf8');
+    let m;
+    while ((m = re.exec(txt))) ids.add(m[1]);
+  }
+  return ids;
+}
+
+/**
+ * 연재(과정)마다: series_id · 제목 · 분야/갈래 · 접두어 · 쓴 ID · 다음 ID · 편 수 · svg_code 있는 편 · 화면 도식 있는 편 · 파일.
+ * 다음 ID는 그 연재가 마지막으로 쓴 접두어의 전체 최대 번호 + 1 (다른 연재와 접두어를 같이 써도 겹치지 않게).
+ */
+function seriesIndex(db, checked, stats, diagrams = new Set()) {
+  const place = new Map();
+  if (db.catalog) for (const f of db.catalog.fields) for (const g of f.groups || []) for (const c of g.courses || []) place.set(c, { field_id: f.id, group_id: g.id });
+  const nextByPrefix = new Map(stats.rows.map(r => [r.prefix, r.next]));
+  return [...checked.seriesById.values()].map(s => {
+    const items = s.items || [];
+    const prefixes = [...new Set(items.map(id => (splitId(id) || {}).prefix).filter(Boolean))];
+    const last = (splitId(items[items.length - 1]) || {}).prefix;
+    const baseFiles = [...new Set(items.map(id => checked.baseById.get(id)?.file).filter(Boolean))];
+    return {
+      series_id: s.id, title: s.title || '', lane: s.lane || '', ...(place.get(s.id) || { field_id: '', group_id: '' }),
+      id_prefix: prefixes, used_ids: items, next_available_id: last ? nextByPrefix.get(last) || '' : '',
+      episode_count: items.length,
+      has_svg_count: items.filter(id => checked.deepById.get(id)?.item?.visual_aid?.svg_code).length,
+      has_diagram_count: items.filter(id => diagrams.has(id)).length,
+      base_files: baseFiles, deep_file: s.file,
+    };
+  });
+}
+
 /* ── 대기실 초안 검사 ──────────────────────────────────────────────────── */
 /** 파일 내용에서 JSON 덩어리 꺼내기 — 순수 JSON, 또는 ```json … ``` 블록(구글 문서를 .md/.txt로 내보낸 경우) */
 function extractJsonBlocks(text) {
@@ -239,8 +282,6 @@ function checkDraft(fileName, text, ctx) {
       if (norm(hit.item.title) && norm(it.title) && norm(hit.item.title) !== norm(it.title)) res.issues.push(`${id} — 앱의 「${String(hit.item.title).slice(0, 24)}」와 번호가 겹침`);
       else same++;
     }
-    const terms = it.terms ?? it.deep?.terms;
-    if (Array.isArray(terms) && terms.some(x => x && (x.term || x.easy) && !(x.t && x.d))) res.issues.push(`${id} — terms가 {term, easy} 옛 형식 → 반영할 때 {t, d}로 바꿈`);
   }
   if (res.issues.some(s => s.includes('번호가 겹침'))) res.state = 'collision';
   else if (inApp && inApp === res.ids.length && same === inApp) res.state = 'merged';
@@ -253,9 +294,30 @@ function checkDrafts(dir, db, checked, registry, ledger) {
   const ctx = { baseById: checked.baseById, prefixes: new Set(rows.map(r => r.prefix)), reservedPrefixes: new Set(reserved.map(r => r.prefix)) };
   const files = fs.readdirSync(dir).filter(f => /\.(json|md|txt)$/i.test(f)).sort();
   const byFile = new Map((ledger.entries || []).map(e => [e.file, e]));
+  const texts = new Map(files.map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]));
+  // v2.1 검사용 — 앱 ID + 이번 대기실 전체 ID (초안끼리 서로 가리키는 related_ids도 인정)
+  const knownIds = new Set([...checked.baseById.keys(), ...checked.deepById.keys()]);
+  const seen = new Map();
+  for (const [f, t] of texts) for (const b of extractJsonBlocks(t)) for (const it of draftItems(b)) if (it && it.id) {
+    knownIds.add(String(it.id));
+    if (seen.has(it.id) && seen.get(it.id) !== f) ctx.dupInDrafts = [...(ctx.dupInDrafts || []), `${it.id} — ${seen.get(it.id)} 와 ${f}`];
+    seen.set(it.id, f);
+  }
   return files.map(f => {
-    const r = checkDraft(f, fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+    const r = checkDraft(f, texts.get(f), ctx);
     r.ledger = byFile.get(f)?.status || '';
+    r.blocking = []; r.warnings = [];
+    for (const b of extractJsonBlocks(texts.get(f))) {
+      const { meta, items } = V21.readDraft(b);
+      if (String(meta.schema_version || '') !== '2.1') continue;
+      for (const it of items) {
+        const v = V21.validateItem(it, meta, { catalog: db.catalog, knownIds });
+        v.blocking.forEach(m => r.blocking.push(`${v.id} — ${m}`));
+        v.warnings.forEach(m => r.warnings.push(`${v.id} — ${m}`));
+      }
+    }
+    (ctx.dupInDrafts || []).filter(m => m.includes(f)).forEach(m => r.blocking.push(`대기실 안에서 ID 중복: ${m}`));
+    if (r.state === 'collision') r.blocking.push(...r.issues.filter(s => s.includes('번호가 겹침')));
     return r;
   });
 }
@@ -265,6 +327,7 @@ const esc = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function statusMarkdown(db, checked, stats, today) {
   const { errors, warnings, seriesById } = checked;
+  const idx = new Map(seriesIndex(db, checked, stats, diagramIds()).map(r => [r.series_id, r]));
   const L = [];
   L.push('# 지식DB 현황 (자동 생성)', '');
   L.push(`> **손으로 고치지 마세요.** \`npm run kb:index\`가 \`public/data\`를 읽어 다시 씁니다. 생성: ${today}`);
@@ -282,11 +345,11 @@ function statusMarkdown(db, checked, stats, today) {
   if (db.catalog) {
     for (const f of db.catalog.fields) {
       L.push(`### ${f.label} (\`${f.id}\`)`, '');
-      L.push('| 갈래 | 과정 ID | 제목 | 편 | ID 범위 | 보물 |', '|---|---|---|---|---|---|');
+      L.push('| 갈래 | 과정 ID | 제목 | 편 | ID 범위 | 다음 ID | svg·도식 | 보물 |', '|---|---|---|---|---|---|---|---|');
       for (const g of f.groups || []) for (const c of g.courses || []) {
-        const s = seriesById.get(c), meta = db.catalog.courses[c] || {};
+        const s = seriesById.get(c), meta = db.catalog.courses[c] || {}, ix = idx.get(c) || {};
         const items = s?.items || [];
-        L.push(`| ${esc(g.label)} | \`${c}\` | ${esc(s?.title || '(연재 없음)')} | ${items.length} | ${items.length ? `${items[0]} ~ ${items[items.length - 1]}` : '-'} | ${esc(meta.relic?.name || '')} |`);
+        L.push(`| ${esc(g.label)} | \`${c}\` | ${esc(s?.title || '(연재 없음)')} | ${items.length} | ${items.length ? `${items[0]} ~ ${items[items.length - 1]}` : '-'} | ${ix.next_available_id || '-'} | ${ix.has_svg_count || 0}·${ix.has_diagram_count || 0} | ${esc(meta.relic?.name || '')} |`);
       }
       L.push('');
     }
@@ -372,11 +435,16 @@ function main(argv) {
     console.log(`대기실 ${res.length}개 파일\n`);
     for (const r of res) {
       console.log(`[${label[r.state]}] ${r.file}  (${r.ids.length}편${r.schema ? ` · schema ${r.schema}` : ''}${r.ledger ? ` · 장부: ${r.ledger}` : ''})`);
-      r.issues.slice(0, 5).forEach(s => console.log(`    - ${s}`));
+      r.issues.filter(s => !s.includes('번호가 겹침')).slice(0, 5).forEach(s => console.log(`    - ${s}`));
+      r.blocking.slice(0, 8).forEach(s => console.log(`    ✗ ${s}`));
+      if (args.includes('--verbose')) r.warnings.forEach(s => console.log(`    · ${s}`));
+      else if (r.warnings.length) console.log(`    · 확인 필요 ${r.warnings.length}건 (--verbose로 보기)`);
     }
     const count = s => res.filter(r => r.state === s).length;
     console.log(`\n요약: 새 초안 ${count('new')} · 이미 반영 ${count('merged')} · 일부 반영 ${count('partial')} · 번호 겹침 ${count('collision')} · 읽기 실패 ${count('unreadable') + count('empty')}`);
-    return count('collision') ? 1 : 0;
+    const blocked = res.filter(r => r.blocking.length).length;
+    console.log(`승격 차단 파일 ${blocked}개`);
+    return blocked ? 1 : 0;
   }
 
   console.log(`본문 ${db.base.length} · 깊이 읽기 ${checked.deepById.size} · 연재 ${checked.seriesById.size} · 접두어 ${stats.rows.length}`);
@@ -389,11 +457,13 @@ function main(argv) {
     fs.mkdirSync(DOCS, { recursive: true });
     fs.writeFileSync(path.join(DOCS, '지식DB_현황.md'), statusMarkdown(db, checked, stats, today) + '\n');
     fs.writeFileSync(path.join(DOCS, '중복방지_목록.md'), dedupMarkdown(db, checked, today) + '\n');
-    console.log('→ docs/knowledge/지식DB_현황.md · 중복방지_목록.md 갱신');
+    const index = { generated: today, note: 'npm run kb:index 가 public/data 를 읽어 만든다. 손으로 고치지 않는다.', series: seriesIndex(db, checked, stats, diagramIds()), prefixes: stats.rows, reserved: stats.reserved };
+    fs.writeFileSync(path.join(DOCS, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+    console.log('→ docs/knowledge/지식DB_현황.md · 중복방지_목록.md · index.json 갱신');
   }
   return checked.errors.length ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = main(process.argv);
 
-module.exports = { splitId, loadAll, checkDB, prefixStats, extractJsonBlocks, draftItems, checkDraft, statusMarkdown, dedupMarkdown, DRAFT_STATUSES };
+module.exports = { splitId, loadAll, checkDB, prefixStats, seriesIndex, diagramIds, extractJsonBlocks, draftItems, checkDraft, checkDrafts, statusMarkdown, dedupMarkdown, DRAFT_STATUSES };

@@ -1,7 +1,7 @@
 {
   "meta": {
     "label": "깊이 읽기 + 연재 — 역사 · 역사 속 인물, 선택의 기술(7편)",
-    "updated": "2026-12-12"
+    "updated": "2026-12-13"
   },
   "series": [
     {
@@ -51,7 +51,32 @@
           "처음 기싸움(대등한 예우)에서 밀리지 않고 주도권을 잡은 전략",
           "상대에게 명분을 주면서 내 실리(강동 6주)를 챙긴 역제안 방식"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "993년 서희의 거란 담판: 표면 요구 vs 숨은 니즈 협상",
+        "description": "좌측 [A. 거란(소손녕)의 속내: 표면 명분 '고구려 옛 땅 요구' ↔ 진짜 목적 '송나라 정벌 전 배후 안정']과 우측 [B. 서희의 역제안: 여진족 차단 문제 제기 → 거란(배후 확보) · 고려(강동 6주) 상호 이익 타결] 대비 도식.",
+        "labels": [
+          "표면 요구(입장): 거란이 '고구려 옛 땅을 내놓으라'며 무력으로 압박",
+          "숨은 니즈(이해관계): 송나라와 싸우기 전 고려 배후를 안정시키는 것이 진짜 목적",
+          "서희의 역제안: 여진족이 막은 길을 열어 주면 거란과 통교하겠다고 제안",
+          "상생 타결: 거란은 배후 안전을, 고려는 피 한 방울 없이 강동 6주를 확보"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF1\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF1)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">993년 서희의 거란 담판: 표면 요구 vs 숨은 니즈 협상</text>\n\n  <!-- Left: Surface Threat vs Real Need -->\n  <rect x=\"14\" y=\"36\" width=\"154\" height=\"148\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shF1)\"/>\n  <text x=\"91\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">A. 거란(소손녕)의 속내</text>\n  <rect x=\"24\" y=\"64\" width=\"134\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"91\" y=\"77\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">표면 명분 (협박)</text>\n  <text x=\"91\" y=\"90\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">\"고구려 옛 땅을 내놓아라\"</text>\n  <path d=\"M91 98 L91 112\" stroke=\"#B5655D\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"24\" y=\"114\" width=\"134\" height=\"40\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"91\" y=\"129\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">진짜 목적 (핵심 니즈)</text>\n  <text x=\"91\" y=\"143\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#9A5049\">송나라 정벌 전 배후(고려) 안정</text>\n  <text x=\"91\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">전쟁 장기화는 거란도 부담</text>\n\n  <!-- Right: Seo Hui's Win-Win Solution -->\n  <rect x=\"180\" y=\"36\" width=\"166\" height=\"148\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shF1)\"/>\n  <text x=\"263\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">B. 서희의 역제안 (강동 6주)</text>\n  <rect x=\"190\" y=\"64\" width=\"146\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"263\" y=\"77\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">명분 반박 + 교류 의지</text>\n  <text x=\"263\" y=\"90\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">\"여진이 길을 막아 못 갔다\"</text>\n  <path d=\"M263 98 L263 112\" stroke=\"#4D7C7B\" stroke-width=\"2\" marker-end=\"url(#arrF1)\"/>\n  <rect x=\"190\" y=\"116\" width=\"146\" height=\"40\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"263\" y=\"131\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">상호 이익 타결</text>\n  <text x=\"263\" y=\"145\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#3B6463\">거란: 배후 확보 / 고려: 강동 6주</text>\n  <text x=\"263\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">피 한 방울 없이 영토 확장</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "993년 거란의 1차 고려 침입 당시 서희는 거란 장수 소손녕과의 외교 담판을 통해 여진족을 몰아내고 압록강 동쪽의 강동 6주를 확보했다.",
+          "sure": true,
+          "source_note": "《고려사》 권94 열전 서희전 / 국사편찬위원회 한국사데이터베이스"
+        },
+        {
+          "claim": "서희는 담판 전 소손녕이 뜰 아래에서 절할 것을 요구하자 대등한 예우를 고수하며 버텨 결국 마루 위에서 동등하게 마주 앉는 예식을 관철했다.",
+          "sure": true,
+          "source_note": "《고려사》 서희 열전"
+        }
+      ]
     },
     "FIG_002": {
       "lesson": "유성룡이 자신의 부끄러운 패전 기록까지 《징비록》에 남긴 이유는?",
@@ -85,7 +110,32 @@
           "지난 잘못을 경계해 미래의 화를 막는다는 '징비(懲毖)'의 철학",
           "감정적 비난이 아니라 군제·보급 등 구조적 원인을 분석해 남긴 실용성"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "유성룡의 《징비록》: 실패를 숨길 때 vs 복기할 때",
+        "description": "좌측 [A. 실패 은폐·책임 회피: 치부 삭제 → 구조적 결함 방치 → 위기 재발 시 같은 패배 반복]과 우측 [B. 징비(懲毖)·정직한 회고: 1. 치부·오판 기록 → 2. 원인 분석 → 3. 미래 위기 대비 매뉴얼화] 대비 도식.",
+        "labels": [
+          "실패 은폐의 함정: 체면을 지키려 치부를 지우면 구조적 결함이 그대로 남음",
+          "징비(懲毖) 1단계: 자신의 오판과 패전 경위까지 숨김없이 기록",
+          "징비(懲毖) 2단계: 감정적 비난 대신 군제·보급·외교의 구조적 원인 분석",
+          "징비(懲毖) 3단계: 뼈아픈 과거를 미래 위기를 막는 학습 자산으로 전환"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF2\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF2)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">유성룡의 《징비록》: 실패를 숨길 때 vs 복기할 때</text>\n\n  <!-- Left: Hide Failure -->\n  <rect x=\"14\" y=\"36\" width=\"154\" height=\"148\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shF2)\"/>\n  <text x=\"91\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">A. 실패 은폐 · 책임 회피</text>\n  <rect x=\"26\" y=\"66\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"91\" y=\"83\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">치부 삭제 · 공적만 기록</text>\n  <path d=\"M91 94 L91 108\" stroke=\"#B5655D\" stroke-width=\"1.8\"/>\n  <rect x=\"26\" y=\"110\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"91\" y=\"127\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#843F39\">구조적 결함 방치</text>\n  <text x=\"91\" y=\"156\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#9A5049\">위기 재발 시 같은 패배 반복</text>\n  <text x=\"91\" y=\"172\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">조직의 학습 능력 상실</text>\n\n  <!-- Right: Jingbirok Loop -->\n  <rect x=\"180\" y=\"36\" width=\"166\" height=\"148\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shF2)\"/>\n  <text x=\"263\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#355570\">B. 징비(懲毖) · 정직한 회고</text>\n  <rect x=\"192\" y=\"66\" width=\"142\" height=\"26\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"263\" y=\"83\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#2A445C\">1. 치부·오판까지 낱낱이 기록</text>\n  <path d=\"M263 94 L263 106\" stroke=\"#4A6B8A\" stroke-width=\"1.8\" marker-end=\"url(#arrF2)\"/>\n  <rect x=\"192\" y=\"110\" width=\"142\" height=\"26\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"263\" y=\"127\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#355570\">2. 군제·보급·외교 원인 분석</text>\n  <path d=\"M263 138 L263 148\" stroke=\"#4A6B8A\" stroke-width=\"1.8\" marker-end=\"url(#arrF2)\"/>\n  <rect x=\"192\" y=\"152\" width=\"142\" height=\"24\" rx=\"6\" fill=\"#4A6B8A\"/>\n  <text x=\"263\" y=\"167.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#FFFFFF\">3. 미래 위기 대비 매뉴얼화</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "서애 유성룡은 임진왜란 종전 후 낙향해 전란의 원인과 패전의 반성을 담은 《징비록》을 집필했으며, '징비(懲毖)'는 《시경》의 '예기징이비후환(予其懲而毖後患)'에서 유래했다.",
+          "sure": true,
+          "source_note": "국가유산청 국가유산포털(국보 징비록) / 한국민족문화대백과사전"
+        },
+        {
+          "claim": "《징비록》은 1695년 일본 교토에서도 목판본으로 간행되어 널리 읽혔다.",
+          "sure": true,
+          "source_note": "한국민족문화대백과사전(징비록) / 국립중앙박물관"
+        }
+      ]
     },
     "FIG_003": {
       "lesson": "나이팅게일이 차트 한 장으로 영국 의회를 설득한 비결은?",
@@ -119,7 +169,32 @@
           "읽지 않는 수백 쪽 보고서 대신 '로즈 차트' 한 장으로 의회를 움직인 점",
           "위생 개혁 전과 후의 변화를 극적으로 대비시켜 실행을 이끌어 낸 점"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "나이팅게일의 로즈 차트: 데이터 시각화로 관료를 설득하다",
+        "description": "좌측 [A. 크림 전쟁 사망 원인: 예방 가능한 감염·위생 사망(큰 부채꼴) vs 전투 부상(작은 부채꼴) 로즈 차트 개념도]와 우측 [B. 한 장의 차트가 만든 변화: 수백 쪽 숫자 보고서(외면) → 장미 도표 시각화(직관화) → 영국 군 병원·공중위생 전면 개혁] 대비 도식.",
+        "labels": [
+          "현장 데이터 발견: 전투 부상보다 병원 내 감염·위생 사망이 압도적으로 많음",
+          "설득의 장벽: 수백 쪽의 빽빽한 숫자 보고서는 바쁜 관료·의회가 읽지 않음",
+          "로즈 차트(장미 도표): 월별 사망 원인을 부채꼴 넓이로 직관적 시각화",
+          "제도 개혁 성과: 단 한 장의 도표로 영국 의회를 움직여 군 위생 전면 개혁"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF3)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">나이팅게일의 로즈 차트: 데이터 시각화로 관료를 설득하다</text>\n\n  <!-- Left: Rose chart conceptual visual -->\n  <rect x=\"14\" y=\"36\" width=\"156\" height=\"148\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shF3)\"/>\n  <text x=\"92\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#355570\">A. 크림 전쟁 사망 원인 (1854~55)</text>\n  <!-- Polar wedges conceptual -->\n  <circle cx=\"92\" cy=\"112\" r=\"42\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <!-- Large blue-slate wedge (Preventable Disease) -->\n  <path d=\"M92,112 L92,70 A42,42 0 1,1 54,130 Z\" fill=\"#6B89A6\" fill-opacity=\"0.75\"/>\n  <!-- Small terracotta wedge (Battle wounds) -->\n  <path d=\"M92,112 L54,130 A42,42 0 0,1 66,80 Z\" fill=\"#B5655D\" fill-opacity=\"0.85\"/>\n  <!-- Small ochre wedge (Other) -->\n  <path d=\"M92,112 L66,80 A42,42 0 0,1 92,70 Z\" fill=\"#A67C52\" fill-opacity=\"0.7\"/>\n  <circle cx=\"92\" cy=\"112\" r=\"8\" fill=\"#FFFFFF\"/>\n  <text x=\"92\" y=\"168\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">예방 가능한 감염·위생 사망 압도적</text>\n  <text x=\"92\" y=\"179\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">(전투 부상 사망은 소수)</text>\n\n  <!-- Right: Impact of Visual Persuasion -->\n  <rect x=\"182\" y=\"36\" width=\"164\" height=\"148\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shF3)\"/>\n  <text x=\"264\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">B. 한 장의 차트가 만든 변화</text>\n  <rect x=\"194\" y=\"66\" width=\"140\" height=\"28\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"264\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#475569\">기존: 수백 쪽 숫자 보고서</text>\n  <text x=\"264\" y=\"90\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">의회·관료가 읽지 않고 외면</text>\n  <rect x=\"194\" y=\"104\" width=\"140\" height=\"32\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"264\" y=\"118\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">전환: 장미 도표(로즈 차트)</text>\n  <text x=\"264\" y=\"130\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">위생 개혁 전·후 사망률 급감 직관화</text>\n  <rect x=\"194\" y=\"146\" width=\"140\" height=\"28\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"264\" y=\"163.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#FFFFFF\">영국 군 병원·공중위생 전면 개혁</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "플로렌스 나이팅게일은 1858년 보고서에 크림 전쟁 사망 원인을 시각화한 원형 그래프(로즈 차트 / Polar Area Diagram)를 수록해 감염병 사망이 전투 부상보다 훨씬 많음을 입증하고 위생 개혁을 이끌었다.",
+          "sure": true,
+          "source_note": "Royal Statistical Society / Florence Nightingale (1858), Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army"
+        },
+        {
+          "claim": "나이팅게일은 통계학 공로를 인정받아 1859년 영국 왕립통계학회(Royal Statistical Society) 최초의 여성 회원으로 선출되었다.",
+          "sure": true,
+          "source_note": "Royal Statistical Society Official History / Encyclopaedia Britannica"
+        }
+      ]
     },
     "FIG_004": {
       "lesson": "프랭클린이 의지력 대신 만든 13가지 덕목 루틴 수첩은?",
@@ -153,7 +228,32 @@
           "잘했는지 못했는지 매일 저녁 눈으로 보이게 기록하는 체크표",
           "아침과 밤에 스스로에게 던지는 하루 두 번의 짧은 질문 루틴"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "프랭클린의 13가지 덕목 수첩: 의지가 아닌 시스템 루틴",
+        "description": "좌측 [A. 한꺼번에 결심: 13개 목표 동시 시도 → 의지력 분산·측정 불가 → 작심삼일]과 우측 [B. 1주 1덕목 체크표 시스템: 매주 1가지 집중·매일 점 기록 → 13주 × 연 4회 반복 → 습관 복리] 대비 도식.",
+        "labels": [
+          "의지력의 함정: 여러 습관을 한꺼번에 바꾸려 하면 주의력이 분산돼 실패",
+          "단일 집중: 13가지 덕목 중 매주 딱 1가지 핵심 항목에만 집중",
+          "시각적 기록: 매일 저녁 수첩 격자표에 점검 표시를 남겨 현황 파악",
+          "복리 반복: 13주 순환을 1년에 4바퀴 돌리며 완벽보다 꾸준함을 축적"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF4\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF4\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF4)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">프랭클린의 13가지 덕목 수첩: 의지가 아닌 시스템 루틴</text>\n\n  <!-- Left: Willpower trap -->\n  <rect x=\"14\" y=\"36\" width=\"152\" height=\"148\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shF4)\"/>\n  <text x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">A. 한꺼번에 결심 (실패)</text>\n  <rect x=\"26\" y=\"66\" width=\"128\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"90\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">13개 목표 동시 시도</text>\n  <text x=\"90\" y=\"91\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">의지력 분산 · 주의력 소진</text>\n  <path d=\"M90 100 L90 116\" stroke=\"#B5655D\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"26\" y=\"118\" width=\"128\" height=\"34\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"90\" y=\"133\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#843F39\">작심삼일 · 포기</text>\n  <text x=\"90\" y=\"145\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">측정 불가 → 개선 중단</text>\n  <text x=\"90\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">막연한 다짐의 한계</text>\n\n  <!-- Right: 13-week tracker system -->\n  <rect x=\"178\" y=\"36\" width=\"168\" height=\"148\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shF4)\"/>\n  <text x=\"262\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">B. 1주 1덕목 · 체크표 시스템</text>\n  <!-- Mini grid representing Franklin's tracker -->\n  <rect x=\"190\" y=\"64\" width=\"144\" height=\"58\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"206\" y=\"78\" font-size=\"8\" font-weight=\"700\" fill=\"#355570\">절제</text>\n  <text x=\"206\" y=\"95\" font-size=\"8\" font-weight=\"700\" fill=\"#475569\">침묵</text>\n  <text x=\"206\" y=\"112\" font-size=\"8\" font-weight=\"700\" fill=\"#475569\">질서</text>\n  <!-- Grid lines & dots -->\n  <line x1=\"230\" y1=\"68\" x2=\"230\" y2=\"118\" stroke=\"#E2E8F0\"/>\n  <line x1=\"250\" y1=\"68\" x2=\"250\" y2=\"118\" stroke=\"#E2E8F0\"/>\n  <line x1=\"270\" y1=\"68\" x2=\"270\" y2=\"118\" stroke=\"#E2E8F0\"/>\n  <line x1=\"290\" y1=\"68\" x2=\"290\" y2=\"118\" stroke=\"#E2E8F0\"/>\n  <line x1=\"310\" y1=\"68\" x2=\"310\" y2=\"118\" stroke=\"#E2E8F0\"/>\n  <circle cx=\"240\" cy=\"75\" r=\"2.5\" fill=\"#B5655D\"/>\n  <circle cx=\"280\" cy=\"92\" r=\"2.5\" fill=\"#B5655D\"/>\n  <circle cx=\"260\" cy=\"109\" r=\"2.5\" fill=\"#B5655D\"/>\n  <circle cx=\"320\" cy=\"109\" r=\"2.5\" fill=\"#4D7C7B\"/>\n  <text x=\"262\" y=\"137\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">매주 딱 1가지 집중 · 매일 점 기록</text>\n  <path d=\"M262 142 L262 151\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrF4)\"/>\n  <rect x=\"190\" y=\"154\" width=\"144\" height=\"22\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"262\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">13주 × 연 4회 반복 → 습관 복리</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "벤저민 프랭클린은 《프랭클린 자서전》에서 절제·침묵·질서 등 13가지 덕목을 정해 매주 한 가지씩 집중하고 매일 체크표에 기록하며 13주 주기로 연 4회 반복하는 자기 수양법을 소개했다.",
+          "sure": true,
+          "source_note": "Benjamin Franklin, The Autobiography of Benjamin Franklin (1791)"
+        },
+        {
+          "claim": "프랭클린은 아침에 '오늘 어떤 선한 일을 할 것인가(What good shall I do this day?)'를, 저녁에 '오늘 어떤 선한 일을 했는가'를 스스로 묻는 일과표를 사용했다.",
+          "sure": true,
+          "source_note": "Benjamin Franklin, The Autobiography of Benjamin Franklin / Library of Congress"
+        }
+      ]
     },
     "FIG_005": {
       "lesson": "간송 전형필이 기와집 10채 값으로 훈민정음 해례본을 지킨 안목은?",
@@ -187,7 +287,32 @@
           "당장의 시세가 아니라 시대를 넘어 남을 '본질적 가치'를 알아본 안목",
           "모은 보물을 개인 소유로 두지 않고 최초의 사립 박물관(보화각)으로 남긴 철학"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "간송 전형필의 가치 투자: 시세 vs 본질적 가치",
+        "description": "좌측 [A. 단기 가격 계산: 기와집 10채 값(1만 원) 흥정·지체 → 해외 유출 및 영구 손실 위험]과 우측 [B. 간송의 결단: 요구가+수고비 1만 1천 원 즉각 지급 → 해례본·청자·혜원전신첩 보존 및 보화각 설립] 대비 도식.",
+        "labels": [
+          "위기 상황: 일제강점기 국보급 문화재의 대거 해외 유출 위기",
+          "가격의 함정: 기와집 10채 값이라는 당장의 시세만 보면 흥정하다 기회 상실",
+          "간송의 결단: 1만 1천 원을 즉각 지불해 《훈민정음 해례본》 원본 수호",
+          "가치의 유산: 1938년 한국 최초 사립 박물관 보화각 설립으로 후대 계승"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF5\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF5\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4A6B8A\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF5)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">간송 전형필의 가치 투자: 시세 vs 본질적 가치</text>\n\n  <!-- Left: Short-term price -->\n  <rect x=\"14\" y=\"36\" width=\"152\" height=\"148\" rx=\"10\" fill=\"#F7F3EC\" stroke=\"#DFD3C3\" filter=\"url(#shF5)\"/>\n  <text x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#8C6239\">A. 단기 가격 계산 (유출 위기)</text>\n  <rect x=\"26\" y=\"66\" width=\"128\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFD3C3\"/>\n  <text x=\"90\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">당시 시장가: 기와집 10채 값</text>\n  <text x=\"90\" y=\"91\" text-anchor=\"middle\" font-size=\"8\" fill=\"#64748B\">훈민정음 해례본 1만 원 요구</text>\n  <path d=\"M90 100 L90 116\" stroke=\"#A67C52\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"26\" y=\"118\" width=\"128\" height=\"34\" rx=\"6\" fill=\"#EFE6D8\"/>\n  <text x=\"90\" y=\"133\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#7C5A38\">흥정·지체 시 해외 유출</text>\n  <text x=\"90\" y=\"145\" text-anchor=\"middle\" font-size=\"8\" fill=\"#8C6239\">되살 수 없는 영구 손실</text>\n  <text x=\"90\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">가격만 보면 못 지키는 자산</text>\n\n  <!-- Right: Kansong's Intrinsic Value Decision -->\n  <rect x=\"178\" y=\"36\" width=\"168\" height=\"148\" rx=\"10\" fill=\"#EAF0F5\" stroke=\"#B8CADB\" filter=\"url(#shF5)\"/>\n  <text x=\"262\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#355570\">B. 간송의 결단 (1만 1천 원)</text>\n  <rect x=\"190\" y=\"66\" width=\"144\" height=\"34\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B8CADB\"/>\n  <text x=\"262\" y=\"80\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">요구가 이상 지급 + 수고비</text>\n  <text x=\"262\" y=\"92\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">\"귀한 보물은 제값으로 대우\"</text>\n  <path d=\"M262 102 L262 116\" stroke=\"#4A6B8A\" stroke-width=\"2\" marker-end=\"url(#arrF5)\"/>\n  <rect x=\"190\" y=\"120\" width=\"144\" height=\"34\" rx=\"6\" fill=\"#DCE8F2\"/>\n  <text x=\"262\" y=\"134\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2A445C\">청자·해례본·혜원전신첩 보존</text>\n  <text x=\"262\" y=\"146\" text-anchor=\"middle\" font-size=\"8\" fill=\"#355570\">국내 최초 사립 박물관(보화각)</text>\n  <text x=\"262\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#355570\">시대를 넘어 남는 본질에 베팅</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "간송 전형필은 1938년 서울 성북동에 한국 최초의 사립 박물관인 보화각(현 간송미술관)을 건립했으며, 1940년대 경북 안동에서 발견된 《훈민정음 해례본》을 거금(당시 기와집 10채 값 수준인 1만 1천 원)을 들여 매입해 보존했다.",
+          "sure": true,
+          "source_note": "간송미술문화재단 / 한국민족문화대백과사전(전형필·훈민정음)"
+        },
+        {
+          "claim": "간송이 보존한 《훈민정음 해례본》은 1962년 국보로 지정되었고, 1997년 유네스코 세계기록유산으로 등재되었다.",
+          "sure": true,
+          "source_note": "국가유산청 국가유산포털 / 유네스코한국위원회 세계기록유산"
+        }
+      ]
     },
     "FIG_006": {
       "lesson": "사마천이 궁형의 치욕 속에서 죽음 대신 《사기》를 택한 이유는?",
@@ -221,7 +346,32 @@
           "승자뿐 아니라 패자·상인·평민까지 인간 중심으로 기록한 균형 잡힌 시각",
           "감당하기 힘든 고통을 위대한 결과물로 승화시킨 회복탄력성"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "사마천의 《사기》: 치욕을 2,000년의 기록으로 바꾼 선택",
+        "description": "좌측 [A. 기원전 99년 궁형: 이릉 변호 → 황제 진노 → 자결(체면) vs 생존(사명) 갈림길]에서 우측 [B. 사명 완수 《사기》 130편: 인간 중심 기전체 창안 · 52만 6천 자 완결 → 고통을 목적의 연료로 승화]로 이어지는 전환 도식.",
+        "labels": [
+          "기원전 99년 위기: 이릉 장군 변호로 황제의 진노를 사 사형·궁형 위기 직면",
+          "가치의 갈림길: 체면을 위한 자결 대신 미완성 《사기》 완수를 위해 생존 선택",
+          "기전체 창안: 승자뿐 아니라 패자·상인·평민까지 입체적으로 기록한 130편",
+          "역경의 승화: 씻을 수 없는 고통을 동아시아 2,000년 역사서의 표준으로 전환"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF6\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF6\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF6\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF6)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">사마천의 《사기》: 치욕을 2,000년의 기록으로 바꾼 선택</text>\n\n  <!-- Left: Crisis -->\n  <rect x=\"14\" y=\"36\" width=\"144\" height=\"148\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shF6)\"/>\n  <text x=\"86\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">A. 기원전 99년 궁형</text>\n  <rect x=\"24\" y=\"66\" width=\"124\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"86\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">이릉 변호 → 황제 진노</text>\n  <text x=\"86\" y=\"91\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">당대 선비에게 최악의 치욕</text>\n  <rect x=\"24\" y=\"108\" width=\"124\" height=\"44\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"86\" y=\"123\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">선택의 갈림길</text>\n  <text x=\"86\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">명예를 지키려 자결할 것인가,</text>\n  <text x=\"86\" y=\"147\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">치욕을 견디며 살아남을 것인가</text>\n  <text x=\"86\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">\"태산보다 무거운 죽음\"</text>\n\n  <!-- Arrow across -->\n  <path d=\"M161 110 L175 110\" stroke=\"#4D7C7B\" stroke-width=\"2.2\" marker-end=\"url(#arrF6)\"/>\n\n  <!-- Right: Legacy -->\n  <rect x=\"178\" y=\"36\" width=\"168\" height=\"148\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shF6)\"/>\n  <text x=\"262\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">B. 사명 완수 · 《사기》 130편</text>\n  <rect x=\"190\" y=\"66\" width=\"144\" height=\"34\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"262\" y=\"80\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">인간 중심의 기전체 창안</text>\n  <text x=\"262\" y=\"92\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">승자뿐 아니라 패자·상인도 기록</text>\n  <rect x=\"190\" y=\"110\" width=\"144\" height=\"36\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"262\" y=\"124\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">52만 6천 자 대서사 완결</text>\n  <text x=\"262\" y=\"137\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">동아시아 역사서의 영원한 표준</text>\n  <rect x=\"190\" y=\"154\" width=\"144\" height=\"22\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"262\" y=\"168.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">고통을 목적의 연료로 승화</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "전한 시대의 역사가 사마천은 기원전 99년 흉노에 항복한 이릉 장군을 변호했다가 한무제의 노여움을 사 궁형을 당했으나, 살아남아 130편 52만여 자 규모의 《사기》를 완성했다.",
+          "sure": true,
+          "source_note": "《한서》 사마천전 / Encyclopaedia Britannica (Sima Qian)"
+        },
+        {
+          "claim": "사마천이 친구 임안에게 보낸 〈보임안서〉에는 '죽음은 태산보다 무거울 수도, 기러기 깃털보다 가벼울 수도 있다(或重於泰山 或輕於鴻毛)'는 구절이 실려 있다.",
+          "sure": true,
+          "source_note": "《문선》 권41 사마천 〈보임소경서(보임안서)〉"
+        }
+      ]
     },
     "FIG_007": {
       "lesson": "권력의 정점에서 스스로 내려온 조지 워싱턴의 선택은?",
@@ -257,7 +407,32 @@
           "나 없으면 무너지는 조직 대신 '제도가 굴러가는 시스템'을 남긴 안목",
           "총칼 대신 말과 모범으로 부하들의 반란(뉴버그 음모)을 잠재운 리더십"
         ]
-      }
+      },
+      "reading_time_min": 3,
+      "visual_aid": {
+        "type": "svg_diagram",
+        "title": "조지 워싱턴의 내려놓음: 1인 권력 vs 제도의 지속성",
+        "description": "좌측 [A. 영구 집권의 유혹: 독립 영웅 종신 추대 → 지도자 사후 권력 공백·내전·체제 붕괴]와 우측 [B. 워싱턴의 2회 자발적 퇴진: 1783 총사령관 칼 반납(문민 통제) → 1796 3선 불출마 고별사(평화적 정권 교체) → 사람이 떠나도 제도는 지속] 대비 도식.",
+        "labels": [
+          "역사의 함정: 혁명 영웅이 종신 집권을 택하면 사후 권력 공백과 분쟁 초래",
+          "첫 번째 퇴진(1783): 독립 전쟁 승리 후 의회에 군 지휘권을 반납해 문민 통제 확립",
+          "두 번째 퇴진(1796): 3선 불출마 고별사로 대통령 2임기·평화적 정권 교체 선례 창조",
+          "리더십 본질: 1인의 카리스마가 아니라 사람이 떠나도 유지되는 제도와 승계 문화"
+        ],
+        "svg_code": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <linearGradient id=\"bgF7\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FAFAF8\"/><stop offset=\"100%\" stop-color=\"#F1F3F5\"/>\n    </linearGradient>\n    <filter id=\"shF7\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"125%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#1E293B\" flood-opacity=\"0.08\"/>\n    </filter>\n    <marker id=\"arrF7\" markerWidth=\"6\" markerHeight=\"6\" refX=\"4\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0.5 L5.5,3 L0,5.5 Z\" fill=\"#4D7C7B\"/>\n    </marker>\n  </defs>\n  <rect width=\"360\" height=\"200\" rx=\"14\" fill=\"url(#bgF7)\"/>\n  <text x=\"180\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">조지 워싱턴의 내려놓음: 1인 권력 vs 제도의 지속성</text>\n\n  <!-- Left: Holding power -->\n  <rect x=\"14\" y=\"36\" width=\"152\" height=\"148\" rx=\"10\" fill=\"#F8F0EE\" stroke=\"#E2CBC7\" filter=\"url(#shF7)\"/>\n  <text x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9A5049\">A. 영구 집권의 유혹</text>\n  <rect x=\"26\" y=\"66\" width=\"128\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#DFC5C0\"/>\n  <text x=\"90\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">독립 영웅 · 종신 추대</text>\n  <text x=\"90\" y=\"91\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">나폴레옹·크롬웰식 1인 지배</text>\n  <path d=\"M90 100 L90 116\" stroke=\"#B5655D\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"26\" y=\"118\" width=\"128\" height=\"36\" rx=\"6\" fill=\"#F0DFDC\"/>\n  <text x=\"90\" y=\"133\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#843F39\">지도자 사후 권력 공백</text>\n  <text x=\"90\" y=\"146\" text-anchor=\"middle\" font-size=\"8\" fill=\"#9A5049\">내전 · 후계 분쟁 · 체제 붕괴</text>\n  <text x=\"90\" y=\"173\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748B\">사람에 묶인 취약한 조직</text>\n\n  <!-- Right: Washington's Voluntary Exit -->\n  <rect x=\"178\" y=\"36\" width=\"168\" height=\"148\" rx=\"10\" fill=\"#EFF5F4\" stroke=\"#CBDCD9\" filter=\"url(#shF7)\"/>\n  <text x=\"262\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3B6463\">B. 워싱턴의 2회 자발적 퇴진</text>\n  <rect x=\"190\" y=\"64\" width=\"144\" height=\"30\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B7D1CE\"/>\n  <text x=\"262\" y=\"77\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">1783년: 총사령관 칼 반납</text>\n  <text x=\"262\" y=\"88.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">문민 통제 원칙 확립</text>\n  <path d=\"M262 96 L262 106\" stroke=\"#4D7C7B\" stroke-width=\"1.8\" marker-end=\"url(#arrF7)\"/>\n  <rect x=\"190\" y=\"109\" width=\"144\" height=\"30\" rx=\"6\" fill=\"#E1EEEC\"/>\n  <text x=\"262\" y=\"122\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#2F5453\">1796년: 3선 불출마 고별사</text>\n  <text x=\"262\" y=\"133.5\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3B6463\">평화적 정권 교체 선례 창조</text>\n  <rect x=\"190\" y=\"148\" width=\"144\" height=\"26\" rx=\"6\" fill=\"#4D7C7B\"/>\n  <text x=\"262\" y=\"164.5\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#FFFFFF\">사람이 떠나도 제도는 지속</text>\n</svg>"
+      },
+      "fact_check": [
+        {
+          "claim": "조지 워싱턴은 1783년 12월 23일 메릴랜드 아나폴리스 대륙회의에서 대륙군 총사령관 직책을 자발적으로 반납했으며, 1796년 고별사를 통해 3선 불출마를 선언해 대통령 2임기 전통을 확립했다.",
+          "sure": true,
+          "source_note": "Mount Vernon Official Archives / U.S. National Archives (Washington's Farewell Address, 1796)"
+        },
+        {
+          "claim": "워싱턴이 확립한 대통령 2임기 불문율은 1951년 미국 수정헌법 제22조 비준으로 법제화되었다.",
+          "sure": true,
+          "source_note": "U.S. Constitution, 22nd Amendment / National Constitution Center"
+        }
+      ]
     }
   }
 }

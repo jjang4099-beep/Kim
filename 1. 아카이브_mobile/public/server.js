@@ -56,6 +56,7 @@ const EnglishLibraryDB = require('./db/englishLibrary');
 const EnglishUserDB    = require('./db/englishUser');
 const SpecialDays   = require('./lib/specialDays');   // 소중한 날(11-30) — 음력 포함 다음 날짜 계산
 const EncyLib = require('./lib/encyclopedia');      // 12-06 나의 백과사전 — 항목 엮기
+const { normalizeDeep } = require('./lib/deepLayer'); // 12-13 깊이 읽기 변환 어댑터 — terms {term,easy}→{t,d}
 const EncyDB  = require('./db/encyclopedia');       // 12-06 되새김·수문장 답·공유(유저 격리)
 const SpecialDaysDB = require('./db/specialDays');   // 11-29 재구성: 시황(미국·한국) 제거       // 목표형 영어 — 매일 묶음       // 나의 역사 — 월간 편지   // 역사 연표 지도 — 연도·갈래 단계·다음 편
 
@@ -1869,7 +1870,7 @@ function loadDeepLayers() {
       for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
         try {
           const b = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-          Object.assign(out.deep, b.deep || {});
+          for (const [id, d] of Object.entries(b.deep || {})) out.deep[id] = normalizeDeep(d);   // 12-13: v2.1 {term,easy}도 한 모양으로
           if (Array.isArray(b.series)) out.series.push(...b.series);
         } catch (e) { console.warn(`[DeepLayers] ${file} 파싱 실패:`, e.message); }
       }

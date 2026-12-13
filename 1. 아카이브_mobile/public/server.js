@@ -1859,6 +1859,47 @@ function _lastDeliveredId(subId) {
      lesson(한 줄 통찰) · background(그때 판 — 왜 그런 일이) · terms[{t,d}](오늘 알게 된 말)
      · after(그 후, 그리고 지금) · talk(써먹는 한마디)
    series = 역사를 하루 한 편씩 이어지는 연재로 묶는다(어제 마라톤 → 오늘 테미스토클레스). */
+/** v2.1 표준 어댑터 — 구형 {t, d}와 신형 v2.1 {term, easy} 용어 포맷을 단일 구조로 흡수 */
+function _normalizeTerms(terms) {
+  if (!Array.isArray(terms)) return [];
+  return terms
+    .filter(x => x && typeof x === 'object')
+    .map(x => {
+      const t = String(x.term ?? x.t ?? '').trim();
+      const d = String(x.easy ?? x.d ?? '').trim();
+      return { t, d, term: t, easy: d };
+    })
+    .filter(x => x.t || x.d);
+}
+
+/** v2.1 시각 자료 어댑터 — Lv.3 도식 차단 + public_domain_image 실제 파일 존재 여부(_exists) 판정 */
+function _normalizeVisualAid(id, va, level) {
+  if (level === 'Lv.3' || va === null) return null;
+  if (!va || typeof va !== 'object') return undefined;
+  const out = { ...va };
+  if (out.type === 'public_domain_image') {
+    const rawRel = String(out.target_path || `public/img/know/${id}.jpg`).replace(/^\/+/, '');
+    const publicRel = rawRel.replace(/^public\//, '');
+    const absPath = path.join(__dirname, publicRel);
+    out.img = publicRel;
+    out._exists = fs.existsSync(absPath);
+  }
+  return out;
+}
+
+function _normalizeDeepEntry(id, entry) {
+  if (!entry || typeof entry !== 'object') return entry;
+  const out = { ...entry };
+  if (Array.isArray(out.terms)) out.terms = _normalizeTerms(out.terms);
+  const lvl = out.level || '';
+  if (lvl === 'Lv.3') {
+    out.visual_aid = null;
+  } else if ('visual_aid' in out) {
+    out.visual_aid = _normalizeVisualAid(id, out.visual_aid, lvl);
+  }
+  return out;
+}
+
 let _deepCache = null;
 function loadDeepLayers() {
   if (_deepCache) return _deepCache;
@@ -1869,7 +1910,9 @@ function loadDeepLayers() {
       for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
         try {
           const b = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-          Object.assign(out.deep, b.deep || {});
+          for (const [id, entry] of Object.entries(b.deep || {})) {
+            out.deep[id] = _normalizeDeepEntry(id, entry);
+          }
           if (Array.isArray(b.series)) out.series.push(...b.series);
         } catch (e) { console.warn(`[DeepLayers] ${file} 파싱 실패:`, e.message); }
       }
@@ -1901,7 +1944,15 @@ function loadCourseDB() {
           const b = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
           if (Array.isArray(b.fields))  out.catalog.fields = b.fields;
           if (b.courses && !Array.isArray(b.courses)) Object.assign(out.catalog.courses, b.courses);
-          if (Array.isArray(b.lessons)) out.lessons.push(...b.lessons.filter(l => l && l.id && l.title));
+          if (Array.isArray(b.lessons)) {
+            out.lessons.push(...b.lessons.filter(l => l && l.id && l.title).map(l => {
+              const nl = { ...l };
+              if (Array.isArray(nl.terms)) nl.terms = _normalizeTerms(nl.terms);
+              if (nl.level === 'Lv.3') nl.visual_aid = null;
+              else if ('visual_aid' in nl) nl.visual_aid = _normalizeVisualAid(nl.id, nl.visual_aid, nl.level);
+              return nl;
+            }));
+          }
           if (Array.isArray(b.english_groups)) out.english = b.english_groups.filter(g => g && g.id && Array.isArray(g.themes));
           /* 역사 연표 지도(11-22) — history_themes.json(시대 테마·기업 이야기·같은 주제 합치기), history_backbone.json(큰 사건) */
           if (Array.isArray(b.themes) && Array.isArray(b.business)) out.historyThemes = { themes: b.themes, business: b.business, aliases: b.aliases || {} };
@@ -5952,7 +6003,7 @@ function _kmapCatalog() {
   const cat = {};
   const put = (id, base, text, names) => {
     const d = layers.deep[id];
-    const deepText = d ? [d.lesson, d.background, d.after, ...(d.terms || []).map(t => `${t.t} ${t.d}`)].join(' ') : '';
+    const deepText = d ? [d.lesson, d.background, d.after, ...(d.terms || []).map(t => `${t.term || t.t || ''} ${t.easy || t.d || ''}`)].join(' ') : '';
     cat[id] = { node: { id, ...base, lesson: d?.lesson || undefined },
                 text: `${base.title} ${text} ${deepText}`,
                 names: [...new Set(names.map(n => String(n || '').trim()))].filter(n => n.length >= 2 && n.length <= 14 && !KMAP_STOP.has(n)) };
@@ -6109,7 +6160,28 @@ app.get('/api/knowledge-map/item/:id', (req, res) => {
     let feed = null;
     if (hit) {
       const { saved, savedBy, savedEntries, ...rest } = hit.f;   // 다른 유저의 저장 흔적은 내보내지 않는다
-      feed = rest;
+      feed = { ...rest, deep: _deepOf(id) || rest.deep || null };
+    } else if (qsrc && qsrc.kind === 'history' && qsrc.h) {
+      const h = qsrc.h;
+      const dp = _deepOf(id) || qsrc.deep || null;
+      const sObj = loadDeepLayers().series.find(s => (s.items || []).includes(id));
+      feed = {
+        type: 'humanities',
+        subType: 'history',
+        item_id: id,
+        label: h.field || '지식',
+        field: h.field || '역사',
+        era: h.era || h.field || '',
+        period: h.period || dp?.period || '',
+        region: h.region || dp?.region || '',
+        title: h.title || '',
+        summary: h.summary || '',
+        behindStory: h.behind_story || '',
+        lesson: h.lesson || dp?.lesson || '',
+        deep: dp,
+        series: sObj ? { id: sObj.id, title: sObj.title, no: sObj.items.indexOf(id) + 1, total: sObj.items.length } : null,
+        preview: true,
+      };
     }
     res.json({
       success: true,

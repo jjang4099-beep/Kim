@@ -1756,6 +1756,7 @@ Object.assign(Mob, {
     if (state.record) this._hmMarkToday?.(state.record);
   },
   _rdSaveBtn(f) {
+    if (!f || f.preview || !f.date || !f.subId) return '';
     return f.saved
       ? `<button type="button" class="rd-save saved" disabled>담았어요</button>`
       : `<button type="button" class="rd-save" data-sub="${f.subId}" data-date="${f.date}" onclick="Mob.rdSave(this)">담기</button>`;
@@ -1791,9 +1792,13 @@ Object.assign(Mob, {
   _rdSec(label, html, cls = '') {
     return html ? `<section class="rd-sec ${cls}"><h3>${label}</h3>${html}</section>` : '';
   },
-  /* 깊이 읽기 접기 — 역사·지혜 공용(배경 / 알아 두면 좋은 말 / 그 후) */
+  /* 깊이 읽기 접기 — 구형 {t, d} 및 v2.1 {term, easy} 단일 어댑터 흡수 */
   _rdDeepHTML(dp = {}) {
-    const e = s => this._hmEsc(s), terms = dp.terms || [];
+    const e = s => this._hmEsc(s);
+    const terms = (dp.terms || [])
+      .filter(t => t && typeof t === 'object')
+      .map(t => ({ t: t.term ?? t.t ?? '', d: t.easy ?? t.d ?? '' }))
+      .filter(t => t.t || t.d);
     if (!dp.background && !dp.after && !terms.length) return '';
     const what = [dp.background && '배경', terms.length && '알아 두면 좋은 말', dp.after && '그 후'].filter(Boolean).join(', ');
     return `<details class="rd-deep"><summary>더 깊이 읽기<small>${what}</small></summary>

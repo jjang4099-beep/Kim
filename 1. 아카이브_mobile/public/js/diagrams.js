@@ -919,8 +919,59 @@ Object.assign(Mob, {
     return ids.size;
   },
 
-  /* 본문/카드 안에 바로 삽입되는 수첩 시각 자료(원화·초상화 사진 + 움직이는 원리 도식) HTML */
+  /* v2.1 인라인 visual_aid(수첩 SVG / 퍼블릭 도메인 이미지 / Lv.3 도식 생략) 렌더러 */
+  _v21VisualAidHTML(item) {
+    if (!item || typeof item !== 'object') return undefined;
+    const dp = item.deep || null;
+    const lvl = dp?.level || item.level || '';
+    // Lv.3 워룸은 도식 영역 자체를 렌더링하지 않는다
+    if (lvl === 'Lv.3') return '';
+    const hasDeepVa = !!(dp && Object.prototype.hasOwnProperty.call(dp, 'visual_aid'));
+    const hasItemVa = Object.prototype.hasOwnProperty.call(item, 'visual_aid');
+    if (!hasDeepVa && !hasItemVa) return undefined;
+
+    const va = hasDeepVa ? dp.visual_aid : item.visual_aid;
+    // visual_aid === null 이면 도식 영역 비노출
+    if (va === null || typeof va !== 'object') return '';
+
+    const e = s => this._hmEsc(s);
+    const itemId = item.item_id || item.feedData?.item_id || item.id || '';
+
+    if (va.type === 'public_domain_image') {
+      // 실제 public/img/know/{ID}.jpg 파일이 존재할 때만 표시, 없으면 깔끔히 숨김
+      if (va._exists !== true) return '';
+      const imgSrc = va.img || String(va.target_path || `img/know/${itemId}.jpg`).replace(/^\/?public\//, '');
+      return `<figure class="dg-card dg-photo-card is-v21-photo" data-dg-visual="${e(itemId)}">
+        ${va.title ? `<div class="dg-head">
+          <span class="dg-kicker">원화 · 사료 보기</span>
+          <strong class="dg-title">${e(va.title)}</strong>
+        </div>` : ''}
+        <div class="dg-photo-frame">
+          <img class="dg-photo-img" src="${e(imgSrc)}" alt="${e(va.title || itemId)}" loading="lazy" decoding="async" onerror="this.closest('figure')?.remove()"/>
+        </div>
+        ${va.caption ? `<figcaption class="dg-cap">${e(va.caption)}</figcaption>` : ''}
+        ${va.source_note ? `<p class="dg-credit">${e(va.source_note)}</p>` : ''}
+      </figure>`;
+    }
+
+    if (va.type === 'svg_diagram' && va.svg_code) {
+      return `<figure class="dg-card is-v21-notebook" data-dg-v21="${e(itemId)}">
+        ${va.title ? `<div class="dg-head">
+          <span class="dg-kicker">수첩 원리 도식</span>
+          <strong class="dg-title">${e(va.title)}</strong>
+        </div>` : ''}
+        <div class="dg-stage is-v21-svg">${va.svg_code}</div>
+        ${va.description ? `<figcaption class="dg-cap">${e(va.description)}</figcaption>` : ''}
+      </figure>`;
+    }
+
+    return '';
+  },
+
+  /* 본문/카드 안에 바로 삽입되는 수첩 시각 자료(v2.1 인라인 visual_aid 우선 + 구형 도식·원화 폴백) HTML */
   diagramHTML(item, opts = {}) {
+    const v21 = this._v21VisualAidHTML(item);
+    if (v21 !== undefined) return v21;
     const photoHtml = opts.noVisual ? '' : this.visualHTML(item);
     const d = this._diagramFind(item);
     if (!d) return photoHtml;

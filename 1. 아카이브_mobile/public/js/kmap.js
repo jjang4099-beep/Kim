@@ -351,6 +351,9 @@ Object.assign(Mob, {
       const guard = gotRelic ? `<button type="button" class="hm-link km-guard-btn" onclick="Mob.encyGuardOpen('${c.id}')">${c.answer ? '내 답 보기' : '수문장 앞에 서기'}</button>` : '';
       const diagCount = this.diagramCourseCount?.(c.id) || 0;
       const diagBtn = diagCount ? `<button type="button" class="hm-link km-diag-btn" onclick="Mob.diagramPreview('${c.id}')">도식 · 원화 보기 (${diagCount}편)</button>` : '';
+      const epList = Array.isArray(c.items) && c.items.length
+        ? `<details class="km-ep-list"><summary>수록 편 보기 (${c.items.length}편)</summary><ul>${c.items.map((x, i) => `<li><button type="button" class="km-ep-btn" data-ep-id="${e(x.id)}" onclick="Mob.encyReadOriginal('${e(x.id)}')"><span>${i + 1}</span><b>${e(x.title)}</b></button></li>`).join('')}</ul></details>`
+        : '';
       return `<li class="km-row${c.id === d.current ? ' is-cur' : ''}">
         <div class="km-row-top"><b>${e(c.title)}</b><span>${n} / ${c.total}편</span></div>
         <ol class="ms-ticks" aria-label="${c.total}편 중 ${n}편 읽음">${c.items.map((x, i) => `<li class="${mark(x) ? 'is-got' : ''}${!mark(x) && i === n ? ' is-next' : ''}"></li>`).join('')}</ol>
@@ -360,6 +363,7 @@ Object.assign(Mob, {
           <div class="km-row-cta">${foot}</div>
         </div>
         ${(guard || diagBtn) ? `<div class="km-row-guard">${guard}${diagBtn}</div>` : ''}
+        ${epList}
       </li>`;
     }).join('')}</ul>`;
   },

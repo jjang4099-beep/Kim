@@ -11,7 +11,7 @@ const { normalizeTerms } = require('../../public/lib/deepLayer');
 const STATUSES = ['draft', 'reviewed', 'approved', 'merged', 'rejected'];
 
 /** 분야 ID → 본문(lessons)의 field 값 — server.js COURSE_FIELD_CATEGORY가 이 한국어 이름으로 분류한다 */
-const FIELD_LABEL = { history: '역사', economy: '경제', science: '과학', mech: '기계공학', elec: '전기공학', art: '미술' };
+const FIELD_LABEL = { history: '역사', leadership: '인문·리더십', economy: '경제', science: '과학', mech: '기계공학', elec: '전기공학', art: '미술' };
 
 /** 중고급 초안(meta 'lv2_lv3_advanced', 항목 'lv2_history_vs'·'lv3_war_room' 등)은 앱에서 세 연재로 나뉜다 —
     Lv.3 → deep_lv3_dilemma(시대의 딜레마), Lv.2 → 글 번호 갈래(LV2_WTH_…)가 공학·과학이면 deep_lv2_tech, 아니면 deep_lv2_society */

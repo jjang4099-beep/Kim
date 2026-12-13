@@ -27,34 +27,47 @@ Object.assign(Mob, {
   },
 
   /* ══════════════════════════════════════════
-     오늘의 지식 구성(개수·분야) & 메인 [오늘] 순서 설정(12-10)
+     통합 최대 5슬롯 지식·영어 편성 & 홈 [오늘] 순서 설정(12-13)
   ══════════════════════════════════════════ */
   _HP_FIELDS: [
-    { id: 'history', label: '역사',     group: '인문' },
-    { id: 'art',     label: '미술',     group: '인문' },
-    { id: 'economy', label: '경제',     group: '사회' },
-    { id: 'science', label: '기초과학', group: '과학·공학' },
-    { id: 'mech',    label: '기계공학', group: '과학·공학' },
-    { id: 'elec',    label: '전기공학', group: '과학·공학' },
+    { id: 'english',    label: '영어',             sub: '짧은 영어 읽기와 표현 (선택 · 최대 1편)', max: 1, group: '언어' },
+    { id: 'history',    label: '역사',             sub: '한국사 · 세계사와 지정학 · 생활의 역사',   max: 2, group: '인문' },
+    { id: 'leadership', label: '인문 · 리더십',    sub: '리더십과 결단 · 사고 모델 · 전략 워룸',    max: 2, group: '인문' },
+    { id: 'wisdom',     label: '지혜 · 고전',      sub: '동서양 고전 · 옛이야기 고사성어 · 인사이트', max: 2, group: '인문' },
+    { id: 'art',        label: '미술 · 디자인',    sub: '동서양 미술사 · 명화 코드 · 공간 디자인',  max: 2, group: '인문' },
+    { id: 'economy',    label: '경제',             sub: '거시경제 · 금융의 역사 · 행동경제학',       max: 2, group: '사회' },
+    { id: 'science',    label: '기초과학',         sub: '물리 · 화학 · 생명과 지구 · 날씨',          max: 2, group: '과학·공학' },
+    { id: 'mech',       label: '기계 · 건축공학',  sub: '자동차 · 기계 원리 · 건축과 모빌리티',     max: 2, group: '과학·공학' },
+    { id: 'elec',       label: '전기 · 디지털공학', sub: '전기 · 반도체 · 배터리 · AI 시스템',       max: 2, group: '과학·공학' },
   ],
   _HP_SCI_IDS: ['science', 'mech', 'elec'],
   _HP_BLOCKS: {
     english:   { label: '오늘의 영어',     sub: '짧은 영어 읽기 한 편' },
-    knowledge: { label: '오늘의 지식',     sub: '선택한 분야·개수만큼 순서대로' },
-    wisdom:    { label: '오늘의 지혜',     sub: '고전 · 고사성어 · 인사이트' },
+    knowledge: { label: '오늘의 지식',     sub: '편성한 지식 · 지혜 슬롯 순서대로' },
     diary:     { label: '오늘의 한 페이지', sub: '사진 한 장과 하루 기록' },
+  },
+
+  _hpFieldLabel(fid) {
+    return this._HP_FIELDS.find(x => x.id === fid)?.label || fid;
   },
 
   _renderHomePrefs(resp) {
     const box = el('homePrefsBody'); if (!box) return;
     const u = resp?.user || {};
-    const kp = u.knowledge_prefs || { count: 1, fields: [] };
-    const order = Array.isArray(u.home_order) ? [...u.home_order] : this._hmHomeOrder();
+    const rawSlots = Array.isArray(u.delivery_slots) && u.delivery_slots.length
+      ? u.delivery_slots
+      : (Array.isArray(u.knowledge_prefs?.slots) && u.knowledge_prefs.slots.length
+        ? u.knowledge_prefs.slots
+        : [{ field: 'english', courseId: '' }, { field: 'history', courseId: '' }, { field: 'wisdom', courseId: 'w:mixed' }]);
+    const slots = rawSlots.map(s => ({ field: s.field, courseId: s.courseId || '', ...(s.reread ? { reread: { ...s.reread } } : {}) }));
+    const rawOrder = Array.isArray(u.home_order) ? u.home_order : this._hmHomeOrder();
+    const order = [...new Set(rawOrder.filter(k => ['english', 'knowledge', 'diary'].includes(k)))];
+    ['english', 'knowledge', 'diary'].forEach(k => { if (!order.includes(k)) order.push(k); });
+
     state.homePrefs = {
-      count: Math.max(1, Math.min(5, Number(kp.count) || 1)),
-      fields: Array.isArray(kp.fields) ? [...kp.fields] : [],
+      slots,
       order,
-      sciOpen: Array.isArray(kp.fields) && kp.fields.some(f => this._HP_SCI_IDS.includes(f)),
+      sciOpen: slots.some(s => this._HP_SCI_IDS.includes(s.field)),
     };
     this._drawHomePrefs();
   },
@@ -65,80 +78,91 @@ Object.assign(Mob, {
     if (!box || !hp) return;
     const e = s => this._hmEsc ? this._hmEsc(s) : String(s || '');
 
-    const countBtns = [1, 2, 3, 4, 5].map(n =>
-      `<button type="button" class="hp-cnt-btn${hp.count === n ? ' is-on' : ''}" aria-pressed="${hp.count === n}" onclick="Mob._hpSetCount(${n})">${n}편</button>`
-    ).join('');
+    const total = hp.slots.length;
+    const countOf = fid => hp.slots.filter(s => s.field === fid).length;
+    const hasEn = countOf('english') > 0;
+    const kSlots = hp.slots.filter(s => s.field !== 'english');
 
-    const topFields = [
-      { id: 'history', label: '역사' },
-      { id: 'art',     label: '미술' },
-      { id: 'economy', label: '경제' },
-    ];
-    const sciPicked = this._HP_SCI_IDS.filter(id => hp.fields.includes(id));
-    const sciOn = sciPicked.length > 0;
-    const topBtns = topFields.map(f => {
-      const idx = hp.fields.indexOf(f.id);
-      const on = idx >= 0;
-      return `<button type="button" class="hp-field-btn${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="Mob._hpToggleField('${f.id}')">
-        <span>${e(f.label)}</span>${on ? `<em class="hp-ord">${idx + 1}</em>` : ''}
-      </button>`;
-    }).join('') + `<button type="button" class="hp-field-btn is-sci-parent${sciOn ? ' is-on' : ''}${hp.sciOpen ? ' is-open' : ''}" aria-expanded="${!!(hp.sciOpen || sciOn)}" onclick="Mob._hpToggleSciGroup()">
-        <span>과학 · 공학</span>${sciOn ? `<em class="hp-ord">${sciPicked.length}</em>` : '<small class="hp-caret">▾</small>'}
-      </button>`;
+    const renderStepperRow = (f, isSub = false) => {
+      const cnt = countOf(f.id);
+      const canDec = cnt > 0 && total > 1;
+      const canInc = cnt < f.max && total < 5;
+      return `<div class="hp-slot-row${cnt > 0 ? ' is-on' : ''}${isSub ? ' is-sub' : ''}">
+        <div class="hp-slot-info">
+          <b>${e(f.label)}</b>
+          <small>${e(f.sub)}</small>
+        </div>
+        <div class="hp-stepper" role="group" aria-label="${e(f.label)} 편수">
+          <button type="button" class="hp-st-btn" ${canDec ? '' : 'disabled'} aria-label="${e(f.label)} 줄이기" onclick="Mob._hpStepField('${f.id}',-1)">−</button>
+          <span class="hp-st-val${cnt > 0 ? ' is-on' : ''}">${cnt === 0 ? (f.id === 'english' ? '안 받음' : '0편') : `${cnt}편`}</span>
+          <button type="button" class="hp-st-btn" ${canInc ? '' : 'disabled'} aria-label="${e(f.label)} 늘리기" onclick="Mob._hpStepField('${f.id}',1)">+</button>
+        </div>
+      </div>`;
+    };
 
-    const sciSubBtns = this._HP_SCI_IDS.map(fid => {
-      const fm = this._HP_FIELDS.find(x => x.id === fid);
-      const idx = hp.fields.indexOf(fid);
-      const on = idx >= 0;
-      return `<button type="button" class="hp-sci-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="Mob._hpToggleField('${fid}')">
-        <span>${e(fm?.label || fid)}</span>${on ? `<em class="hp-ord">${idx + 1}</em>` : ''}
-      </button>`;
-    }).join('');
-    const sciDrawer = (hp.sciOpen || sciOn)
-      ? `<div class="hp-sci-sub" role="group" aria-label="과학·공학 세부 분야">
-          <span class="hp-sci-sub-lbl">과학 안에서 원하는 분야를 골라 보세요</span>
-          <div class="hp-sci-row">${sciSubBtns}</div>
-        </div>`
+    const topIds = ['english', 'history', 'leadership', 'wisdom', 'art', 'economy'];
+    const topRows = topIds.map(id => renderStepperRow(this._HP_FIELDS.find(x => x.id === id))).join('');
+
+    const sciCount = this._HP_SCI_IDS.reduce((n, id) => n + countOf(id), 0);
+    const sciOpen = !!(hp.sciOpen || sciCount > 0);
+    const sciParent = `<button type="button" class="hp-sci-toggle${sciCount > 0 ? ' is-on' : ''}${sciOpen ? ' is-open' : ''}" aria-expanded="${sciOpen}" onclick="Mob._hpToggleSciGroup()">
+      <div class="hp-slot-info">
+        <b>과학 · 공학</b>
+        <small>기초과학 · 기계·건축공학 · 전기·디지털공학 세부 선택</small>
+      </div>
+      <span class="hp-sci-badge">${sciCount > 0 ? `${sciCount}편 선택` : '펼치기'} <i>${sciOpen ? '▴' : '▾'}</i></span>
+    </button>`;
+    const sciDrawer = sciOpen
+      ? `<div class="hp-sci-drawer">${this._HP_SCI_IDS.map(id => renderStepperRow(this._HP_FIELDS.find(x => x.id === id), true)).join('')}</div>`
       : '';
 
-    const pickedLine = hp.fields.length
+    // 동일 분야가 2개일 때 ①/② 표기
+    const kFieldTotal = {};
+    kSlots.forEach(s => { kFieldTotal[s.field] = (kFieldTotal[s.field] || 0) + 1; });
+    const kFieldSeen = {};
+    const pickedLine = kSlots.length
       ? `<div class="hp-picked">
-          <span class="hp-picked-lbl">배달 순서</span>
-          <div class="hp-picked-list">${hp.fields.map((fid, i) => {
-            const fm = this._HP_FIELDS.find(x => x.id === fid);
+          <span class="hp-picked-lbl">지식 · 지혜 배달 순서 (${kSlots.length}편)</span>
+          <div class="hp-picked-list">${kSlots.map((s, i) => {
+            kFieldSeen[s.field] = (kFieldSeen[s.field] || 0) + 1;
+            const suffix = kFieldTotal[s.field] > 1 ? ` ${kFieldSeen[s.field] === 1 ? '①' : '②'}` : '';
+            const lbl = `${this._hpFieldLabel(s.field)}${suffix}`;
             return `<span class="hp-picked-pill">
-              <b>${i + 1}. ${e(fm?.label || fid)}</b>
-              ${i > 0 ? `<button type="button" class="hp-mv" aria-label="${e(fm?.label || fid)} 앞으로" onclick="Mob._hpMoveField('${fid}',-1)">‹</button>` : ''}
-              ${i < hp.fields.length - 1 ? `<button type="button" class="hp-mv" aria-label="${e(fm?.label || fid)} 뒤로" onclick="Mob._hpMoveField('${fid}',1)">›</button>` : ''}
+              <b>${i + 1}. ${e(lbl)}</b>
+              ${i > 0 ? `<button type="button" class="hp-mv" aria-label="${e(lbl)} 앞으로" onclick="Mob._hpMoveKSlot(${i},-1)">‹</button>` : ''}
+              ${i < kSlots.length - 1 ? `<button type="button" class="hp-mv" aria-label="${e(lbl)} 뒤로" onclick="Mob._hpMoveKSlot(${i},1)">›</button>` : ''}
             </span>`;
           }).join('')}</div>
         </div>`
-      : '<p class="hp-hint">분야를 고르지 않으면 배우기에서 걷고 있는 길 위주로 받아 봐요.</p>';
+      : '';
 
-    const orderRows = hp.order.map((k, i) => {
+    const visibleOrder = hp.order.filter(k => (k !== 'english' || hasEn) && (k !== 'knowledge' || kSlots.length > 0));
+    const orderRows = visibleOrder.map((k, i) => {
       const m = this._HP_BLOCKS[k] || { label: k, sub: '' };
       const sub = k === 'knowledge'
-        ? (hp.fields.length ? `${hp.fields.map(f => this._HP_FIELDS.find(x => x.id === f)?.label || f).join(' · ')} (${hp.count}편)` : `하루 ${hp.count}편`)
+        ? `${kSlots.map(s => this._hpFieldLabel(s.field)).join(' · ')} (${kSlots.length}편)`
         : m.sub;
       return `<li class="hp-order-row">
         <span class="hp-order-num">${i + 1}</span>
         <div class="hp-order-txt"><b>${e(m.label)}</b><small>${e(sub)}</small></div>
         <div class="hp-order-acts">
           <button type="button" class="hp-step-btn" ${i === 0 ? 'disabled' : ''} aria-label="${e(m.label)} 위로" onclick="Mob._hpMoveBlock('${k}',-1)">↑</button>
-          <button type="button" class="hp-step-btn" ${i === hp.order.length - 1 ? 'disabled' : ''} aria-label="${e(m.label)} 아래로" onclick="Mob._hpMoveBlock('${k}',1)">↓</button>
+          <button type="button" class="hp-step-btn" ${i === visibleOrder.length - 1 ? 'disabled' : ''} aria-label="${e(m.label)} 아래로" onclick="Mob._hpMoveBlock('${k}',1)">↓</button>
         </div>
       </li>`;
     }).join('');
 
     box.innerHTML = `
       <div class="hp-group">
-        <p class="hp-sub-lbl">하루에 받을 지식 편 수</p>
-        <div class="hp-cnt-row" role="group" aria-label="하루 지식 편 수">${countBtns}</div>
-      </div>
-      <div class="hp-group">
-        <p class="hp-sub-lbl">받을 지식 분야 (과학 안에서 공학 세부 선택)</p>
-        <div class="hp-field-grid is-4" role="group" aria-label="지식 분야 선택">${topBtns}</div>
-        ${sciDrawer}
+        <div class="hp-head-bar">
+          <p class="hp-sub-lbl">분야별 하루 받을 편수 (최대 5편 · 분야당 최대 2편)</p>
+          <span class="hp-total-pill${total >= 5 ? ' is-full' : ''}"><b>${total}</b> / 5편</span>
+        </div>
+        <div class="hp-slot-list">
+          ${topRows}
+          ${sciParent}
+          ${sciDrawer}
+        </div>
         ${pickedLine}
       </div>
       <div class="hp-group">
@@ -152,53 +176,73 @@ Object.assign(Mob, {
   _hpToggleSciGroup() {
     if (!state.homePrefs) return;
     const hp = state.homePrefs;
-    const anyOn = this._HP_SCI_IDS.some(id => hp.fields.includes(id));
-    if (!hp.sciOpen && !anyOn) {
+    const anyOn = hp.slots.some(s => this._HP_SCI_IDS.includes(s.field));
+    if (anyOn) {
+      toast('선택된 과학·공학 분야를 0편으로 줄이면 접을 수 있어요');
       hp.sciOpen = true;
-    } else if (hp.sciOpen && !anyOn) {
-      hp.sciOpen = false;
     } else {
       hp.sciOpen = !hp.sciOpen;
     }
     this._drawHomePrefs();
   },
 
-  _hpSetCount(n) {
-    if (!state.homePrefs) return;
-    state.homePrefs.count = Math.max(1, Math.min(5, Number(n) || 1));
-    this._drawHomePrefs();
-  },
+  _hpStepField(fid, delta) {
+    const hp = state.homePrefs;
+    if (!hp) return;
+    const meta = this._HP_FIELDS.find(x => x.id === fid);
+    if (!meta) return;
+    const cur = hp.slots.filter(s => s.field === fid).length;
 
-  _hpToggleField(fid) {
-    if (!state.homePrefs) return;
-    const arr = state.homePrefs.fields;
-    const idx = arr.indexOf(fid);
-    if (idx >= 0) {
-      arr.splice(idx, 1);
-    } else {
-      arr.push(fid);
-      if (arr.length > state.homePrefs.count && arr.length <= 5) {
-        state.homePrefs.count = arr.length;
+    if (delta > 0) {
+      if (hp.slots.length >= 5) { toast('하루 최대 5편까지 편성할 수 있어요'); return; }
+      if (cur >= meta.max) { toast(`${meta.label} 분야는 최대 ${meta.max}편까지 받을 수 있어요`); return; }
+      if (fid === 'english') {
+        hp.slots.unshift({ field: 'english', courseId: '' });
+      } else {
+        const newSlot = { field: fid, courseId: fid === 'wisdom' ? 'w:mixed' : '' };
+        let lastSame = -1;
+        hp.slots.forEach((s, idx) => { if (s.field === fid) lastSame = idx; });
+        if (lastSame >= 0) hp.slots.splice(lastSame + 1, 0, newSlot);
+        else hp.slots.push(newSlot);
+      }
+    } else if (delta < 0) {
+      if (cur <= 0) return;
+      if (hp.slots.length <= 1) { toast('최소 1편은 남겨 두어야 해요'); return; }
+      for (let i = hp.slots.length - 1; i >= 0; i--) {
+        if (hp.slots[i].field === fid) {
+          hp.slots.splice(i, 1);
+          break;
+        }
       }
     }
     this._drawHomePrefs();
   },
 
-  _hpMoveField(fid, dir) {
-    if (!state.homePrefs) return;
-    const arr = state.homePrefs.fields;
-    const i = arr.indexOf(fid), j = i + dir;
-    if (i < 0 || j < 0 || j >= arr.length) return;
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+  _hpMoveKSlot(kIdx, dir) {
+    const hp = state.homePrefs;
+    if (!hp) return;
+    const enSlots = hp.slots.filter(s => s.field === 'english');
+    const kSlots = hp.slots.filter(s => s.field !== 'english');
+    const j = kIdx + dir;
+    if (kIdx < 0 || j < 0 || kIdx >= kSlots.length || j >= kSlots.length) return;
+    [kSlots[kIdx], kSlots[j]] = [kSlots[j], kSlots[kIdx]];
+    hp.slots = [...enSlots, ...kSlots];
     this._drawHomePrefs();
   },
 
   _hpMoveBlock(key, dir) {
-    if (!state.homePrefs) return;
-    const arr = state.homePrefs.order;
-    const i = arr.indexOf(key), j = i + dir;
-    if (i < 0 || j < 0 || j >= arr.length) return;
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+    const hp = state.homePrefs;
+    if (!hp) return;
+    const hasEn = hp.slots.some(s => s.field === 'english');
+    const hasKnow = hp.slots.some(s => s.field !== 'english');
+    const vis = hp.order.filter(k => (k !== 'english' || hasEn) && (k !== 'knowledge' || hasKnow));
+    const vi = vis.indexOf(key), vj = vi + dir;
+    if (vi < 0 || vj < 0 || vj >= vis.length) return;
+    const otherKey = vis[vj];
+    const i1 = hp.order.indexOf(key), i2 = hp.order.indexOf(otherKey);
+    if (i1 >= 0 && i2 >= 0) {
+      [hp.order[i1], hp.order[i2]] = [hp.order[i2], hp.order[i1]];
+    }
     this._drawHomePrefs();
   },
 
@@ -209,23 +253,30 @@ Object.assign(Mob, {
       const r = await fetchJSON('/api/home-preferences', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ count: hp.count, fields: hp.fields, home_order: hp.order }),
+        body: JSON.stringify({ delivery_slots: hp.slots, home_order: hp.order }),
       }, 15000);
       if (!r?.success) throw new Error(r?.error || '저장 실패');
+      if (Array.isArray(r.delivery_slots)) {
+        hp.slots = r.delivery_slots.map(s => ({ ...s }));
+      }
       state.homeOrder = r.home_order || hp.order;
       state.courses = null;
       try { localStorage.setItem('home-today-order', JSON.stringify(state.homeOrder)); } catch {}
-      // 오늘 피드 즉시 다시 불러오기
-      try {
-        const fd = await fetchJSON('/api/daily-feed', {}, 20000);
-        if (fd?.success && fd.feeds) state.feedItems = Object.values(fd.feeds);
-      } catch {}
+      // 영어 상태와 오늘 피드 즉시 다시 불러오기
+      await Promise.allSettled([
+        this._enLoadToday?.(true),
+        (async () => {
+          const fd = await fetchJSON('/api/daily-feed', {}, 20000);
+          if (fd?.success && fd.feeds) state.feedItems = Object.values(fd.feeds);
+        })(),
+      ]);
+      this._drawHomePrefs();
       const box = el('hmToday');
       if (box) {
         box.innerHTML = this._hmTodayHTML(state.items || []);
         if (state.record) this._hmMarkToday(state.record);
       }
-      toast('저장했어요! 홈 [오늘]과 [배우기]에 바로 반영됐어요.', 'ok');
+      toast('편성을 저장했어요! 홈 [오늘]과 [배우기]에 바로 반영됐어요.', 'ok');
     } catch (err) {
       toast('저장하지 못했어요: ' + (err.message || ''), 'err');
     } finally {

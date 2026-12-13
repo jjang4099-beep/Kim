@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 20:11:50",
+  "generated_at": "2026-12-13 20:48:55",
   "total_series": 59,
   "total_course_episodes": 578,
   "total_unique_ids": 1877,
@@ -1628,8 +1628,8 @@
     {
       "series_id": "history_leadership",
       "series_title": "역사 속 리더십",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_decision",
       "id_prefix": "HI/LD",
       "episode_count": 10,
       "used_ids": [
@@ -1851,8 +1851,8 @@
     {
       "series_id": "deep_lv3_dilemma",
       "series_title": "고급 심화: 시대의 딜레마",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_dilemma",
       "id_prefix": "LV3_ART/LV3_DSN/LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_PSY/LV3_WAR",
       "episode_count": 15,
       "used_ids": [
@@ -1968,8 +1968,8 @@
     {
       "series_id": "historical_figures_choices",
       "series_title": "역사 속 인물, 선택의 기술",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_decision",
       "id_prefix": "FIG",
       "episode_count": 7,
       "used_ids": [
@@ -1994,8 +1994,8 @@
     {
       "series_id": "mental_models_tools",
       "series_title": "흔들리지 않는 사고의 도구들",
-      "field_id": "economy",
-      "group_id": "economy_deep",
+      "field_id": "leadership",
+      "group_id": "leadership_thinking",
       "id_prefix": "PSY",
       "episode_count": 7,
       "used_ids": [

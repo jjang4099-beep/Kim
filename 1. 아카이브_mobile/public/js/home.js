@@ -468,14 +468,11 @@ Object.assign(Mob, {
       if (load) load.style.display = 'none';
     }
 
-    /* ③ 배달 피드 미리보기 — 직장인(전문직) 모드 전용 */
+    /* ③ 배달 피드 미리보기 — 5슬롯 로컬 DB 기반이라 미생성 유저도 즉시 생성·반환 */
     if (state.feedItems.length > 0) return;
     try {
-      const status = await fetchJSON('/api/daily-feed/status', {}, 5000);
-      if (!status?.allReady) return;   /* 미생성 상태면 스킵 — 배달탭에서 생성 */
       if (this._welcomeFeedActive) return;
       const data = await fetchJSON(`/api/daily-feed?${modeParam}`, {}, 20000);
-      /* await 사이 온보딩 웰컴 피드가 먼저 표시됐을 수 있음 — 할당 직전 재확인(Feature 3 — 레이스 방지) */
       if (this._welcomeFeedActive) return;
       state.feedItems = parseFeedsArray(data?.feeds ?? data?.items ?? data);
       this.renderFeed(state.items);
@@ -629,11 +626,20 @@ Object.assign(Mob, {
         tasks.push({ part: 'english', group: 'en_expr', kicker: n ? `영어 표현 ${n}개` : '영어 표현',
           title: String(f.title || '오늘의 영어 표현').replace(/^\[[^\]]+\]\s*/, ''), sub: f.summary || '' });
       } else if (f.subId === 'daily_knowledge' || String(f.subId || '').startsWith('daily_knowledge_')) {
-        const sr = f.series;
-        const subParts = [f.period, f.region && !String(f.period || '').includes(f.region) ? f.region : ''].filter(Boolean);
-        tasks.push({ part: 'knowledge', group: f.subId,
-          kicker: sr ? `${f.field || '역사'}, ${sr.title} 연재 ${sr.no}편째` : (f.field || '역사'),
-          title: f.title || '오늘의 지식', sub: subParts.join(', ') });
+        if (['idiom', 'insight', 'liber'].includes(f.subType)) {
+          const w = f.subType === 'idiom'
+            ? { k: '지혜·고전, 옛이야기 고사성어', t: f.idiom ? `${f.idiom}${f.hanja ? ` (${f.hanja})` : ''}` : f.title, s: f.meaning }
+            : f.subType === 'insight'
+            ? { k: '지혜·고전, 오늘의 인사이트', t: f.topic || f.title, s: f.headline }
+            : { k: '지혜·고전, 동서양 고전', t: f.quote || f.title, s: [f.book, f.author && f.author !== f.book ? f.author : ''].filter(Boolean).join(', ') };
+          tasks.push({ part: 'knowledge', group: f.subId, kicker: w.k, title: w.t || '오늘의 지혜', sub: w.s || '' });
+        } else {
+          const sr = f.series;
+          const subParts = [f.period, f.region && !String(f.period || '').includes(f.region) ? f.region : ''].filter(Boolean);
+          tasks.push({ part: 'knowledge', group: f.subId,
+            kicker: sr ? `${f.field || '역사'}, ${sr.title} 연재 ${sr.no}편째` : (f.field || '역사'),
+            title: f.title || '오늘의 지식', sub: subParts.join(', ') });
+        }
       } else if (f.subId === 'daily_wisdom') {
         const w = f.subType === 'idiom'   ? { k: '오늘의 지혜, 고사성어', t: f.idiom || f.title, s: f.meaning }
                 : f.subType === 'insight' ? { k: '오늘의 지혜', t: f.topic || f.title, s: f.headline }
@@ -699,7 +705,7 @@ Object.assign(Mob, {
     const empty = !tasks.length ? `<p class="hm-quiet">오늘 받을 것을 준비하고 있어요. 잠시 뒤에 다시 열어 주세요.</p>` : '';
     const saved = savedToday.length ? `<div class="hm-block"><p class="hm-label">오늘 담은 것</p><ul class="hm-mini">${savedToday.slice(0, 4).map(i =>
         `<li>${e(this._hmItemLabel(i))}</li>`).join('')}</ul></div>` : '';
-    const orderLink = `<div class="hm-order-bar"><button type="button" class="hm-link hm-order-btn" onclick="Mob.hmOpenHomePrefs()">받을 지식 개수 · 화면 순서 바꾸기</button></div>`;
+    const orderLink = `<div class="hm-order-bar"><button type="button" class="hm-link hm-order-btn" onclick="Mob.hmOpenHomePrefs()">받을 지식 편성 · 화면 순서 바꾸기</button></div>`;
     return `${mainHTML}${empty}<p class="hm-note" id="hmNote"></p>${orderLink}${saved}${this._onThisDayHTML()}`;
   },
 

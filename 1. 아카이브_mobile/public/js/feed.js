@@ -1349,6 +1349,10 @@ Object.assign(Mob, {
         </label>
       </div>`;
 
+    /* 상태 칩 */
+    const chip = el('dpStatusChip');
+    if (chip) chip.textContent = `매일 ${user.delivery_time || '07:30'}`;
+
     /* ── 렌더링 ── */
     const subsList = el('dpSubsList');
     if (!subsList) return;
@@ -1369,10 +1373,6 @@ Object.assign(Mob, {
     } else {
       subsList.innerHTML = `<div style="padding:12px 0;font-size:13px;color:var(--text-3)">설정 로드 실패</div>`;
     }
-
-    /* 상태 칩 */
-    const chip = el('dpStatusChip');
-    if (chip) chip.textContent = `매일 ${user.delivery_time || '07:30'}`;
   },
 
   /* ── 피드별 상세 패널 토글 (범용) ── */
@@ -1502,9 +1502,11 @@ Object.assign(Mob, {
   /* 배달 설정 저장 */
   async _saveDeliverySettings() {
     const delivTime = el('dpDeliveryTime')?.value || '07:30';
-    /* 구독 토글만 수집 — 상세 패널 안의 테마 체크박스(sub_ 접두사 없음)는 제외 */
     const cbs = document.querySelectorAll('#dpSubsList input[type="checkbox"][id^="sub_"]');
-    const enabled_feeds = [...cbs].filter(c => c.checked).map(c => c.id.replace('sub_',''));
+    const payload = { delivery_time: delivTime };
+    if (cbs.length > 0) {
+      payload.enabled_feeds = [...cbs].filter(c => c.checked).map(c => c.id.replace('sub_', ''));
+    }
 
     const btn = el('dpSaveBtn');
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="mob-spin"></span> 저장 중…'; }
@@ -1513,11 +1515,11 @@ Object.assign(Mob, {
       await fetchJSON('/api/user/settings', {
         method : 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body   : JSON.stringify({ delivery_time: delivTime, enabled_feeds })
+        body   : JSON.stringify(payload)
       });
       const chip = el('dpStatusChip');
       if (chip) chip.textContent = `매일 ${delivTime}`;
-      toast('배달 설정을 저장했어요', 'ok');
+      toast('배달 시간을 저장했어요', 'ok');
     } catch {
       toast('설정 저장 실패', 'err');
     } finally {
@@ -1575,110 +1577,277 @@ Object.assign(Mob, {
     }
   },
 
+  _courseFieldBadgeClass(fid) {
+    if (fid === 'english') return 'is-en';
+    if (fid === 'wisdom') return 'is-wisdom';
+    if (fid === 'leadership') return 'is-lead';
+    return 'is-hist';
+  },
+
   _renderCourses() {
     const wrap = el('coursesWrap');
     const d = state.courses;
     if (!wrap || !d) return;
     const e = s => this._hmEsc(s);
     const all = d.fields.flatMap(f => f.groups.flatMap(g => g.courses.map(c => ({ ...c, field: f }))));
-    const cur = all.find(c => c.id === d.current);
-    const finished = all.filter(c => c.total && c.done === c.total)
+    const finished = all.filter(c => !c.isWisdomRoute && c.total && c.done === c.total)
       .map(c => ({ ...c, at: c.items.map(x => x.got).filter(Boolean).sort().pop() || '' }))
       .sort((a, b) => b.at.localeCompare(a.at));
     const dateKo = s => s ? `${Number(s.slice(5, 7))}월 ${Number(s.slice(8, 10))}일` : '';
 
-    /* 영어 한 줄 */
+    const slots = Array.isArray(d.delivery_slots) && d.delivery_slots.length
+      ? d.delivery_slots
+      : (Array.isArray(d.knowledge_prefs?.slots) ? d.knowledge_prefs.slots : [{ field: 'english', courseId: '' }, { field: 'history', courseId: '' }]);
+    const hasEn = slots.some(s => s.field === 'english');
+    const kSlots = slots.filter(s => s.field !== 'english');
+    const slotStates = Array.isArray(d.slot_states) ? d.slot_states : [];
+
+    /* 상단 편성 요약 바 */
+    const fieldCounts = [];
+    const seenSummary = new Map();
+    slots.forEach(s => {
+      const lbl = s.field === 'english' ? '영어' : (d.fields.find(f => f.id === s.field)?.label || s.field);
+      seenSummary.set(lbl, (seenSummary.get(lbl) || 0) + 1);
+    });
+    seenSummary.forEach((cnt, lbl) => fieldCounts.push(cnt > 1 ? `${lbl} ${cnt}` : lbl));
+    const summaryBar = `<div class="ms-summary-bar">
+      <div class="ms-summary-txt">
+        <span class="ms-summary-kicker">오늘 받는 편성 · <b>${slots.length} / 5편</b></span>
+        <small>${e(fieldCounts.join(' · '))}</small>
+      </div>
+      <button type="button" class="ms-slot-cfg-btn" onclick="Mob.openHomePrefsFromLearn()">분야 · 편수 바꾸기</button>
+    </div>`;
+
+    /* 영어 슬롯 카드 (영어 슬롯이 켜져 있을 때만 노출) */
     const en = state.english || {};
-    let enRow;
-    if (en.needProfile || !en.profile) {
-      enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
-          <p class="ms-title">아직 정하지 않았어요</p>
-          <details class="en-set ms-set" open><summary><span class="en-set-now">수준·주제 고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
-    } else {
-      const p = en.profile, ko = k => (en.topics.find(t => t.key === k) || {}).ko || k;
-      const lv = (en.levels.find(l => l.key === p.level) || {}).ko || '';
-      const topics = p.topics.filter(t => (en.topics.find(x => x.key === t) || {}).open).map(ko).join('·');
-      const bank = Object.values(en.bank || {}), mastered = bank.filter(b => b.status === 'mastered').length;
-      enRow = `<div class="ms-row"><span class="ms-field is-en">영어</span><div class="ms-main">
-          <details class="en-set ms-set"><summary><span class="ms-title">${e(`${topics}, ${lv}`)}</span><span class="en-set-btn">바꾸기</span></summary>${this._enSettingsHTML?.(p, en) || ''}</details>
-          <p class="ms-sub">${p.mode === 'weekday' ? '요일마다 정한 주제로' : '하루하루 다른 주제로'} 와요. ${bank.length ? `표현 ${bank.length}개를 만났어요${mastered ? `, 그중 ${mastered}개를 익혔어요` : ''}.` : '첫 글을 열면 표현이 쌓이기 시작해요.'}</p></div></div>`;
+    let enRow = '';
+    if (hasEn && !en.disabledByPrefs) {
+      if (en.needProfile || !en.profile) {
+        enRow = `<div class="ms-row ms-slot-card"><div class="ms-slot-head"><span class="ms-field is-en">영어</span></div><div class="ms-main">
+            <p class="ms-title">아직 수준과 주제를 정하지 않았어요</p>
+            <details class="en-set ms-set" open><summary><span class="en-set-now">수준 · 주제 고르기</span></summary>${this._enSettingsHTML?.({}, en) || ''}</details></div></div>`;
+      } else {
+        const p = en.profile, ko = k => (en.topics.find(t => t.key === k) || {}).ko || k;
+        const lv = (en.levels.find(l => l.key === p.level) || {}).ko || '';
+        const topics = p.topics.filter(t => (en.topics.find(x => x.key === t) || {}).open).map(ko).join(' · ');
+        const bank = Object.values(en.bank || {}), mastered = bank.filter(b => b.status === 'mastered').length;
+        enRow = `<div class="ms-row ms-slot-card"><div class="ms-slot-head"><span class="ms-field is-en">영어</span><span class="ms-slot-mode">매일 1편</span></div><div class="ms-main">
+            <details class="en-set ms-set"><summary><span class="ms-title">${e(`${topics}, ${lv}`)}</span><span class="en-set-btn">수준 · 주제 바꾸기</span></summary>${this._enSettingsHTML?.(p, en) || ''}</details>
+            <p class="ms-sub">${p.mode === 'weekday' ? '요일마다 정한 주제로' : '하루하루 다른 주제로'} 와요. ${bank.length ? `표현 ${bank.length}개를 만났어요${mastered ? `, 그중 ${mastered}개를 익혔어요` : ''}.` : '첫 글을 열면 표현이 쌓이기 시작해요.'}</p></div></div>`;
+      }
     }
 
-    /* 지금 읽는 연재 — 설정에서 고른 매일 받을 지식 분야를 모두 반영! */
-    /* 12-06: 다시 읽는 중인 과정은 눈금·편수를 다시 읽은 만큼(re)으로 */
+    /* 지식·지혜 슬롯 카드 (delivery_slots 1:1 매칭) */
     const prog = c => (c.again ? { n: c.again.done, mark: x => x.re, next: c.again.next } : { n: c.done, mark: x => x.got, next: c.next });
-    const ticks = c => { const p = prog(c); return `<ol class="ms-ticks" aria-label="${c.total}편 중 ${p.n}편 읽음">${c.items.map((x, i) => `<li class="${p.mark(x) ? 'is-got' : ''}${!p.mark(x) && i === p.n ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`; };
-
-    const kp = d.knowledge_prefs || { count: 1, fields: [] };
-    const prefFields = Array.isArray(kp.fields) ? kp.fields : [];
-    const renderCourseRow = (c, idxBadge = '') => {
+    const progressMeter = c => {
       const p = prog(c);
-      return `<div class="ms-row"><span class="ms-field is-hist">${e(c.field.label)}${idxBadge}</span><div class="ms-main">
-        <p class="ms-title">${e(c.title)}<span class="ms-count">${c.again ? '다시 읽는 중, ' : ''}${p.n} / ${c.total}편</span></p>
-        ${ticks(c)}
-        <p class="ms-sub">${p.next ? `다음 편, ${e(p.next)}` : '이 연재를 다 읽었어요.'}</p>
-        ${(d.chosen && cur && c.id === cur.id) ? `<button type="button" class="hm-link ms-auto" onclick="Mob._selectCourse('', this)">정해진 순서대로 받기로 돌리기</button>` : ''}
-      </div></div>`;
+      if (!c.items || c.items.length > 32) {
+        const pct = c.total > 0 ? Math.min(100, Math.round((p.n / c.total) * 100)) : 0;
+        return `<div class="ms-bar" role="progressbar" aria-valuenow="${p.n}" aria-valuemin="0" aria-valuemax="${c.total}"><i style="width:${pct}%"></i></div>`;
+      }
+      return `<ol class="ms-ticks" aria-label="${c.total}편 중 ${p.n}편 읽음">${c.items.map((x, i) => `<li class="${p.mark(x) ? 'is-got' : ''}${!p.mark(x) && i === p.n ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`;
     };
 
-    let knowledgeRows = '';
-    if (prefFields.length > 0) {
-      const seenCourseIds = new Set();
-      knowledgeRows = prefFields.map((fid, idx) => {
-        const fObj = d.fields.find(f => f.id === fid);
-        if (!fObj) return '';
-        const fCourses = fObj.groups.flatMap(g => g.courses.map(c => ({ ...c, field: fObj })));
-        let picked = (cur && cur.field.id === fid) ? cur : null;
-        if (!picked) picked = fCourses.find(c => c.again || (c.total && c.done < c.total));
-        if (!picked) picked = fCourses[0];
-        if (!picked) {
-          return `<div class="ms-row"><span class="ms-field is-hist">${e(fObj.label)}</span><div class="ms-main">
-            <p class="ms-title">${e(fObj.label)} 매일 받기</p>
-            <p class="ms-sub">설정에서 고른 ${idx + 1}번째 지식 분야예요.</p>
-          </div></div>`;
-        }
-        seenCourseIds.add(picked.id);
-        return renderCourseRow(picked);
-      }).join('');
-      if (cur && !seenCourseIds.has(cur.id)) {
-        knowledgeRows += renderCourseRow(cur);
+    const kFieldTotal = {};
+    kSlots.forEach(s => { kFieldTotal[s.field] = (kFieldTotal[s.field] || 0) + 1; });
+    const kFieldSeen = {};
+    const autoUsedCourses = new Set();
+    kSlots.forEach(s => { if (s.courseId) autoUsedCourses.add(s.courseId); });
+
+    const knowledgeRows = kSlots.map((slot, kIdx) => {
+      kFieldSeen[slot.field] = (kFieldSeen[slot.field] || 0) + 1;
+      const ordBadge = kFieldTotal[slot.field] > 1 ? ` ${kFieldSeen[slot.field] === 1 ? '①' : '②'}` : '';
+      const fObj = d.fields.find(f => f.id === slot.field);
+      const st = slotStates[kIdx] || {};
+      const badgeCls = this._courseFieldBadgeClass(slot.field);
+      const fieldLabel = `${fObj?.label || slot.field}${ordBadge}`;
+
+      if (!fObj) {
+        return `<div class="ms-row ms-slot-card"><div class="ms-slot-head"><span class="ms-field ${badgeCls}">${e(fieldLabel)}</span></div>
+          <div class="ms-main"><p class="ms-title">${e(fieldLabel)}</p><p class="ms-sub">과정을 불러오는 중이에요.</p></div></div>`;
       }
-      knowledgeRows += `<div class="ms-prefs-foot">
-        <span>설정에서 고른 매일 받을 지식 · 하루 ${kp.count}편</span>
-        <button type="button" class="hm-link" onclick="Mob.openHomePrefsFromLearn()">설정에서 바꾸기</button>
+
+      // 지혜·고전 '골고루 자동(w:mixed)' 모드
+      if (slot.field === 'wisdom' && (!slot.courseId || slot.courseId === 'w:mixed')) {
+        const pct = fObj.total > 0 ? Math.min(100, Math.round((fObj.done / fObj.total) * 100)) : 0;
+        return `<div class="ms-row ms-slot-card">
+          <div class="ms-slot-head">
+            <span class="ms-field ${badgeCls}">${e(fieldLabel)}</span>
+            <div class="ms-slot-actions">
+              <span class="ms-slot-mode">자동 순환</span>
+              <button type="button" class="ms-route-btn" onclick="Mob.openSlotRouteSheet(${kIdx})">길 바꾸기</button>
+            </div>
+          </div>
+          <div class="ms-main">
+            <p class="ms-title">고전 · 성어 · 인사이트 골고루<span class="ms-count">${fObj.done} / ${fObj.total}편</span></p>
+            <div class="ms-bar" role="progressbar" aria-valuenow="${fObj.done}" aria-valuemin="0" aria-valuemax="${fObj.total}"><i style="width:${pct}%"></i></div>
+            <p class="ms-sub">${st.todayTitle ? `오늘 편, ${e(st.todayTitle)}` : '동서양 고전, 옛이야기 고사성어, 인사이트를 하루씩 번갈아 받아요.'}</p>
+          </div>
+        </div>`;
+      }
+
+      // 역사 시대 테마(h:...) 직접 선택된 경우
+      if (slot.courseId && slot.courseId.startsWith('h:')) {
+        return `<div class="ms-row ms-slot-card">
+          <div class="ms-slot-head">
+            <span class="ms-field ${badgeCls}">${e(fieldLabel)}</span>
+            <div class="ms-slot-actions">
+              <span class="ms-slot-mode is-pinned">직접 고른 테마</span>
+              <button type="button" class="ms-route-btn" onclick="Mob.openSlotRouteSheet(${kIdx})">길 바꾸기</button>
+            </div>
+          </div>
+          <div class="ms-main">
+            <p class="ms-title">역사 시대 테마 (${e(slot.courseId.slice(2))})</p>
+            <p class="ms-sub">${st.todayTitle ? `오늘 편, ${e(st.todayTitle)}` : '선택한 시대 테마의 이야기를 차례로 받고 있어요.'}</p>
+          </div>
+        </div>`;
+      }
+
+      const fCourses = fObj.groups.flatMap(g => g.courses.map(c => ({ ...c, groupLabel: g.label, field: fObj })));
+      let picked = null;
+      if (slot.courseId) picked = fCourses.find(c => c.id === slot.courseId) || null;
+      if (!picked && st.activeCourseId) picked = fCourses.find(c => c.id === st.activeCourseId) || null;
+      if (!picked) picked = fCourses.find(c => !autoUsedCourses.has(c.id) && (c.again || (c.total && c.done < c.total))) || null;
+      if (!picked) picked = fCourses.find(c => c.total && c.done < c.total) || fCourses[0] || null;
+      if (picked) autoUsedCourses.add(picked.id);
+
+      if (!picked) {
+        return `<div class="ms-row ms-slot-card">
+          <div class="ms-slot-head">
+            <span class="ms-field ${badgeCls}">${e(fieldLabel)}</span>
+            <button type="button" class="ms-route-btn" onclick="Mob.openSlotRouteSheet(${kIdx})">길 바꾸기</button>
+          </div>
+          <div class="ms-main"><p class="ms-title">${e(fObj.label)} 매일 받기</p><p class="ms-sub">이 분야의 이야기를 순서대로 받아요.</p></div>
+        </div>`;
+      }
+
+      const p = prog(picked);
+      const isPinned = !!slot.courseId && slot.courseId !== 'w:mixed';
+      const previewItems = (picked.items || []).slice(0, 30);
+      const epDetails = previewItems.length
+        ? `<details class="km-ep-list ms-ep-list"><summary>수록 편 보기 (${picked.items.length}편)</summary><ul>${previewItems.map((x, i) => `<li><button type="button" class="km-ep-btn" onclick="Mob.encyReadOriginal('${e(x.id)}')"><span>${i + 1}</span><b>${e(x.title)}${x.got ? ' · 읽음' : ''}</b></button></li>`).join('')}${picked.items.length > 30 ? `<li class="ms-ep-more">외 ${picked.items.length - 30}편이 더 있어요</li>` : ''}</ul></details>`
+        : '';
+
+      return `<div class="ms-row ms-slot-card">
+        <div class="ms-slot-head">
+          <span class="ms-field ${badgeCls}">${e(fieldLabel)}</span>
+          <div class="ms-slot-actions">
+            <span class="ms-slot-mode${isPinned ? ' is-pinned' : ''}">${picked.again ? '다시 읽는 중' : (isPinned ? '직접 고른 길' : '자동 순서')}</span>
+            <button type="button" class="ms-route-btn" onclick="Mob.openSlotRouteSheet(${kIdx})">길 바꾸기</button>
+          </div>
+        </div>
+        <div class="ms-main">
+          <p class="ms-title">${e(picked.title)}<span class="ms-count">${p.n} / ${picked.total}편</span></p>
+          ${progressMeter(picked)}
+          <p class="ms-sub">${st.todayTitle ? `오늘 편, ${e(st.todayTitle)}` : (p.next ? `다음 편, ${e(p.next)}` : '이 과정을 끝까지 읽었어요. 길 바꾸기로 새 과정을 골라 보세요.')}</p>
+          ${epDetails}
+        </div>
       </div>`;
-    } else if (cur) {
-      knowledgeRows = renderCourseRow(cur) + `<div class="ms-prefs-foot">
-        <span>하루 ${kp.count}편 자동 순서로 받는 중</span>
-        <button type="button" class="hm-link" onclick="Mob.openHomePrefsFromLearn()">받을 지식 설정</button>
-      </div>`;
-    } else {
-      knowledgeRows = `<div class="ms-row"><span class="ms-field is-hist">지식</span><div class="ms-main"><p class="ms-title">아직 고른 과정이 없어요</p>
-        <p class="ms-sub">설정에서 받을 지식 분야를 고르거나 지식 지도에서 길을 선택해 보세요.</p></div></div>`;
-    }
+    }).join('');
+
+    const emptyActive = (!enRow && !knowledgeRows)
+      ? `<p class="ms-empty">설정에서 매일 받을 분야를 1개 이상 골라 주세요.</p>`
+      : '';
 
     /* 다 읽은 과정 */
     const doneHTML = finished.length
       ? `<ul class="ms-done">${finished.map(c => `<li><div class="ms-done-t"><span class="hl-mark">${e(c.title)}</span><small>${e(c.field.label)}, ${c.total}편${c.at ? `, ${dateKo(c.at)}에 마침` : ''}</small></div>
-          ${c.again ? '<span class="ms-again-now">다시 읽는 중</span>' : `<button type="button" class="ms-again" onclick="Mob._selectCourse('${c.id}', this, { reread: true })">다시 읽기</button>`}</li>`).join('')}</ul>`
-      : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 쌓여요.</p>`;
+          ${c.again ? '<span class="ms-again-now">다시 읽는 중</span>' : `<button type="button" class="ms-again" onclick="Mob.kmWalk('${c.id}', this, true)">다시 읽기</button>`}</li>`).join('')}</ul>`
+      : `<p class="ms-empty">첫 연재를 끝까지 읽으면 여기에 보물과 함께 쌓여요.</p>`;
 
-    /* 더 배울 수 있는 것 — 땅별 진행 현황, 누르면 바로 땅 시트(Mob.kmOpenLand 재사용) */
-    const lands = (this._kmLands?.(d) || []).filter(l => !l.soon && l.courses.length);
-    const moreHTML = `<ul class="ms-more">${lands.map(l => {
-      const doneCnt = l.courses.filter(c => c.total && c.done === c.total).length;
-      const gotParts = l.courses.reduce((n, c) => n + c.done, 0);
-      const totalParts = l.courses.reduce((n, c) => n + c.total, 0);
-      const meta = doneCnt ? `${l.courses.length}개 길 중 ${doneCnt}개 마침` : gotParts ? `${gotParts} / ${totalParts}편 읽는 중` : `${l.courses.length}개 길`;
-      return `<li><button type="button" class="ms-more-btn" onclick="Mob.kmOpenLand('${l.key}')"><b>${e(l.label)}${l.sub ? `<small>${e(l.sub)}</small>` : ''}</b><span>${meta}</span></button></li>`;
-    }).join('')}</ul>
-      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 보기</button>`;
+    /* 지식 지도 탐색 안내 카드 (기존 20줄 평면 목록 중복 제거) */
+    const exploreCard = `<div class="ms-explore-card">
+      <div class="ms-explore-txt">
+        <b>전체 커리큘럼과 항해 지도</b>
+        <p>인문 · 리더십 · 지혜 · 미술 · 경제 · 과학기술 ${d.stats?.coursesTotal || 0}개 길(${d.stats?.partsTotal || 0}편)을 검색하고 새 항로를 열 수 있어요.</p>
+      </div>
+      <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 탐색하기</button>
+    </div>`;
 
     wrap.innerHTML = `<div class="ms">
-      <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${knowledgeRows}</section>
-      <section class="ms-sec"><h3>다 읽은 과정</h3>${doneHTML}</section>
-      <section class="ms-sec"><h3>더 배울 수 있는 것</h3>${moreHTML}</section>
+      ${summaryBar}
+      <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${knowledgeRows}${emptyActive}</section>
+      <section class="ms-sec"><h3>완주한 과정</h3>${doneHTML}</section>
+      <section class="ms-sec">${exploreCard}</section>
     </div>`;
+  },
+
+  /** [내 공부 > 길 바꾸기] 슬롯 전용 경로 선택 바텀시트 */
+  openSlotRouteSheet(kIdx) {
+    const d = state.courses;
+    if (!d) return;
+    const e = s => this._hmEsc(s);
+    const kSlots = (d.delivery_slots || []).filter(s => s.field !== 'english');
+    const slot = kSlots[kIdx];
+    if (!slot) return;
+    const fObj = d.fields.find(f => f.id === slot.field);
+    if (!fObj) return;
+
+    const sameFieldTotal = kSlots.filter(s => s.field === slot.field).length;
+    const sameFieldOrd = kSlots.slice(0, kIdx + 1).filter(s => s.field === slot.field).length;
+    const slotTitle = `${fObj.label}${sameFieldTotal > 1 ? ` ${sameFieldOrd === 1 ? '①' : '②'}` : ''}`;
+
+    // 형제 슬롯에서 이미 지정한 과정(중복 선택 방지 표시)
+    const siblingPinned = new Set(
+      kSlots
+        .filter((s, idx) => idx !== kIdx && s.field === slot.field && s.courseId && s.courseId !== 'w:mixed')
+        .map(s => s.courseId)
+    );
+
+    const curCid = slot.courseId || (slot.field === 'wisdom' ? 'w:mixed' : '');
+    const autoId = slot.field === 'wisdom' ? 'w:mixed' : '';
+    const isAutoOn = curCid === autoId || (!curCid && slot.field === 'wisdom');
+    const autoTitle = slot.field === 'wisdom' ? '고전 · 성어 · 인사이트 골고루 (자동)' : `${fObj.label} 자동 순서로 이어 받기`;
+    const autoDesc = slot.field === 'wisdom'
+      ? '동서양 고전, 옛이야기 고사성어, 오늘의 인사이트를 하루씩 번갈아 받아요.'
+      : '안 읽은 과정을 갈래 순서대로 끊김 없이 이어서 받아요.';
+
+    const autoBtn = `<button type="button" class="ms-rt-opt${isAutoOn ? ' is-on' : ''}" onclick="Mob.selectSlotRoute(${kIdx}, '${autoId}', false, this)">
+      <div class="ms-rt-top"><b>${e(autoTitle)}</b>${isAutoOn ? '<span class="ms-rt-tag">선택됨</span>' : ''}</div>
+      <small>${e(autoDesc)}</small>
+    </button>`;
+
+    const groupsHTML = (fObj.groups || []).map(g => {
+      const itemsHTML = (g.courses || []).map(c => {
+        const isOn = curCid === c.id;
+        const isSibling = siblingPinned.has(c.id);
+        const doneAll = !c.isWisdomRoute && c.total > 0 && c.done === c.total;
+        const rereadFlag = doneAll && !isOn;
+        const statusTag = isOn
+          ? '<span class="ms-rt-tag">선택됨</span>'
+          : isSibling
+          ? '<span class="ms-rt-tag is-sub">다른 슬롯 진행 중</span>'
+          : doneAll
+          ? '<span class="ms-rt-tag is-done">완주 · 다시 읽기</span>'
+          : `<span class="ms-rt-cnt">${c.done}/${c.total}편</span>`;
+        return `<button type="button" class="ms-rt-opt${isOn ? ' is-on' : ''}" ${isSibling ? 'disabled' : ''} onclick="Mob.selectSlotRoute(${kIdx}, '${e(c.id)}', ${rereadFlag}, this)">
+          <div class="ms-rt-top"><b>${e(c.title)}</b>${statusTag}</div>
+          ${c.desc ? `<small>${e(c.desc)}</small>` : ''}
+        </button>`;
+      }).join('');
+      return `<div class="ms-rt-group"><p class="ms-rt-glbl">${e(g.label)}</p><div class="ms-rt-list">${itemsHTML}</div></div>`;
+    }).join('');
+
+    this._dySheet(`
+      <p class="rd-kicker">${e(slotTitle)} · 매일 받을 길 고르기</p>
+      <h3 class="dy-title">${e(fObj.label)} 항로 선택</h3>
+      <div class="ms-rt-wrap">
+        <div class="ms-rt-list">${autoBtn}</div>
+        ${groupsHTML}
+      </div>
+    `, `${slotTitle} 길 바꾸기`);
+  },
+
+  async selectSlotRoute(kIdx, courseId, reread = false, btn = null) {
+    const d = state.courses;
+    const kSlots = (d?.delivery_slots || []).filter(s => s.field !== 'english');
+    const slot = kSlots[kIdx];
+    const ok = await this._selectCourse(courseId, btn, {
+      reread: !!reread,
+      fieldId: slot?.field || '',
+      knowledgeSlotIndex: kIdx,
+    });
+    if (ok && !el('dySheet')?.hidden) this.dyClose();
   },
 
   _toggleCourse(id) {
@@ -1686,31 +1855,47 @@ Object.assign(Mob, {
     this._renderCourses();
   },
 
-  /** 과정 고르기 — 내 공부·지식 지도 공용. opts.reread = 다 읽은 과정을 처음부터 다시. 성공하면 true */
+  /** 과정 고르기 — 내 공부·지식 지도 공용(슬롯 지정·자동 추가·교체 지원). 성공하면 true */
   async _selectCourse(id, btn, opts = {}) {
     if (btn) btn.disabled = true;
     try {
+      const payload = {
+        courseId: id,
+        reread: !!opts.reread,
+      };
+      if (opts.fieldId) payload.fieldId = opts.fieldId;
+      if (Number.isInteger(opts.knowledgeSlotIndex)) payload.knowledgeSlotIndex = opts.knowledgeSlotIndex;
+      if (opts.addSlotIfMissing) payload.addSlotIfMissing = true;
+      if (Number.isInteger(opts.replaceKnowledgeSlotIndex)) payload.replaceKnowledgeSlotIndex = opts.replaceKnowledgeSlotIndex;
+
       const data = await fetchJSON('/api/courses/select', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ courseId: id, reread: !!opts.reread }),
+        body: JSON.stringify(payload),
       }, 15000);
       if (!data?.success) throw new Error(data?.error || '');
       state.courses = data;
       if (id) state.courseOpen = id;
-      /* 오늘 카드가 바뀌었으면 바로 다시 받아 둔다 — 홈·배달 탭이 옛 카드를 보여 주지 않게 */
-      if (data.switched) {
+      /* 오늘 카드가 바뀌었거나 새 슬롯이 추가되었으면 바로 다시 받아 둔다 */
+      if (data.switched || data.slotAddedOrReplaced) {
         state.feedLoaded = false;
         try {
           const feed = await fetchJSON(`/api/daily-feed?mode=${this._modeEnum()}`, {}, 60000);
           state.feedItems = parseFeedsArray(feed?.feeds ?? feed?.items ?? feed);
           const again = await fetchJSON('/api/courses', {}, 15000);
           if (again?.success) state.courses = again;
+          const hmBox = el('hmToday');
+          if (hmBox) {
+            hmBox.innerHTML = this._hmTodayHTML(state.items || []);
+            if (state.record) this._hmMarkToday(state.record);
+          }
         } catch { state.feedItems = []; }
       }
       this._renderCourses();
-      toast(!id ? '정해진 순서대로 받을게요'
+      const isAuto = !id || id === 'w:mixed';
+      toast(isAuto ? '자동 순서로 이어 받을게요'
+        : data.slotAddedOrReplaced ? '오늘 편성에 반영하고 바로 이 길을 시작했어요'
         : opts.reread ? (data.switched ? '오늘 이야기부터 처음부터 다시 읽어요' : '내일 아침부터 처음부터 다시 와요')
-        : data.switched ? '오늘 이야기부터 이 과정으로 바꿨어요' : '다음 편부터 이 과정으로 받아요', 'ok');
+        : data.switched ? '오늘 이야기부터 이 길로 바꿨어요' : '다음 편부터 이 길로 받아요', 'ok');
       return true;
     } catch (e) {
       toast(e?.message || '과정을 바꾸지 못했어요', 'err');
@@ -1730,7 +1915,8 @@ Object.assign(Mob, {
     const f = feeds.find(x => x.subId === targetSub)
       || feeds.find(x => x.subId === (kind === 'wisdom' ? 'daily_wisdom' : 'daily_knowledge'));
     if (!f) { this._goToFeedFiltered('daily_knowledge'); return; }
-    this.openReaderWith(f, kind);
+    const resolvedKind = (f.subId === 'daily_wisdom' || ['idiom', 'insight', 'liber'].includes(f.subType)) ? 'wisdom' : kind;
+    this.openReaderWith(f, resolvedKind);
   },
   /* 12-06 백과사전 '원문 다시 읽기' — 오늘 카드가 아니라 예전에 받은 카드(f)도 같은 읽기 화면으로 */
   openReaderWith(f, kind) {

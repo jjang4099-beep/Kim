@@ -17,10 +17,10 @@ Object.assign(Mob, {
     return state.english;
   },
 
-  /** 홈 [오늘]에 들어갈 영어 한 줄 */
+  /** 홈 [오늘]에 들어갈 영어 한 줄 (설정에서 영어 슬롯을 0편으로 껐으면 표시하지 않음) */
   _enTask() {
     const d = state.english;
-    if (!d || d.error) return null;
+    if (!d || d.error || d.disabledByPrefs || d.englishEnabled === false) return null;
     if (d.needProfile) return { part: 'english', group: 'english-setup', kicker: '오늘의 영어', title: '수준과 주제를 고르면 매일 한 편씩 와요', sub: '배우기에서 1분이면 정할 수 있어요' };
     if (d.empty || !d.item) return { part: 'english', group: 'english-setup', kicker: '오늘의 영어', title: '오늘 글을 준비하고 있어요', sub: '주제를 더 고르면 바로 받을 수 있어요' };
     return { part: 'english', group: 'english', kicker: `영어, ${d.topicKo} ${d.levelKo}`, title: d.item.title, sub: d.item.titleKo || '' };

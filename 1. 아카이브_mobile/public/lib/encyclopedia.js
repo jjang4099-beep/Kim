@@ -6,7 +6,8 @@
  */
 
 const FIELDS = [
-  { id: 'history', label: '역사' }, { id: 'economy', label: '경제' }, { id: 'science', label: '과학' },
+  { id: 'history', label: '역사' }, { id: 'leadership', label: '인문·리더십' }, { id: 'art', label: '미술·디자인' },
+  { id: 'economy', label: '경제' }, { id: 'science', label: '과학' },
   { id: 'mech', label: '기계공학' }, { id: 'elec', label: '전기공학' }, { id: 'wisdom', label: '지혜' },
   { id: 'english', label: '영어' }, { id: 'library', label: '내 서재' },
 ];

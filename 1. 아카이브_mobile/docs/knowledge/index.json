@@ -1343,8 +1343,8 @@
       "series_id": "history_leadership",
       "title": "역사 속 리더십",
       "lane": "세계",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_decision",
       "id_prefix": [
         "HI",
         "LD"
@@ -1593,8 +1593,8 @@
       "series_id": "deep_lv3_dilemma",
       "title": "고급 심화: 시대의 딜레마",
       "lane": "세계",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_dilemma",
       "id_prefix": [
         "LV3_WAR",
         "LV3_GEO",
@@ -1723,8 +1723,8 @@
       "series_id": "historical_figures_choices",
       "title": "역사 속 인물, 선택의 기술",
       "lane": "세계",
-      "field_id": "history",
-      "group_id": "world",
+      "field_id": "leadership",
+      "group_id": "leadership_decision",
       "id_prefix": [
         "FIG"
       ],
@@ -1750,8 +1750,8 @@
       "series_id": "mental_models_tools",
       "title": "흔들리지 않는 사고의 도구들",
       "lane": "경제",
-      "field_id": "economy",
-      "group_id": "economy_deep",
+      "field_id": "leadership",
+      "group_id": "leadership_thinking",
       "id_prefix": [
         "PSY"
       ],

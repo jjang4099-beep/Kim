@@ -8510,21 +8510,32 @@ html[data-theme="dark"] .dg-eddy-dot  { fill: #F2A36B; }
 
 .hp-group { margin-top: 16px; }
 .hp-group:first-child { margin-top: 4px; }
+.hp-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.hp-head-bar .hp-sub-lbl { margin: 0; }
 .hp-sub-lbl { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
-.hp-cnt-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.hp-cnt-btn { min-height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-2); font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.hp-cnt-btn.is-on { border: 1.5px solid var(--text-1); background: var(--text-1); color: var(--bg); }
-.hp-field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-.hp-field-grid.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hp-caret { font-size: 11px; opacity: .65; margin-left: 2px; }
-.hp-sci-sub { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; background: color-mix(in srgb, var(--brass) 5%, var(--surface)); }
-.hp-sci-sub-lbl { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: var(--text-3); }
-.hp-sci-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.hp-sci-chip { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 0 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
-.hp-sci-chip.is-on { border: 1.5px solid var(--brass); color: var(--text-1); font-weight: 800; background: color-mix(in srgb, var(--brass) 12%, var(--bg)); }
-.hp-field-btn { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 8px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text-2); font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.hp-field-btn.is-on { border: 1.5px solid var(--text-1); color: var(--text-1); font-weight: 800; }
-.hp-ord { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--text-1); color: var(--bg); font-style: normal; font-size: 11px; font-weight: 800; }
+.hp-total-pill { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.hp-total-pill b { font-weight: 800; color: var(--text-1); }
+.hp-total-pill.is-full { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--bg)); color: var(--text-1); }
+.hp-slot-list { border: 1px solid var(--border); border-radius: 13px; background: var(--surface); overflow: hidden; }
+.hp-slot-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.hp-slot-row:first-child { border-top: 0; }
+.hp-slot-row.is-on { background: color-mix(in srgb, var(--brass) 7%, var(--surface)); }
+.hp-slot-row.is-sub { padding-left: 18px; background: var(--bg); }
+.hp-slot-row.is-sub.is-on { background: color-mix(in srgb, var(--brass) 10%, var(--bg)); }
+.hp-slot-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.hp-slot-info b { font-family: var(--font-book); font-size: 14.5px; font-weight: 700; color: var(--text-1); }
+.hp-slot-info small { font-size: 11.5px; color: var(--text-3); line-height: 1.35; }
+.hp-stepper { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.hp-st-btn { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text-1); font-size: 16px; font-weight: 700; cursor: pointer; display: inline-grid; place-items: center; }
+.hp-st-btn:disabled { opacity: .28; cursor: default; }
+.hp-st-val { min-width: 48px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.hp-st-val.is-on { font-weight: 800; color: var(--text-1); }
+.hp-sci-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border: 0; border-top: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; }
+.hp-sci-toggle.is-on { background: color-mix(in srgb, var(--brass) 7%, var(--surface)); }
+.hp-sci-badge { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--text-2); }
+.hp-sci-toggle.is-on .hp-sci-badge { border-color: var(--brass); color: var(--text-1); }
+.hp-sci-badge i { font-style: normal; font-size: 11px; opacity: .75; }
+.hp-sci-drawer { border-top: 1px dashed var(--border); }
 .hp-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
 .hp-picked { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .hp-picked-lbl { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-3); }
@@ -9153,3 +9164,130 @@ html[data-theme="dark"] .dg-data-img { filter: brightness(.88) contrast(1.04); }
 .dg-data-notes[open] summary::after { content: '−'; }
 .dg-data-notes ul { margin: 0 0 2px; padding-left: 18px; }
 .dg-data-notes li { font: 400 12.5px/1.55 var(--font-ui); color: var(--text-2); word-break: keep-all; margin: 2px 0; }
+
+/* ══ 통합 5슬롯 [내 공부] 슬롯 카드 & 길 바꾸기 바텀시트 (12-13) ══ */
+.ms-summary-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 13px; margin-bottom: 14px;
+  border: 1px solid var(--border); border-radius: 13px;
+  background: color-mix(in srgb, var(--brass) 7%, var(--surface));
+}
+.ms-summary-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ms-summary-kicker { font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+.ms-summary-kicker b { font-weight: 800; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.ms-summary-txt small { font-size: 12px; color: var(--text-3); line-height: 1.4; word-break: keep-all; }
+.ms-slot-cfg-btn {
+  flex: none; min-height: 38px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--text-1);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.ms-row.ms-slot-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 13px 14px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface);
+}
+.ms-row.ms-slot-card:last-child { margin-bottom: 0; border-bottom: 1px solid var(--border); }
+.ms-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ms-slot-card .ms-field {
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg);
+  font-size: 12px; font-weight: 800; line-height: 1.3;
+}
+.ms-field.is-wisdom { color: var(--brass); border-color: color-mix(in srgb, var(--brass) 45%, var(--border)); }
+.ms-field.is-lead { color: var(--text-1); border-color: color-mix(in srgb, var(--text-1) 35%, var(--border)); }
+.ms-slot-actions { display: inline-flex; align-items: center; gap: 6px; }
+.ms-slot-mode { font-size: 11.5px; font-weight: 600; color: var(--text-3); }
+.ms-slot-mode.is-pinned { color: var(--brass); font-weight: 700; }
+.ms-route-btn {
+  min-height: 36px; padding: 0 11px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--text-1);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.ms-bar {
+  width: 100%; height: 6px; margin: 7px 0;
+  border-radius: 999px; background: var(--border); overflow: hidden;
+}
+.ms-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--brass); }
+.ms-ep-list { margin-top: 6px; }
+.ms-ep-more { padding: 6px 4px 2px; font-size: 12px; color: var(--text-3); text-align: center; }
+.ms-explore-card {
+  padding: 15px 14px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); display: flex; flex-direction: column; gap: 10px;
+}
+.ms-explore-txt b { display: block; font-family: var(--font-book); font-size: 15px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+.ms-explore-txt p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-2); word-break: keep-all; }
+.ms-explore-card .ms-map { margin-top: 0; width: 100%; min-height: 44px; }
+
+/* 슬롯 길 바꾸기 / 스마트 슬롯 선택 바텀시트 목록 */
+.ms-rt-wrap { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.ms-rt-group { display: flex; flex-direction: column; gap: 6px; }
+.ms-rt-glbl { margin: 0; font-size: 12px; font-weight: 800; color: var(--text-3); padding-left: 2px; }
+.ms-rt-list { display: flex; flex-direction: column; gap: 7px; }
+.ms-rt-opt {
+  width: 100%; min-height: 52px; padding: 11px 13px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); color: var(--text-1);
+  text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.ms-rt-opt.is-on {
+  border: 1.5px solid var(--brass);
+  background: color-mix(in srgb, var(--brass) 10%, var(--surface));
+}
+.ms-rt-opt:disabled { opacity: .48; cursor: default; }
+.ms-rt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.ms-rt-top b { font-family: var(--font-book); font-size: 14px; font-weight: 700; color: var(--text-1); word-break: keep-all; }
+.ms-rt-opt small { font-size: 12px; color: var(--text-2); line-height: 1.45; word-break: keep-all; }
+.ms-rt-tag {
+  flex: none; padding: 2px 8px; border-radius: 999px;
+  background: var(--text-1); color: var(--bg);
+  font-size: 11px; font-weight: 700;
+}
+.ms-rt-tag.is-sub { background: var(--border); color: var(--text-2); }
+.ms-rt-tag.is-done { background: color-mix(in srgb, var(--brass) 22%, var(--bg)); color: var(--text-1); border: 1px solid var(--brass); }
+.ms-rt-cnt { flex: none; font-size: 11.5px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* ══ [지식 지도] 상단 커리큘럼 검색바 & 분야 바로가기 칩 (12-13) ══ */
+.km-toolbar { padding: 4px 0 10px; display: flex; flex-direction: column; gap: 8px; }
+.km-search-box {
+  position: relative; display: flex; align-items: center;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); min-height: 44px; padding: 0 10px 0 34px;
+}
+.km-search-ico { position: absolute; left: 11px; font-size: 16px; color: var(--text-3); pointer-events: none; }
+.km-search-inp {
+  width: 100%; border: 0; background: transparent; color: var(--text-1);
+  font-family: var(--font-ui); font-size: 13.5px; outline: none; padding: 8px 0;
+}
+.km-search-inp::placeholder { color: var(--text-3); }
+.km-search-clr {
+  flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-2); font-size: 18px; cursor: pointer;
+}
+.km-qchips {
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.km-qchips::-webkit-scrollbar { display: none; }
+.km-qchip {
+  flex: none; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-2);
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.km-qchip.is-on {
+  border-color: var(--text-1); background: var(--text-1); color: var(--bg); font-weight: 700;
+}
+.km-ep-search-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.km-ep-search-btn {
+  width: 100%; min-height: 48px; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 11px;
+  background: var(--surface); color: var(--text-1);
+  text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.km-ep-search-meta { font-size: 11.5px; font-weight: 600; color: var(--text-3); }
+.km-ep-search-btn b { font-size: 13.5px; font-weight: 700; color: var(--text-1); word-break: keep-all; }

@@ -61,16 +61,51 @@
         },
         {
           "id": "world",
-          "label": "세계사 · 제국과 지정학",
+          "label": "세계사와 지정학",
           "lane": "세계",
           "courses": [
             "world_empires",
             "latin_america",
-            "history_leadership",
             "food_history",
-            "geopolitics",
-            "deep_lv3_dilemma",
+            "geopolitics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "label": "인문·리더십",
+      "icon": "⚖️",
+      "guardian": {
+        "kind": "siren",
+        "name": "지혜의 세이렌",
+        "song": "폭풍 속에서 방향타를 놓지 않은 사람들의 목소리가 들리는가?"
+      },
+      "desc": "위기를 건넌 리더십과 흔들리지 않는 판단·사고의 도구",
+      "groups": [
+        {
+          "id": "leadership_decision",
+          "label": "리더십과 결단",
+          "lane": "인문",
+          "courses": [
+            "history_leadership",
             "historical_figures_choices"
+          ]
+        },
+        {
+          "id": "leadership_thinking",
+          "label": "사고 모델과 심리",
+          "lane": "인문",
+          "courses": [
+            "mental_models_tools"
+          ]
+        },
+        {
+          "id": "leadership_dilemma",
+          "label": "전략 딜레마 워룸",
+          "lane": "인문",
+          "courses": [
+            "deep_lv3_dilemma"
           ]
         }
       ]
@@ -106,13 +141,12 @@
         },
         {
           "id": "economy_deep",
-          "label": "행동·역사 경제학과 심화",
+          "label": "행동·역사 경제학과 비교",
           "lane": "경제",
           "courses": [
             "behavioral_econ",
             "econ_history",
-            "deep_lv2_society",
-            "mental_models_tools"
+            "deep_lv2_society"
           ]
         }
       ]

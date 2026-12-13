@@ -1,6 +1,6 @@
 # SJ 지식 아카이브 운영 DB 자동 인덱스 (자동 생성)
 
-- **생성 시각:** 2026-12-13 20:11:50
+- **생성 시각:** 2026-12-13 20:48:55
 - **등록 과정 수:** 59개 · **과정 총 편수:** 578편 · **전체 고유 ID:** 1877개
 - **시각 자료 분포:** `none` 399편, `public_domain_image` 10편, `public_domain_image_legacy` 31편, `svg_diagram` 27편, `svg_diagram_legacy` 111편
 
@@ -53,7 +53,7 @@
 | `train_science` | mech/mech_mobility | `TRN` | 10 | `TRN_011` | none:5, public_domain_image_legacy:1, svg_diagram_legacy:4 | TRN_001 ~ TRN_010 |
 | `behavioral_econ` | economy/economy_deep | `EB` | 10 | `EB_011` | none:7, svg_diagram_legacy:3 | EB_001 ~ EB_010 |
 | `econ_history` | economy/economy_deep | `EH` | 10 | `EH_011` | none:8, svg_diagram_legacy:2 | EH_001 ~ EH_010 |
-| `history_leadership` | history/world | `HI/LD` | 10 | `LD_011` | none:8, public_domain_image_legacy:2 | HI_514 ~ LD_010 |
+| `history_leadership` | leadership/leadership_decision | `HI/LD` | 10 | `LD_011` | none:8, public_domain_image_legacy:2 | HI_514 ~ LD_010 |
 | `industrial_rev` | history/west | `HI` | 12 | `HI_546` | none:12 | HI_499 ~ HI_510 |
 | `world_empires` | history/world | `HI` | 3 | `HI_546` | none:3 | HI_511 ~ HI_513 |
 | `spain_history` | history/west | `HI` | 10 | `HI_546` | none:10 | HI_516 ~ HI_525 |
@@ -61,12 +61,12 @@
 | `latin_america` | history/world | `HI` | 10 | `HI_546` | none:10 | HI_536 ~ HI_545 |
 | `deep_lv2_society` | economy/economy_deep | `LV2_ART/LV2_DSN/LV2_ECO/LV2_FIG/LV2_GEO/LV2_HIS/LV2_PSY` | 11 | `LV2_ECO_004` | none:7, svg_diagram:4 | LV2_HIS_001 ~ LV2_DSN_001 |
 | `deep_lv2_tech` | mech/mech_mobility | `LV2_BRN/LV2_ENG/LV2_INF/LV2_MAT/LV2_MED/LV2_TRN/LV2_WTH` | 10 | `LV2_ENG_004` | none:9, svg_diagram:1 | LV2_ENG_001 ~ LV2_WTH_001 |
-| `deep_lv3_dilemma` | history/world | `LV3_ART/LV3_DSN/LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_PSY/LV3_WAR` | 15 | `LV3_WAR_006` | none:15 | LV3_WAR_001 ~ LV3_DSN_001 |
+| `deep_lv3_dilemma` | leadership/leadership_dilemma | `LV3_ART/LV3_DSN/LV3_ENG/LV3_FIG/LV3_GEO/LV3_INF/LV3_MED/LV3_PSY/LV3_WAR` | 15 | `LV3_WAR_006` | none:15 | LV3_WAR_001 ~ LV3_DSN_001 |
 | `medical_breakthroughs` | science/science_frontier | `MED` | 10 | `MED_011` | none:6, public_domain_image_legacy:2, svg_diagram_legacy:2 | MED_001 ~ MED_010 |
 | `urban_infrastructure` | mech/mech_mobility | `INF` | 10 | `INF_011` | none:9, svg_diagram_legacy:1 | INF_001 ~ INF_010 |
 | `weather_climate_science` | science/science_frontier | `WTH` | 7 | `WTH_008` | svg_diagram:7 | WTH_001 ~ WTH_007 |
-| `historical_figures_choices` | history/world | `FIG` | 7 | `FIG_008` | public_domain_image:6, svg_diagram:1 | FIG_001 ~ FIG_007 |
-| `mental_models_tools` | economy/economy_deep | `PSY` | 7 | `PSY_008` | none:2, svg_diagram:5 | PSY_001 ~ PSY_007 |
+| `historical_figures_choices` | leadership/leadership_decision | `FIG` | 7 | `FIG_008` | public_domain_image:6, svg_diagram:1 | FIG_001 ~ FIG_007 |
+| `mental_models_tools` | leadership/leadership_thinking | `PSY` | 7 | `PSY_008` | none:2, svg_diagram:5 | PSY_001 ~ PSY_007 |
 | `masterpieces_hidden_codes` | art/art_west | `ART` | 7 | `ART_008` | public_domain_image:4, svg_diagram:3 | ART_001 ~ ART_007 |
 | `space_design_secrets` | art/art_design | `DSN` | 7 | `DSN_008` | none:1, svg_diagram:6 | DSN_001 ~ DSN_007 |
 

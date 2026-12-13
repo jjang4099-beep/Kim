@@ -1,0 +1,5 @@
+{
+  "_comment": "드라이브 99_신규_초안_대기실 파일의 상태 장부. 상태는 draft → reviewed → approved → merged (버리면 rejected). merged로 바꿀 때 merged_in에 반영 커밋/버전을 적는다. 규칙: docs/knowledge/README.md 4번. 같은 내용을 드라이브 00_대기실_장부.md에도 옮겨 둔다.",
+  "statuses": ["draft", "reviewed", "approved", "merged", "rejected"],
+  "entries": []
+}

@@ -13,6 +13,9 @@
     "scan-ids": "node ../scripts/_scan_ids.js",
     "build-work": "node scripts/buildWorkContent.js",
     "build-country": "node scripts/buildCountryDB.js",
+    "kb:check": "node scripts/knowledge/kb-check.js",
+    "kb:index": "node scripts/knowledge/kb-check.js --write",
+    "kb:drafts": "node scripts/knowledge/kb-check.js --drafts",
     "test": "node --test scripts/tests/*.test.js"
   },
   "dependencies": {

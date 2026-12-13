@@ -1260,19 +1260,31 @@ button.kq-row:focus-visible .kq-node{outline:2px solid var(--text-1); outline-of
 html[data-embed]{
   --bg:#F3F5F2; --surface:#FAFBF9; --border:#DCE1E3; --border-soft:#E6EAEA; --hover:#EAEEEB;
   --text-1:#1E2B3A; --text-2:#5E6B78; --text-3:#8A96A1;
-  --jusa:#2F5D8A; --jusa-on:#fff; --daycell-on:#E6ECE6; --glow:transparent;
+  --jusa:#9A5B34; --jusa-on:#FAFBF9; --daycell-on:#EEF1EE; --glow:transparent;
   --serif:Hahmlet,'Noto Serif KR',serif; --sans:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
-  --shadow:none; --grad:#2F5D8A; --primary-bg:#2F5D8A;
-  --seg-on-bg:#1E2B3A; --seg-on-fg:#fff; --cell-on-bg:#1E2B3A; --cell-on-fg:#fff; --cell-on-sub:#A9B4BF;
-  --seal-bg:#2F5D8A; --numeral-bg:none; --numeral-fg:#1E2B3A;
+  --r-card:14px; --r-ctl:999px; --r-cell:12px;
+  --shadow:none; --grad:#9A5B34; --primary-bg:#9A5B34;
+  --seg-on-bg:#1E2B3A; --seg-on-fg:#FAFBF9; --cell-on-bg:#1E2B3A; --cell-on-fg:#FAFBF9; --cell-on-sub:#DCE1E3;
+  --seal-bg:#9A5B34; --seal-fg:#FAFBF9; --seal-bd:transparent; --numeral-bg:none; --numeral-fg:#1E2B3A;
+  --kq-gold:#9A5B34; --kq-ink:#1E2B3A; --kq-c:#9A5B34;
+  --map-sea:#EEF1EE; --map-land:#DCE1E3; --map-line:#FAFBF9; --map-visit:#C79A6B; --map-visit-hot:#9A5B34;
+  --tile-1:#F4EFE6; --tile-2:#EEF1EE; --tile-3:#F2ECE3; --tile-4:#EAEFEA;
+  --tile-fg:#1E2B3A; --tile-sub:#5E6B78;
+  --d-business:#9A5B34; --d-psychology:#7A5C3E; --d-science:#2F5D8A; --d-arts:#A66A38; --d-society:#5E6B78;
 }
 html[data-embed][data-theme="dark"]{
   --bg:#161513; --surface:#201E1B; --border:#38342E; --border-soft:#282520; --hover:#26231F;   /* 12-06 밤의 서재 — 선명한 강조·먹색 종이 */
   --text-1:#F3EFE8; --text-2:#B6AFA4; --text-3:#8D867B;
-  --jusa:#9BC4EC; --jusa-on:#161513; --daycell-on:#282520;
+  --jusa:#E6B97A; --jusa-on:#161513; --daycell-on:#282520;
   --serif:Hahmlet,'Noto Serif KR',serif; --r-card:14px; --r-ctl:999px; --r-cell:12px;
-  --primary-bg:#9BC4EC; --seg-on-bg:#F3EFE8; --seg-on-fg:#161513; --cell-on-bg:#F3EFE8; --cell-on-fg:#161513;
-  --seal-bg:#9BC4EC; --numeral-bg:none; --numeral-fg:#F3EFE8;
+  --grad:#E6B97A; --primary-bg:#E6B97A;
+  --seg-on-bg:#F3EFE8; --seg-on-fg:#161513; --cell-on-bg:#F3EFE8; --cell-on-fg:#161513; --cell-on-sub:#38342E;
+  --seal-bg:#E6B97A; --seal-fg:#161513; --seal-bd:transparent; --numeral-bg:none; --numeral-fg:#F3EFE8;
+  --kq-gold:#E6B97A; --kq-ink:#F3EFE8; --kq-c:#E6B97A;
+  --map-sea:#1B1916; --map-land:#2C2822; --map-line:#161513; --map-visit:#9A7447; --map-visit-hot:#E6B97A;
+  --tile-1:#24211D; --tile-2:#24211D; --tile-3:#24211D; --tile-4:#24211D;
+  --tile-fg:#F3EFE8; --tile-sub:#B6AFA4;
+  --d-business:#E6B97A; --d-psychology:#D2A87C; --d-science:#9BC4EC; --d-arts:#E0A46C; --d-society:#B6AFA4;
 }
 html[data-embed] body{background:var(--bg)}
 html[data-embed] .wrap{padding-top:8px}
@@ -1371,22 +1383,9 @@ html[data-embed="foot"] .empty{padding:36px 16px}
 .embed-filter-btn{display:none}
 html[data-embed="foot"] .embed-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;margin-left:auto;padding:0 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12.5px var(--sans);cursor:pointer}
 html[data-embed="foot"].show-filters .embed-filter-btn{color:var(--text-1);border-color:var(--text-1)}
-/* 12-10 발자취(연대기) 보기 분리 — 날짜별 기록 아래 '올해를 돌아보며'가 매번 길게 붙지 않게 별도 탭으로 분리 */
-.embed-foot-nav{display:none}
-html[data-embed="foot"] .embed-foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 12px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
-html[data-embed="foot"] .embed-foot-nav button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--text-2);font:700 13.5px var(--sans);cursor:pointer;transition:background .15s,color .15s}
-html[data-embed="foot"] .embed-foot-nav button[aria-selected="true"]{background:var(--text-1);color:var(--bg)}
-html[data-embed="foot"]:not(.show-review) .review{display:none!important}
-html[data-embed="foot"].show-review .calendar,
-html[data-embed="foot"].show-review .day,
-html[data-embed="foot"].show-review .filters,
-html[data-embed="foot"].show-review .cats{display:none!important}
-html[data-embed="foot"].show-review .masthead{display:flex!important;padding:8px 2px 12px}
-html[data-embed="foot"].show-review .review{margin-top:4px;padding-top:14px;border-top:1px solid var(--border-soft)}
-html[data-embed="foot"].show-review .review h2{font-size:22px}
-html[data-embed="foot"].show-review .review .lede{margin-bottom:16px}
-html[data-embed="foot"].show-review .months-review{margin-top:28px}
-html[data-embed="foot"].show-review .aireview{margin-top:28px;padding:18px 18px}
+/* 12-13 발자취 3탭 개편 — '돌아보기'가 상위 3탭으로 승격되어 달력·하루 안에서는 중복 2단 탭과 연간 회고를 숨긴다 */
+.embed-foot-nav{display:none!important}
+html[data-embed="foot"] .review{display:none!important}
 </style>
 <style id="msStyle">
 /* 12-01 올해의 이정표 — 큰 숫자 칸 대신 한 문장, 다녀온 곳은 이정표 안, 올해/모든 해 */
@@ -1572,6 +1571,6 @@ html[data-embed="foot"].show-review .aireview{margin-top:28px;padding:18px 18px}
   </article>
 </div>
 
-<script src="js/chronicle.js?v=59"></script>
+<script src="js/chronicle.js?v=60"></script>
 </body>
 </html>

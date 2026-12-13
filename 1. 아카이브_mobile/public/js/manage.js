@@ -293,16 +293,131 @@ Object.assign(Mob, {
       ${u.email ? `<p class="set-acct__email">${e(u.email)}</p>` : ''}`;
   },
 
-  /* 발자취 — 올해 한눈에(통계·히트맵·복습 큐)와 나의 역사 편지. 11-29 재구성으로 관리 탭에서 옮겨 옴(4단계에서 새로 짠다) */
+  /* 발자취 > [돌아보기] 통합 회고 로드 — 연말 특별호 + 분기 편지 + 올해를 돌아보며 */
   async _loadFootStats() {
-    /* 4단계: 한 해 통계는 연대기(앱 속 보기)가 맡는다 — 여기선 편지만. 옛 통계 블록은 CSS로 접어 둠 */
+    this._renderFootSpecialCard();
     this._renderLetterMonths();
   },
 
+  _renderFootSpecialCard() {
+    const box = el('footReviewSpecial'); if (!box) return;
+    const y = this._YI_YEAR || new Date().getFullYear();
+    const arrived = this._yiArrived ? this._yiArrived() : false;
+    box.innerHTML = `<div class="ft-yi-hero">
+      <div class="ft-yi-txt">
+        <span class="rd-kicker">연말 결산 특별호</span>
+        <h3>나의 ${y} 특별호</h3>
+        <p>${arrived ? '올해 쌓은 배움과 다녀온 곳, 내가 남긴 문장을 여섯 장의 책자로 엮었어요.' : '한 해 동안 쌓인 배움·여행·문장과 공유 카드를 미리 펼쳐 볼 수 있어요.'}</p>
+      </div>
+      <button type="button" class="rd-save ft-yi-btn" onclick="Mob.openYearIssue()">${arrived ? '나의 특별호 펼치기' : '특별호 미리 보기'}</button>
+    </div>`;
+  },
+
+  async loadFootReview(year) {
+    this._renderFootSpecialCard();
+    this._renderLetterMonths();
+    const annBox = el('footReviewAnnual');
+    if (!annBox) return;
+    const curYear = Number(year) || state.footRevYear || new Date().getFullYear();
+    state.footRevYear = curYear;
+    if (!state.footReviews) state.footReviews = {};
+
+    if (!state.footReviews[curYear]) {
+      annBox.innerHTML = `<div class="ft-rev-block"><div class="mob-loading" style="padding:18px 0"><span class="mob-spin"></span></div></div>`;
+    }
+    try {
+      const [rev] = await Promise.all([
+        state.footReviews[curYear]
+          ? Promise.resolve(state.footReviews[curYear])
+          : fetchJSON(`/api/chronicle/review/${curYear}?mode=ALL&stable=1`, {}, 45000).catch(() => null),
+        (state.lifeItems && state.lifeItems.length)
+          ? Promise.resolve()
+          : fetchJSON('/api/items/life', {}, 15000).then(d => { state.lifeItems = d?.items || []; }).catch(() => {}),
+      ]);
+      if (rev?.success) state.footReviews[curYear] = rev;
+      this._renderFootAnnual(curYear, state.footReviews[curYear] || null);
+    } catch {
+      this._renderFootAnnual(curYear, null);
+    }
+  },
+
+  _renderFootAnnual(year, rev) {
+    const annBox = el('footReviewAnnual');
+    if (!annBox) return;
+    const e = s => this._hmEsc ? this._hmEsc(s) : String(s || '');
+    const thisY = new Date().getFullYear();
+    const allItems = [...(state.items || []), ...(state.lifeItems || [])];
+    const yearsSet = new Set([thisY, year]);
+    allItems.forEach(it => {
+      const y = Number(String(it?.date || it?.createdAt || '').slice(0, 4));
+      if (y >= 2020 && y <= 2100) yearsSet.add(y);
+    });
+    const years = [...yearsSet].sort((a, b) => b - a);
+    const yearOpts = years.map(y => `<button type="button" class="ft-yr-chip${y === year ? ' is-on' : ''}" aria-pressed="${y === year}" onclick="Mob.loadFootReview(${y})">${y}년</button>`).join('');
+
+    const lifeOfYear = (state.lifeItems || [])
+      .filter(i => String(i?.date || i?.createdAt || '').startsWith(`${year}-`))
+      .sort((a, b) => String(b.date || b.createdAt || '').localeCompare(String(a.date || a.createdAt || '')));
+    const photoScenes = [];
+    for (const it of lifeOfYear) {
+      const ph = it.life?.photos?.[0];
+      if (ph && photoScenes.length < 6) {
+        photoScenes.push({ id: it.id, photo: ph, date: String(it.date || it.createdAt || '').slice(0, 10), text: it.life?.place || it.title || it.text || '' });
+      }
+    }
+
+    const days = rev?.days ?? 0;
+    const photos = rev?.photos ?? photoScenes.length;
+    const counts = rev?.counts && typeof rev.counts === 'object' ? Object.entries(rev.counts) : [];
+    const totalLearned = counts.reduce((n, [, v]) => n + (Number(v) || 0), 0);
+    const threads = Array.isArray(rev?.threads) ? rev.threads.slice(0, 10) : [];
+    const prose = String(rev?.review || '').trim();
+
+    const tallyRows = [
+      ['기록을 남긴 날', `${days}일`],
+      ['담아 둔 지식', `${totalLearned}편`],
+      ['일상 · 여행 장면', `${lifeOfYear.length}개`],
+      ['남긴 사진', `${photos}장`],
+    ].map(([lbl, val]) => `<div class="ft-tally-cell"><span>${e(lbl)}</span><b>${e(val)}</b></div>`).join('');
+
+    const proseHTML = prose
+      ? `<div class="ft-prose">${prose.split(/\n{2,}/).map(p => `<p>${e(p.trim())}</p>`).join('')}</div>`
+      : `<p class="hm-quiet" style="margin:10px 0 0">${year}년에 쌓인 지식과 하루의 기록이 모이면 이곳에 한 해의 회고가 적혀요.</p>`;
+
+    const chipsHTML = threads.length
+      ? `<div class="ft-threads">${threads.map(t => `<span class="ft-thread-chip">${e(t)}</span>`).join('')}</div>`
+      : '';
+
+    const photosHTML = photoScenes.length
+      ? `<div class="ft-scenes-wrap">
+          <p class="hp-sub-lbl" style="margin-top:16px">${year}년의 장면</p>
+          <div class="ft-scenes-grid">${photoScenes.map(sc => `<button type="button" class="ft-scene-tile" onclick="Mob.encyOpenLife('${e(sc.id)}')">
+            <img src="${e(sc.photo)}" alt="${e(sc.text)}" loading="lazy"/>
+            <span>${Number(sc.date.slice(5, 7))}.${Number(sc.date.slice(8, 10))} ${e(sc.text.slice(0, 12))}</span>
+          </button>`).join('')}</div>
+        </div>`
+      : '';
+
+    annBox.innerHTML = `<div class="ft-rev-block">
+      <div class="ft-ann-top">
+        <div>
+          <h3 class="mvw-block-title">한 해를 돌아보며</h3>
+          <p class="mvw-letter-lede">기록한 날들과 배움의 흔적을 한눈에 모아 봐요.</p>
+        </div>
+        ${years.length > 1 ? `<div class="ft-yr-row" role="group" aria-label="연도 선택">${yearOpts}</div>` : ''}
+      </div>
+      <div class="ft-tally">${tallyRows}</div>
+      ${chipsHTML}
+      ${proseHTML}
+      ${photosHTML}
+    </div>`;
+  },
+
   /* ══════════════════════════════════════════
-     통계 대시보드
+     통계 대시보드 (레거시 DOM 보호)
   ══════════════════════════════════════════ */
   _renderManageView(items) {
+    if (!el('statTotal')) return;
     const today = new Date(); today.setHours(0,0,0,0);
 
     el('statTotal').textContent = items.length;
@@ -727,8 +842,7 @@ Object.assign(Mob, {
     box.innerHTML = `<button type="button" class="ml-now" onclick="Mob.openLetter('${y0}-Q${q0}')">
         <b>${y0}년 ${q0}분기 편지</b><small>이번 분기</small></button>
       ${pastOpen.length ? `<div class="ml-past"><span>지난 편지</span>${pastOpen.map(([yy, qq]) =>
-        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>` : ''}
-      ${this._yiSettingsHTML ? this._yiSettingsHTML() : ''}`;
+        `<button type="button" onclick="Mob.openLetter('${yy}-Q${qq}')">${yy !== y0 ? `${yy}년 ` : ''}${qq}분기</button>`).join('')}</div>` : ''}`;
   },
   async openLetter(ym) {
     const view = el('letterView'), body = el('letterBody'); if (!view || !body) return;

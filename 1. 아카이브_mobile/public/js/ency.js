@@ -111,9 +111,57 @@ Object.assign(Mob, {
       <div id="encyFields">${idxBar}${fields || '<p class="ency-empty">찾는 표제어가 없어요.</p>'}</div>`;
   },
 
+  _encyCollectTravelSlides(code = '') {
+    const t = state.ency?.travel || { countries: [], otherDays: [] };
+    const slides = [];
+    for (const c of t.countries || []) {
+      if (code && c.code !== code) continue;
+      for (const tr of c.trips || []) {
+        for (const it of tr.items || []) {
+          if (it.photo) {
+            slides.push({
+              id: it.id,
+              photo: it.photo,
+              date: it.date,
+              place: [c.name, ...(tr.cities || []).slice(0, 2)].filter(Boolean).join(' · '),
+              text: it.text || '',
+            });
+          }
+        }
+      }
+    }
+    if (!code) {
+      for (const it of t.otherDays || []) {
+        if (it.photo) {
+          slides.push({
+            id: it.id,
+            photo: it.photo,
+            date: it.date,
+            place: '일상의 장면',
+            text: it.text || '',
+          });
+        }
+      }
+    }
+    return slides.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  },
+
   _encyTravelHTML() {
     const t = state.ency.travel || { countries: [], otherDays: [] }, e = s => this._hmEsc(s);
     const range = tr => tr.from === tr.to ? fmt(tr.from) : `${fmt(tr.from)} – ${fmt(tr.to)}`;
+    const totalTrips = (t.countries || []).reduce((n, c) => n + (c.trips?.length || 0), 0);
+    const slides = this._encyCollectTravelSlides('');
+    const summaryBanner = (t.countries.length || slides.length)
+      ? `<div class="ency-trv-hero">
+          <div class="ency-trv-stats">
+            <p class="rd-kicker">발자취 요약</p>
+            <b>${t.countries.length ? `다녀온 나라 ${t.countries.length}곳 · 여행 ${totalTrips}번` : '남겨 둔 하루의 장면'}</b>
+            <small>${slides.length ? `사진 기록 ${slides.length}장이 앨범에 담겨 있어요.` : '사진과 장소를 남기면 여행 앨범으로 엮여요.'}</small>
+          </div>
+          ${t.countries.length ? `<div class="ency-trv-badges">${t.countries.map(c => `<button type="button" class="ency-trv-pill" data-code="${e(c.code)}" onclick="Mob.encyOpenCountry(this.dataset.code)">${e(c.name)} <span>${c.trips.length}</span></button>`).join('')}</div>` : ''}
+          ${slides.length ? `<button type="button" class="rd-save ency-trv-play" onclick="Mob.encyPlayTravelSlideshow('')">사진 앨범 슬라이드쇼 (${slides.length}장)</button>` : ''}
+        </div>`
+      : '';
     const countries = t.countries.length
       ? `<ul class="ency-list">${t.countries.map(c => `<li><button type="button" class="ency-row" data-code="${e(c.code)}" onclick="Mob.encyOpenCountry(this.dataset.code)">
           <span class="ency-row__w">${e(c.name)}</span><span class="ency-row__s">여행 ${c.trips.length}번, 마지막 ${e(range(c.trips[c.trips.length - 1]))}</span></button></li>`).join('')}</ul>`
@@ -124,7 +172,7 @@ Object.assign(Mob, {
             ${x.photo ? `<img class="ency-day__ph" src="${e(x.photo)}" alt="" loading="lazy"/>` : ''}
             <span class="ency-day__t"><small>${e(fmt(x.date))}</small>${e(x.text || '사진 기록')}</span></button></li>`).join('')}</ul></section>`
       : '';
-    return `<section class="ency-field"><h3 class="ency-field__t">나라 <small>${t.countries.length}</small></h3>${countries}</section>${days}`;
+    return `${summaryBanner}<section class="ency-field"><h3 class="ency-field__t">나라별 여정 <small>${t.countries.length}</small></h3>${countries}</section>${days}`;
   },
 
   /* ── 조작 ── */
@@ -241,10 +289,16 @@ Object.assign(Mob, {
     const c = (state.ency?.travel?.countries || []).find(x => x.code === code); if (!c) return;
     const e = s => this._hmEsc(s);
     const range = tr => tr.from === tr.to ? fmt(tr.from) : `${fmt(tr.from)} – ${fmt(tr.to)}`;
+    const countrySlides = this._encyCollectTravelSlides(code);
     this._dySheet(`
       <div class="ency-sheet">
-        <p class="ency-sheet__path">여행권</p>
-        <h3 class="ency-sheet__w">${e(c.name)}</h3>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div>
+            <p class="ency-sheet__path">여행권</p>
+            <h3 class="ency-sheet__w" style="margin-bottom:0">${e(c.name)}</h3>
+          </div>
+          ${countrySlides.length ? `<button type="button" class="rd-save" onclick="Mob.dyClose();Mob.encyPlayTravelSlideshow('${e(code)}')">슬라이드쇼 (${countrySlides.length}장)</button>` : ''}
+        </div>
         ${c.trips.slice().reverse().map(tr => `<section class="ency-trip">
           <p class="ency-trip__t">${e(range(tr))} <small>${tr.days}일${tr.cities.length ? `, ${e(tr.cities.join(', '))}` : ''}${tr.photos ? `, 사진 ${tr.photos}장` : ''}</small></p>
           <ul class="ency-list">${tr.items.map(x => `<li><button type="button" class="ency-row ency-day" data-life="${e(x.id)}" onclick="Mob.encyOpenLife(this.dataset.life)">
@@ -252,6 +306,79 @@ Object.assign(Mob, {
             <span class="ency-day__t"><small>${e(fmt(x.date))}</small>${e(x.text || '사진 기록')}</span></button></li>`).join('')}</ul>
         </section>`).join('')}
       </div>`, `${c.name} 여행`);
+  },
+
+  encyPlayTravelSlideshow(code = '') {
+    const slides = this._encyCollectTravelSlides(code);
+    if (!slides.length) { toast('아직 슬라이드쇼로 펼칠 사진이 없어요'); return; }
+    this.encyCloseTravelSlideshow();
+    state.trvSlide = { slides, idx: 0, playing: true, timer: null };
+    const ov = document.createElement('div');
+    ov.id = 'travelSlideshowOverlay';
+    ov.className = 'trv-ss';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', '여행 사진 앨범 슬라이드쇼');
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    this._encyRenderSlide();
+    this._encyRestartSlideTimer();
+  },
+
+  _encyRenderSlide() {
+    const ov = el('travelSlideshowOverlay'), st = state.trvSlide;
+    if (!ov || !st || !st.slides.length) return;
+    const e = s => this._hmEsc(s);
+    const cur = st.slides[st.idx];
+    ov.innerHTML = `
+      <div class="trv-ss__top">
+        <span class="trv-ss__cnt">${st.idx + 1} / ${st.slides.length}</span>
+        <button type="button" class="trv-ss__close" onclick="Mob.encyCloseTravelSlideshow()" aria-label="슬라이드쇼 닫기">×</button>
+      </div>
+      <div class="trv-ss__stage">
+        <img src="${e(cur.photo)}" alt="${e(cur.text || cur.place)}" class="trv-ss__img"/>
+      </div>
+      <div class="trv-ss__meta">
+        <p class="trv-ss__place">${e(cur.place)} · ${e(fmt(cur.date))}</p>
+        ${cur.text ? `<p class="trv-ss__cap">${e(cur.text)}</p>` : ''}
+        <div class="trv-ss__ctrl">
+          <button type="button" class="trv-ss__btn" onclick="Mob.encyStepTravelSlide(-1)">이전</button>
+          <button type="button" class="trv-ss__btn is-play" onclick="Mob.encyToggleTravelSlidePlay()">${st.playing ? '일시정지' : '자동 재생'}</button>
+          <button type="button" class="trv-ss__btn" onclick="Mob.encyStepTravelSlide(1)">다음</button>
+        </div>
+      </div>`;
+  },
+
+  _encyRestartSlideTimer() {
+    const st = state.trvSlide;
+    if (!st) return;
+    if (st.timer) clearInterval(st.timer);
+    st.timer = st.playing ? setInterval(() => this.encyStepTravelSlide(1), 4000) : null;
+  },
+
+  encyStepTravelSlide(delta) {
+    const st = state.trvSlide;
+    if (!st || !st.slides.length) return;
+    st.idx = (st.idx + delta + st.slides.length) % st.slides.length;
+    this._encyRenderSlide();
+  },
+
+  encyToggleTravelSlidePlay() {
+    const st = state.trvSlide;
+    if (!st) return;
+    st.playing = !st.playing;
+    this._encyRestartSlideTimer();
+    this._encyRenderSlide();
+  },
+
+  encyCloseTravelSlideshow() {
+    if (state.trvSlide?.timer) clearInterval(state.trvSlide.timer);
+    state.trvSlide = null;
+    const ov = el('travelSlideshowOverlay');
+    if (ov) {
+      ov.remove();
+      document.body.style.overflow = '';
+    }
   },
 
   /* 일상 기록 상세는 state.lifeItems를 본다 — 아직 안 불러왔으면 한 번 불러온다 */
@@ -365,8 +492,8 @@ Object.assign(Mob, {
   encyGotoBook() {
     this.dyClose?.();
     state.encyVol = 'know';
-    try { localStorage.setItem('footTab', 'all'); } catch {}
     this.switchView('summary', el('bnSummary'));
+    this.footTab('all');
   },
   _encyGuardCount() {
     const t = el('encyGuardText'), n = el('encyGuardLeft');

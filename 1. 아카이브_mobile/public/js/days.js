@@ -60,8 +60,64 @@ Object.assign(Mob, {
     setTimeout(() => el('daysManageBlock')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
   },
 
-  /* ── 발자취 > 소중한 날: 여럿 있어도 단정한 한 줄 목록(기록 있는 날만 조용히 표시, 압박 0) ── */
+  /* ── 발자취 > 달력·하루 상단: 소중한 날 통합 리본(다가오는 날 D-day 칩 + 전체 앨범 시트) ── */
+  async renderDaysRibbon() {
+    const bar = el('footDaysBar'); if (!bar) return;
+    const d = await this._dyLoad();
+    const e = s => this._hmEsc(s);
+    const list = d?.days || [];
+    if (!list.length) {
+      bar.innerHTML = `<div class="dy-rib-inner is-empty">
+        <span class="dy-rib-lbl">소중한 날</span>
+        <span class="dy-rib-empty">생일 · 기념일을 적어 두면 해마다의 기록을 모아 줘요</span>
+        <button type="button" class="dy-rib-add" onclick="Mob.dyOpenForm()">+ 날 더하기</button>
+      </div>`;
+      return;
+    }
+    const chips = list.slice(0, 4).map(x => {
+      const near = x.next?.daysLeft <= 7;
+      return `<button type="button" class="dy-rib-chip${near ? ' is-near' : ''}" onclick="Mob.dyOpen('${e(x.id)}')">
+        <em>${e(this._dyWhen(x.next.daysLeft))}</em><b>${e(x.title)}</b>
+      </button>`;
+    }).join('');
+    bar.innerHTML = `<div class="dy-rib-inner">
+      <div class="dy-rib-scroll" role="group" aria-label="다가오는 소중한 날">
+        <span class="dy-rib-lbl">소중한 날</span>
+        ${chips}
+      </div>
+      <button type="button" class="dy-rib-more" onclick="Mob.dyOpenAllSheet()">전체 ${list.length}</button>
+    </div>`;
+  },
+
+  async dyOpenAllSheet() {
+    const [d] = await Promise.all([this._dyLoad(true), this._dyEnsurePool()]);
+    const e = s => this._hmEsc(s);
+    const list = d.days || [];
+    const rows = list.map(x => {
+      const withMem = this._dyTimelineOf(x).filter(y => y.items.length);
+      return `<li>
+        <button type="button" class="dy-row" onclick="Mob.dyOpen('${e(x.id)}')">
+          <span class="dy-when${x.next.daysLeft <= 3 ? ' is-near' : ''}">${this._dyWhen(x.next.daysLeft)}</span>
+          <span class="dy-main"><b>${e(x.title)}</b><small>${e(this._dySub(x))}</small></span>
+          ${withMem.length ? `<span class="dy-cnt">${withMem.length}해</span>` : ''}
+        </button>
+      </li>`;
+    }).join('');
+    this._dySheet(`<div class="dy">
+      <div class="dy-sheet-head">
+        <div>
+          <p class="rd-kicker">소중한 날</p>
+          <h3 class="dy-title" style="margin:2px 0 0">기억해 둘 날들</h3>
+        </div>
+        <button type="button" class="rd-save" onclick="Mob.dyOpenForm()">+ 날 더하기</button>
+      </div>
+      ${rows ? `<ul class="dy-list" style="margin-top:10px">${rows}</ul>` : '<p class="hm-quiet" style="padding:14px 0">아직 적어 둔 소중한 날이 없어요.</p>'}
+    </div>`, '소중한 날 전체 보기');
+  },
+
+  /* ── 구버전 호환: renderDays 호출 시 리본 갱신 ── */
   async renderDays() {
+    await this.renderDaysRibbon();
     const box = el('footDays'); if (!box) return;
     box.innerHTML = '<p class="hm-quiet" style="padding:20px">불러오는 중이에요</p>';
     const [d] = await Promise.all([this._dyLoad(true), this._dyEnsurePool()]);
@@ -227,6 +283,7 @@ Object.assign(Mob, {
       toast(id ? '고쳤어요' : '소중한 날을 적어 두었어요', 'ok');
       state.days = null;
       this.renderDaysManage();
+      this.renderDaysRibbon();
       this.renderDays();
     } catch (e) { if (err) err.textContent = e.message || '저장하지 못했어요'; }
   },
@@ -238,6 +295,7 @@ Object.assign(Mob, {
       if (!d?.success) throw new Error(d?.error || '');
       this.dyClose(); state.days = null;
       this.renderDaysManage();
+      this.renderDaysRibbon();
       this.renderDays();
       toast('지웠어요', 'ok');
     } catch (e) { toast(e.message || '지우지 못했어요', 'err'); }

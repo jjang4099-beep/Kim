@@ -362,23 +362,35 @@ Object.assign(Mob, {
     if (map) { this.kmTimeline?.(false); this.renderKMap?.(); }   /* 12-01: 지식의 대륙(앱 안 지도), 연표는 그 안의 링크로 */
   },
   footTab(tab) {
-    const t = ['chron', 'days', 'all'].includes(tab) ? tab : 'chron';
+    const norm = tab === 'ency' ? 'all' : (tab === 'days' ? 'chron' : tab);
+    const t = ['chron', 'all', 'review'].includes(norm) ? norm : 'chron';
     try { localStorage.setItem('footTab', t); } catch {}
     const v = el('viewSummary');
-    v?.classList.toggle('is-chron', t === 'chron');
-    v?.classList.toggle('is-days', t === 'days');
-    el('footTabChron')?.setAttribute('aria-selected', t === 'chron');
-    el('footTabDays')?.setAttribute('aria-selected', t === 'days');
-    el('footTabAll')?.setAttribute('aria-selected', t === 'all');
-    const allTab = el('footTabAll'); if (allTab) allTab.textContent = this._encyOn?.() ? '백과사전' : '모아 보기';   /* 수험생 모드는 옛 모아 보기 */
-    if (t === 'chron') this._embedLoad('footChron');
-    if (t === 'days') this.renderDays?.();
-    /* 12-06 백과사전 — 직장인 모드에서 '백과사전' 탭은 새 화면, 옛 배운 것·일상 기록은 숨김(수험생 모드는 그대로) */
-    const ency = t === 'all' && this._encyOn?.();
-    v?.classList.toggle('is-ency', !!ency);
-    const box = el('footEncy'); if (box) box.hidden = !ency;
-    ['libMainTypeBar', 'knowledgeLibraryPanel', 'lifeLibrary'].forEach(id => el(id)?.classList.toggle('ency-off', !!ency));
-    if (ency) this.loadEncy();
+    const isChron  = t === 'chron';
+    const isEncy   = t === 'all';
+    const isReview = t === 'review';
+
+    v?.classList.toggle('is-chron', isChron);
+    v?.classList.toggle('is-ency', isEncy);
+    v?.classList.toggle('is-review', isReview);
+
+    el('footTabChron')?.setAttribute('aria-selected', isChron);
+    el('footTabAll')?.setAttribute('aria-selected', isEncy);
+    el('footTabReview')?.setAttribute('aria-selected', isReview);
+
+    const daysBar = el('footDaysBar'); if (daysBar) daysBar.hidden = !isChron;
+    const chronBox = el('footChron');  if (chronBox) chronBox.hidden = !isChron;
+    const encyBox = el('footEncy');    if (encyBox) encyBox.hidden = !isEncy;
+    const revBox = el('footReview');   if (revBox) revBox.hidden = !isReview;
+
+    if (isChron) {
+      this._embedLoad('footChron');
+      this.renderDaysRibbon?.();
+    } else if (isEncy) {
+      this.loadEncy?.();
+    } else if (isReview) {
+      this.loadFootReview?.();
+    }
   },
 
   /* ══════════════════════════════════════════
@@ -402,6 +414,7 @@ Object.assign(Mob, {
       const n = el(id); if (n) n.hidden = true;
     });
     el('travelFullscreen')?.remove();
+    this.encyCloseTravelSlideshow?.();
 
     document.querySelectorAll('.mob-view').forEach(v => v.classList.remove('active'));
     const viewEl = el(config.el);
@@ -412,6 +425,8 @@ Object.assign(Mob, {
     el('mobHeaderTitle').textContent = config.title;
     const actions = el('mobHeaderActions');
     if (actions) actions.hidden = !config.showHeaderActions;
+    const footLeave = el('footHeaderLeaveBtn');
+    if (footLeave) footLeave.hidden = viewName !== 'summary';
 
     document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
     navBtn?.classList.add('active');
@@ -847,7 +862,7 @@ Object.assign(Mob, {
       </div>
       <div class="hm-links">
         <button type="button" class="hm-link" onclick="Mob.openLetter('${new Date().getFullYear()}-Q${q}')">이번 분기 편지 열기</button>
-        <button type="button" class="hm-link" onclick="Mob.switchView('summary', el('bnSummary'))">발자취에서 전부 보기</button>
+        <button type="button" class="hm-link" onclick="Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">한 해 돌아보기</button>
       </div>`;
   },
 

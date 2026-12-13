@@ -4727,14 +4727,104 @@ app.get('/api/items/life', (req, res) => {
   }
 });
 
+/* ── 사진 EXIF GPS 역지오코딩 (위도·경도 → 한국어 "도시, 나라" · 수정 가능) ── */
+const _geoRevCache = new Map();
+const _FALLBACK_CITIES = [
+  { name: '서울, 대한민국', lat: 37.5665, lon: 126.9780 },
+  { name: '부산, 대한민국', lat: 35.1796, lon: 129.0756 },
+  { name: '제주, 대한민국', lat: 33.4996, lon: 126.5312 },
+  { name: '인천, 대한민국', lat: 37.4563, lon: 126.7052 },
+  { name: '대구, 대한민국', lat: 35.8714, lon: 128.6014 },
+  { name: '대전, 대한민국', lat: 36.3504, lon: 127.3845 },
+  { name: '광주, 대한민국', lat: 35.1595, lon: 126.8526 },
+  { name: '경주, 대한민국', lat: 35.8562, lon: 129.2247 },
+  { name: '강릉, 대한민국', lat: 37.7519, lon: 128.8761 },
+  { name: '도쿄, 일본',     lat: 35.6762, lon: 139.6503 },
+  { name: '교토, 일본',     lat: 35.0116, lon: 135.7681 },
+  { name: '오사카, 일본',   lat: 34.6937, lon: 135.5023 },
+  { name: '후쿠오카, 일본', lat: 33.5902, lon: 130.4017 },
+  { name: '삿포로, 일본',   lat: 43.0618, lon: 141.3545 },
+  { name: '이스탄불, 튀르키예', lat: 41.0082, lon: 28.9784 },
+  { name: '앙카라, 튀르키예',   lat: 39.9334, lon: 32.8597 },
+  { name: '이즈미르, 튀르키예', lat: 38.4237, lon: 27.1428 },
+  { name: '안탈리아, 튀르키예', lat: 36.8969, lon: 30.7133 },
+  { name: '카파도키아, 튀르키예', lat: 38.6431, lon: 34.8289 },
+  { name: '파리, 프랑스',   lat: 48.8566, lon: 2.3522 },
+  { name: '런던, 영국',     lat: 51.5072, lon: -0.1276 },
+  { name: '로마, 이탈리아', lat: 41.9028, lon: 12.4964 },
+  { name: '베네치아, 이탈리아', lat: 45.4408, lon: 12.3155 },
+  { name: '아테네, 그리스', lat: 37.9838, lon: 23.7275 },
+  { name: '뉴욕, 미국',     lat: 40.7128, lon: -74.0060 },
+  { name: '로스앤젤레스, 미국', lat: 34.0522, lon: -118.2437 },
+  { name: '샌프란시스코, 미국', lat: 37.7749, lon: -122.4194 },
+  { name: '싱가포르',       lat: 1.3521,  lon: 103.8198 },
+  { name: '방콕, 태국',     lat: 13.7563, lon: 100.5018 },
+  { name: '타이베이, 대만', lat: 25.0330, lon: 121.5654 },
+  { name: '시드니, 호주',   lat: -33.8688, lon: 151.2093 },
+];
+
+function _fallbackNearestCity(lat, lon) {
+  let best = null, bestD = 9999;
+  for (const c of _FALLBACK_CITIES) {
+    const d = Math.hypot(c.lat - lat, c.lon - lon);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return best && bestD <= 1.2 ? best.name : '';
+}
+
+app.get('/api/geo/reverse', async (req, res) => {
+  const lat = Number(req.query.lat);
+  const lon = Number(req.query.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return res.status(400).json({ success: false, error: '올바른 위도·경도가 필요해요' });
+  }
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (_geoRevCache.has(key)) {
+    return res.json({ success: true, location: _geoRevCache.get(key), cached: true });
+  }
+  let place = '';
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 4500);
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&accept-language=ko&zoom=14`;
+    const r = await fetch(url, {
+      signal: ctl.signal,
+      headers: { 'User-Agent': 'SJ-Archive-Mobile/1.0 (personal-diary)' },
+    });
+    clearTimeout(timer);
+    if (r.ok) {
+      const j = await r.json();
+      const a = j?.address || {};
+      const city = a.city || a.town || a.county || a.state || a.province || '';
+      const sub  = a.borough || a.suburb || a.city_district || a.quarter || a.neighbourhood || '';
+      const country = a.country || '';
+      const cc = String(a.country_code || '').toLowerCase();
+      if (cc === 'kr') {
+        const parts = [city, sub].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+        place = parts.join(' ') || country;
+      } else {
+        const local = city || sub || a.state || '';
+        place = [local, country].filter((v, idx, arr) => v && arr.indexOf(v) === idx).join(', ');
+      }
+    }
+  } catch { /* 외부 네트워크 타임아웃 시 내장 주요 도시 폴백 */ }
+  if (!place) place = _fallbackNearestCity(lat, lon);
+  if (place) {
+    if (_geoRevCache.size > 500) _geoRevCache.clear();
+    _geoRevCache.set(key, place);
+  }
+  res.json({ success: true, location: place });
+});
+
 app.post('/api/items/life', upload.array('photos', 10), (req, res) => {
   try {
-    const { text, mood, location, weather, date, privacy } = req.body;
+    const { text, mood, location, weather, date, time, privacy } = req.body;
     if (!text && (!req.files || !req.files.length)) {
       return res.status(400).json({ success: false, error: '사진이나 텍스트 중 하나는 필요합니다' });
     }
     const photoUrls = (req.files || []).map(f => `/uploads/${f.filename}`);
-    const lifeDate  = date ? new Date(date + 'T00:00:00') : new Date();
+    const cleanTime = (typeof time === 'string' && /^\d{2}:\d{2}$/.test(time.trim())) ? time.trim() : '';
+    const lifeDate  = date ? new Date(`${date}T${cleanTime || '00:00'}:00`) : new Date();
     const item = {
       id:          uuidv4(),
       title:       (text || '').slice(0, 50) || '라이프 기록',
@@ -4748,6 +4838,7 @@ app.post('/api/items/life', upload.array('photos', 10), (req, res) => {
         mood:     mood     || '',
         location: location || '',
         weather:  weather  || '',
+        time:     cleanTime,
         photos:   photoUrls,
         privacy:  privacy  || 'private',
         date:     lifeDate.toISOString(),
@@ -6631,6 +6722,7 @@ app.get('/api/courses', (req, res) => {
     const out = buildCourses();
     const asks = loadCourseDB().catalog.courses, answers = EncyDB.getState(req.userId).answers;
     out.fields.forEach(f => f.groups.forEach(g => g.courses.forEach(c => { c.ask = asks[c.id]?.ask || ''; c.answer = answers[c.id] || null; })));
+    out.knowledge_prefs = _knowledgePrefs(getDefaultUser());
     res.json(out);
   } catch (e) {
     console.warn('[Courses] 실패:', e.message);

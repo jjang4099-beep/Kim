@@ -381,14 +381,30 @@ Object.assign(Mob, {
   },
 
   /* ══════════════════════════════════════════
-     SPA 뷰 전환
+     SPA 뷰 전환 — 하단 탭(홈·배우기·발자취·설정) 누르면 항상 첫 화면·최상단으로 초기화
   ══════════════════════════════════════════ */
+  openHomePrefsFromLearn() {
+    this.switchView('manage', el('bnManage'));
+    setTimeout(() => {
+      el('homePrefsBlock')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 140);
+  },
+
   switchView(viewName, navBtn) {
     const config = VIEW_CONFIG[viewName];
     if (!config) return;
 
+    /* 열려 있던 시트·모달·라이트박스 정리 */
+    try { this.dyClose?.(); } catch {}
+    try { if (el('mobAddModal') && !el('mobAddModal').hidden) this.closeAdd?.(); } catch {}
+    ['cgLightbox', 'readerView', 'engView', 'letterView'].forEach(id => {
+      const n = el(id); if (n) n.hidden = true;
+    });
+    el('travelFullscreen')?.remove();
+
     document.querySelectorAll('.mob-view').forEach(v => v.classList.remove('active'));
-    el(config.el)?.classList.add('active');
+    const viewEl = el(config.el);
+    viewEl?.classList.add('active');
 
     document.body.classList.toggle('tabs-hidden', !config.tabsVisible);
 
@@ -399,11 +415,28 @@ Object.assign(Mob, {
     document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
     navBtn?.classList.add('active');
 
-    if (viewName === 'home')    this.renderFeed(state.items);
+    /* 항상 해당 탭의 첫 화면으로 리셋 */
+    if (viewName === 'home') {
+      try { localStorage.setItem('homeTab', 'today'); } catch {}
+      this.renderFeed(state.items);
+      if (el('hmToday') && el('hmRecord')) this.hmSwitch('today');
+    }
     if (viewName === 'feed')    this._loadFeedView();
-    if (viewName === 'courses') { this.learnTab(this._savedTab('learnTab', 'list')); this._loadCoursesView(); }   /* 배우기 — 내 공부(영어 포함) / 지식 지도 */
-    if (viewName === 'summary') { this.footTab(this._savedTab('footTab', 'chron')); this._loadFootStats(); }                         /* 발자취 — 연대기 / 모아 보기 */
+    if (viewName === 'courses') {
+      this.kmTimeline?.(false);
+      this.learnTab('list');
+      this._loadCoursesView();
+    }
+    if (viewName === 'summary') {
+      this.footTab('chron');
+      this._loadFootStats();
+    }
     if (viewName === 'manage')  this._loadManageView();
+
+    /* 최상단 스크롤 복귀 */
+    try { window.scrollTo(0, 0); } catch {}
+    try { el('mobMain')?.scrollTo?.(0, 0); } catch {}
+    try { viewEl?.scrollTo?.(0, 0); } catch {}
 
     state.currentView = viewName;
   },

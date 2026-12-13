@@ -239,8 +239,8 @@ Object.assign(Mob, {
     const text     = el('lifeTextInput')?.value?.trim() || '';
     const location = el('lifeLocationInput')?.value?.trim() || '';
     const date     = el('lifeDateInput')?.value || '';
+    const time     = el('lifeTimeInput')?.value || '';
     const privacy  = el('lifePrivacySelect')?.value || 'private';
-    const mood     = state.selectedMood || '';
 
     if (!text && (!state.lifePhotos || !state.lifePhotos.length)) {
       toast('사진이나 글 중 하나는 적어 주세요', 'err'); return;
@@ -252,10 +252,11 @@ Object.assign(Mob, {
     try {
       const formData = new FormData();
       formData.append('text', text);
-      formData.append('mood', mood);
+      formData.append('mood', '');
       formData.append('location', location);
       formData.append('privacy', privacy);
       if (date) formData.append('date', date);
+      if (time) formData.append('time', time);
       (state.lifePhotos || []).forEach(f => formData.append('photos', f));
 
       const res = await fetch('/api/items/life', { method: 'POST', body: formData });
@@ -275,47 +276,50 @@ Object.assign(Mob, {
     }
   },
 
-  _toggleLifeOpts() {
+  _toggleLifeOpts(forceOpen) {
     const dr = el('lifeOptDrawer'), btn = el('lifeOptToggle');
     if (!dr || !btn) return;
-    const open = dr.hidden;
+    const open = (typeof forceOpen === 'boolean') ? forceOpen : dr.hidden;
     dr.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     btn.classList.toggle('is-open', open);
   },
 
+  _onLifeMetaEdit(input) {
+    if (input) input.dataset.autoFilled = '';
+    this._updateLifeOptSummary();
+  },
+
   _updateLifeOptSummary() {
     const out = el('lifeOptSummary'); if (!out) return;
-    const d = el('lifeDateInput')?.value || '';
+    const d   = el('lifeDateInput')?.value || '';
+    const t   = el('lifeTimeInput')?.value || '';
     const loc = el('lifeLocationInput')?.value?.trim() || '';
-    const mood = state.selectedMood || '';
-    const parts = [mood, loc, d].filter(Boolean);
-    out.textContent = parts.length ? parts.join(' · ') : '기분 · 장소 · 날짜 더하기';
+    const dt  = [d, t].filter(Boolean).join(' ');
+    const parts = [loc, dt].filter(Boolean);
+    out.textContent = parts.length ? parts.join(' · ') : '장소 · 날짜 · 시간 더하기';
     this._hydrateDiaryPage();
   },
 
   _resetLifeForm() {
-    if (el('lifeTextInput'))     el('lifeTextInput').value     = '';
-    if (el('lifeLocationInput')) el('lifeLocationInput').value = '';
-    if (el('lifeDateInput'))     el('lifeDateInput').value     = '';
-    if (el('lifePhotoPreview'))  el('lifePhotoPreview').innerHTML = '';
-    if (el('lifeOptDrawer'))     el('lifeOptDrawer').hidden = true;
+    ['lifeLocationInput', 'lifeDateInput', 'lifeTimeInput'].forEach(id => {
+      const inp = el(id);
+      if (inp) { inp.value = ''; inp.dataset.autoFilled = ''; }
+    });
+    if (el('lifeTextInput'))    el('lifeTextInput').value = '';
+    if (el('lifePhotoPreview')) el('lifePhotoPreview').innerHTML = '';
+    if (el('lifeExifHint'))   { el('lifeExifHint').textContent = ''; el('lifeExifHint').hidden = true; }
+    if (el('lifeOptDrawer'))    el('lifeOptDrawer').hidden = true;
     if (el('lifeOptToggle')) {
       el('lifeOptToggle').setAttribute('aria-expanded', 'false');
       el('lifeOptToggle').classList.remove('is-open');
     }
     state.lifePhotos   = [];
     state.selectedMood = '';
-    document.querySelectorAll('.mob-mood-opt').forEach(b => b.classList.remove('active'));
     this._updateLifeOptSummary();
   },
 
-  _selectMood(mood, btn) {
-    state.selectedMood = (state.selectedMood === mood) ? '' : mood;
-    document.querySelectorAll('.mob-mood-opt').forEach(b => b.classList.remove('active'));
-    if (state.selectedMood && btn) btn.classList.add('active');
-    this._updateLifeOptSummary();
-  },
+  _selectMood() {},
 
   /* ── 작품 · 감상 폼 (12-06: 책 · 영화 · 전시·공연 · 글·영상) — POST /api/items/book(kind 확장 지원) ── */
   _WORK_META: {
@@ -409,6 +413,170 @@ Object.assign(Mob, {
     }
   },
 
+  /* ── 순수 JS JPEG EXIF 파서 (촬영 날짜·시간 + GPS 위도·경도 추출, 외부 라이브러리 없음) ── */
+  async _readPhotoExif(file) {
+    const out = { date: '', time: '', lat: null, lon: null, fromExifDate: false };
+    try {
+      const buf = await file.slice(0, 262144).arrayBuffer();
+      const view = new DataView(buf);
+      if (view.byteLength >= 12 && view.getUint16(0, false) === 0xFFD8) {
+        let offset = 2;
+        while (offset + 4 < view.byteLength) {
+          const marker = view.getUint16(offset, false);
+          offset += 2;
+          if (marker === 0xFFE1) {
+            const len = view.getUint16(offset, false);
+            const start = offset + 2;
+            if (start + 14 <= view.byteLength &&
+                view.getUint32(start, false) === 0x45786966 && view.getUint16(start + 4, false) === 0x0000) {
+              const tiff = start + 6;
+              const le = view.getUint16(tiff, false) === 0x4949;
+              const readStr = (pos, cnt) => {
+                let s = '';
+                for (let i = 0; i < cnt && pos + i < view.byteLength; i++) {
+                  const c = view.getUint8(pos + i);
+                  if (c === 0) break;
+                  s += String.fromCharCode(c);
+                }
+                return s.trim();
+              };
+              const readRat = (pos) => {
+                if (pos + 8 > view.byteLength) return 0;
+                const num = view.getUint32(pos, le);
+                const den = view.getUint32(pos + 4, le);
+                return den ? num / den : 0;
+              };
+              const parseIfd = (ifdOff) => {
+                const map = {};
+                if (ifdOff + 2 > view.byteLength) return map;
+                const n = view.getUint16(ifdOff, le);
+                for (let i = 0; i < n; i++) {
+                  const eOff = ifdOff + 2 + i * 12;
+                  if (eOff + 12 > view.byteLength) break;
+                  const tag  = view.getUint16(eOff, le);
+                  const type = view.getUint16(eOff + 2, le);
+                  const cnt  = view.getUint32(eOff + 4, le);
+                  const valPos = eOff + 8;
+                  const byteLen = (type === 2 || type === 1) ? cnt : (type === 3 ? cnt * 2 : (type === 4 ? cnt * 4 : (type === 5 ? cnt * 8 : cnt)));
+                  const dataOff = byteLen > 4 ? tiff + view.getUint32(valPos, le) : valPos;
+                  map[tag] = { type, cnt, valPos, dataOff };
+                }
+                return map;
+              };
+              const parseDateStr = (raw) => {
+                const m = String(raw || '').match(/^(\d{4})[:\-](\d{2})[:\-](\d{2})\s+(\d{2}):(\d{2})/);
+                return m ? { date: `${m[1]}-${m[2]}-${m[3]}`, time: `${m[4]}:${m[5]}` } : null;
+              };
+
+              const ifd0Off = tiff + view.getUint32(tiff + 4, le);
+              const ifd0 = parseIfd(ifd0Off);
+              let dt = null;
+              if (ifd0[0x8769]) {
+                const exifIfd = parseIfd(tiff + view.getUint32(ifd0[0x8769].valPos, le));
+                const dTag = exifIfd[0x9003] || exifIfd[0x9004];
+                if (dTag) dt = parseDateStr(readStr(dTag.dataOff, dTag.cnt));
+              }
+              if (!dt && ifd0[0x0132]) {
+                dt = parseDateStr(readStr(ifd0[0x0132].dataOff, ifd0[0x0132].cnt));
+              }
+              if (dt) { out.date = dt.date; out.time = dt.time; out.fromExifDate = true; }
+
+              if (ifd0[0x8825]) {
+                const gps = parseIfd(tiff + view.getUint32(ifd0[0x8825].valPos, le));
+                if (gps[0x0002] && gps[0x0004]) {
+                  const latRef = gps[0x0001] ? readStr(gps[0x0001].dataOff, gps[0x0001].cnt) : 'N';
+                  const lonRef = gps[0x0003] ? readStr(gps[0x0003].dataOff, gps[0x0003].cnt) : 'E';
+                  const latPos = gps[0x0002].dataOff, lonPos = gps[0x0004].dataOff;
+                  const lat = readRat(latPos) + readRat(latPos + 8) / 60 + readRat(latPos + 16) / 3600;
+                  const lon = readRat(lonPos) + readRat(lonPos + 8) / 60 + readRat(lonPos + 16) / 3600;
+                  if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
+                    out.lat = latRef === 'S' ? -lat : lat;
+                    out.lon = lonRef === 'W' ? -lon : lon;
+                  }
+                }
+              }
+            }
+            break;
+          } else if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA || marker === 0xFFD9) {
+            break;
+          } else {
+            const segLen = view.getUint16(offset, false);
+            if (segLen < 2) break;
+            offset += segLen;
+          }
+        }
+      }
+    } catch { /* EXIF 없는 사진(PNG/WebP 등)은 조용히 파일 시간으로 폴백 */ }
+
+    if (!out.date && file.lastModified) {
+      const d = new Date(file.lastModified);
+      if (!Number.isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        out.date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        out.time = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+    }
+    return out;
+  },
+
+  async _autoFillLifeFromPhotos(files) {
+    if (!files || !files.length) return;
+    let bestDate = '', bestTime = '', bestLat = null, bestLon = null, fromExifDate = false;
+    for (const f of files) {
+      const info = await this._readPhotoExif(f);
+      if (!bestDate && info.date) { bestDate = info.date; bestTime = info.time; fromExifDate = info.fromExifDate; }
+      else if (!fromExifDate && info.fromExifDate && info.date) { bestDate = info.date; bestTime = info.time; fromExifDate = true; }
+      if (bestLat === null && info.lat !== null && info.lon !== null) { bestLat = info.lat; bestLon = info.lon; }
+      if (fromExifDate && bestLat !== null) break;
+    }
+
+    const filledParts = [];
+    const dateInp = el('lifeDateInput');
+    const timeInp = el('lifeTimeInput');
+    const locInp  = el('lifeLocationInput');
+    const hintEl  = el('lifeExifHint');
+
+    if (bestDate && dateInp && (!dateInp.value || dateInp.dataset.autoFilled === '1')) {
+      dateInp.value = bestDate;
+      dateInp.dataset.autoFilled = '1';
+      filledParts.push('날짜');
+    }
+    if (bestTime && timeInp && (!timeInp.value || timeInp.dataset.autoFilled === '1')) {
+      timeInp.value = bestTime;
+      timeInp.dataset.autoFilled = '1';
+      filledParts.push('시간');
+    }
+
+    if (filledParts.length) {
+      this._toggleLifeOpts(true);
+      this._updateLifeOptSummary();
+      if (hintEl) {
+        hintEl.textContent = bestLat !== null
+          ? '사진에서 촬영 날짜·시간을 불러왔고, 위치도 찾는 중이에요…'
+          : '사진에서 촬영 날짜·시간을 자동으로 채웠어요. 아래에서 바로 수정할 수 있어요.';
+        hintEl.hidden = false;
+      }
+    }
+
+    if (bestLat !== null && bestLon !== null && locInp && (!locInp.value.trim() || locInp.dataset.autoFilled === '1')) {
+      try {
+        const g = await fetchJSON(`/api/geo/reverse?lat=${encodeURIComponent(bestLat)}&lon=${encodeURIComponent(bestLon)}`, {}, 8000);
+        if (g?.success && g.location && (!locInp.value.trim() || locInp.dataset.autoFilled === '1')) {
+          locInp.value = g.location;
+          locInp.dataset.autoFilled = '1';
+          if (!filledParts.includes('장소')) filledParts.push('장소');
+          this._toggleLifeOpts(true);
+          this._updateLifeOptSummary();
+        }
+      } catch { /* 위치 역지오코딩 실패 시 사용자가 직접 입력 가능 */ }
+    }
+
+    if (hintEl && filledParts.length) {
+      hintEl.textContent = `사진에서 ${filledParts.join(' · ')} 정보를 자동으로 채웠어요. 아래에서 언제든 수정할 수 있어요.`;
+      hintEl.hidden = false;
+    }
+  },
+
   _previewLifePhotos(input) {
     const files = Array.from(input.files || []).slice(0, 10);
     state.lifePhotos = files;
@@ -419,6 +587,7 @@ Object.assign(Mob, {
         <img src="${URL.createObjectURL(f)}" alt=""/>
         <button onclick="Mob._removeLifePhoto(${i})" class="mob-life-thumb-remove">✕</button>
       </div>`).join('');
+    this._autoFillLifeFromPhotos(files);
   },
 
   _removeLifePhoto(idx) {

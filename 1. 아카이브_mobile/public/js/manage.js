@@ -172,6 +172,7 @@ Object.assign(Mob, {
       }, 15000);
       if (!r?.success) throw new Error(r?.error || '저장 실패');
       state.homeOrder = r.home_order || hp.order;
+      state.courses = null;
       try { localStorage.setItem('home-today-order', JSON.stringify(state.homeOrder)); } catch {}
       // 오늘 피드 즉시 다시 불러오기
       try {
@@ -183,7 +184,7 @@ Object.assign(Mob, {
         box.innerHTML = this._hmTodayHTML(state.items || []);
         if (state.record) this._hmMarkToday(state.record);
       }
-      toast('저장했어요! 홈 [오늘]에 바로 반영됐어요.', 'ok');
+      toast('저장했어요! 홈 [오늘]과 [배우기]에 바로 반영됐어요.', 'ok');
     } catch (err) {
       toast('저장하지 못했어요: ' + (err.message || ''), 'err');
     } finally {

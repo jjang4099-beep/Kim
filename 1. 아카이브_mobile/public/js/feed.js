@@ -1604,19 +1604,58 @@ Object.assign(Mob, {
           <p class="ms-sub">${p.mode === 'weekday' ? '요일마다 정한 주제로' : '하루하루 다른 주제로'} 와요. ${bank.length ? `표현 ${bank.length}개를 만났어요${mastered ? `, 그중 ${mastered}개를 익혔어요` : ''}.` : '첫 글을 열면 표현이 쌓이기 시작해요.'}</p></div></div>`;
     }
 
-    /* 지금 읽는 연재 — 편수만큼 책갈피 눈금 */
+    /* 지금 읽는 연재 — 설정에서 고른 매일 받을 지식 분야를 모두 반영! */
     /* 12-06: 다시 읽는 중인 과정은 눈금·편수를 다시 읽은 만큼(re)으로 */
     const prog = c => (c.again ? { n: c.again.done, mark: x => x.re, next: c.again.next } : { n: c.done, mark: x => x.got, next: c.next });
     const ticks = c => { const p = prog(c); return `<ol class="ms-ticks" aria-label="${c.total}편 중 ${p.n}편 읽음">${c.items.map((x, i) => `<li class="${p.mark(x) ? 'is-got' : ''}${!p.mark(x) && i === p.n ? ' is-next' : ''}" title="${e(x.title)}"></li>`).join('')}</ol>`; };
-    const curP = cur ? prog(cur) : null;
-    const curRow = cur ? `<div class="ms-row"><span class="ms-field is-hist">${e(cur.field.label)}</span><div class="ms-main">
-        <p class="ms-title">${e(cur.title)}<span class="ms-count">${cur.again ? '다시 읽는 중, ' : ''}${curP.n} / ${cur.total}편</span></p>
-        ${ticks(cur)}
-        <p class="ms-sub">${curP.next ? `다음 편, ${e(curP.next)}` : '이 연재를 다 읽었어요.'}</p>
-        ${d.chosen ? `<button type="button" class="hm-link ms-auto" onclick="Mob._selectCourse('', this)">정해진 순서대로 받기로 돌리기</button>` : ''}
-      </div></div>`
-      : `<div class="ms-row"><span class="ms-field is-hist">지식</span><div class="ms-main"><p class="ms-title">아직 고른 과정이 없어요</p>
-        <p class="ms-sub">지식 지도에서 마음에 드는 길을 고르면 내일 아침부터 한 편씩 와요.</p></div></div>`;
+
+    const kp = d.knowledge_prefs || { count: 1, fields: [] };
+    const prefFields = Array.isArray(kp.fields) ? kp.fields : [];
+    const renderCourseRow = (c, idxBadge = '') => {
+      const p = prog(c);
+      return `<div class="ms-row"><span class="ms-field is-hist">${e(c.field.label)}${idxBadge}</span><div class="ms-main">
+        <p class="ms-title">${e(c.title)}<span class="ms-count">${c.again ? '다시 읽는 중, ' : ''}${p.n} / ${c.total}편</span></p>
+        ${ticks(c)}
+        <p class="ms-sub">${p.next ? `다음 편, ${e(p.next)}` : '이 연재를 다 읽었어요.'}</p>
+        ${(d.chosen && cur && c.id === cur.id) ? `<button type="button" class="hm-link ms-auto" onclick="Mob._selectCourse('', this)">정해진 순서대로 받기로 돌리기</button>` : ''}
+      </div></div>`;
+    };
+
+    let knowledgeRows = '';
+    if (prefFields.length > 0) {
+      const seenCourseIds = new Set();
+      knowledgeRows = prefFields.map((fid, idx) => {
+        const fObj = d.fields.find(f => f.id === fid);
+        if (!fObj) return '';
+        const fCourses = fObj.groups.flatMap(g => g.courses.map(c => ({ ...c, field: fObj })));
+        let picked = (cur && cur.field.id === fid) ? cur : null;
+        if (!picked) picked = fCourses.find(c => c.again || (c.total && c.done < c.total));
+        if (!picked) picked = fCourses[0];
+        if (!picked) {
+          return `<div class="ms-row"><span class="ms-field is-hist">${e(fObj.label)}</span><div class="ms-main">
+            <p class="ms-title">${e(fObj.label)} 매일 받기</p>
+            <p class="ms-sub">설정에서 고른 ${idx + 1}번째 지식 분야예요.</p>
+          </div></div>`;
+        }
+        seenCourseIds.add(picked.id);
+        return renderCourseRow(picked);
+      }).join('');
+      if (cur && !seenCourseIds.has(cur.id)) {
+        knowledgeRows += renderCourseRow(cur);
+      }
+      knowledgeRows += `<div class="ms-prefs-foot">
+        <span>설정에서 고른 매일 받을 지식 · 하루 ${kp.count}편</span>
+        <button type="button" class="hm-link" onclick="Mob.openHomePrefsFromLearn()">설정에서 바꾸기</button>
+      </div>`;
+    } else if (cur) {
+      knowledgeRows = renderCourseRow(cur) + `<div class="ms-prefs-foot">
+        <span>하루 ${kp.count}편 자동 순서로 받는 중</span>
+        <button type="button" class="hm-link" onclick="Mob.openHomePrefsFromLearn()">받을 지식 설정</button>
+      </div>`;
+    } else {
+      knowledgeRows = `<div class="ms-row"><span class="ms-field is-hist">지식</span><div class="ms-main"><p class="ms-title">아직 고른 과정이 없어요</p>
+        <p class="ms-sub">설정에서 받을 지식 분야를 고르거나 지식 지도에서 길을 선택해 보세요.</p></div></div>`;
+    }
 
     /* 다 읽은 과정 */
     const doneHTML = finished.length
@@ -1636,7 +1675,7 @@ Object.assign(Mob, {
       <button type="button" class="rd-save ms-map" onclick="Mob.learnTab('map')">지식 지도에서 보기</button>`;
 
     wrap.innerHTML = `<div class="ms">
-      <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${curRow}</section>
+      <section class="ms-sec"><h3>지금 배우는 것</h3>${enRow}${knowledgeRows}</section>
       <section class="ms-sec"><h3>다 읽은 과정</h3>${doneHTML}</section>
       <section class="ms-sec"><h3>더 배울 수 있는 것</h3>${moreHTML}</section>
     </div>`;

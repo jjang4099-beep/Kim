@@ -7036,7 +7036,7 @@ html[data-theme="dark"] .rd-body p, html[data-theme="dark"] .rd-sec p { color: #
 .ms { padding: 4px 20px 32px; }
 .ms-sec { margin-top: 26px; }
 .ms-sec > h3 { margin: 0 0 4px; font-family: var(--font-book); font-size: 19px; font-weight: 800; color: var(--text-1); }
-.ms-row { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--border); }
+.ms-row { display: grid; grid-template-columns: 60px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--border); }
 .ms-row:last-child { border-bottom: 1px solid var(--border); }
 .ms-field { padding-top: 3px; font-size: 13px; font-weight: 800; color: var(--text-2); }
 .ms-field.is-en { color: var(--accent); } .ms-field.is-hist { color: var(--brass); }
@@ -8643,3 +8643,9 @@ html[data-theme="dark"] .dg-eddy-dot  { fill: #F2A36B; }
 .rm-bubble.is-friend { bottom: calc(100% + 16px); background: var(--surface); border-color: var(--brass); color: var(--text-1); font-size: 11px; max-width: clamp(164px, 48vw, 218px); z-index: 9; }
 .rm-act-btn.is-review-btn { border-color: var(--brass); background: var(--brass); color: #fff; font-weight: 700; }
 .rm-act-btn.is-friend-btn { border-color: var(--brass); color: var(--brass); font-weight: 700; }
+
+/* 배우기 [내 공부] 설정 연동 안내 바 & 사진 EXIF 자동 입력 힌트 */
+.ms-prefs-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 4px; font-size: 12.5px; color: var(--text-3); }
+.ms-prefs-foot .hm-link { margin: 0; font-size: 12.5px; }
+.mob-life-exif-hint { margin: 8px 0 2px; padding: 7px 11px; border-radius: 10px; background: color-mix(in srgb, var(--brass) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--brass) 28%, var(--border)); font-size: 12px; line-height: 1.45; color: var(--text-2); word-break: keep-all; }
+.mob-life-exif-hint[hidden] { display: none; }

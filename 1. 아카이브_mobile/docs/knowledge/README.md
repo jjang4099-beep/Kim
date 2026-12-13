@@ -98,7 +98,7 @@ npm run kb:promote -- "<대기실 폴더>" --apply --out "<승격본 폴더>"  #
 
 - **이미 앱에 있는 글**(같은 ID·같은 제목)은 글을 건드리지 않고 **앱에 빠진 필드만** 채운다(복구). 12-13에 WTH·FIG·PSY 1~6·중고급 9·10의 `visual_aid`·`fact_check`·`era`·`reading_time_min`을 이렇게 되살렸다.
 - 끝나면 `--out` 폴더에 **승격본**(초안 + `meta.status: "merged"` 등 상태 필드 + 편마다 `merged_into`)이 생기고 `drafts_ledger.json`에 기록된다. 승격본은 드라이브 `99_신규_초안_대기실/99_merged_archive/`에 올린다.
-- ⚠ 지금 앱 화면은 도식을 `public/js/diagrams*.js` 팩(글 번호 키)에서 그린다. 데이터의 `visual_aid.svg_code`는 **보존만** 되고 아직 화면에 나오지 않는다 — 화면에 붙이는 일은 따로 한다(도식 팩과 겹치는 글은 하나만 보이게).
+- **화면**: 읽기 화면·배달 카드·저장한 글 상세는 먼저 도식 팩(`public/js/diagrams*.js`, 글 번호 키)을 찾고, **팩에 없는 글만** 데이터의 `visual_aid.svg_code`를 "한눈에 보는 원리" 카드로 보여 준다(`Mob.dataVisualHTML`, `<img src="data:image/svg+xml…">`, `labels`는 접힌 "그림 풀이"). 백과사전 시트는 팩 도식만.
 
 오늘의 지혜(`CLQ_`·`IDC_`·`INS_`)는 `work_db/`, 영어는 `english_db/`·`knowledge_db/`, 역사 `HI_`는 `knowledge_db/`의 기존 파일 형식을 따른다(승격 스크립트는 아직 이 셋을 다루지 않음).
 

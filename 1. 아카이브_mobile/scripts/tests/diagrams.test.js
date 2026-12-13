@@ -72,3 +72,43 @@ test('원화·시각 자료 목록(_VISUALS): 키 = 글 번호, course 일치, �
     assert.ok(fs.existsSync(full), `${k}: 이미지 파일 누락 (${v.img})`);
   }
 });
+
+/* ── 데이터 도식(12-13): 깊이 읽기 visual_aid.svg_code — 팩 도식이 없는 글에만 ── */
+M._hmEsc = M._hmEsc || (s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+const SVG_OK = '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="200" fill="#FAFAF8"/></svg>';
+
+test('데이터 도식: 팩 도식이 없는 글이면 visual_aid.svg_code를 이미지로 보여 준다', () => {
+  const html = M.diagramHTML({ id: 'ZZ_999', deep: { visual_aid: { title: '제목', labels: ['풀이 하나'], svg_code: SVG_OK } } });
+  assert.ok(html.includes('dg-data-card'));
+  assert.ok(html.includes('src="data:image/svg+xml;charset=utf-8,'));
+  assert.ok(!html.includes('<svg'), 'SVG를 그대로 끼워 넣지 않고 data URL 이미지로');
+  assert.ok(html.includes('그림 풀이 1가지'));
+  const saved = M.diagramHTML({ feedData: { item_id: 'ZZ_999', deep: { visual_aid: { svg_code: SVG_OK } } } });
+  assert.ok(saved.includes('dg-data-card'), '저장한 글(feedData.deep)도');
+});
+
+test('데이터 도식: 팩 도식이 있는 글은 팩이 우선 — 데이터 도식은 붙지 않는다', () => {
+  const id = Object.keys(M._DIAGRAMS)[0];
+  const html = M.diagramHTML({ id, deep: { visual_aid: { svg_code: SVG_OK } } });
+  assert.ok(html.includes(`data-dg-id="${id}"`));
+  assert.ok(!html.includes('dg-data-card'));
+});
+
+test('데이터 도식: svg가 아닌 것·끝이 잘린 것은 그리지 않는다', () => {
+  for (const bad of ['<div>x</div>', '<svg viewBox="0 0 360 200">', 'javascript:alert(1)', '']) {
+    assert.strictEqual(M.diagramHTML({ id: 'ZZ_998', deep: { visual_aid: { svg_code: bad } } }), '', bad);
+  }
+});
+
+test('데이터 도식: 앱 데이터의 svg_code는 모두 그릴 수 있다', () => {
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, 'public/data/deep_layers'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/deep_layers', f), 'utf8'));
+    for (const [id, d] of Object.entries(j.deep || {})) {
+      if (!d.visual_aid?.svg_code) continue;
+      n++;
+      assert.ok(M.dataVisualHTML({ id, deep: d }).includes('dg-data-card'), id);
+    }
+  }
+  assert.ok(n > 0);
+});

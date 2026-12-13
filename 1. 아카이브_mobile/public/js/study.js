@@ -210,7 +210,32 @@ Object.assign(Mob, {
   _petTapTimer: null,
   _sceneTapIdx: 0,
   _sceneTapTimer: null,
-  _studySheetTab: 'living',
+  _studySheetTab: 'room',
+  _tcDatapack: null,
+  _tcDatapackPromise: null,
+  _breakTalkIdx: 0,
+  _activeBreakTalk: null,
+  _focusState: {
+    active: false,
+    running: false,
+    durationMin: 25,
+    remainingSec: 25 * 60,
+    timer: null,
+    buffLabel: '',
+  },
+
+  /* study.js 주인공 ID ↔ Track C 슬라이스·데이터팩 ID 매핑 */
+  _TC_HERO_MAP: {
+    sera: 'sera', lina: 'lina', hayoon: 'hayoon', claire: 'claire', moa: 'moa',
+    hajun: 'kyle', seowoo: 'noah', eunsung: 'theo', taeo: 'leon', juwon: 'yujin',
+  },
+  _TC_THEME_LABELS: {
+    office: '오피스',
+    study: '스터디',
+    sporty: '스포티',
+    spa: '실내 스파',
+    homewear: '홈웨어',
+  },
 
   /* ── 아카이브 공식 2.5등신 미니어처 주인공 10인 (여 5인 + 남 5인 · 프메3 수채화) ── */
   _HEROES: [
@@ -414,9 +439,16 @@ Object.assign(Mob, {
     if (slot) slot.outerHTML = this._studyCardHTML();
   },
 
-  /* ── 4:3 프메3 무광 수채화 미니 방: 38종 공간 + 10인 미니어처(21종 의상) + 고정 NPC 5인 + 경로 네비게이션 ── */
+  /* ── 4:3 프메3 무광 수채화 미니 방 + 낮↔밤/노을 전환 7개 글로벌 공간 (총 44공간) ── */
   _ROOM_THEMES: [
     { id: 'auto',         label: '자동' },
+    { id: 'tc_coworking', label: '코워킹 라운지', img: 'assets/backgrounds/bg_coworking_lounge_day.jpg', imgDay: 'assets/backgrounds/bg_coworking_lounge_day.jpg', imgDark: 'assets/backgrounds/bg_coworking_lounge_night.jpg', darkKind: '야간', tcSceneId: 'coworking_lounge', alt: '낮에는 햇살, 밤에는 스탠드 조명이 켜지는 따뜻한 코워킹 라운지' },
+    { id: 'tc_paris',     label: '파리 센 강변',  img: 'assets/backgrounds/bg_travel_paris_seine_day.jpg', imgDay: 'assets/backgrounds/bg_travel_paris_seine_day.jpg', imgDark: 'assets/backgrounds/bg_travel_paris_seine_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_paris_seine', alt: '에펠탑과 고서점이 어우러진 파리 센 강변 산책로' },
+    { id: 'tc_tokyo',     label: '도쿄 시바 공원', img: 'assets/backgrounds/bg_travel_tokyo_tower_day.jpg', imgDay: 'assets/backgrounds/bg_travel_tokyo_tower_day.jpg', imgDark: 'assets/backgrounds/bg_travel_tokyo_tower_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_tokyo_tower', alt: '도쿄 타워가 바라보이는 시바 공원 잔디 광장' },
+    { id: 'tc_seoul',     label: '서울 한강 노을', img: 'assets/backgrounds/bg_travel_seoul_hangang_day.jpg', imgDay: 'assets/backgrounds/bg_travel_seoul_hangang_day.jpg', imgDark: 'assets/backgrounds/bg_travel_seoul_hangang_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_seoul_hangang', alt: '강바람과 노을빛이 아름다운 서울 한강 공원' },
+    { id: 'tc_newyork',   label: '뉴욕 센트럴파크', img: 'assets/backgrounds/bg_travel_newyork_centralpark_day.jpg', imgDay: 'assets/backgrounds/bg_travel_newyork_centralpark_day.jpg', imgDark: 'assets/backgrounds/bg_travel_newyork_centralpark_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_newyork_centralpark', alt: '호수와 스카이라인이 펼쳐진 뉴욕 센트럴파크' },
+    { id: 'tc_athens',    label: '아테네 플라카', img: 'assets/backgrounds/bg_travel_athens_plaka_day.jpg', imgDay: 'assets/backgrounds/bg_travel_athens_plaka_day.jpg', imgDark: 'assets/backgrounds/bg_travel_athens_plaka_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_athens_plaka', alt: '파르테논 신전이 올려다보이는 아테네 플라카 골목' },
+    { id: 'tc_rome',      label: '로마 광장',     img: 'assets/backgrounds/bg_travel_rome_piazza_day.jpg', imgDay: 'assets/backgrounds/bg_travel_rome_piazza_day.jpg', imgDark: 'assets/backgrounds/bg_travel_rome_piazza_sunset.jpg', darkKind: '노을', tcSceneId: 'travel_rome_piazza', alt: '분수와 에스프레소 향이 어우러진 로마 광장' },
     { id: 'boutique',     label: '부티크 의상점', img: 'img/study/iso_boutique.jpg',    alt: '전신 거울과 행거, 점원 카운터가 있는 유럽 부티크 의상점', actScene: 'boutique' },
     { id: 'xmas_market',  label: '크리스마스 마켓', img: 'img/study/iso_xmas_market.jpg', alt: '대형 트리와 따뜻한 가판대 불빛이 반짝이는 유럽 크리스마스 마켓 광장', actScene: 'christmas' },
     { id: 'snow_blvd',    label: '눈꽃 가로수길', img: 'img/study/iso_snow_blvd.jpg',   alt: '눈꽃 가로등과 강변 산책로가 펼쳐진 겨울밤 거리', actScene: 'christmas' },
@@ -660,18 +692,48 @@ Object.assign(Mob, {
       med_day:      '지중해 테라스의 맑은 오후입니다. 커피 한 잔 내려 두었으니 편히 앉으시죠.',
     },
   },
+  _POSTCARD_CGS: [
+    { themeId: 'pc_coworking', label: '코워킹 간식 타임',   src: 'assets/cg/event_coworking_snack_break_cg.jpg',    line: '라운지 테이블에 갓 내린 커피와 타르트가 놓였어요. 잠시 숨을 고르고 다음 한 편을 이어 가요.' },
+    { themeId: 'pc_paris',     label: '파리 센 강변 엽서',  src: 'assets/cg/event_travel_paris_postcard_cg.jpg',    line: '노을빛이 강물에 번지는 파리 센 강변. 부키니스트 고서점에서 발견한 한 장의 기억이에요.' },
+    { themeId: 'pc_tokyo',     label: '도쿄 시바 공원 엽서', src: 'assets/cg/event_travel_tokyo_postcard_cg.jpg',   line: '도쿄 타워 아래 선선한 저녁 바람. 수첩에 오늘의 산책 장면을 차분히 눌러 적었어요.' },
+    { themeId: 'pc_seoul',     label: '서울 한강 노을 엽서', src: 'assets/cg/event_travel_seoul_postcard_cg.jpg',   line: '붉은 노을이 강물 위로 길게 늘어지는 서울 한강. 하루를 마무리하기에 더없이 좋은 풍경이에요.' },
+    { themeId: 'pc_newyork',   label: '뉴욕 센트럴파크',     src: 'assets/cg/event_travel_newyork_postcard_cg.jpg', line: '호수 너머 맨해튼 스카이라인이 빛나는 오후. 벤치에 앉아 오늘의 기록을 펼쳐 보았어요.' },
+    { themeId: 'pc_athens',    label: '아테네 플라카 엽서',  src: 'assets/cg/event_travel_athens_postcard_cg.jpg',  line: '언덕 위 파르테논 신전이 보이는 아테네의 따스한 돌계단. 아카이브의 첫 문장이 떠오르는 곳이에요.' },
+    { themeId: 'pc_rome',      label: '로마 광장 엽서',      src: 'assets/cg/event_travel_rome_postcard_cg.jpg',    line: '오래된 분수 소리와 에스프레소 향이 감도는 로마 광장. 천 년의 이야기가 지금과 이어져요.' },
+  ],
   _cgHero: '',
   _cgTheme: 'dolphin',
 
+  _tcHeroCgsFor(heroId) {
+    const tcId = this._TC_HERO_MAP[heroId];
+    const h = this._studyHeroMeta(heroId);
+    if (!tcId || !h) return [];
+    const isFemale = h.gender === 'f';
+    const spaFile = heroId === 'moa'
+      ? 'moa_spa_swimsuit_cg_v2.jpg'
+      : isFemale ? `${tcId}_spa_swimsuit_cg.jpg` : `${tcId}_spa_resort_cg.jpg`;
+    const sportyFile = isFemale ? `${tcId}_sporty_dolphin_cg.jpg` : `${tcId}_sporty_casual_cg.jpg`;
+    return [
+      { heroId, themeId: 'tc_study',  label: '스터디 화보', src: `assets/cg/${tcId}_study_cg.jpg`,   line: '조용한 라운지에서 오늘 배운 핵심 한 줄을 차분하게 정리하는 중이에요.' },
+      { heroId, themeId: 'tc_office', label: '오피스 화보', src: `assets/cg/${tcId}_office_cg.jpg`,  line: '단정한 오피스 코디로 오늘 목표를 차근차근 채워 가고 있어요.' },
+      { heroId, themeId: 'tc_sporty', label: '스포티 화보', src: `assets/cg/${sportyFile}`,          line: '가볍게 몸을 풀고 상쾌한 기분으로 다음 기록을 준비하는 시간이에요.' },
+      { heroId, themeId: 'tc_spa',    label: '스파 화보',   src: `assets/cg/${spaFile}`,             line: '하루의 피로를 내려놓고 온전히 쉬어 가는 나만의 휴식 장면이에요.' },
+    ];
+  },
+
   _cgListFor(heroId) {
+    if (heroId === 'postcards') {
+      return this._POSTCARD_CGS.map(p => ({ heroId: 'postcards', ...p }));
+    }
     const lines = this._CG_LINES[heroId] || {};
-    return this._CG_THEMES.filter(t => lines[t.id]).map(t => ({
+    const base = this._CG_THEMES.filter(t => lines[t.id]).map(t => ({
       heroId,
       themeId: t.id,
       label: t.label,
       src: `img/study/cg/${heroId}_${t.id}.jpg`,
       line: lines[t.id],
     }));
+    return [...base, ...this._tcHeroCgsFor(heroId)];
   },
 
   studyCgSelectHero(heroId) {
@@ -704,7 +766,8 @@ Object.assign(Mob, {
     const list = this._cgListFor(heroId);
     const cur = list.find(x => x.themeId === this._cgTheme) || list[0];
     if (!cur) return;
-    const h = this._studyHeroMeta(heroId);
+    const isPostcard = heroId === 'postcards';
+    const whoName = isPostcard ? '세계 엽서' : this._studyHeroMeta(heroId).name;
     const e = s => this._hmEsc(s);
     const idx = list.findIndex(x => x.themeId === cur.themeId) + 1;
     let box = el('cgLightbox');
@@ -714,18 +777,18 @@ Object.assign(Mob, {
       box.className = 'cg-lightbox';
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
-      box.setAttribute('aria-label', '1인칭 일러스트 크게 보기');
+      box.setAttribute('aria-label', '일러스트 크게 보기');
       document.body.appendChild(box);
     }
     box.innerHTML = `
       <div class="cg-lb__bg" onclick="Mob.studyCgCloseZoom()"></div>
       <div class="cg-lb__card">
         <div class="cg-lb__top">
-          <span>${e(h.name)} · ${e(cur.label)} (${idx}/${list.length})</span>
+          <span>${e(whoName)} · ${e(cur.label)} (${idx}/${list.length})</span>
           <button type="button" class="cg-lb__close" onclick="Mob.studyCgCloseZoom()" aria-label="닫기">×</button>
         </div>
         <div class="cg-lb__imgwrap">
-          <img src="${e(cur.src)}" alt="${e(h.name)} ${e(cur.label)} 1인칭 일러스트" decoding="async"/>
+          <img src="${e(cur.src)}" alt="${e(whoName)} ${e(cur.label)} 일러스트" decoding="async"/>
           <button type="button" class="cg-lb__nav is-prev" onclick="Mob.studyCgStep(-1)" aria-label="이전 일러스트">‹</button>
           <button type="button" class="cg-lb__nav is-next" onclick="Mob.studyCgStep(1)" aria-label="다음 일러스트">›</button>
         </div>
@@ -743,13 +806,15 @@ Object.assign(Mob, {
     const e = s => this._hmEsc(s);
     const cgHeroes = this._HEROES.filter(h => this._cgListFor(h.id).length > 0);
     let heroId = this._cgHero || this._studyHeroId();
-    if (heroId !== 'events' && !cgHeroes.some(h => h.id === heroId)) heroId = 'sera';
+    if (heroId !== 'events' && heroId !== 'postcards' && !cgHeroes.some(h => h.id === heroId)) heroId = 'sera';
     const isEvents = heroId === 'events';
+    const isPostcards = heroId === 'postcards';
     const heroChips = [
       ...cgHeroes.map(h =>
         `<button type="button" class="cg-hero-btn${heroId === h.id ? ' is-on' : ''}" aria-pressed="${heroId === h.id}" onclick="Mob.studyCgSelectHero('${h.id}')">
           <img src="${e(h.avatar)}" alt="" loading="lazy"/><span>${e(h.name)}</span>
         </button>`),
+      `<button type="button" class="cg-hero-btn is-evt${isPostcards ? ' is-on' : ''}" aria-pressed="${isPostcards}" onclick="Mob.studyCgSelectHero('postcards')"><span>세계 엽서</span></button>`,
       `<button type="button" class="cg-hero-btn is-evt${isEvents ? ' is-on' : ''}" aria-pressed="${isEvents}" onclick="Mob.studyCgSelectHero('events')"><span>일상 장면</span></button>`,
     ].join('');
 
@@ -771,14 +836,14 @@ Object.assign(Mob, {
 
     const list = this._cgListFor(heroId);
     const cur = list.find(x => x.themeId === this._cgTheme) || list[0];
-    const h = this._studyHeroMeta(heroId);
+    const whoName = isPostcards ? '세계 엽서' : this._studyHeroMeta(heroId).name;
     const idx = list.findIndex(x => x.themeId === cur.themeId) + 1;
     const themeBtns = list.map(item =>
       `<button type="button" class="cg-theme-chip${item.themeId === cur.themeId ? ' is-on' : ''}" aria-pressed="${item.themeId === cur.themeId}" onclick="Mob.studyCgSelectTheme('${item.themeId}')">${e(item.label)}</button>`
     ).join('');
     const gridCards = list.map(item =>
       `<button type="button" class="cg-card${item.themeId === cur.themeId ? ' is-on' : ''}" onclick="Mob.studyCgSelectTheme('${item.themeId}')">
-        <img src="${e(item.src)}" alt="${e(h.name)} ${e(item.label)}" loading="lazy" decoding="async"/>
+        <img src="${e(item.src)}" alt="${e(whoName)} ${e(item.label)}" loading="lazy" decoding="async"/>
         <span>${e(item.label)}</span>
       </button>`
     ).join('');
@@ -786,15 +851,15 @@ Object.assign(Mob, {
     return `<div class="cg-heroes" role="tablist" aria-label="일러스트 인물 선택">${heroChips}</div>
       <div class="cg-themes" role="tablist" aria-label="일러스트 테마 선택">${themeBtns}</div>
       <div class="cg-stage">
-        <button type="button" class="cg-stage__btn" onclick="Mob.studyCgZoom()" aria-label="${e(h.name)} ${e(cur.label)} 크게 보기">
-          <img src="${e(cur.src)}" alt="${e(h.name)} ${e(cur.label)} 1인칭 일러스트" decoding="async"/>
-          <span class="cg-stage__badge">${e(h.name)} · ${e(cur.label)} (${idx}/${list.length})</span>
+        <button type="button" class="cg-stage__btn" onclick="Mob.studyCgZoom()" aria-label="${e(whoName)} ${e(cur.label)} 크게 보기">
+          <img src="${e(cur.src)}" alt="${e(whoName)} ${e(cur.label)} 일러스트" decoding="async"/>
+          <span class="cg-stage__badge">${e(whoName)} · ${e(cur.label)} (${idx}/${list.length})</span>
           <span class="cg-stage__zoom">크게 보기</span>
         </button>
       </div>
       <div class="cg-quote">
         <div class="cg-quote__head">
-          <b>${e(h.name)}</b>
+          <b>${e(whoName)}</b>
           <div class="cg-quote__nav">
             <button type="button" onclick="Mob.studyCgStep(-1)" aria-label="이전 일러스트">‹</button>
             <button type="button" onclick="Mob.studyCgStep(1)" aria-label="다음 일러스트">›</button>
@@ -802,7 +867,7 @@ Object.assign(Mob, {
         </div>
         <p>“${e(cur.line)}”</p>
       </div>
-      <p class="en-card-lbl cg-grid-lbl">${e(h.name)} 1인칭 일러스트 (${list.length}장)</p>
+      <p class="en-card-lbl cg-grid-lbl">${e(whoName)} 일러스트 (${list.length}장)</p>
       <div class="cg-grid">${gridCards}</div>`;
   },
 
@@ -817,15 +882,16 @@ Object.assign(Mob, {
     ).join('');
     const sc = this._studyCurrentScene(st);
     const firstLine = sc.lines[0];
-    const exprCards = this._SERA_EXPRS.map(x => `
-      <figure class="st-expr-card">
-        <img src="${e(x.img)}" alt="세라 ${e(x.label)} 표정" loading="lazy" decoding="async"/>
-        <figcaption>${e(x.label)}</figcaption>
-      </figure>`).join('');
+    const exprCards = this._SERA_EXPRS.map(ex => `
+      <button type="button" class="st-expr-card" data-expr-card="${ex.id}" aria-pressed="false" onclick="Mob.studyExprTap('${ex.id}')">
+        <img src="img/study/sera_expr_${ex.id}.jpg" alt="세라 ${e(ex.label)}" loading="lazy" decoding="async"/>
+        <span>${e(ex.label)}</span>
+      </button>`).join('');
     const rows = [
-      { name: '서재 책장', desc: st.courses > 0 ? `끝까지 읽은 길 ${st.courses}개 · 모두 ${st.read}편이 꽂혀 있어요` : st.read > 0 ? `지금까지 읽은 ${st.read}편이 차곡차곡 꽂혀 있어요` : '첫 편을 읽으면 책장에 한 권씩 채워져요' },
-      { name: '장식장', desc: st.relics > 0 ? `수문장을 넘고 얻은 보물 ${st.relics}개가 놓여 있어요` : '과정 하나를 끝까지 걸으면 첫 보물이 놓여요' },
-      { name: '창가와 지도', desc: st.trips > 0 ? `다녀온 여행 ${st.trips}곳의 풍경과 기억이 담겨 있어요` : '여행 사진을 남기면 창밖 풍경이 달라져요' },
+      { name: '선반의 책', desc: st.bookCount ? `읽은 작품 ${st.books}편과 백과사전 ${st.entries}개 항목으로 ${st.bookCount}권이 꽂혀 있어요.` : '지식을 읽거나 작품 감상을 남기면 책이 한 권씩 꽂혀요.' },
+      { name: '책상 위 램프', desc: st.lampOn ? `내 문장 ${st.mine}줄과 기록 덕분에 서재에 따뜻한 불이 켜져 있어요.` : '오늘의 일기나 내 생각을 한 줄 남기면 램프에 불이 켜져요.' },
+      { name: '벽면 엽서', desc: st.diaries ? `일기 ${st.diaries}장${st.countries ? ` · 다녀온 나라 ${st.countries}곳` : ''}이 벽에 걸려 있어요.` : '오늘의 한 페이지를 남기면 벽에 엽서가 하나씩 걸려요.' },
+      { name: '선반의 보물', desc: st.relics.length ? st.relics.map(r => r.name).join(', ') + '이 놓여 있어요.' : '지식 지도에서 길 하나를 끝까지 걸으면 첫 보물이 올라와요.' },
     ];
     pane.innerHTML = this._studyCgPaneHTML(st, sceneBtns, firstLine, exprCards, rows);
   },
@@ -1082,6 +1148,45 @@ Object.assign(Mob, {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'night' : 'day';
   },
 
+  _roomBgImg(meta) {
+    if (!meta) return 'img/study/iso_day.jpg';
+    if (meta.imgDay && meta.imgDark) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return isDark ? meta.imgDark : meta.imgDay;
+    }
+    return meta.img || 'img/study/iso_day.jpg';
+  },
+
+  /* 라이트/다크 전환 시 1:1 좌표를 그대로 유지한 채 낮↔밤/노을 배경만 즉시 교체 */
+  _studySyncThemeBg() {
+    const actual = this._studyRoomThemeActual();
+    const meta = this._ROOM_THEMES.find(t => t.id === actual) || this._ROOM_THEMES[1];
+    const nextSrc = this._roomBgImg(meta);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.querySelectorAll('[data-study-room]').forEach(room => {
+      const bg = room.querySelector('.rm-bg-img');
+      if (bg && nextSrc && bg.getAttribute('src') !== nextSrc) {
+        bg.setAttribute('src', nextSrc);
+      }
+      const pill = room.querySelector('[data-rm-time-pill]');
+      if (pill && meta.imgDay && meta.imgDark) {
+        const dk = meta.darkKind || '야간';
+        pill.textContent = isDark ? `${dk} · 주간 보기` : `주간 · ${dk} 보기`;
+      }
+    });
+  },
+
+  studyToggleRoomLightDark() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    if (typeof this._setTheme === 'function') {
+      this._setTheme(next);
+    } else {
+      document.documentElement.setAttribute('data-theme', next);
+      this._studySyncThemeBg();
+    }
+  },
+
   _roomActSceneFor(themeId) {
     const meta = this._ROOM_THEMES.find(t => t.id === (themeId || this._studyRoomThemeActual()));
     return meta?.actScene || null;
@@ -1169,6 +1274,7 @@ Object.assign(Mob, {
       { id: 'center',    label: '펫과 놀기', fn: "Mob.studyRoomGo('center',true)" },
     ];
     const extras = [
+      { id: 'break_talk', label: '일상 톡 · 잠깐 쉬기', fn: 'Mob.studyOpenBreakTalk()', talkBtn: true },
       isLectureRoom
         ? { id: 'review', label: '교수님 복습 강의', fn: "Mob.studyRoomReview('professor')", reviewBtn: true }
         : { id: 'review', label: '오늘 배운 거 복습', fn: "Mob.studyRoomReview('auto')", reviewBtn: true },
@@ -1180,7 +1286,7 @@ Object.assign(Mob, {
       extras.push({ id: 'act_b', label: spec.b.label, fn: "Mob.studyRoomSpecialAct('b')", special: true });
     }
     return [...extras, ...base].map(b =>
-      `<button type="button" class="rm-act-btn${b.special ? ' is-special' : ''}${b.npcBtn ? ' is-npc-btn' : ''}${b.reviewBtn ? ' is-review-btn' : ''}${b.friendBtn ? ' is-friend-btn' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
+      `<button type="button" class="rm-act-btn${b.talkBtn ? ' is-talk-btn' : ''}${b.special ? ' is-special' : ''}${b.npcBtn ? ' is-npc-btn' : ''}${b.reviewBtn ? ' is-review-btn' : ''}${b.friendBtn ? ' is-friend-btn' : ''}${this._roomState.spot === b.id ? ' is-on' : ''}" data-rm-go="${b.id}" aria-pressed="${this._roomState.spot === b.id}" onclick="${b.fn}">${e(b.label)}</button>`
     ).join('');
   },
 
@@ -1895,8 +2001,16 @@ Object.assign(Mob, {
       <span class="rm-friend-tag">${e(fr.name || '')}</span>
     </div>`;
 
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const hasDayDark = !!(meta.imgDay && meta.imgDark);
+    const darkKind = meta.darkKind || '야간';
+    const timePillHtml = (interactive && hasDayDark)
+      ? `<button type="button" class="rm-time-pill" data-rm-time-pill onclick="event.stopPropagation();Mob.studyToggleRoomLightDark()" aria-label="주간과 ${e(darkKind)} 배경 전환">${isDark ? `${e(darkKind)} · 주간 보기` : `주간 · ${e(darkKind)} 보기`}</button>`
+      : '';
+
     return `<div class="rm-stage is-iso is-mini${interactive ? ' is-interactive' : ''}" data-study-room="1" data-rm-theme="${actual}"${tapAttr}>
-      <img class="rm-bg-img" src="${meta.img}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
+      <img class="rm-bg-img" src="${this._roomBgImg(meta)}" alt="${e(meta.alt)}" loading="eager" decoding="async"/>
+      ${timePillHtml}
       ${npcHtml}
       ${friendHtml}
       ${petActors}
@@ -2446,24 +2560,324 @@ Object.assign(Mob, {
     }
   },
 
-  _studyMountLiving(tries = 0) {
-    const host = el('stTabLiving');
-    if (!host || host.hidden) return;
-    if (window.LivingStageUI) {
-      window.LivingStageUI.mount(host);
-    } else if (tries < 20) {
-      setTimeout(() => this._studyMountLiving(tries + 1), 80);
+  /* ── 미니 방 내장: 3지선다 일상 톡 · 5등신 홍조 스탠딩 · 컴팩트 집중 타이머 ── */
+  async _tcLoadDatapack() {
+    if (this._tcDatapack) return this._tcDatapack;
+    if (!this._tcDatapackPromise) {
+      this._tcDatapackPromise = fetch('/data/sj_archive_track_c_master_datapack.json', { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .then(dp => { this._tcDatapack = dp; return dp; })
+        .catch(err => { this._tcDatapackPromise = null; throw err; });
+    }
+    return this._tcDatapackPromise;
+  },
+
+  _tcStandingTheme(heroId, outfitId, roomId) {
+    const h = this._studyHeroMeta(heroId);
+    const o = outfitId || this._studyOutfitId();
+    const r = roomId || this._studyRoomThemeActual();
+    if (['office', 'hc_office', 'shirt'].includes(o)) return 'office';
+    if (['sports', 'croptee'].includes(o)) return 'sporty';
+    if (['beach', 'hc_bikini', 'hc_silk'].includes(o)) return 'spa';
+    if (['homewear', 'slip'].includes(o)) return h.gender === 'f' ? 'homewear' : 'study';
+    return r === 'tc_coworking' ? 'office' : 'study';
+  },
+
+  _tcStandingUrl(heroId, frameKey) {
+    const tcId = this._TC_HERO_MAP[heroId] || 'sera';
+    const th = this._tcStandingTheme(heroId);
+    const fk = ['idle_prop', 'greet_wave', 'blush_reaction'].includes(frameKey) ? frameKey : 'idle_prop';
+    return `assets/sliced/characters/${tcId}/${th}/standing/${fk}.webp`;
+  },
+
+  _tcFormatClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  },
+
+  _studyFocusBarHTML() {
+    const f = this._focusState;
+    const e = s => this._hmEsc(s);
+    if (!f.active) return '';
+    return `<div class="rm-focus-bar__left">
+        <span class="rm-focus-badge${f.running ? ' is-live' : ''}">${f.running ? '집중 중' : '일시정지'}</span>
+        <strong class="rm-focus-clock">${this._tcFormatClock(f.remainingSec)}</strong>
+        ${f.buffLabel ? `<span class="rm-focus-buff">${e(f.buffLabel)}</span>` : ''}
+      </div>
+      <div class="rm-focus-bar__acts">
+        <button type="button" class="rm-focus-btn" onclick="Mob.studyFocusToggle()">${f.running ? '일시정지' : '계속'}</button>
+        <button type="button" class="rm-focus-btn is-accent" onclick="Mob.studyOpenBreakTalk()">일상 톡</button>
+        <button type="button" class="rm-focus-btn" onclick="Mob.studyFocusStop()">종료</button>
+      </div>`;
+  },
+
+  _studySyncFocusBar() {
+    const bar = el('stFocusBar');
+    if (!bar) return;
+    bar.hidden = !this._focusState.active;
+    bar.innerHTML = this._studyFocusBarHTML();
+  },
+
+  studyStartFocus(min = 25) {
+    const f = this._focusState;
+    clearInterval(f.timer);
+    f.durationMin = min === 50 ? 50 : 25;
+    f.remainingSec = f.durationMin * 60;
+    f.active = true;
+    f.running = true;
+    this._studySyncFocusBar();
+    f.timer = setInterval(() => {
+      if (!f.running) return;
+      f.remainingSec -= 1;
+      if (f.remainingSec <= 0) {
+        f.remainingSec = 0;
+        f.running = false;
+        clearInterval(f.timer);
+        f.timer = null;
+        this._studySyncFocusBar();
+        this.studyOpenBreakTalk();
+        return;
+      }
+      this._studySyncFocusBar();
+    }, 1000);
+  },
+
+  studyFocusToggle() {
+    const f = this._focusState;
+    if (!f.active) return;
+    if (f.running) {
+      f.running = false;
+      clearInterval(f.timer);
+      f.timer = null;
+    } else {
+      f.running = true;
+      f.timer = setInterval(() => {
+        if (!f.running) return;
+        f.remainingSec -= 1;
+        if (f.remainingSec <= 0) {
+          f.remainingSec = 0;
+          f.running = false;
+          clearInterval(f.timer);
+          f.timer = null;
+          this._studySyncFocusBar();
+          this.studyOpenBreakTalk();
+          return;
+        }
+        this._studySyncFocusBar();
+      }, 1000);
+    }
+    this._studySyncFocusBar();
+  },
+
+  studyFocusStop() {
+    const f = this._focusState;
+    clearInterval(f.timer);
+    f.timer = null;
+    f.running = false;
+    f.active = false;
+    f.remainingSec = f.durationMin * 60;
+    this._studySyncFocusBar();
+  },
+
+  async studyOpenBreakTalk() {
+    let dp;
+    try {
+      dp = await this._tcLoadDatapack();
+    } catch {
+      if (typeof toast === 'function') toast('일상 톡 데이터를 불러오지 못했어요.');
+      return;
+    }
+    const heroId = this._studyHeroId();
+    const hero = this._studyHeroMeta(heroId);
+    const tcId = this._TC_HERO_MAP[heroId] || 'sera';
+    const actual = this._studyRoomThemeActual();
+    const roomMeta = this._ROOM_THEMES.find(t => t.id === actual);
+    const fallbackSceneMap = {
+      paris: 'travel_paris_seine',
+      gyeongbok: 'travel_seoul_hangang',
+      kyoto: 'travel_tokyo_tower',
+      venice: 'travel_rome_piazza',
+      cafe: 'coworking_lounge',
+      rainy_cafe: 'coworking_lounge',
+    };
+    const sceneId = roomMeta?.tcSceneId || fallbackSceneMap[actual] || '';
+    const scene = dp.scenes.find(s => s.scene_id === sceneId) || null;
+
+    let pool = [];
+    if (scene && Array.isArray(scene.break_talks)) {
+      const matched = scene.break_talks.filter(bt => Array.isArray(bt.cast_pool) && bt.cast_pool.includes(tcId));
+      pool = matched.length ? matched : scene.break_talks;
+    } else {
+      const all = dp.scenes.flatMap(s => (s.break_talks || []).map(bt => ({ ...bt, _sceneName: s.name_ko })));
+      const matched = all.filter(bt => Array.isArray(bt.cast_pool) && bt.cast_pool.includes(tcId));
+      pool = matched.length ? matched : all;
+    }
+    if (!pool.length) return;
+
+    const talk = pool[this._breakTalkIdx % pool.length];
+    this._breakTalkIdx += 1;
+    this._activeBreakTalk = talk;
+
+    const e = s => this._hmEsc(s);
+    const tcTheme = this._tcStandingTheme(heroId);
+    const themeLbl = this._TC_THEME_LABELS[tcTheme] || tcTheme;
+    const standingUrl = this._tcStandingUrl(heroId, 'idle_prop');
+    const placeLbl = roomMeta?.label || talk._sceneName || '나의 작은 서재';
+
+    let modal = el('lsBreakModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'lsBreakModal';
+      modal.className = 'ls-modal';
+      document.body.appendChild(modal);
+    }
+
+    const choiceBtns = (talk.choices || []).map(ch => `
+      <button type="button" class="ls-choice-btn${ch.slot === 3 ? ' is-hold' : ''}" data-ls-slot="${ch.slot}" onclick="Mob.studyBreakPick(${ch.slot})">
+        <span class="ls-choice-num">${ch.slot}</span>
+        <span class="ls-choice-txt">${e(ch.label)}</span>
+      </button>`).join('');
+
+    modal.innerHTML = `
+      <div class="ls-modal__back" onclick="Mob.studyBreakClose()"></div>
+      <div class="ls-modal__panel" role="dialog" aria-modal="true" aria-label="일상 톡 잠깐 쉬기">
+        <div class="ls-modal__head">
+          <div class="ls-modal__meta">
+            <span class="ls-modal__kicker">일상 톡 · ${e(placeLbl)}</span>
+            <h4 class="ls-modal__title">${e(talk.title)}</h4>
+          </div>
+          <button type="button" class="ls-modal__close" onclick="Mob.studyBreakClose()" aria-label="닫기">닫기</button>
+        </div>
+
+        <div class="ls-talk-body">
+          <div class="ls-standing-stage" id="lsStandingStage">
+            <img id="lsStandingImg" class="ls-standing-img" src="${e(standingUrl)}" alt="${e(hero.name)} 5등신 스탠딩" decoding="async"/>
+            <span class="ls-standing-tag">${e(hero.name)} · ${e(themeLbl)}</span>
+          </div>
+
+          <div class="ls-talk-content">
+            <p class="ls-talk-msg" id="lsTalkMsg">${e(talk.message)}</p>
+            <div class="ls-choices" id="lsChoiceList">${choiceBtns}</div>
+            <div class="ls-reply-box" id="lsReplyBox" hidden>
+              <p class="ls-reply-reward" id="lsReplyReward"></p>
+              <p class="ls-reply-text" id="lsReplyText"></p>
+              <div class="ls-reply-cta">
+                <button type="button" class="ls-btn is-primary is-wide" id="lsStartNextFocusBtn" onclick="Mob.studyBreakStartFocus()">
+                  다음 ${this._focusState.durationMin}분 집중 시작
+                </button>
+                <button type="button" class="ls-btn" onclick="Mob.studyBreakClose()">미니 방으로</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+  },
+
+  studyBreakPick(slot) {
+    const modal = el('lsBreakModal');
+    const talk = this._activeBreakTalk;
+    if (!modal || !talk) return;
+    const choice = (talk.choices || []).find(c => c.slot === slot);
+    if (!choice) return;
+
+    const heroId = this._studyHeroId();
+    const standingStage = el('lsStandingStage');
+    const standingImg = el('lsStandingImg');
+    const choiceList = el('lsChoiceList');
+    const replyBox = el('lsReplyBox');
+    const replyReward = el('lsReplyReward');
+    const replyText = el('lsReplyText');
+
+    if (choiceList) choiceList.hidden = true;
+    if (replyBox) replyBox.hidden = false;
+
+    const rs = this._roomState;
+    if (slot === 3) {
+      if (standingImg) {
+        standingImg.src = this._tcStandingUrl(heroId, 'blush_reaction');
+        standingImg.dataset.frame = 'blush_reaction';
+      }
+      standingStage?.classList.add('is-blush');
+      const reply = choice.blush_reply || '알았어, 딱 한 세션만 더 같이 집중해 줄게!';
+      if (replyReward) replyReward.textContent = '홍조 리액션 · 같이 집중 모드';
+      if (replyText) replyText.textContent = reply;
+      /* 미니 방 주인공의 말풍선과 표정도 즉시 연동 */
+      rs.seq += 1;
+      rs.bubble = reply;
+      rs.dialogWho = '';
+      rs.dialogTxt = '';
+      rs.fxIcon = 'heart';
+      rs.expr = 'shy';
+      this._studyRoomApplyDOM(0);
+    } else if (slot === 1) {
+      if (standingImg) {
+        standingImg.src = this._tcStandingUrl(heroId, 'greet_wave');
+        standingImg.dataset.frame = 'greet_wave';
+      }
+      standingStage?.classList.remove('is-blush');
+      const suv = choice.souvenir || '오늘의 작은 기념품';
+      try {
+        const list = JSON.parse(localStorage.getItem('ls-souvenirs') || '[]');
+        if (Array.isArray(list) && !list.includes(suv)) {
+          list.push(suv);
+          localStorage.setItem('ls-souvenirs', JSON.stringify(list.slice(-20)));
+        }
+      } catch {}
+      const reply = '고마워! 잠깐 바람 쐬고 올 테니 돌아오면 바로 다음 기록 이어 가자.';
+      if (replyReward) replyReward.textContent = `기념품 획득 · ${suv}`;
+      if (replyText) replyText.textContent = reply;
+      rs.seq += 1;
+      rs.bubble = reply;
+      rs.fxIcon = 'sparkle';
+      rs.expr = 'smile';
+      this._studyRoomApplyDOM(0);
+    } else {
+      if (standingImg) {
+        standingImg.src = this._tcStandingUrl(heroId, 'greet_wave');
+        standingImg.dataset.frame = 'greet_wave';
+      }
+      standingStage?.classList.remove('is-blush');
+      this._focusState.buffLabel = '집중 버프 +15%';
+      this._studySyncFocusBar();
+      const reply = '맞아, 지금 흐름 끊기기 전에 한 번 더 정리하는 게 낫겠어. 같이 가 보자!';
+      if (replyReward) replyReward.textContent = '다음 세션 집중 버프 +15% 적용';
+      if (replyText) replyText.textContent = reply;
+      rs.seq += 1;
+      rs.bubble = reply;
+      rs.fxIcon = 'idea';
+      rs.expr = 'focus';
+      this._studyRoomApplyDOM(0);
     }
   },
 
+  studyBreakStartFocus() {
+    this.studyBreakClose();
+    this.studyStartFocus(this._focusState.durationMin || 25);
+    const rs = this._roomState;
+    rs.seq += 1;
+    rs.action = 'study';
+    rs.fxIcon = 'idea';
+    rs.expr = 'focus';
+    this._studyRoomApplyDOM(0);
+    if (typeof toast === 'function') toast(`${this._focusState.durationMin}분 집중 타이머를 시작했어요.`);
+  },
+
+  studyBreakClose() {
+    const modal = el('lsBreakModal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    setTimeout(() => { modal.hidden = true; }, 180);
+  },
+
   studySwitchTab(tab) {
-    const valid = ['living', 'room', 'scene', 'pet'];
-    this._studySheetTab = valid.includes(tab) ? tab : 'living';
-    const pLiving = el('stTabLiving');
+    const valid = ['room', 'scene', 'pet'];
+    this._studySheetTab = valid.includes(tab) ? tab : 'room';
     const pRoom   = el('stTabRoom');
     const pScene  = el('stTabScene');
     const pPet    = el('stTabPet');
-    if (pLiving) pLiving.hidden = this._studySheetTab !== 'living';
     if (pRoom)   pRoom.hidden   = this._studySheetTab !== 'room';
     if (pScene)  pScene.hidden  = this._studySheetTab !== 'scene';
     if (pPet)    pPet.hidden    = this._studySheetTab !== 'pet';
@@ -2472,14 +2886,10 @@ Object.assign(Mob, {
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    const sheetPanel = el('dySheet')?.querySelector('.en-sheet__panel');
-    if (sheetPanel) sheetPanel.classList.toggle('is-living-wide', this._studySheetTab === 'living');
-    if (this._studySheetTab === 'living') {
-      this._studyMountLiving();
-    } else {
-      window.LivingStageUI?.unmount?.();
+    if (this._studySheetTab === 'room') {
+      this._studyRoomEnsure();
+      this._studySyncFocusBar();
     }
-    if (this._studySheetTab === 'room') this._studyRoomEnsure();
   },
 
   /* ── 홈 > 나의 기록 맨 위 카드 HTML ── */
@@ -2502,7 +2912,7 @@ Object.assign(Mob, {
       <button type="button" class="hm-study__card" onclick="Mob.studyInspect()">
         <div class="hm-study__head">
           <span class="ency-cover__kicker">나의 작은 서재</span>
-          <span class="hm-study__hint">살아있는 공간 · 서재 열기 ›</span>
+          <span class="hm-study__hint">서재 들여다보기 ›</span>
         </div>
         ${this._studyMiniRoomHTML(st, false)}
         ${this._studyPortraitBarHTML(true)}
@@ -2567,7 +2977,8 @@ Object.assign(Mob, {
 
     const sc = this._studyCurrentScene(st);
     const firstLine = sc.lines[this._sceneTapIdx % sc.lines.length];
-    const tab = this._studySheetTab;
+    const tab = ['room', 'scene', 'pet'].includes(this._studySheetTab) ? this._studySheetTab : 'room';
+    this._studySheetTab = tab;
     const themePref = this._studyRoomThemePref();
     const themeBtns = this._ROOM_THEMES.map(t =>
       `<button type="button" class="rm-theme-chip${themePref === t.id ? ' is-on' : ''}" data-rm-theme-btn="${t.id}" aria-pressed="${themePref === t.id}" onclick="Mob.studySetRoomTheme('${t.id}')">${e(t.label)}</button>`
@@ -2594,23 +3005,20 @@ Object.assign(Mob, {
       <h3 class="dy-title">${e(p.title)}</h3>
       <p class="dy-next">${e(p.sub)}</p>
 
-      <div class="st-tabs is-4" role="tablist" aria-label="서재 보기 전환">
-        <button type="button" class="st-tab${tab === 'living' ? ' is-on' : ''}" role="tab" data-st-tab="living" aria-selected="${tab === 'living'}" onclick="Mob.studySwitchTab('living')">살아있는 공간</button>
+      <div class="st-tabs" role="tablist" aria-label="서재 보기 전환">
         <button type="button" class="st-tab${tab === 'room' ? ' is-on' : ''}" role="tab" data-st-tab="room" aria-selected="${tab === 'room'}" onclick="Mob.studySwitchTab('room')">미니 방</button>
         <button type="button" class="st-tab${tab === 'scene' ? ' is-on' : ''}" role="tab" data-st-tab="scene" aria-selected="${tab === 'scene'}" onclick="Mob.studySwitchTab('scene')">일러스트</button>
         <button type="button" class="st-tab${tab === 'pet' ? ' is-on' : ''}" role="tab" data-st-tab="pet" aria-selected="${tab === 'pet'}" onclick="Mob.studySwitchTab('pet')">동반자</button>
       </div>
 
-      <!-- 탭 0: Track C 살아있는 공간 2D 캔버스 스테이지 (7공간 × 10인 × 테마 스킨 · 뽀모도로 · 3지선다 톡) -->
-      <div id="stTabLiving"${tab !== 'living' ? ' hidden' : ''}></div>
-
-      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 10인 미니어처 + 옷장 + 31공간 + 특수 액션 -->
+      <!-- 탭 1: 넓은 4:3 프메3 수채화 미니 방 + 낮↔밤/노을 7개 글로벌 공간 + 3지선다 일상 톡 + 컴팩트 집중 타이머 -->
       <div id="stTabRoom"${tab !== 'room' ? ' hidden' : ''}>
         <div class="rm-heroes" role="radiogroup" aria-label="서재 캐릭터 고르기">${heroBtns}</div>
         <div class="rm-outfits" id="rmOutfitsRail" role="radiogroup" aria-label="옷장 의상 갈아입기"><span class="rm-rail-lbl">옷장</span>${outfitBtns}</div>
         <div class="rm-themes" role="radiogroup" aria-label="서재 공간 바꾸기"><span class="rm-rail-lbl">공간</span>${themeBtns}</div>
         ${this._studyMiniRoomHTML(st, true)}
         ${this._studyPortraitBarHTML(false)}
+        <div class="rm-focus-bar" id="stFocusBar"${this._focusState.active ? '' : ' hidden'}>${this._studyFocusBarHTML()}</div>
         <div class="rm-acts" id="rmActsRail" role="group" aria-label="캐릭터 행동 고르기">${roomBtns}</div>
         <ul class="st-list">${rows.map(r => `<li><b>${e(r.name)}</b><span>${e(r.desc)}</span></li>`).join('')}</ul>
       </div>
@@ -2663,11 +3071,9 @@ Object.assign(Mob, {
         <button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('all')">백과사전 펼치기</button>
         <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>
       </div>`, '나의 작은 서재');
-    const sheetPanel = el('dySheet')?.querySelector('.en-sheet__panel');
-    if (sheetPanel) sheetPanel.classList.toggle('is-living-wide', tab === 'living');
     setTimeout(() => {
-      if (this._studySheetTab === 'living') this._studyMountLiving();
       this._studyRoomEnsure();
+      this._studySyncFocusBar();
     }, 50);
   },
 

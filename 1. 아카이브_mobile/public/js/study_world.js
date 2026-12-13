@@ -404,6 +404,14 @@ Object.assign(Mob, {
     },
     beach:        { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.86, 1.06], spawnPoints: [{ x: 50, y: 82 }] },
     terrace:      { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 70, maxY: 90 }, blockedRects: [], depthScaleRange: [0.86, 1.06], spawnPoints: [{ x: 50, y: 81 }] },
+    /* 4. Track C 낮↔밤/노을 전환 7개 글로벌 공간 (안전 바닥 & 원근감 통합) */
+    tc_coworking: { movementMode: 'free_roam', walkableBounds: { minX: 20, maxX: 80, minY: 70, maxY: 89 }, blockedRects: [], depthScaleRange: [0.86, 1.05], spawnPoints: [{ x: 48, y: 81 }, { x: 60, y: 80 }, { x: 36, y: 82 }] },
+    tc_paris:     { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 48, y: 82 }, { x: 34, y: 83 }, { x: 64, y: 81 }] },
+    tc_tokyo:     { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 50, y: 82 }, { x: 36, y: 81 }, { x: 64, y: 83 }] },
+    tc_seoul:     { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 48, y: 82 }, { x: 36, y: 84 }, { x: 62, y: 81 }] },
+    tc_newyork:   { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 50, y: 82 }, { x: 34, y: 82 }, { x: 65, y: 81 }] },
+    tc_athens:    { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 48, y: 82 }, { x: 36, y: 81 }, { x: 62, y: 83 }] },
+    tc_rome:      { movementMode: 'free_roam', walkableBounds: { minX: 18, maxX: 82, minY: 72, maxY: 90 }, blockedRects: [], depthScaleRange: [0.85, 1.06], spawnPoints: [{ x: 50, y: 82 }, { x: 36, y: 83 }, { x: 64, y: 81 }] },
   },
 
   /* ── §9 배경별 맞춤 말풍선 대사 풀 (characterId · trigger · effectIcon) ── */
@@ -552,6 +560,42 @@ Object.assign(Mob, {
       { characterId: 'eunsung', text: '손바닥 위에 내려앉은 눈결정이 꽤 정교하군요. 작은 선물도 준비해 두었습니다.', fx: 'idea', trigger: 'action_slot' },
       { characterId: 'sera',    text: '가로등에 매달린 눈꽃 장식이 강물에 비쳐서 동화 속 거리 같아요.', fx: 'music', trigger: 'roam_idle' },
       { text: '소복이 쌓인 눈길 따라 조금만 더 산책하고 들어갈까요?', fx: 'sparkle', trigger: 'on_tap' },
+    ],
+    tc_coworking: [
+      { characterId: 'sera',    text: '라운지 커피 향이 은은하게 퍼져요. 오늘 분량도 같이 집중해 봐요!', fx: 'sparkle', trigger: 'on_enter' },
+      { characterId: 'lina',    text: '콘센트 있는 창가 자리 잡았어요! 다크 모드로 바꾸면 야경도 근사해요.', fx: 'idea', trigger: 'on_enter' },
+      { characterId: 'hajun',   text: '조용한 코워킹 라운지네. 집중하다가 잠깐 일상 톡으로 숨 돌리자.', fx: 'heart', trigger: 'roam_idle' },
+      { text: '낮에는 햇살, 밤에는 스탠드 불빛으로 바뀌는 코워킹 라운지예요!', fx: 'sparkle', trigger: 'on_tap' },
+    ],
+    tc_paris: [
+      { characterId: 'hayoon',  text: '파리 센 강변 산책로야! 노을 질 때 강물 색이 진짜 예술이야!', fx: 'sparkle', trigger: 'on_enter' },
+      { characterId: 'claire',  text: '고서점 부키니스트 구경하며 걷는 센 강변, 참 우아한 오후네요.', fx: 'music', trigger: 'roam_idle' },
+      { text: '에펠탑이 보이는 파리 센 강변에서 잠깐 쉬어 가요.', fx: 'heart', trigger: 'on_tap' },
+    ],
+    tc_tokyo: [
+      { characterId: 'lina',    text: '도쿄 타워가 한눈에 들어오는 시바 공원이에요! 바람이 정말 선선하네요.', fx: 'sparkle', trigger: 'on_enter' },
+      { characterId: 'taeo',    text: '여기 잔디밭 뷰 최고다! 다크 모드로 바꾸면 타워 불빛이 바로 켜져!', fx: 'music', trigger: 'roam_idle' },
+      { text: '도쿄 시바 공원에서 잠깐 산책하며 머리를 식혀 볼까요?', fx: 'heart', trigger: 'on_tap' },
+    ],
+    tc_seoul: [
+      { characterId: 'seowoo',  text: '한강 바람 맞으면서 잠깐 쉬니까 머리가 맑아지네요! 라면 생각난다.', fx: 'heart', trigger: 'on_enter' },
+      { characterId: 'moa',     text: '돗자리 깔고 한강 노을 구경하면 하루 피로가 사르르 녹아요~', fx: 'sparkle', trigger: 'roam_idle' },
+      { text: '서울 한강 공원에서 노을빛을 바라보며 오늘 하루를 정리해 봐요.', fx: 'music', trigger: 'on_tap' },
+    ],
+    tc_newyork: [
+      { characterId: 'eunsung', text: '센트럴파크 호수 산책로는 생각을 정리하기에 꽤 훌륭한 장소군요.', fx: 'idea', trigger: 'on_enter' },
+      { characterId: 'hayoon',  text: '뉴욕 센트럴파크 단풍이랑 스카이라인이 영화 한 장면 같아!', fx: 'sparkle', trigger: 'roam_idle' },
+      { text: '뉴욕 센트럴파크 벤치에서 따뜻한 커피 한 잔 마시며 쉬어 가요.', fx: 'heart', trigger: 'on_tap' },
+    ],
+    tc_athens: [
+      { characterId: 'sera',    text: '아테네 플라카 골목 너머로 파르테논 신전이 보여요! 우리 아카이브 같죠?', fx: 'sparkle', trigger: 'on_enter' },
+      { characterId: 'juwon',   text: '지중해 햇살과 고대 유적이 어우러진 풍경, 오래 기억에 남을 곳입니다.', fx: 'music', trigger: 'roam_idle' },
+      { text: '아테네 플라카의 따스한 돌계단에서 잠시 호흡을 고르고 가요.', fx: 'heart', trigger: 'on_tap' },
+    ],
+    tc_rome: [
+      { characterId: 'claire',  text: '로마 광장의 분수 소리와 에스프레소 향, 이보다 완벽한 휴식이 있을까요?', fx: 'sparkle', trigger: 'on_enter' },
+      { characterId: 'taeo',    text: '로마 광장에서 젤라또 하나 먹으면서 오늘 배운 역사 복습하자!', fx: 'heart', trigger: 'roam_idle' },
+      { text: '황금빛 노을이 내려앉는 로마 광장에서 잠깐 여유를 즐겨 봐요.', fx: 'music', trigger: 'on_tap' },
     ],
   },
 

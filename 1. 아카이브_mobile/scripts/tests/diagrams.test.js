@@ -11,6 +11,12 @@ const ROOT = path.join(__dirname, '..', '..');
 const ctx = { Mob: {}, state: {}, el: () => null };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/js/diagrams.js'), 'utf8'), ctx);
+const packDir = path.join(ROOT, 'public/js/diagrams');
+if (fs.existsSync(packDir)) {
+  for (const fn of fs.readdirSync(packDir).sort()) {
+    if (fn.endsWith('.js')) vm.runInContext(fs.readFileSync(path.join(packDir, fn), 'utf8'), ctx);
+  }
+}
 const M = ctx.Mob;
 
 /* 과정 본문(course_db)의 모든 편 → 그 편이 속한 연재(deep_layers series) id */
@@ -56,7 +62,7 @@ test('찾기: 제목 낱말만 같은 다른 글에는 붙지 않는다', () => 
 test('원화·시각 자료 목록(_VISUALS): 키 = 글 번호, course 일치, 실제 이미지 파일 존재', () => {
   const { ids, seriesOf } = lessonIndex();
   const keys = Object.keys(M._VISUALS || {});
-  assert.ok(keys.length >= 13, '퍼블릭 도메인 명화 13점 이상 등록');
+  assert.ok(keys.length >= 35, '퍼블릭 도메인 명화·역사 자료 35점 이상 등록');
   for (const k of keys) {
     const v = M._VISUALS[k];
     assert.strictEqual(v.id, k, `${k}: visual id 불일치`);

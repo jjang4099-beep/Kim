@@ -33,10 +33,11 @@ Object.assign(Mob, {
     { id: 'history', label: '역사',     group: '인문' },
     { id: 'art',     label: '미술',     group: '인문' },
     { id: 'economy', label: '경제',     group: '사회' },
-    { id: 'science', label: '과학',     group: '과학기술' },
-    { id: 'mech',    label: '기계공학', group: '과학기술' },
-    { id: 'elec',    label: '전기공학', group: '과학기술' },
+    { id: 'science', label: '기초과학', group: '과학·공학' },
+    { id: 'mech',    label: '기계공학', group: '과학·공학' },
+    { id: 'elec',    label: '전기공학', group: '과학·공학' },
   ],
+  _HP_SCI_IDS: ['science', 'mech', 'elec'],
   _HP_BLOCKS: {
     english:   { label: '오늘의 영어',     sub: '짧은 영어 읽기 한 편' },
     knowledge: { label: '오늘의 지식',     sub: '선택한 분야·개수만큼 순서대로' },
@@ -53,6 +54,7 @@ Object.assign(Mob, {
       count: Math.max(1, Math.min(5, Number(kp.count) || 1)),
       fields: Array.isArray(kp.fields) ? [...kp.fields] : [],
       order,
+      sciOpen: Array.isArray(kp.fields) && kp.fields.some(f => this._HP_SCI_IDS.includes(f)),
     };
     this._drawHomePrefs();
   },
@@ -67,13 +69,37 @@ Object.assign(Mob, {
       `<button type="button" class="hp-cnt-btn${hp.count === n ? ' is-on' : ''}" aria-pressed="${hp.count === n}" onclick="Mob._hpSetCount(${n})">${n}편</button>`
     ).join('');
 
-    const fieldBtns = this._HP_FIELDS.map(f => {
+    const topFields = [
+      { id: 'history', label: '역사' },
+      { id: 'art',     label: '미술' },
+      { id: 'economy', label: '경제' },
+    ];
+    const sciPicked = this._HP_SCI_IDS.filter(id => hp.fields.includes(id));
+    const sciOn = sciPicked.length > 0;
+    const topBtns = topFields.map(f => {
       const idx = hp.fields.indexOf(f.id);
       const on = idx >= 0;
       return `<button type="button" class="hp-field-btn${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="Mob._hpToggleField('${f.id}')">
         <span>${e(f.label)}</span>${on ? `<em class="hp-ord">${idx + 1}</em>` : ''}
       </button>`;
+    }).join('') + `<button type="button" class="hp-field-btn is-sci-parent${sciOn ? ' is-on' : ''}${hp.sciOpen ? ' is-open' : ''}" aria-expanded="${!!(hp.sciOpen || sciOn)}" onclick="Mob._hpToggleSciGroup()">
+        <span>과학 · 공학</span>${sciOn ? `<em class="hp-ord">${sciPicked.length}</em>` : '<small class="hp-caret">▾</small>'}
+      </button>`;
+
+    const sciSubBtns = this._HP_SCI_IDS.map(fid => {
+      const fm = this._HP_FIELDS.find(x => x.id === fid);
+      const idx = hp.fields.indexOf(fid);
+      const on = idx >= 0;
+      return `<button type="button" class="hp-sci-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="Mob._hpToggleField('${fid}')">
+        <span>${e(fm?.label || fid)}</span>${on ? `<em class="hp-ord">${idx + 1}</em>` : ''}
+      </button>`;
     }).join('');
+    const sciDrawer = (hp.sciOpen || sciOn)
+      ? `<div class="hp-sci-sub" role="group" aria-label="과학·공학 세부 분야">
+          <span class="hp-sci-sub-lbl">과학 안에서 원하는 분야를 골라 보세요</span>
+          <div class="hp-sci-row">${sciSubBtns}</div>
+        </div>`
+      : '';
 
     const pickedLine = hp.fields.length
       ? `<div class="hp-picked">
@@ -110,8 +136,9 @@ Object.assign(Mob, {
         <div class="hp-cnt-row" role="group" aria-label="하루 지식 편 수">${countBtns}</div>
       </div>
       <div class="hp-group">
-        <p class="hp-sub-lbl">받을 지식 분야 (여러 개 선택 가능)</p>
-        <div class="hp-field-grid" role="group" aria-label="지식 분야 선택">${fieldBtns}</div>
+        <p class="hp-sub-lbl">받을 지식 분야 (과학 안에서 공학 세부 선택)</p>
+        <div class="hp-field-grid is-4" role="group" aria-label="지식 분야 선택">${topBtns}</div>
+        ${sciDrawer}
         ${pickedLine}
       </div>
       <div class="hp-group">
@@ -120,6 +147,20 @@ Object.assign(Mob, {
       </div>
       <button type="button" class="hp-save-btn" id="hpSaveBtn" onclick="Mob._hpSave(this)">저장하고 오늘 화면에 바로 반영</button>
     `;
+  },
+
+  _hpToggleSciGroup() {
+    if (!state.homePrefs) return;
+    const hp = state.homePrefs;
+    const anyOn = this._HP_SCI_IDS.some(id => hp.fields.includes(id));
+    if (!hp.sciOpen && !anyOn) {
+      hp.sciOpen = true;
+    } else if (hp.sciOpen && !anyOn) {
+      hp.sciOpen = false;
+    } else {
+      hp.sciOpen = !hp.sciOpen;
+    }
+    this._drawHomePrefs();
   },
 
   _hpSetCount(n) {

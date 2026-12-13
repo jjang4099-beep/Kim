@@ -52,3 +52,17 @@ test('찾기: 제목 낱말만 같은 다른 글에는 붙지 않는다', () => 
   assert.strictEqual(M._diagramFind({ id: 'q', item_id: 'XX_009', title: '냉장고 — 김치냉장고는 왜 따로 있을까?' }), null);
   assert.strictEqual(M._diagramFind({ title: '인덕션 레인지의 역사' }), null);
 });
+
+test('원화·시각 자료 목록(_VISUALS): 키 = 글 번호, course 일치, 실제 이미지 파일 존재', () => {
+  const { ids, seriesOf } = lessonIndex();
+  const keys = Object.keys(M._VISUALS || {});
+  assert.ok(keys.length >= 13, '퍼블릭 도메인 명화 13점 이상 등록');
+  for (const k of keys) {
+    const v = M._VISUALS[k];
+    assert.strictEqual(v.id, k, `${k}: visual id 불일치`);
+    assert.ok(ids.has(k), `${k}: course_db에 없는 글 번호`);
+    assert.strictEqual(v.course, seriesOf[k], `${k}: visual course(${v.course}) != ${seriesOf[k]}`);
+    const full = path.join(ROOT, 'public', v.img);
+    assert.ok(fs.existsSync(full), `${k}: 이미지 파일 누락 (${v.img})`);
+  }
+});

@@ -899,6 +899,33 @@ Object.assign(Mob, {
     </figure>`;
   },
 
+  /* ── 데이터 도식(12-13): 깊이 읽기의 visual_aid.svg_code ──────────────────────
+     도식 팩(_DIAGRAMS)에 없는 글만 보여 준다(팩이 있으면 팩 우선). 초안 v2.1 규격대로 viewBox 0 0 360 200.
+     <img src="data:image/svg+xml…">로 그린다 — 그림 안의 스크립트가 돌지 않고, 여러 편이 한 화면에 있어도
+     SVG 안의 id(gradient·marker)가 서로 섞이지 않는다. 승격 때 scripts/knowledge/v21.js checkSvg가 한 번 더 걸렀다. */
+  _dataVisualFind(item) {
+    if (!item || typeof item !== 'object') return null;
+    const va = item.deep?.visual_aid || item.feedData?.deep?.visual_aid || item.visual_aid || null;
+    const svg = va && typeof va.svg_code === 'string' ? va.svg_code.trim() : '';
+    if (!svg || svg.length > 80000 || !/^<svg[\s>]/i.test(svg) || !/<\/svg>$/i.test(svg)) return null;
+    return { title: va.title || '', labels: Array.isArray(va.labels) ? va.labels.filter(x => typeof x === 'string' && x.trim()) : [], svg };
+  },
+
+  dataVisualHTML(item) {
+    const v = this._dataVisualFind(item);
+    if (!v) return '';
+    const e = s => this._hmEsc(s);
+    let svg = v.svg;
+    if (!/^<svg[^>]*\sxmlns=/i.test(svg)) svg = svg.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');   // data URL 이미지는 xmlns가 있어야 그려짐
+    const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    const alt = [v.title, ...v.labels].filter(Boolean).join(' / ');
+    return `<figure class="dg-card dg-data-card">
+      <div class="dg-head"><span class="dg-kicker">한눈에 보는 원리</span></div>
+      <div class="dg-stage dg-data-stage"><img class="dg-data-img" src="${e(src)}" alt="${e(alt || '원리 도식')}" width="360" height="200" loading="lazy" decoding="async"/></div>
+      ${v.labels.length ? `<details class="dg-data-notes"><summary>그림 풀이 ${v.labels.length}가지</summary><ul>${v.labels.map(l => `<li>${e(l)}</li>`).join('')}</ul></details>` : ''}
+    </figure>`;
+  },
+
   /* 항목(피드·아카이브·백과사전)에서 매칭되는 원리 도식 찾기 */
   _diagramFind(item) {
     if (!item) return null;
@@ -932,7 +959,10 @@ Object.assign(Mob, {
 
     const va = hasDeepVa ? dp.visual_aid : item.visual_aid;
     // visual_aid === null 이면 도식 영역 비노출
-    if (va === null || typeof va !== 'object') return '';
+    if (va === null) return '';
+    if (typeof va !== 'object') return undefined;
+    // 구형/무타입 visual_aid(type 미지정)는 dataVisualHTML 경로로 넘긴다 (팩 우선 규칙 호환)
+    if (!va.type) return undefined;
 
     const e = s => this._hmEsc(s);
     const itemId = item.item_id || item.feedData?.item_id || item.id || '';
@@ -954,13 +984,15 @@ Object.assign(Mob, {
       </figure>`;
     }
 
-    if (va.type === 'svg_diagram' && va.svg_code) {
-      return `<figure class="dg-card is-v21-notebook" data-dg-v21="${e(itemId)}">
+    if (va.type === 'svg_diagram' && typeof va.svg_code === 'string') {
+      const svg = va.svg_code.trim();
+      if (!svg || svg.length > 80000 || !/^<svg[\s>]/i.test(svg) || !/<\/svg>$/i.test(svg)) return '';
+      return `<figure class="dg-card dg-data-card is-v21-notebook" data-dg-v21="${e(itemId)}">
         ${va.title ? `<div class="dg-head">
           <span class="dg-kicker">수첩 원리 도식</span>
           <strong class="dg-title">${e(va.title)}</strong>
         </div>` : ''}
-        <div class="dg-stage is-v21-svg">${va.svg_code}</div>
+        <div class="dg-stage is-v21-svg">${svg}</div>
         ${va.description ? `<figcaption class="dg-cap">${e(va.description)}</figcaption>` : ''}
       </figure>`;
     }
@@ -974,7 +1006,7 @@ Object.assign(Mob, {
     if (v21 !== undefined) return v21;
     const photoHtml = opts.noVisual ? '' : this.visualHTML(item);
     const d = this._diagramFind(item);
-    if (!d) return photoHtml;
+    if (!d) return photoHtml + (opts.noData ? '' : this.dataVisualHTML(item));   // 팩 도식이 없을 때만 데이터 도식
     const e = s => this._hmEsc(s);
     const mode = opts.mode || 'a';
     const curMode = d.modes.find(m => m.id === mode) || d.modes[0];

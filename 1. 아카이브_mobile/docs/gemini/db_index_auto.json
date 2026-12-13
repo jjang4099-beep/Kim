@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 19:31:14",
+  "generated_at": "2026-12-13 20:11:50",
   "total_series": 59,
   "total_course_episodes": 578,
   "total_unique_ids": 1877,
@@ -2035,9 +2035,9 @@
       ],
       "next_available_id": "ART_008",
       "target_db_files": [
-        "art_03_masterpieces.json"
+        "art_03_masterpieces_hidden_codes.json"
       ],
-      "deep_layer_file": "56_masterpieces.json",
+      "deep_layer_file": "56_masterpieces_hidden_codes.json",
       "visual_type": {
         "public_domain_image": 4,
         "svg_diagram": 3
@@ -2061,9 +2061,9 @@
       ],
       "next_available_id": "DSN_008",
       "target_db_files": [
-        "design_01_space.json"
+        "art_04_space_design_secrets.json"
       ],
-      "deep_layer_file": "57_space_design.json",
+      "deep_layer_file": "57_space_design_secrets.json",
       "visual_type": {
         "none": 1,
         "svg_diagram": 6

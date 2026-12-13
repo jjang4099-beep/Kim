@@ -25,6 +25,14 @@
 
 > **Claude 복귀 시 참고**: `public/data/`에 새 콘텐츠를 합치면 이 문서와 드라이브의 `00_현재_전체_목차_중복방지표.md` · `00_보조자료_도식_사진_검수표.md`도 함께 갱신해 두면 밖에서 중복 생성되는 일이 없다.
 
+> **2026-12-13 변경 (Claude)** — 구조·상태값·ID 규칙의 기준은 이제 [`docs/knowledge/README.md`](../knowledge/README.md)다.
+> - 위 흐름의 1번 앞에 `npm run kb:drafts -- "<대기실 폴더>"`(새 것 / 이미 반영 / 번호 겹침 판정), 4번에 `npm run kb:check`·`npm run kb:index`가 들어간다.
+> - 드라이브의 `00_현재_전체_목차_중복방지표.md`는 손으로 관리하지 않는다 → 저장소가 자동으로 만드는 `docs/knowledge/지식DB_현황.md`(다음 ID) + `중복방지_목록.md`(쓴 주제)를 드라이브 루트에 올려 **Gem 지식 파일을 이 둘로 교체**한다.
+> - 대기실 파일에는 상태를 붙인다: `[초안]` → `[검수]` → `[승인]` → `[반영 vNNN]` (`[보류]`). 장부 원본 `scripts/knowledge/drafts_ledger.json`, 드라이브 사본 `00_대기실_장부.md`.
+> - ⚠ **아래 3번 Gem 지침의 "채워줘" 1~4순위(arch_city AC · food_history FD · digital_ai AI · geopolitics GP)는 이미 10편씩 앱에 반영돼 있다.** 그대로 두면 Gem이 반영된 과정을 다시 쓴다. 다음 우선순위는 사용자가 정한 뒤 교체한다.
+> - 새 시리즈는 쓰기 전에 `scripts/knowledge/id_registry.json`에 접두어 예약, 새 연재는 `catalog.json` 등록이 먼저(안 하면 승격 차단).
+> - 12-13: v2.1 규격(meta 상태 필드·검사 규칙)과 승격 스크립트 `npm run kb:promote` 확정 — README 3번. 반영된 원본은 `99_신규_초안_대기실/99_merged_archive/`로, 대기실에는 미반영분만.
+
 ---
 
 ## 2. 드라이브 `지식DB` 폴더 구성
@@ -41,6 +49,8 @@
 | `07_영어` | `1CXH4ZkrzbF5EuNR0oYcaPVBTDG7rSV9W` | 검수 완료 `english_db` 12종 + 테마 |
 | `08_카탈로그_및_가이드` | `1hoJZCYf5L2rN53GdT-TFDskFRwGYhC0q` | `catalog.json` · `도식_가이드.md` · `일상_지식_설계안.md` · `콘텐츠_로드맵.md` |
 | `99_신규_초안_대기실` | `1AnkPrMr0DL1hcw_DKzj1P_VBpYbO-XIn` | **밖에서 만든 새 초안을 올려두는 단일 수거함** |
+| `99_신규_초안_대기실/99_merged_archive` | `1f-RPP8Nln65EkuvH2M_1UVfGRMwLJ1Gb` | 앱에 반영된 초안의 승격본(meta.status=merged) — 12-13 신설 |
+| 루트 `00_대기실_장부.md` · `지식DB_현황.md` · `중복방지_목록.md` | — | 저장소가 자동 생성한 장부·현황·중복방지 목록 사본(Gem 지식 파일은 현황·중복방지로 교체) — 12-13 |
 
 ---
 

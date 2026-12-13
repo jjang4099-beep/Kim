@@ -1,0 +1,4 @@
+{
+  "_comment": "아직 앱(public/data)에 없는 새 시리즈의 ID 접두어 예약표. 새 시리즈는 글을 쓰기 전에 여기 먼저 한 줄 넣는다. 앱에 반영되면 이 줄은 지운다(그때부터는 지식DB_현황.md 3번 표에 자동으로 나온다). 규칙: docs/knowledge/README.md 5번.",
+  "reserved": []
+}

@@ -9138,3 +9138,18 @@ html[data-theme="dark"] .ls-modal {
   color: var(--text-2);
 }
 .km-ep-btn b { font-weight: 600; word-break: keep-all; color: var(--text-1); }
+
+/* ══ 데이터 도식 — 깊이 읽기 visual_aid.svg_code (12-13, diagrams.js dataVisualHTML) ══ */
+.dg-data-stage { background: var(--bg); }
+.dg-data-img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 200; }
+html[data-theme="dark"] .dg-data-img { filter: brightness(.88) contrast(1.04); }   /* 그림 속 종이색이 다크 화면에서 튀지 않게 */
+.dg-data-notes { margin: 8px 0 0; }
+.dg-data-notes summary {
+  min-height: 44px; display: flex; align-items: center; cursor: pointer;
+  font: 600 12.5px/1.3 var(--font-ui); color: var(--text-2); list-style: none;
+}
+.dg-data-notes summary::-webkit-details-marker { display: none; }
+.dg-data-notes summary::after { content: '+'; margin-left: 6px; color: var(--accent); }
+.dg-data-notes[open] summary::after { content: '−'; }
+.dg-data-notes ul { margin: 0 0 2px; padding-left: 18px; }
+.dg-data-notes li { font: 400 12.5px/1.55 var(--font-ui); color: var(--text-2); word-break: keep-all; margin: 2px 0; }

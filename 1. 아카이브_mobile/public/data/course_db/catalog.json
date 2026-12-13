@@ -235,7 +235,7 @@
     },
     {
       "id": "art",
-      "label": "미술",
+      "label": "미술·디자인",
       "icon": "🎨",
       "guardian": {
         "kind": "griffin",

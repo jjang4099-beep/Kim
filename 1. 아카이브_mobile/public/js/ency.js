@@ -301,6 +301,10 @@ Object.assign(Mob, {
         state.ency.counts.recalled += 1;
         const cnt = el('encyCount'); if (cnt) cnt.innerHTML = this._encyCountHTML(state.ency.counts);
       }
+      if (wasNew && this._growthGainToast) {
+        const fid = this._growth?.facetForField?.(hit.field?.id || hit.en?.field || '') || 'insight';
+        this._growthGainToast([{ facetId: fid, delta: 4 }], '15초 되새김을 마쳤어요');
+      }
       const dp = el('encyDepth'); if (dp) dp.innerHTML = `${this._encyDepthHTML(r.depth, true)} <span>${['', '발견', '되새김', '내 언어'][r.depth]}까지 왔어요</span>`;
       document.querySelectorAll(`.ency-row[data-ency="${CSS.escape(id)}"] .ency-depth`).forEach(n => { n.outerHTML = this._encyDepthHTML(r.depth, true); });
     } catch {
@@ -540,6 +544,10 @@ Object.assign(Mob, {
       sc.inscribed = true;
       if (state.kmCont) this.renderKMap?.();
       if (state.currentView === 'summary' && this._encyOn?.()) this.loadEncy();
+      if (this._growthGainToast) {
+        const fid = this._growth?.facetForField?.(sc.data?.field || sc.courseId || '') || 'insight';
+        this._growthGainToast([{ facetId: fid, delta: 10 }], '수문장 답을 남겼어요');
+      }
       this._encyGuardRender();
     } catch {
       toast('남기지 못했어요. 다시 해 주세요', 'err');

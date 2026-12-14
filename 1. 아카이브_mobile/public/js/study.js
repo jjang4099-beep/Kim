@@ -63,6 +63,12 @@ Object.assign(Mob, {
     };
   },
 
+  /* 공부·기록 완료 시 어떤 소양이 얼마나 자랐는지 즉각 알려 주는 토스트 */
+  _growthGainToast(gains, baseMsg) {
+    const msg = this._growth ? this._growth.formatGainToast(gains, baseMsg) : String(baseMsg || '');
+    if (msg && typeof toast === 'function') toast(msg, 'ok', 3400);
+  },
+
   /* 6대 지성 소양 & 현재 선택된 파트너의 동반 성장 계산 */
   _studyGrowth() {
     if (!this._growth) return null;
@@ -184,6 +190,16 @@ Object.assign(Mob, {
       <span class="gr-ms-prog">${e(m.progressText)}</span>
     </li>`).join('');
 
+    const unlocks = this._growth.evaluateUnlocks(g);
+    const unlockRows = unlocks.items.map(u => `<li class="gr-unlock-item${u.achieved ? ' is-done' : ''}">
+      <div class="gr-unlock-hd">
+        <span class="gr-unlock-kind">${e(u.kind)}</span>
+        <span class="gr-unlock-st">${e(u.statusLabel)}</span>
+      </div>
+      <b class="gr-unlock-title">${e(u.title)}</b>
+      <small class="gr-unlock-desc">${e(u.desc)}</small>
+    </li>`).join('');
+
     this._dySheet(`
       <p class="ency-cover__kicker">동반 성장 일지</p>
       <div class="gr-sheet-hero">
@@ -204,6 +220,10 @@ Object.assign(Mob, {
 
       <h4 class="gr-sec-hd">함께 이룬 성장 이정표 <small>${g.doneMilestones} / ${g.milestones.length}</small></h4>
       <ul class="gr-ms-list">${msRows}</ul>
+
+      <h4 class="gr-sec-hd">소양 성장 혜택 · 해금 현황 <small>정식 달성 ${unlocks.achievedCount} / ${unlocks.totalCount}</small></h4>
+      <p class="gr-unlock-beta">지금은 베타 기간이라 모든 공간과 의상을 자유롭게 체험할 수 있어요. 정식 달성 시 전용 배지와 특별 대화가 함께 기록돼요.</p>
+      <ul class="gr-unlock-list">${unlockRows}</ul>
 
       <div class="en-card-actions">
         ${fromInspect

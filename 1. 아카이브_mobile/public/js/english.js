@@ -154,7 +154,11 @@ Object.assign(Mob, {
       state.english.bank = { ...(state.english.bank || {}), [slug]: { status: d.entry.status, confused: d.entry.confused } };
       const i = state.english.item.reading.expressions.findIndex(x => String(x.phrase).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim() === slug);
       if (i >= 0) this.enOpenCard(i);
-      toast(patch.status === 'mastered' ? '익힌 표현으로 표시했어요' : patch.confused ? '헷갈리는 표현으로 표시했어요' : '표시를 풀었어요', 'ok');
+      if (patch.status === 'mastered' && this._growthGainToast) {
+        this._growthGainToast([{ facetId: 'world', delta: 5 }], '익힌 표현으로 표시했어요');
+      } else {
+        toast(patch.status === 'mastered' ? '익힌 표현으로 표시했어요' : patch.confused ? '헷갈리는 표현으로 표시했어요' : '표시를 풀었어요', 'ok');
+      }
     } catch (e) { toast(e.message || '바꾸지 못했어요', 'err'); }
   },
 

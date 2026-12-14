@@ -67,19 +67,43 @@ Object.assign(Mob, {
     const nums = (list) => `<div class="yi-nums">${list.map(([n, label]) => `<div><b>${n}</b><span>${label}</span></div>`).join('')}</div>`;
     const ch = (n, title, inner) => `<section class="yi-ch"><h3 class="yi-ch__head"><span class="yi-ch__n">${n}</span>${title}</h3>${inner}</section>`;
 
+    const hero = typeof this._studyHeroMeta === 'function' ? this._studyHeroMeta() : { id: 'sera', name: '세라' };
+    const gr = this._growth ? this._growth.computeGrowth({
+      courses: state.courses,
+      ency: state.ency,
+      items: state.items,
+      lifeItems: state.lifeItems,
+      english: state.english,
+      record: state.record,
+      days: state.days,
+      today: toLocalDateStr(new Date()),
+    }) : null;
+    const cg = (gr && this._growth) ? this._growth.companionGrowth(gr, hero) : null;
+    const growthBlock = (gr && gr.totalScore > 0)
+      ? `<div class="yi-growth">
+          <div class="yi-growth__hd">
+            <span class="yi-label" style="margin:0">올해의 6대 지성 소양</span>
+            <b class="yi-growth__stage">${e(gr.stage.label)} · 총 ${gr.totalScore}</b>
+          </div>
+          <div class="gr-compass-wrap">${this._growth.radarSVG(gr)}</div>
+          ${cg ? `<p class="yi-growth__say"><b>${e(hero.name)}</b> · “${e(cg.quote)}”</p>` : ''}
+        </div>`
+      : '';
+
     return `<article class="yi">
       <header class="yi-cover">
         <p class="yi-cover__kicker">연말 특별호</p>
         <h2 class="yi-cover__title">나의 ${y}</h2>
         <p class="yi-cover__days">${f.cover.days ? `올해 기록한 날 <b>${f.cover.days}</b>일` : '첫 기록을 기다리는 한 해'}</p>
-        <figure class="yi-cover__sera"><img src="${this._seraPoseImg('idle')}" alt="서재의 세라" decoding="async">
+        <figure class="yi-cover__sera"><img src="${this._seraPoseImg('idle')}" alt="서재의 ${e(hero.name)}" decoding="async">
           <figcaption>올해도 서재에 와 줘서 고마워요.</figcaption></figure>
       </header>
       ${ch(1, '배운 것', L.invite ? inv(L.invite) : `
         ${nums([[L.entries, '표제어'], [L.mine, '내 언어'], [L.recalled, '되새김']])}
         ${bar}
         ${L.fields.length ? `<p class="yi-label">많이 읽은 분야</p><ol class="yi-fields">${L.fields.map(x => `<li><span>${e(x.label)}</span><b>${x.count}</b></li>`).join('')}</ol>` : ''}
-        ${L.relics.length ? `<p class="yi-label">완주한 길의 보물</p><div class="yi-relics">${L.relics.map(r => `<figure>${this._kmArtSVG ? this._kmArtSVG('relic', r.glyph, 'yi-relic') : ''}<figcaption>${e(r.name)}</figcaption></figure>`).join('')}</div>` : ''}`)}
+        ${L.relics.length ? `<p class="yi-label">완주한 길의 보물</p><div class="yi-relics">${L.relics.map(r => `<figure>${this._kmArtSVG ? this._kmArtSVG('relic', r.glyph, 'yi-relic') : ''}<figcaption>${e(r.name)}</figcaption></figure>`).join('')}</div>` : ''}
+        ${growthBlock}`)}
       ${ch(2, '다녀온 곳 · 남긴 날', P.invite ? inv(P.invite) : `
         ${nums([[P.countries.length, '나라'], [P.diaries, '일기'], [P.photos, '사진']])}
         ${P.countries.length ? `<p class="yi-places">${P.countries.map(e).join(' · ')}</p>` : ''}

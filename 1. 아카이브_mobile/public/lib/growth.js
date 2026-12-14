@@ -81,6 +81,22 @@
     { id: 'scholar', min: 600, next: null, label: '석학의 서재', desc: '깊은 사유와 하루의 발자취가 한 권의 책이 된 서재' },
   ];
 
+  /* 소양 수치 도달 시 정식 해금되는 혜택 로드맵 (베타 기간에는 전체 무료 체험 + 달성 배지 표기) */
+  const UNLOCK_ROADMAP = [
+    { id: 'u_hist_1', facetId: 'history',   threshold: 30, kind: '공간·의상',   title: '경복궁 한옥 · 고운 한복',       desc: '역사관 30 도달 시 경복궁 한옥 공간과 한복이 정식 해금돼요' },
+    { id: 'u_hist_2', facetId: 'history',   threshold: 80, kind: '캐릭터 심화', title: '사관의 연대기 특별 대화',       desc: '역사관 80 도달 시 시대의 맥락을 짚는 특별 대사가 열려요' },
+    { id: 'u_ins_1',  facetId: 'insight',   threshold: 30, kind: '심화 초대',   title: 'Lv.2 비교 · Lv.3 딜레마 초대장', desc: '통찰력 30 도달 시 심화 사고 모델과 전략 워룸 도전을 응원해요' },
+    { id: 'u_ins_2',  facetId: 'insight',   threshold: 80, kind: '특별 화보',   title: '사유의 서재 기념 일러스트',     desc: '통찰력 80 도달 시 깊은 사유를 기념하는 특별 화보가 열려요' },
+    { id: 'u_aes_1',  facetId: 'aesthetic', threshold: 30, kind: '공간·의상',   title: '장미 살롱 · 무도회 정장',       desc: '심미안 30 도달 시 장미 살롱 공간과 무도회 정장이 정식 해금돼요' },
+    { id: 'u_aes_2',  facetId: 'aesthetic', threshold: 80, kind: '캐릭터 심화', title: '뮤즈의 명화 감상 특별 대화',    desc: '심미안 80 도달 시 예술과 작품에 대한 심화 대사가 열려요' },
+    { id: 'u_wld_1',  facetId: 'world',     threshold: 30, kind: '공간',        title: '파리 · 로마 · 뉴욕 · 도쿄 명소', desc: '세계감각 30 도달 시 세계 명소 6종 공간이 정식 해금돼요' },
+    { id: 'u_wld_2',  facetId: 'world',     threshold: 80, kind: '특별 화보',   title: '세계 항해 기념 엽서',           desc: '세계감각 80 도달 시 세계 도시 엽서 컬렉션이 정식 각인돼요' },
+    { id: 'u_inq_1',  facetId: 'inquiry',   threshold: 30, kind: '공간',        title: '별빛 천문대 · 유럽 강의실',     desc: '탐구력 30 도달 시 별빛 천문대와 유럽 강의실이 정식 해금돼요' },
+    { id: 'u_inq_2',  facetId: 'inquiry',   threshold: 80, kind: '캐릭터 심화', title: '리나의 천문대 심화 대화',       desc: '탐구력 80 도달 시 과학·공학 원리 심화 코멘트가 열려요' },
+    { id: 'u_lif_1',  facetId: 'life',      threshold: 30, kind: '공간·동반자', title: '호수 캠핑장 · 수호 펫 2마리 산책', desc: '삶의 결 30 도달 시 캠핑장과 펫 2마리 동시 산책이 정식 해금돼요' },
+    { id: 'u_lif_2',  facetId: 'life',      threshold: 80, kind: '특별 편지',   title: '눈 벽난로 서재 기념 편지',       desc: '삶의 결 80 도달 시 한 해의 하루를 기리는 특별 편지가 열려요' },
+  ];
+
   const MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const DOW_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -751,14 +767,73 @@
     </svg>`;
   }
 
+  function facetForField(fieldId) {
+    const f = String(fieldId || '').trim().toLowerCase();
+    if (f === 'life' || f === 'diary') return 'life';
+    if (f === 'book' || f === 'artwork' || f === 'library_book') return 'aesthetic';
+    if (FIELD_TO_FACET[f]) return FIELD_TO_FACET[f];
+    if (f.includes('역사') || f.includes('hist')) return 'history';
+    if (f.includes('리더') || f.includes('지혜') || f.includes('고전') || f.includes('인문') || f.includes('wisdom')) return 'insight';
+    if (f.includes('미술') || f.includes('예술') || f.includes('디자인') || f.includes('작품') || f.includes('art')) return 'aesthetic';
+    if (f.includes('경제') || f.includes('영어') || f.includes('econ') || f.includes('eng')) return 'world';
+    if (f.includes('과학') || f.includes('기계') || f.includes('전기') || f.includes('건축') || f.includes('공학') || f.includes('sci') || f.includes('mech') || f.includes('elec')) return 'inquiry';
+    return 'insight';
+  }
+
+  function facetLabelOf(facetId) {
+    return (FACET_DEFS.find(x => x.id === facetId) || FACET_DEFS[1]).label;
+  }
+
+  function formatGainToast(gains = [], baseMsg = '') {
+    const parts = (Array.isArray(gains) ? gains : [])
+      .filter(g => g && Number(g.delta) > 0)
+      .map(g => `${facetLabelOf(g.facetId)} +${Math.round(Number(g.delta))}`);
+    if (!parts.length) return String(baseMsg || '');
+    return baseMsg ? `${baseMsg} · ${parts.join(' · ')}` : parts.join(' · ');
+  }
+
+  function evaluateUnlocks(growth) {
+    const g = growth || computeGrowth({});
+    const items = UNLOCK_ROADMAP.map(u => {
+      const f = g.byId?.[u.facetId] || { label: facetLabelOf(u.facetId), score: 0 };
+      const score = Number(f.score) || 0;
+      const achieved = score >= u.threshold;
+      const remain = Math.max(0, u.threshold - score);
+      const progressPct = Math.min(100, Math.round((score / u.threshold) * 100));
+      return {
+        ...u,
+        facetLabel: f.label,
+        currentScore: score,
+        achieved,
+        remain,
+        progressPct,
+        statusLabel: achieved ? '정식 달성' : `베타 체험 · ${score}/${u.threshold}`,
+      };
+    });
+    const pending = items
+      .filter(x => !x.achieved)
+      .sort((a, b) => a.remain - b.remain || a.threshold - b.threshold);
+    return {
+      items,
+      achievedCount: items.filter(x => x.achieved).length,
+      totalCount: items.length,
+      nextReward: pending[0] || null,
+    };
+  }
+
   const G = {
     FACET_DEFS,
     STAGES,
+    UNLOCK_ROADMAP,
     FIELD_TO_FACET,
     josa,
     scoreToPct,
     resolveStage,
     buildDatePlaque,
+    facetForField,
+    facetLabelOf,
+    formatGainToast,
+    evaluateUnlocks,
     computeGrowth,
     companionGrowth,
     radarSVG,

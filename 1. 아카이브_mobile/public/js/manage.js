@@ -344,6 +344,19 @@ Object.assign(Mob, {
       <small>${e(m.done ? '달성' : m.progressText)}</small>
     </li>`).join('');
 
+    const unlocks = this._growth.evaluateUnlocks(g);
+    const nextU = unlocks.nextReward;
+    const unlockBoxHtml = `<div class="gr-unlock-strip">
+      <div class="gr-unlock-strip__hd">
+        <b>소양 성장 혜택</b>
+        <span>정식 달성 ${unlocks.achievedCount} / ${unlocks.totalCount} · 베타 무료 체험 중</span>
+      </div>
+      <p class="gr-unlock-strip__next">${nextU
+        ? `다음 정식 달성: <b>${e(nextU.facetLabel)} ${nextU.threshold}</b> → ${e(nextU.title)} (${nextU.currentScore}/${nextU.threshold})`
+        : '모든 소양 성장 혜택을 정식 달성했어요!'}</p>
+      <button type="button" class="gr-unlock-strip__btn" onclick="Mob.studyOpenGrowthSheet(false)">전체 해금 혜택 보기 ›</button>
+    </div>`;
+
     box.innerHTML = `<div class="ft-rev-block gr-compass-card">
       <div class="gr-compass-hd">
         <div>
@@ -377,6 +390,8 @@ Object.assign(Mob, {
         </div>
         <ul class="gr-ms-compact">${msHtml}</ul>
       </div>
+
+      ${unlockBoxHtml}
 
       <button type="button" class="gr-partner-link" onclick="Mob.switchView('home', el('bnHome'));Mob.hmSwitch('record')">
         <div class="gr-partner-link__txt">

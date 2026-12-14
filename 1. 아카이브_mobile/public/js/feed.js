@@ -1955,7 +1955,9 @@ Object.assign(Mob, {
       if (!d?.success) throw new Error(d?.error || '');
       btn.textContent = '담았어요'; btn.classList.add('saved');
       const f = (state.feedItems || []).find(x => x.subId === subId); if (f) f.saved = true;
-      toast('발자취에 담았어요', 'ok');
+      const fid = this._growth?.facetForField?.(f?.slotField || f?.field || f?.category || subId) || 'history';
+      if (this._growthGainToast) this._growthGainToast([{ facetId: fid, delta: 5 }], '발자취에 담았어요');
+      else toast('발자취에 담았어요', 'ok');
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);
     } catch (e) { btn.disabled = false; btn.textContent = '담기'; toast(e.message || '담지 못했어요', 'err'); }

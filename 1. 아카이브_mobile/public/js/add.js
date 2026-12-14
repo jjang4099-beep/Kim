@@ -262,7 +262,9 @@ Object.assign(Mob, {
       const res = await fetch('/api/items/life', { method: 'POST', body: formData });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || '저장 실패');
-      toast('오늘 페이지를 남겼어요', 'ok');
+      const lifeGain = (state.lifePhotos && state.lifePhotos.length) ? 10 : 7;
+      if (this._growthGainToast) this._growthGainToast([{ facetId: 'life', delta: lifeGain }], '오늘 페이지를 남겼어요');
+      else toast('오늘 페이지를 남겼어요', 'ok');
       this.closeAdd();
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);
@@ -401,7 +403,8 @@ Object.assign(Mob, {
       const d = await fetchJSON('/api/items/book', { method: 'POST', body: formData }, 30000);
       if (!d?.success) throw new Error(d?.error || '저장 실패');
 
-      toast('내 서재에 남겼어요', 'ok');
+      if (this._growthGainToast) this._growthGainToast([{ facetId: 'aesthetic', delta: 14 }], '내 서재에 남겼어요');
+      else toast('내 서재에 남겼어요', 'ok');
       this.closeAdd();
       this._hmLoadRecord?.();
       this._loadHomeItems?.(state.currentCat, true);

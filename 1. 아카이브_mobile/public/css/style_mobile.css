@@ -10260,3 +10260,123 @@ html[data-theme="dark"] .km-star.on { fill: var(--brass); }
   opacity: 0;
   pointer-events: none;
 }
+
+/* 8. 소양 성장 혜택 · 해금 로드맵 (베타 전체 체험 + 정식 달성 배지) & 연말 특별호 연동 (v153) */
+.gr-unlock-beta {
+  margin: 0 0 8px;
+  font: 500 12px/1.5 var(--font-ui);
+  color: var(--text-2);
+  word-break: keep-all;
+}
+.gr-unlock-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gr-unlock-item {
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px dashed var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gr-unlock-item.is-done {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--brass) 58%, var(--border));
+  background: color-mix(in srgb, var(--brass) 9%, var(--surface));
+}
+.gr-unlock-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.gr-unlock-kind {
+  font: 700 10.5px/1.1 var(--font-ui);
+  color: var(--text-3);
+}
+.gr-unlock-st {
+  font: 700 10.5px/1.1 var(--font-ui);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.gr-unlock-item.is-done .gr-unlock-st { color: var(--brass); }
+.gr-unlock-title {
+  font: 700 12.5px/1.35 var(--font-book);
+  color: var(--text-1);
+  word-break: keep-all;
+}
+.gr-unlock-desc {
+  font: 500 11px/1.4 var(--font-ui);
+  color: var(--text-2);
+  word-break: keep-all;
+}
+
+.gr-unlock-strip {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  margin-bottom: 10px;
+}
+.gr-unlock-strip__hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gr-unlock-strip__hd b { font: 700 13px var(--font-book); color: var(--text-1); }
+.gr-unlock-strip__hd span { font: 600 11px var(--font-ui); color: var(--brass); }
+.gr-unlock-strip__next {
+  margin: 6px 0 8px;
+  font: 500 12px/1.5 var(--font-ui);
+  color: var(--text-2);
+  word-break: keep-all;
+}
+.gr-unlock-strip__next b { color: var(--text-1); font-weight: 700; }
+.gr-unlock-strip__btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--border));
+  background: var(--surface);
+  color: var(--text-1);
+  font: 700 12.5px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.yi-growth {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--brass) 42%, var(--border));
+  background: color-mix(in srgb, var(--brass) 6%, var(--surface));
+}
+.yi-growth__hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.yi-growth__stage {
+  font: 700 12.5px var(--font-ui);
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+.yi-growth__say {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font: 500 13px/1.55 var(--font-book);
+  color: var(--text-1);
+  word-break: keep-all;
+}
+.yi-growth__say b { color: var(--brass); font-weight: 700; }

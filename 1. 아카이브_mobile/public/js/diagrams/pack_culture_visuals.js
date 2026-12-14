@@ -412,6 +412,66 @@ if (typeof Mob !== 'undefined' && Mob._DIAGRAMS) {
     "caption": "1913년 샌프란시스코에서 흥사단을 창립하고 '무실역행'의 정직과 실력 양성을 강조하던 시기의 도산 안창호 모습이에요.",
     "credit": "1910년대 역사 사진 (도산 안창호, 1878–1938) · Public Domain"
   },
+  "ART_001": {
+    "id": "ART_001",
+    "course": "masterpieces_hidden_codes",
+    "kicker": "원화 보기 · 명화와 건축의 암호",
+    "title": "자크-루이 다비드, 「나폴레옹의 대관식」 (1805~1807)",
+    "img": "img/know/ART_001.jpg",
+    "alt": "자크-루이 다비드의 나폴레옹의 대관식 (1805~1807)",
+    "caption": "실제 대관식에 불참한 어머니 레티치아를 중앙 상석에 배치하고 교황의 축복 손짓까지 수정해 넣은 19세기 황제의 정치 연출을 보여 주는 대작이에요.",
+    "credit": "Jacques-Louis David (1748–1825), 1805–1807 · 파리 루브르 박물관 · Public Domain"
+  },
+  "ART_002": {
+    "id": "ART_002",
+    "course": "masterpieces_hidden_codes",
+    "kicker": "원화 보기 · 명화와 건축의 암호",
+    "title": "외젠 들라크루아, 「민중을 이끄는 자유의 여신」 (1830)",
+    "img": "img/know/ART_002.jpg",
+    "alt": "외젠 들라크루아의 민중을 이끄는 자유의 여신 (1830)",
+    "caption": "1789년이 아니라 1830년 7월 혁명(영광의 3일) 당시 삼색기와 붉은 프리기아 모자, 계급을 넘어 바리케이드를 넘는 시민 연대를 그린 걸작이에요.",
+    "credit": "Eugène Delacroix (1798–1863), 1830 · 파리 루브르 박물관 · Public Domain"
+  },
+  "ART_004": {
+    "id": "ART_004",
+    "course": "masterpieces_hidden_codes",
+    "kicker": "원화 보기 · 명화와 건축의 암호",
+    "title": "렘브란트, 「야경 (프란스 반닝 코크 대장의 민병대)」 (1642)",
+    "img": "img/know/ART_004.jpg",
+    "alt": "렘브란트의 야경 (1642)",
+    "caption": "오래된 바니시 변색 때문에 밤 장면으로 오해받았고, 1715년 시청 벽 두 문 사이에 맞추려 사방이 잘려 나간 대낮 민병대 출동 장면이에요.",
+    "credit": "Rembrandt van Rijn (1606–1669), 1642 · 암스테르담 국립미술관 · Public Domain"
+  },
+  "ART_006": {
+    "id": "ART_006",
+    "course": "masterpieces_hidden_codes",
+    "kicker": "원화 보기 · 명화와 건축의 암호",
+    "title": "요하네스 베르메르, 「진주 귀걸이를 한 소녀」 (1665년경)",
+    "img": "img/know/ART_006.jpg",
+    "alt": "요하네스 베르메르의 진주 귀걸이를 한 소녀 (약 1665)",
+    "caption": "금보다 비쌌던 아프가니스탄 청금석 울트라마린 터번과, 고리나 윤곽선 없이 흰 물감 두 점의 빛 반사로 완성한 귓불의 진주가 인상적이에요.",
+    "credit": "Johannes Vermeer (1632–1675), c. 1665 · 헤이그 마우리츠하위스 미술관 · Public Domain"
+  },
+  "FIG_001": {
+    "id": "FIG_001",
+    "course": "historical_figures_choices",
+    "kicker": "원화 · 자료 보기 · 역사 속 인물, 선택의 기술",
+    "title": "서희와 거란 장수 소손녕의 993년 담판 (기록화)",
+    "img": "img/know/FIG_001.jpg",
+    "alt": "고려 서희가 거란 진영에서 소손녕과 담판하는 기록화",
+    "caption": "993년 거란 대군 앞에서 서희가 상대의 숨은 목적(대송 배후 안정)을 짚어 내며 칼 한 번 뽑지 않고 강동 6주를 얻어 낸 협상 장면이에요.",
+    "credit": "전쟁기념관 · 한국문화정보원 (공공누리 제1유형 · 출처표시)"
+  },
+  "FIG_002": {
+    "id": "FIG_002",
+    "course": "historical_figures_choices",
+    "kicker": "원화 · 자료 보기 · 역사 속 인물, 선택의 기술",
+    "title": "서애 유성룡, 「징비록(懲毖錄)」 목판본 권지일",
+    "img": "img/know/FIG_002.jpg",
+    "alt": "유성룡 징비록 권지일 고판본 도판",
+    "caption": "임진왜란의 치부와 패전 원인까지 숨김없이 기록해 “지난 잘못을 경계해 훗날의 근심을 막는다”는 뜻을 남긴 기록 유산이에요.",
+    "credit": "서애 유성룡(1542–1607) 「징비록」 고판본 · Wikimedia Commons · Public Domain"
+  },
   "FIG_004": {
     "id": "FIG_004",
     "course": "historical_figures_choices",
@@ -421,6 +481,26 @@ if (typeof Mob !== 'undefined' && Mob._DIAGRAMS) {
     "alt": "조제프 뒤플레시, 「벤저민 프랭클린의 초상」 (1778)",
     "caption": "의지력 대신 13가지 덕목 수첩이라는 작은 측정 시스템으로 자신을 훈련해 정치가·과학자·출판인으로 우뚝 선 프랭클린의 대표 초상화예요.",
     "credit": "Joseph-Siffred Duplessis (1725–1802), 1778 · Public Domain"
+  },
+  "FIG_005": {
+    "id": "FIG_005",
+    "course": "historical_figures_choices",
+    "kicker": "원화 · 자료 보기 · 역사 속 인물, 선택의 기술",
+    "title": "「훈민정음 해례본」 (1446년 목판본 · 국보)",
+    "img": "img/know/FIG_005.jpg",
+    "alt": "훈민정음 해례본 중성 제자 원리 목판본 도판",
+    "caption": "간송 전형필이 기와집 열 채 값 이상을 치르고 해외 유출 직전에 지켜 낸 해례본으로, 하늘·땅·사람(· ㅡ ㅣ)의 제자 원리가 또렷이 실려 있어요.",
+    "credit": "「훈민정음 해례본」 (1446) 영인 도판 · Wikimedia Commons · Public Domain"
+  },
+  "FIG_006": {
+    "id": "FIG_006",
+    "course": "historical_figures_choices",
+    "kicker": "원화 · 자료 보기 · 역사 속 인물, 선택의 기술",
+    "title": "사마천(司馬遷) 초상화 (전통 채색 도판)",
+    "img": "img/know/FIG_006.jpg",
+    "alt": "사마천 초상화",
+    "caption": "궁형의 치욕을 견디며 죽음 대신 기록을 택해 130편 52만 6천 자의 인간 중심 기전체 역사서 「사기」를 완성한 사마천의 초상이에요.",
+    "credit": "사마천 초상화(전통 채색본) · Wikimedia Commons · Public Domain"
   },
   "FIG_007": {
     "id": "FIG_007",

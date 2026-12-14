@@ -190,3 +190,40 @@ test('companionGrowth & radarSVG: 캐릭터 말투별 동반 칭호·과정 언�
   assert.ok(!svg.includes('feDropShadow'));
   assert.ok(!svg.includes('#ffffff') && !svg.includes('#fff'));
 });
+
+test('evaluateUnlocks & formatGainToast: 소양별 해금 로드맵(12종)과 상승 토스트 문구를 정확히 생성한다', () => {
+  const g = G.computeGrowth({
+    courses: {
+      fields: [{
+        id: 'history',
+        label: '역사',
+        groups: [{
+          id: 'g',
+          courses: [{
+            id: 'c1',
+            title: '그리스',
+            total: 2,
+            done: 2,
+            items: [
+              { id: 'H10', title: '아테네', got: '2026-12-12' },
+              { id: 'H11', title: '스파르타', got: '2026-12-13' },
+            ],
+          }],
+        }],
+      }],
+    },
+    today: '2026-12-13',
+  });
+  // history score = 5 + 5 + 22 = 32 (>= 30 → 역사관 1단계 정식 달성)
+  const u = G.evaluateUnlocks(g);
+  assert.equal(u.totalCount, 12);
+  assert.equal(u.achievedCount, 1);
+  assert.equal(u.items.find(x => x.id === 'u_hist_1').achieved, true);
+  assert.equal(u.items.find(x => x.id === 'u_hist_1').statusLabel, '정식 달성');
+  assert.ok(u.nextReward && !u.nextReward.achieved);
+
+  assert.equal(G.facetForField('history'), 'history');
+  assert.equal(G.facetForField('mech'), 'inquiry');
+  assert.equal(G.facetForField('book'), 'aesthetic');
+  assert.equal(G.formatGainToast([{ facetId: 'life', delta: 10 }], '오늘 페이지를 남겼어요'), '오늘 페이지를 남겼어요 · 삶의 결 +10');
+});

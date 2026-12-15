@@ -40,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hahmlet:wght@500;700;800&family=Noto+Serif+KR:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
-  <link rel="stylesheet" href="css/style_mobile.css?v=182"/>
+  <link rel="stylesheet" href="css/style_mobile.css?v=184"/>
 </head>
 <body class="tabs-hidden"><!-- 11-29 재구성: 분야 탭은 홈에서 빠짐(발자취 거르기로) -->
 
@@ -703,12 +703,12 @@
 <script src="lib/growth.js?v=3"></script>
 <script src="js/auth.js?v=4"></script>
 <script src="js/home.js?v=77"></script>
-<script src="js/feed.js?v=46"></script>
+<script src="js/feed.js?v=47"></script>
 <script src="js/library.js?v=15"></script>
 <script src="js/manage.js?v=27"></script>
 <script src="js/english.js?v=7"></script>
 <script src="js/days.js?v=10"></script>
-<script src="js/ency.js?v=12"></script>
+<script src="js/ency.js?v=13"></script>
 <script src="js/add.js?v=14"></script>
 <script src="lib/voyage.js?v=1"></script>
 <script src="js/kmap_art.js?v=10"></script>
@@ -721,10 +721,12 @@
 <script src="js/diagrams/pack_econ_geo.js?v=1"></script>
 <script src="js/diagrams/pack_culture_visuals.js?v=2"></script>
 <script src="js/study_world.js?v=3"></script>
-<script src="js/study.js?v=26"></script>
+<script src="js/study.js?v=27"></script>
 <script src="lib/yearIssue.js?v=2"></script>
 <script src="js/yearissue.js?v=2"></script>
-<script src="js/back.js?v=5"></script>
+<script src="lib/shareCard.js?v=1"></script>
+<script src="js/sharecard.js?v=1"></script>
+<script src="js/back.js?v=6"></script>
 <script src="js/pwa.js?v=3"></script>
 <!-- 인증 확인 → 스플래시/모드선택 진입 로직은 home.js의 Mob.init()이 전담
      (DOMContentLoaded 리스너가 home.js 파일 끝에 이미 등록되어 있음) -->
@@ -739,6 +741,10 @@
 <!-- 오늘의 한 편(지식 한줌) 읽기 화면 — 11-30 -->
 <div class="mob-letter" id="readerView" role="dialog" aria-modal="true" aria-label="오늘의 한 편" hidden>
   <div class="mob-letter__sheet" id="readerBody"></div>
+</div>
+<!-- 인스타 홍보 엽서 스튜디오 (문장 책갈피 · 동반자 폴라로이드) — 12-15 -->
+<div class="mob-letter is-sharecard" id="shareCardView" role="dialog" aria-modal="true" aria-label="아카이브 엽서 스튜디오" hidden>
+  <div class="mob-letter__sheet sc-sheet" id="shareCardBody"></div>
 </div>
 </body>
 </html>

@@ -1921,6 +1921,7 @@ Object.assign(Mob, {
   /* 12-06 백과사전 '원문 다시 읽기' — 오늘 카드가 아니라 예전에 받은 카드(f)도 같은 읽기 화면으로 */
   openReaderWith(f, kind) {
     if (!f) return;
+    state.readerItem = f;
     kind = kind || (f.subId === 'daily_wisdom' || ['idiom', 'insight', 'liber'].includes(f.subType) ? 'wisdom' : 'knowledge');
     const view = el('readerView'), body = el('readerBody'); if (!view || !body) return;
     body.innerHTML = `<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>
@@ -2101,7 +2102,7 @@ Object.assign(Mob, {
       ${dp.talk ? `<blockquote class="rd-talk"><span>써먹는 한마디</span>${e(dp.talk)}</blockquote>` : ''}
       ${deep}
       ${addon}
-      <div class="rd-actions">${this._rdSaveBtn(k)}</div>
+      <div class="rd-actions">${this._rdSaveBtn(k)}<button type="button" class="rd-save is-card-btn" onclick="Mob.openShareCard('bookmark', state.readerItem)">엽서 만들기</button></div>
       ${sr?.next ? `<p class="rd-next"><span>다음 편</span>${e(sr.next)}</p>` : ''}`;
   },
   /* 오늘의 지혜 — 고전(liber)·고사성어(idiom)·인사이트(insight)가 하루씩 돌아가고, 칸 이름이 저마다 다르다.
@@ -2110,7 +2111,7 @@ Object.assign(Mob, {
     const e = s => this._hmEsc(s), dp = w.deep || {};
     const sec = (label, html, cls = '') => this._rdSec(label, html, cls);
     const tail = `${this._rdTalkHTML(dp.talk)}${this._rdDeepHTML(dp)}
-      <div class="rd-actions">${this._rdSaveBtn(w)}</div>`;
+      <div class="rd-actions">${this._rdSaveBtn(w)}<button type="button" class="rd-save is-card-btn" onclick="Mob.openShareCard('bookmark', state.readerItem)">엽서 만들기</button></div>`;
     if (w.subType === 'idiom') {
       return `<header class="rd-head">
           <p class="rd-kicker">오늘의 지혜, 고사성어</p>

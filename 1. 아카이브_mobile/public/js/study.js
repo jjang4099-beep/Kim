@@ -154,7 +154,8 @@ Object.assign(Mob, {
       <p class="hm-growth__quote">“${e(cg.quote)}”</p>
       <div class="hm-growth__acts">
         <button type="button" class="rd-save hm-growth__btn" onclick="Mob.studyOpenGrowthSheet(false)">함께 쌓은 성장 일지 (${g.doneMilestones}/${g.milestones.length})</button>
-        <button type="button" class="hm-link hm-growth__compass-btn" onclick="Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">성장 나침반 ›</button>
+        <button type="button" class="hm-link hm-growth__compass-btn" onclick="Mob.openShareCard('companion')">엽서 만들기</button>
+        <button type="button" class="hm-link hm-growth__compass-btn" onclick="Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">나침반 ›</button>
       </div>
     </div>`;
   },
@@ -228,7 +229,7 @@ Object.assign(Mob, {
       <div class="en-card-actions">
         ${fromInspect
           ? `<button type="button" class="rd-save" onclick="Mob.studyInspect()">‹ 서재 미니 방으로</button>`
-          : `<button type="button" class="rd-save" onclick="Mob.dyClose();Mob.switchView('summary', el('bnSummary'));Mob.footTab('review')">발자취 성장 나침반 보기</button>`}
+          : `<button type="button" class="rd-save" onclick="Mob.openShareCard('companion')">동반자 엽서 만들기</button>`}
         <button type="button" class="hm-link" onclick="Mob.dyClose()">닫기</button>
       </div>`, '함께 쌓은 성장 일지');
   },

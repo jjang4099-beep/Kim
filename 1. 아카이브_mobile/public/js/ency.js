@@ -246,6 +246,7 @@ Object.assign(Mob, {
           <div class="ency-pub" id="encyPub">${this._encyPubHTML(en)}</div></div>` : ''}
         <p class="ency-sheet__depth" id="encyDepth">${this._encyDepthHTML(en.depth)} <span>${name}까지 왔어요</span></p>
         ${en.core && !isCourse && !isBook ? `<button type="button" class="rd-save ency-recall" id="encyRecallBtn" data-ency="${e(en.id)}" onclick="Mob.encyRecall(this.dataset.ency)">되새김</button>` : ''}
+        <button type="button" class="rd-save is-card-btn ency-card-btn" data-ency="${e(en.id)}" onclick="Mob.openShareCard('bookmark', Mob._encyFind(this.dataset.ency))">문장 책갈피 엽서</button>
         ${en.links?.length ? `<div class="ency-links"><p class="ency-lbl">이어진 항목</p>${en.links.map(l => `<button type="button" class="ency-link" data-ency="${e(l.id)}" onclick="Mob.encyOpen(this.dataset.ency)">${e(l.word)}</button>`).join('')}</div>` : ''}
         ${['history', 'idiom', 'insight', 'classic'].includes(en.kind) ? `<button type="button" class="hm-link ency-saved" data-ency="${e(en.id)}" onclick="Mob.encyReadOriginal(this.dataset.ency)">원문 다시 읽기</button>` : ''}
         ${en.savedItemId ? `<button type="button" class="hm-link ency-saved" data-item="${e(en.savedItemId)}" onclick="Mob.encyOpenSaved(this.dataset.item)">담은 기록 보기</button>` : ''}
